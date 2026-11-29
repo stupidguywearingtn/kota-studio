@@ -482,6 +482,7 @@ export const footer = {
         { label: "Site internet à Thonon-les-Bains", href: "/creation-site-internet-thonon-les-bains" },
         { label: "Site internet dans le Pays de Gex", href: "/creation-site-internet-pays-de-gex" },
         { label: "Site internet à Cluses · vallée de l'Arve", href: "/creation-site-internet-cluses" },
+        { label: "Site internet à Chambéry · Aix-les-Bains", href: "/creation-site-internet-chambery" },
         { label: "Création & refonte de site en Haute-Savoie", href: "/creation-refonte-site-internet-haute-savoie" },
       ],
     },

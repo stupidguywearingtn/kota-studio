@@ -37,6 +37,12 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-11-29 (dimanche — pas de recherche du lundi, étape 5 non applicable) :**
+
+- Prod : `main` distant = `f46b19e` avant run (vérifié par `git ls-remote`, identique au local). `/`, guide « délais Google » (FAQPage servi), page prix, sitemap.xml, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619 ×3, « Paluel » ; ancien numéro absent. Item 24a OK. Rien de cassé.
+- Positions (WebSearch, jamais la marque) : **kotastudio.fr absent** sur "création site internet Saint-Julien-en-Genevois" (Aladom, Infomaniak partenaire Genevois Informatique ×6, 118712 ×2, PagesJaunes, edana.ch, Codeur, Malt) et "refonte site internet Haute-Savoie" (TED/BOAMP ×4, Ametys, 118712, Malt ×2, Infomaniak partenaires ×4, Syane, francenum). `site:kotastudio.fr` : 0 page du domaine (Contra AUREA seule). Inchangé depuis le 07/09 (12 semaines) : le blocage reste l'indexation (Search Console + Bing Webmaster Tools côté Yanis).
+- SERP « création site internet Chambéry » : Malt ×2, Codeur ×4, 118712 ×5, Mappy, Gralon, wisestart, graphiste.com, Aladom, emagister → **que des annuaires/plateformes, aucune page d'agence avec prix + délai**. Chantier : **nouvelle page ville `/creation-site-internet-chambery`**. Voir "Chantiers faits".
+
 **Au 2026-11-28 (samedi — pas de recherche du lundi, étape 5 non applicable) :**
 
 - Prod : `main` distant = `c097846` avant run (vérifié par `git ls-remote`). `/`, `/agence-web-lyon`, page prix, sitemap.xml, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619, « Paluel » ; ancien numéro absent. Liens « Que préparer » toujours servis sur `/agence-web-lyon` (item 23a OK). Rien de cassé.
@@ -763,6 +769,18 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-11-29 (dimanche) — Page ville « Création de site internet à Chambéry » (Chambéry, Aix-les-Bains, Savoie)
+
+- Pourquoi : angle suggéré par le run du 28/11 (item 24c : page ville Chambéry/Savoie ou technique) ; alternance respectée (contenu 28/11, maillage 27/11, données structurées 26/11 ; dernière page ville 24/11). SERP vérifiée ce jour (voir État des lieux) : 100 % annuaires/plateformes, aucune agence n'y affiche prix + délai. Chambéry est sur l'axe Annecy–Lyon déjà servi (Lyon, plus loin, a sa page depuis le 16/09) ; tout le projet se pilote en visio.
+- Distances vérifiées (OSRM, router.project-osrm.org, depuis Saint-Julien 6.0817,46.1440) : Chambéry 80,1 km / 61 min, Aix-les-Bains 64,1 km / 48 min, Le Bourget-du-Lac 73,5 km / 54 min → écrit « environ 80 km », « 65 km d'Aix-les-Bains », « autour d'une heure de route ». (api-adresse.data.gouv.fr ne répondait plus en JSON ce jour : coordonnées des mairies saisies à la main, précision suffisante pour un « environ ».)
+- Angle propre (évite une page clonée) : **Q4 « Mon agence web doit-elle être à Chambéry pour que je sois bien placé sur Google à Chambéry ? »** — objection réelle d'un prospect savoyard face à une agence de Haute-Savoie. Réponse directe « Non » sourcée sur l'aide Google Business Profile (support.google.com/business/answer/7091, refetchée le 29/11) : pertinence, distance *entre l'établissement et l'internaute*, proéminence (liens, avis) ; « aucun moyen d'obtenir une meilleure place… contre rémunération ». Conseils sans promesse : fiche GBP complète, zone servie écrite sur le site, avis de vrais clients.
+- Fait :
+  - `src/data/cities.js` : nouvelle entrée (slug `creation-site-internet-chambery`, `cityName` Chambéry → areaServed City, badge « Chambéry · Aix-les-Bains · Savoie », `crossLinkLabel`, date visible 29 novembre 2026). 5 Q/R à réponse directe (ordre du gabarit : Q1 bureau ?, Q2 prix 790/1 290 €, Q3 délai 14 jours — angle « 80 km ne rallongent pas le délai », Q4 propre, Q5 inclus). Tous les prix/délais = content.js.
+  - `src/lib/jsonld.js` : `CITY_PUBLISHED` + `creation-site-internet-chambery: 2026-11-29` (WebPage datePublished/dateModified).
+  - `index.html` : areaServed + City Chambéry + City Aix-les-Bains. Footer « Près de chez vous » (`content.js`). `public/sitemap.xml` (+1 URL → 23, lastmod 2026-11-29). `public/llms.txt` (ligne Zone + entrée de page). Listes « autres zones » des pages villes/prix : automatiques.
+- Vérifs : build OK (29 routes pré-rendues + 404) ; HTML pré-rendu : title « Création de site internet à Chambéry et Aix-les-Bains | Kota Studio », canonical exact, pas de noindex, 1 H1, BreadcrumbList « Accueil > Création de site internet à Chambéry », Service.areaServed City Chambéry, WebPage dates 2026-11-29, **FAQPage 5/5 Q et R mot pour mot dans le texte visible** (script), ~960 mots. Lien présent dans le HTML de l'accueil (footer), page prix, Cluses. Playwright iPhone 13 (vite preview) : scrollWidth 390 = viewport sur Chambéry et Cluses (non-régression), 6 H2, 2 blocs JSON-LD après hydratation, 0 erreur JS ; captures relues (badge 3 segments tient sur une ligne, H1/intro/Q4 lisibles).
+- NE PAS fait : aucune statistique locale (nombre d'entreprises, population) ni Savoie Technolac/thermalisme d'Aix (non vérifiés, et inutiles pour la réponse) ; **pas d'ajout de Chambéry dans la Q1 de la page Haute-Savoie** (Chambéry est en Savoie, hors du sujet de cette page) ; pas d'`AdministrativeArea` « Savoie » dans areaServed (on ne revendique que les deux villes de la page) ; accueil non touché (seul le footer, liste de liens, change, comme pour chaque ville) ; pas de lien contextuel vers le guide « délais Google » depuis la Q4 (CityPage est un gabarit commun : un lien ville-spécifique demanderait de toucher au composant → noté en attente).
 
 ### 2026-11-28 (samedi) — Guide « Combien de temps pour apparaître sur Google après la mise en ligne ? »
 
@@ -2523,6 +2541,8 @@ Par ordre de priorité pour les prochains runs :
 
 24. **Après le run du 28/11** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/combien-de-temps-pour-apparaitre-sur-google | grep -c FAQPage` ≥ 1 et 200 ; ping IndexNow si la clé existe (voir runs précédents). (b) Le nouveau guide ne reçoit que 2 liens contextuels (page prix + footer) : piste maillage → sous la Q « SEO » des pages villes ou depuis la page IA (Q1 « site indexable ») et la page refonte. (c) Prochain angle suggéré : page ville (Chambéry / Savoie, SERP à vérifier) ou technique ; lundi 30/11 = recherche état de l'art (étape 5) + revérifier Business Hub (item 19b).
 
+25. **Après le run du 29/11** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/creation-site-internet-chambery | grep -c FAQPage` ≥ 1 et 200 (IndexNow déjà pingé le 29/11 si noté dans l'historique). (b) Lundi 30/11 = recherche état de l'art (étape 5) + revérifier Business Hub (item 19b). (c) Prochain angle suggéré : maillage (item 24b toujours ouvert : guide « délais Google » ne reçoit que 2 liens contextuels ; piste = lien sous la Q4 Chambéry vers ce guide ou la page IA via un champ optionnel `relatedLink` dans cities.js rendu par CityPage, ou depuis la page refonte « risque de perte de référencement ») ou technique. Pistes villes restantes : Genève (bloqué), Aix-les-Bains n'a pas besoin de page séparée (couverte ici) ; Bourg-en-Bresse / Grenoble seulement si Yanis confirme qu'il veut y prospecter.
+
 22. **Après le run du 26/11** : (a) ~~vérif prod du nœud `Article`~~ faite le 26/11 même. (b) **Règle désormais** : toute nouvelle page de fond ajoute son entrée dans `GUIDE_DATES` (jsonld.js) et lit `UPDATED_AT` depuis là ; toute nouvelle ville ajoute son slug dans `CITY_PUBLISHED`. Une mise à jour de contenu = changer `updated` (date visible + dateModified) ET le lastmod du sitemap. (c) Prochain angle suggéré : maillage (lien contextuel vers « Que préparer » depuis `/comment-choisir-une-agence-web` et `/creation-site-internet-artisan`, item 21b non fait) ou contenu.
 
 21. **Après le run du 25/11** : (a) ~~vérif prod + IndexNow~~ fait le 25/11 même. (b) Prochain angle suggéré : technique ou données structurées (contenus les 17, 24, 25/11). Piste : ajouter un lien contextuel vers le nouveau guide depuis `/comment-choisir-une-agence-web` (Q « questions à poser ») et `/creation-site-internet-artisan` (Q5 parle déjà de « préparer ») si pertinent. (c) Dès que Yanis répond sur domaine/hébergement et délais client : compléter Q3/Q5 du guide (texte + date).
@@ -2530,6 +2550,8 @@ Par ordre de priorité pour les prochains runs :
 ---
 
 ## Hypothèses à vérifier
+
+- **Page Chambéry (2026-11-29)** : Yanis confirme-t-il vouloir prospecter en Savoie (Chambéry, Aix-les-Bains) ? La page dit « suivi en visio, rendez-vous en présentiel possible si besoin » comme pour Lyon. Si non, retirer l'entrée de `cities.js`, du footer, de `index.html` (areaServed), du sitemap et de llms.txt. Si un client savoyard existe déjà, le citer (avec accord) renforcerait fortement la Q1.
 
 - **Guide « délais Google » (2026-11-28)** : (1) Que recouvre exactement « Google » à la mise en ligne (jour 14) : Kota crée-t-il la propriété Search Console du client et y soumet-il le sitemap ? Crée-t-il ou optimise-t-il la fiche Google Business Profile ? Si oui, la Q7 peut le dire précisément (fort différenciant : aucun concurrent ne le publie). (2) Contenu et prix de l'option « SEO avancé » (toujours « sur devis »).
 
@@ -3383,6 +3405,10 @@ Après déploiement (`0c362fc`) : `/agence-web-lyon` sert les nouveaux liens en 
 
 Absent sur « création site internet Annecy » et « agence web Annemasse » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (12 semaines sans aucune page indexée).
 Après déploiement (`5e88c7f`) : `/combien-de-temps-pour-apparaitre-sur-google` en 200 en prod avec son FAQPage, présent dans le sitemap servi, `/` en 200. IndexNow (nouveau guide + page prix) : HTTP 200. Item 24(a) déjà fait.
+
+### 2026-11-29
+
+Absent sur « création site internet Saint-Julien-en-Genevois » et « refonte site internet Haute-Savoie » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (12 semaines sans aucune page indexée). SERP « création site internet Chambéry » : annuaires uniquement (base de comparaison pour la nouvelle page).
 
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
 

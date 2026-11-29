@@ -256,6 +256,41 @@ export const cities = [
     ],
   },
   {
+    slug: "creation-site-internet-chambery",
+    cityName: "Chambéry",
+    badge: "Chambéry · Aix-les-Bains · Savoie",
+    crossLinkLabel: "Création de site internet à Chambéry et Aix-les-Bains",
+    metaTitle: "Création de site internet à Chambéry et Aix-les-Bains | Kota Studio",
+    metaDescription:
+      "Sites sur-mesure pour les entreprises de Chambéry, Aix-les-Bains et de Savoie : prix fixe dès 790 €, livraison en 14 jours, révisions illimitées. Suivi en visio.",
+    h1: "Création de site internet à Chambéry",
+    intro:
+      "Kota Studio conçoit des sites internet sur-mesure pour les entreprises, artisans, commerces et indépendants de Chambéry, d'Aix-les-Bains et du bassin chambérien (La Motte-Servolex, Cognin, La Ravoire, Le Bourget-du-Lac). L'agence est basée à Saint-Julien-en-Genevois, en Haute-Savoie, à environ 80 km de Chambéry et 65 km d'Aix-les-Bains par l'autoroute : le projet se suit en visio, avec un rendez-vous en présentiel possible si besoin.",
+    updatedAt: "29 novembre 2026",
+    faqs: [
+      {
+        q: "Kota Studio a-t-il un bureau à Chambéry ?",
+        a: "Non : Kota Studio est basé à Saint-Julien-en-Genevois, à environ 80 km de Chambéry et 65 km d'Aix-les-Bains par l'autoroute, soit autour d'une heure de route. Les entreprises de Savoie sont suivies en visio du premier appel à la mise en ligne, avec un rendez-vous en présentiel possible si votre activité le demande. Vous avez un seul interlocuteur sur tout le projet.",
+      },
+      {
+        q: "Combien coûte un site internet à Chambéry ?",
+        a: "Une landing page démarre à 790 € et un site sur-mesure complet à partir de 1 290 €, tout compris, que vous soyez à Chambéry, à Aix-les-Bains ou ailleurs en Savoie. Le montant exact dépend du nombre de pages et des options choisies : un devis à prix fixe est donné après un appel de 15 minutes, sans engagement.",
+      },
+      {
+        q: "Combien de temps faut-il pour créer un site internet à Chambéry ?",
+        a: "14 jours du premier échange à la mise en ligne, avec un processus cadré en 5 étapes détaillé ci-dessous. Les 80 km entre le studio et Chambéry ne rallongent pas ce délai : brief, maquettes, retours et validations se font à distance, et c'est la rapidité de vos retours qui fait tenir le planning.",
+      },
+      {
+        q: "Mon agence web doit-elle être à Chambéry pour que je sois bien placé sur Google à Chambéry ?",
+        a: "Non. Selon l'aide officielle de Google, les résultats locaux dépendent de trois critères : la pertinence de votre fiche d'établissement par rapport à la recherche, la distance entre votre établissement et la personne qui cherche, et la notoriété de votre entreprise (liens d'autres sites, avis). L'adresse de l'agence qui a fait votre site n'en fait pas partie. Ce qui compte : une fiche Google Business Profile complète à votre adresse, un site qui dit clairement où vous êtes et quelle zone vous servez (Chambéry, Aix-les-Bains, la Savoie), et des avis de vrais clients. Google précise aussi qu'aucun paiement ne permet d'obtenir une meilleure place dans les résultats locaux.",
+      },
+      {
+        q: "Qu'est-ce qui est inclus dans un projet Kota Studio ?",
+        a: "Un site 100% codé sur-mesure (aucun template), un design responsive pensé mobile en premier, un espace admin pour modifier le contenu vous-même, l'optimisation des performances et des révisions illimitées jusqu'à validation.",
+      },
+    ],
+  },
+  {
     slug: "creation-refonte-site-internet-haute-savoie",
     cityName: "Haute-Savoie",
     badge: "Haute-Savoie",

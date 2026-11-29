@@ -854,6 +854,7 @@ const CITY_PUBLISHED = {
   "creation-site-internet-thonon-les-bains": "2026-11-18",
   "creation-site-internet-pays-de-gex": "2026-11-20",
   "creation-site-internet-cluses": "2026-11-24",
+  "creation-site-internet-chambery": "2026-11-29",
 };
 
 const FR_MONTHS = [
