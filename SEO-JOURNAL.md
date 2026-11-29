@@ -3409,6 +3409,7 @@ Après déploiement (`5e88c7f`) : `/combien-de-temps-pour-apparaitre-sur-google`
 ### 2026-11-29
 
 Absent sur « création site internet Saint-Julien-en-Genevois » et « refonte site internet Haute-Savoie » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (12 semaines sans aucune page indexée). SERP « création site internet Chambéry » : annuaires uniquement (base de comparaison pour la nouvelle page).
+Après déploiement (`c05bd18`) : `/creation-site-internet-chambery` en 200 en prod avec son FAQPage, présente dans le sitemap servi, `/` en 200. IndexNow (nouvelle page + sitemap) : HTTP 200. Item 25(a) déjà fait.
 
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
 
