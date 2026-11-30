@@ -37,6 +37,12 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-11-30 (lundi — recherche du lundi faite) :**
+
+- Prod : `main` distant = `00498f3` avant run (vérifié par `git ls-remote`, identique au local). `/`, `/creation-site-internet-chambery` (FAQPage servi : item 25a OK), guide « délais Google », page prix, sitemap.xml (23 URLs), llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619, « Paluel » ; ancien numéro absent. Rien de cassé.
+- Positions (WebSearch, jamais la marque) : **kotastudio.fr absent** sur "création site internet Saint-Julien-en-Genevois" (Aladom, Infomaniak partenaire Genevois Informatique ×6, 118712 ×2, PagesJaunes, edana.ch, Codeur, Malt) et "agence web Annemasse création site internet" (La Fabrique du Net ×3, Gralon, 118712 ×4, Aladom ×3, Malt, Sortlist, francenum, Infomaniak partenaires, MaFormation, Medium). `site:kotastudio.fr` : 0 page du domaine (Contra AUREA seule). Inchangé depuis le 07/09 (12 semaines). Core update de novembre **terminé le 24/11** : aucun effet possible sans indexation. Le blocage reste Search Console + Bing Webmaster Tools côté Yanis.
+- Audit des liens contextuels reçus (HTML pré-rendu, hors header/nav/footer) : **`/combien-de-temps-pour-apparaitre-sur-google` = 1** (page prix seule) ; ensuite sur-mesure/WordPress, réseaux sociaux, pages d'un site vitrine = 5 ; tout le reste ≥ 10. Chantier : maillage vers ce guide (item 24b/25c). Voir "Chantiers faits".
+
 **Au 2026-11-29 (dimanche — pas de recherche du lundi, étape 5 non applicable) :**
 
 - Prod : `main` distant = `f46b19e` avant run (vérifié par `git ls-remote`, identique au local). `/`, guide « délais Google » (FAQPage servi), page prix, sitemap.xml, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619 ×3, « Paluel » ; ancien numéro absent. Item 24a OK. Rien de cassé.
@@ -769,6 +775,16 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-11-30 (lundi) — Maillage interne : guide « délais Google » (1 → 12 liens contextuels)
+
+- Pourquoi : angle suggéré par les runs du 28/11 (24b) et du 29/11 (25c) ; alternance respectée (page ville 29/11, contenu 28/11, maillage 27/11 — le maillage revient après 2 jours). L'audit du jour confirme que ce guide est la page de fond la moins liée du site (1 lien contextuel), alors qu'il répond à la question que tout prospect pose juste après « combien de temps pour avoir mon site » : « et quand est-ce que je serai sur Google ? ».
+- Fait (aucun texte de Q/R modifié, aucun JSON-LD touché, uniquement des liens dans des blocs existants, styles existants réutilisés, chemin importé depuis `jsonld.js` > `GOOGLE_DELAY_PATH`) :
+  - `src/pages/CityPage.jsx` (8 pages villes/zones + Haute-Savoie via le même gabarit) : sous la Q « délai » (cartes Jour 1 → Jour 14 « Mise en ligne »), après « Que préparer… », lien « Après la mise en ligne : combien de temps pour apparaître sur Google ? → ». Contexte exact : la carte juste au-dessus est « Jour 14 · Mise en ligne ».
+  - `src/pages/AiVisibilityPage.jsx` : bloc « Prêt à passer à l'étape suivante ? » + lien vers le guide (réciproque : la Q6 du guide lie déjà la page IA ; être indexé par Google/Bing est le prérequis de toute citation IA).
+  - `src/pages/RefonteSignsPage.jsx` : même bloc + lien (un site refait repasse par l'exploration ; la Q3 du guide — Search Console, sitemap, inspection d'URL — s'applique aussi). Libellé neutre identique au titre du guide, pour ne pas promettre une réponse « refonte » que le guide ne contient pas.
+- Vérifs : build OK (29 routes + 404) ; audit par script : guide délais **1 → 12** liens contextuels, servi dans 22 fichiers HTML pré-rendus (footer compris). Playwright iPhone 13 (vite preview) sur Chambéry, page IA, page refonte : scrollWidth 390 = viewport, lien présent hors footer, 2 blocs JSON-LD après hydratation, 0 erreur JS ; capture Chambéry relue (lien sur 2 lignes, lisible, même style que « Que préparer »).
+- NE PAS fait : **pas de date « Dernière mise à jour » ni de lastmod changés** (ajouter un lien ≠ mise à jour de contenu, règle du 12/11) ; pas d'IndexNow pour ces pages (contenu visible quasi identique) ; pas de `relatedLink` par ville dans `cities.js` (le lien du gabarit suffit et reste contextuel partout) ; pages à 5 liens (sur-mesure/WordPress, réseaux sociaux, pages d'un site vitrine) laissées pour un prochain run maillage — 5 est correct, l'urgence était le 1 ; accueil non touché (sections validées).
 
 ### 2026-11-29 (dimanche) — Page ville « Création de site internet à Chambéry » (Chambéry, Aix-les-Bains, Savoie)
 
@@ -2541,6 +2557,8 @@ Par ordre de priorité pour les prochains runs :
 
 24. **Après le run du 28/11** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/combien-de-temps-pour-apparaitre-sur-google | grep -c FAQPage` ≥ 1 et 200 ; ping IndexNow si la clé existe (voir runs précédents). (b) Le nouveau guide ne reçoit que 2 liens contextuels (page prix + footer) : piste maillage → sous la Q « SEO » des pages villes ou depuis la page IA (Q1 « site indexable ») et la page refonte. (c) Prochain angle suggéré : page ville (Chambéry / Savoie, SERP à vérifier) ou technique ; lundi 30/11 = recherche état de l'art (étape 5) + revérifier Business Hub (item 19b).
 
+26. **Après le run du 30/11** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/agence-web-lyon | grep -c combien-de-temps-pour-apparaitre` ≥ 2 (contexte + footer). (b) Prochain angle suggéré : technique ou contenu (maillage 30/11, ville 29/11, contenu 28/11). Piste contenu à vérifier par SERP : une question réelle non couverte (ex. « que comprend la maintenance d'un site » — **bloqué tant que Yanis n'a pas donné le contenu/prix de la maintenance**, ne pas écrire sans) ; piste technique : contrôler que le JSON-LD de la home dans `index.html` est toujours aligné sur `content.js` (item 10). (c) Lundi 07/12 : recherche état de l'art + Business Hub (toujours US seulement pour les commerces locaux au 30/11) + date de lancement du core update de décembre pré-annoncé.
+
 25. **Après le run du 29/11** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/creation-site-internet-chambery | grep -c FAQPage` ≥ 1 et 200 (IndexNow déjà pingé le 29/11 si noté dans l'historique). (b) Lundi 30/11 = recherche état de l'art (étape 5) + revérifier Business Hub (item 19b). (c) Prochain angle suggéré : maillage (item 24b toujours ouvert : guide « délais Google » ne reçoit que 2 liens contextuels ; piste = lien sous la Q4 Chambéry vers ce guide ou la page IA via un champ optionnel `relatedLink` dans cities.js rendu par CityPage, ou depuis la page refonte « risque de perte de référencement ») ou technique. Pistes villes restantes : Genève (bloqué), Aix-les-Bains n'a pas besoin de page séparée (couverte ici) ; Bourg-en-Bresse / Grenoble seulement si Yanis confirme qu'il veut y prospecter.
 
 22. **Après le run du 26/11** : (a) ~~vérif prod du nœud `Article`~~ faite le 26/11 même. (b) **Règle désormais** : toute nouvelle page de fond ajoute son entrée dans `GUIDE_DATES` (jsonld.js) et lit `UPDATED_AT` depuis là ; toute nouvelle ville ajoute son slug dans `CITY_PUBLISHED`. Une mise à jour de contenu = changer `updated` (date visible + dateModified) ET le lastmod du sitemap. (c) Prochain angle suggéré : maillage (lien contextuel vers « Que préparer » depuis `/comment-choisir-une-agence-web` et `/creation-site-internet-artisan`, item 21b non fait) ou contenu.
@@ -2753,6 +2771,8 @@ _Ce que Yanis doit fournir — rien n'a été inventé pour combler ces trous :_
 ---
 
 ## Techniques apprises
+
+- **2026-11-30 (lundi)** : (1) **Core update de novembre 2026 terminé le 24/11** (dashboard Google : « The rollout was complete as of November 24, 2026 », cité par searchenginejournal.com 24/11 et searchengineland.com) ; effets visibles dès ~13-14/11 (Glenn Gabe). Plusieurs sources secondaires disent qu'un **core update de décembre** est pré-annoncé sans date — non vérifié à la source, à recontrôler lundi prochain. Applicable : rien (site non indexé) ; ne pas modifier de contenu existant en réaction. (2) **ChatGPT Business Hub** (help.openai.com/en/articles/20001635, page mise à jour fin novembre) : toujours « Local stores and restaurants can currently claim only an existing U.S. listing » ; vérification possible par TXT DNS, e-mail ou téléphone ; Persona requis pour les Insights. La Q4 de la page IA reste exacte, pas de mise à jour. (3) Tendances AI search (sources secondaires / études d'éditeurs, directionnelles seulement) : Perplexity cite environ 2× plus d'URL par réponse (9 → 18, Search Engine Land 25/11) mais avec une corrélation négative citations ↔ clics ; tests Google sur l'affichage des citations dans les AI Overviews (cartes à droite, icônes en bas, Search Engine Roundtable 17/11). Rien à coder : notre approche (passages autonomes, sources datées, pages qui répondent à la question suivante) reste la bonne ; plus de citations par réponse Perplexity = plus de chances pour un petit site **une fois indexé par Bing**.
 
 - **2026-11-23 (lundi)** : (1) **ChatGPT « Business Hub »** (bêta ouverte le 10/11/2026 ; source primaire help.openai.com/en/articles/20001635, + SEJ SEO Pulse 14/11) : revendication de la fiche entreprise dans ChatGPT (barre latérale → Business Hub), vérification par téléphone / e-mail pro / **TXT DNS sur le domaine** / Shopify + identité (Persona) ; renseigne site, description, catégorie, logo ; Insights = mentions (pour une entreprise en ligne, une mention = ChatGPT cite le **site**, pas le nom seul), clics, sujets, sur 28 jours. Limites : commerces/restaurants locaux = fiche US existante seulement pour l'instant ; aucune garantie de visibilité ; la pub n'influence pas les réponses. **Applicable** : page GEO actualisée ; Yanis peut tester l'éligibilité de Kota Studio (gratuit, 5 min) — si accepté, les Insights donneraient enfin une mesure GEO réelle. (2) Google : core update de novembre toujours affiché « en cours » (lancé 10/11, ~2 semaines, les updates de novembre 2023/2024 ont dépassé 3 semaines) ; **Gemini 4 Hydrogen** modèle par défaut d'AI Mode depuis le 12/11 (annonce Robby Stein, blog Google), meilleur « query fan-out » → plus de liens différents cités ; rien à coder (sources : searchenginejournal.com SEO Pulse 14/11, seroundtable.com). (3) Doc Google « AI features » relue le 23/11 : inchangée (aucune exigence ni balisage spécial). Doc OpenAI bots relue : inchangée.
 
@@ -3410,6 +3430,10 @@ Après déploiement (`5e88c7f`) : `/combien-de-temps-pour-apparaitre-sur-google`
 
 Absent sur « création site internet Saint-Julien-en-Genevois » et « refonte site internet Haute-Savoie » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (12 semaines sans aucune page indexée). SERP « création site internet Chambéry » : annuaires uniquement (base de comparaison pour la nouvelle page).
 Après déploiement (`c05bd18`) : `/creation-site-internet-chambery` en 200 en prod avec son FAQPage, présente dans le sitemap servi, `/` en 200. IndexNow (nouvelle page + sitemap) : HTTP 200. Item 25(a) déjà fait.
+
+### 2026-11-30
+
+Absent sur « création site internet Saint-Julien-en-Genevois » et « agence web Annemasse création site internet » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (12 semaines sans aucune page indexée). Core update de novembre terminé le 24/11.
 
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
 

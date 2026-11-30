@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { setupReveals } from "../lib/reveal";
-import { GUIDE_DATES, buildRefonteSignsJsonLd, refonteSignsFaqs, PAGE_SCHEMA_ATTR } from "../lib/jsonld";
+import { GUIDE_DATES, buildRefonteSignsJsonLd, refonteSignsFaqs, PAGE_SCHEMA_ATTR, GOOGLE_DELAY_PATH } from "../lib/jsonld";
 import { offer, promises, whatsapp } from "../data/content";
 import Logo from "../components/Logo";
 import Button from "../components/Button";
@@ -241,6 +241,11 @@ export default function RefonteSignsPage() {
               <li>
                 <Link to="/combien-coute-un-site-internet" className="font-semibold text-or hover:underline">
                   Combien coûte un site internet ? Prix, délais et inclus détaillés →
+                </Link>
+              </li>
+              <li>
+                <Link to={GOOGLE_DELAY_PATH} className="font-semibold text-or hover:underline">
+                  Combien de temps pour apparaître sur Google après la mise en ligne ? →
                 </Link>
               </li>
             </ul>

@@ -13,6 +13,7 @@ import {
   DOMAIN_OWNERSHIP_PATH,
   PREPARE_SITE_PATH,
   AI_VISIBILITY_PATH,
+  GOOGLE_DELAY_PATH,
 } from "../lib/jsonld";
 import { cities } from "../data/cities";
 import { offer, process, whatsapp } from "../data/content";
@@ -211,6 +212,12 @@ export default function CityPage() {
                     className="text-sm font-semibold text-or hover:underline sm:col-span-2"
                   >
                     Que préparer avant de faire créer son site internet ? →
+                  </Link>
+                  <Link
+                    to={GOOGLE_DELAY_PATH}
+                    className="text-sm font-semibold text-or hover:underline sm:col-span-2"
+                  >
+                    Après la mise en ligne : combien de temps pour apparaître sur Google ? →
                   </Link>
                 </div>
               )}
