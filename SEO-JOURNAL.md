@@ -3434,6 +3434,7 @@ Après déploiement (`c05bd18`) : `/creation-site-internet-chambery` en 200 en p
 ### 2026-11-30
 
 Absent sur « création site internet Saint-Julien-en-Genevois » et « agence web Annemasse création site internet » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (12 semaines sans aucune page indexée). Core update de novembre terminé le 24/11.
+Après déploiement (`c815c33`) : `/agence-web-lyon` sert le lien vers le guide délais (2 occurrences : contexte + footer), `/` en 200. Item 26(a) fait. Pas d'IndexNow (seuls des liens ajoutés).
 
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
 
