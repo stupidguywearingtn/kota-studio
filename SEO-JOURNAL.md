@@ -3456,6 +3456,7 @@ Après déploiement (`c815c33`) : `/agence-web-lyon` sert le lien vers le guide 
 ### 2026-12-01
 
 Absent sur « création site internet Annecy » et « freelance création site internet Genève » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (13 semaines sans aucune page indexée).
+Après déploiement (`3f3c359`) : `/` en 200 et sert 2 `minPrice` ; `/agence-web-lyon` sert `minPrice` (offres ville + entité) et « À partir de 790 € ». Item 27(a) déjà fait. Pas d'IndexNow (balisage seul).
 
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
 
