@@ -37,6 +37,12 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-01 (mardi — pas de recherche du lundi, étape 5 non applicable) :**
+
+- Prod : `main` distant = `26a9c2e` avant run (vérifié par `git ls-remote`, identique au local). `/`, `/agence-web-lyon`, page prix, sitemap.xml, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619, « Paluel » ; ancien numéro absent. Item 26a OK (`/agence-web-lyon` : 2 liens vers le guide délais). Rien de cassé.
+- Positions (WebSearch, jamais la marque) : **kotastudio.fr absent** sur "création site internet Annecy" (La Fabrique du Net, 118712 ×3, avis-verifies Local.fr ×6, Mappy, IUT Annecy, Codeur, Aladom) et "freelance création site internet Genève" (Malt ×15, Codeur ×3, Infomaniak partenaires ×2). `site:kotastudio.fr` : 0 page du domaine (Contra AUREA seule). Inchangé depuis le 07/09 (13 semaines) : le blocage reste l'indexation (Search Console + Bing Webmaster Tools côté Yanis).
+- Audit du JSON-LD codé en dur dans `index.html` (servi sur TOUTES les pages) contre `content.js` (item 10 / 26b) : **2 écarts réels** — (1) description du Service « Site sur-mesure » = ancien texte d'avant la refonte (« Un site complet, codé à la main, à votre image… »), absent de tout le contenu visible ; (2) `priceRange` « 790€-1290€ » laisse croire à un plafond de 1 290 € alors que le site dit partout « dès / à partir de ». Chantier du jour : voir "Chantiers faits".
+
 **Au 2026-11-30 (lundi — recherche du lundi faite) :**
 
 - Prod : `main` distant = `00498f3` avant run (vérifié par `git ls-remote`, identique au local). `/`, `/creation-site-internet-chambery` (FAQPage servi : item 25a OK), guide « délais Google », page prix, sitemap.xml (23 URLs), llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619, « Paluel » ; ancien numéro absent. Rien de cassé.
@@ -775,6 +781,15 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-01 (mardi) — Données structurées : JSON-LD de l'entité réaligné sur le contenu visible (prix « à partir de », description, fondateur)
+
+- Pourquoi : angle « technique » suggéré par le run du 30/11 (item 26b ; maillage 30/11, ville 29/11, contenu 28/11). Le ProfessionalService d'`index.html` est le nœud d'entité que lisent Google et les IA sur chaque page ; il est recopié à la main et n'avait pas été recontrôlé depuis la refonte du 07/10. Piste contenu écartée : « landing page ou site complet » déjà couverte 3 fois (page prix, page Haute-Savoie, page artisan) → cannibalisation ; « maintenance » toujours bloquée (pas de prix/contenu fourni).
+- Fait :
+  - `index.html` : description du Service `#service-sur-mesure` = texte visible actuel de la carte « Site sur-mesure » (`content.js > whatWeDo.cards[1].text`, mot pour mot). `priceRange` « 790€-1290€ » → « À partir de 790 € » (= visible). Offres Landing et Sur-mesure : `price` conservé + `priceSpecification` `minPrice` 790 / 1290 (le balisage dit désormais « prix de départ », comme l'affichage). `founder` Person « Yanis Ouammou » (nom affiché sur /mentions-legales comme directeur de publication et entrepreneur individuel → donnée visible, pas inventée).
+  - `src/lib/jsonld.js` > `buildCityJsonLd` : même `priceSpecification.minPrice` sur les offres des 9 pages villes/zones (dérivé de `offer.plans`, aucune valeur en dur).
+- Vérifs : build OK (29 routes + 404) ; script sur `dist/` : 57 blocs JSON-LD, tous du JSON valide ; description sur-mesure présente mot pour mot dans le texte visible de l'accueil ; `minPrice` 790/1290 servi sur `/agence-web-lyon`. Playwright iPhone 13 (vite preview) sur `/`, `/agence-web-lyon`, page prix : scrollWidth 390 = viewport, 2 blocs JSON-LD valides après hydratation, 0 erreur JS. Aucun changement visuel.
+- NE PAS fait : `openingHoursSpecification` 9 h–18 h inchangé (toujours non confirmé vs « sur rendez-vous » de la fiche Google, doute signalé depuis le 08/10) ; `streetAddress` inchangée (écart BAN « Avenue du docteur Palluel » toujours en attente de Yanis) ; pas de `foundingDate` (juillet 2021 = fiche Google, pas affiché sur le site) ; pas de `sameAs` supplémentaire (URLs exactes fiche Google/Malt/Contra inconnues) ; pas de `maxPrice` (aucun plafond publié) ; pas de génération automatique du JSON-LD de l'accueil depuis `content.js` (refactor d'`index.html` + script de build : risque > gain tant qu'un contrôle manuel suffit) ; pas d'IndexNow (contenu visible identique) ; aucune date visible ni lastmod changés (balisage seul).
 
 ### 2026-11-30 (lundi) — Maillage interne : guide « délais Google » (1 → 12 liens contextuels)
 
@@ -2557,6 +2572,8 @@ Par ordre de priorité pour les prochains runs :
 
 24. **Après le run du 28/11** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/combien-de-temps-pour-apparaitre-sur-google | grep -c FAQPage` ≥ 1 et 200 ; ping IndexNow si la clé existe (voir runs précédents). (b) Le nouveau guide ne reçoit que 2 liens contextuels (page prix + footer) : piste maillage → sous la Q « SEO » des pages villes ou depuis la page IA (Q1 « site indexable ») et la page refonte. (c) Prochain angle suggéré : page ville (Chambéry / Savoie, SERP à vérifier) ou technique ; lundi 30/11 = recherche état de l'art (étape 5) + revérifier Business Hub (item 19b).
 
+27. **Après le run du 01/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/ | grep -c minPrice` ≥ 2 et `grep -c "À partir de 790"` ≥ 1. (b) **Règle** : à chaque changement de texte ou de prix dans `content.js > whatWeDo` / `offer`, répercuter à la main dans le JSON-LD d'`index.html` (descriptions des 2 Service, `priceRange`, `minPrice`). (c) Prochain angle suggéré : contenu ou page ville (technique 01/12, maillage 30/11). Pistes : chercher une question réelle non couverte par SERP (vérifier la non-cannibalisation par grep des `q:`) ; maillage vers les 3 pages à 5 liens (sur-mesure/WordPress, réseaux sociaux, pages d'un site vitrine). (d) Lundi 07/12 : recherche état de l'art + Business Hub + core update de décembre.
+
 26. **Après le run du 30/11** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/agence-web-lyon | grep -c combien-de-temps-pour-apparaitre` ≥ 2 (contexte + footer). (b) Prochain angle suggéré : technique ou contenu (maillage 30/11, ville 29/11, contenu 28/11). Piste contenu à vérifier par SERP : une question réelle non couverte (ex. « que comprend la maintenance d'un site » — **bloqué tant que Yanis n'a pas donné le contenu/prix de la maintenance**, ne pas écrire sans) ; piste technique : contrôler que le JSON-LD de la home dans `index.html` est toujours aligné sur `content.js` (item 10). (c) Lundi 07/12 : recherche état de l'art + Business Hub (toujours US seulement pour les commerces locaux au 30/11) + date de lancement du core update de décembre pré-annoncé.
 
 25. **Après le run du 29/11** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/creation-site-internet-chambery | grep -c FAQPage` ≥ 1 et 200 (IndexNow déjà pingé le 29/11 si noté dans l'historique). (b) Lundi 30/11 = recherche état de l'art (étape 5) + revérifier Business Hub (item 19b). (c) Prochain angle suggéré : maillage (item 24b toujours ouvert : guide « délais Google » ne reçoit que 2 liens contextuels ; piste = lien sous la Q4 Chambéry vers ce guide ou la page IA via un champ optionnel `relatedLink` dans cities.js rendu par CityPage, ou depuis la page refonte « risque de perte de référencement ») ou technique. Pistes villes restantes : Genève (bloqué), Aix-les-Bains n'a pas besoin de page séparée (couverte ici) ; Bourg-en-Bresse / Grenoble seulement si Yanis confirme qu'il veut y prospecter.
@@ -3436,7 +3453,13 @@ Après déploiement (`c05bd18`) : `/creation-site-internet-chambery` en 200 en p
 Absent sur « création site internet Saint-Julien-en-Genevois » et « agence web Annemasse création site internet » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (12 semaines sans aucune page indexée). Core update de novembre terminé le 24/11.
 Après déploiement (`c815c33`) : `/agence-web-lyon` sert le lien vers le guide délais (2 occurrences : contexte + footer), `/` en 200. Item 26(a) fait. Pas d'IndexNow (seuls des liens ajoutés).
 
+### 2026-12-01
+
+Absent sur « création site internet Annecy » et « freelance création site internet Genève » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (13 semaines sans aucune page indexée).
+
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
+
+0duodecies. **Horaires (rappel 01/12)** : le JSON-LD annonce lun–ven 9 h–18 h, la fiche Google dit « sur rendez-vous » : lequel est vrai ? (NAP + horaires doivent être identiques partout).
 
 0undecies. **Guide délais Google (28/11)** : à la mise en ligne d'un site client, Kota crée-t-il la Search Console (et soumet-il le sitemap) et la fiche Google Business ? Si oui, le dire permettrait de l'écrire noir sur blanc dans la Q7.
 

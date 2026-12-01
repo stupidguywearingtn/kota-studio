@@ -52,6 +52,12 @@ export function buildCityJsonLd(city) {
           name: p.name,
           price: p.price.replace(/[^\d]/g, ""),
           priceCurrency: "EUR",
+          // Prix affichés « à partir de » : on le dit aussi en balisage.
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            minPrice: Number(p.price.replace(/[^\d]/g, "")),
+            priceCurrency: "EUR",
+          },
         })),
       },
       {
