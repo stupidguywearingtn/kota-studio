@@ -37,6 +37,12 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-02 (mercredi — pas de recherche du lundi, étape 5 non applicable) :**
+
+- Prod : `main` distant = `fa429ef` avant run (vérifié par `git ls-remote` : la ref locale `origin/main` du conteneur était encore périmée à `26a9c2e`, même piège que le 25/11). `/`, `/agence-web-lyon`, page prix, sitemap.xml, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619 ×3, « Paluel » ×1 ; ancien numéro absent. **Item 27a OK** : `/` sert 2 `minPrice` et « À partir de 790 € ». Rien de cassé.
+- Positions (WebSearch, jamais la marque) : **kotastudio.fr absent** sur "création site vitrine Haute-Savoie" (118712 ×n, Malt ×3, Codeur, La Fabrique du Net Annecy/Chambéry, Infomaniak partenaires, Sortlist Webies) et "agence web Lyon création site internet" (La Fabrique du Net ×n, digitiz ×2, Clutch, Codeur blog, PagesJaunes, tool-advisor, DesignRush). `site:kotastudio.fr` : 0 page du domaine (Contra AUREA seule). Inchangé depuis le 07/09 (13 semaines) : le blocage reste l'indexation (Search Console + Bing Webmaster Tools côté Yanis).
+- Recherche d'une question réelle non couverte (item 27c) : « location site internet abonnement ou achat » → SERP = blogs de prestataires (digitiz, lucasfonseque, arweb, propulselab, tavitrinelocale) et d'avocats (Ellipsis, Mirabile), JDN ; **aucune page d'agence locale qui affiche son propre mode de paiement**. `grep -i "abonnement|location|leasing"` dans `src/` : 0 contenu sur le sujet (seule la Q « hébergement = abonnement » du guide propriété) → pas de cannibalisation. Chantier : nouveau guide. Voir "Chantiers faits".
+
 **Au 2026-12-01 (mardi — pas de recherche du lundi, étape 5 non applicable) :**
 
 - Prod : `main` distant = `26a9c2e` avant run (vérifié par `git ls-remote`, identique au local). `/`, `/agence-web-lyon`, page prix, sitemap.xml, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619, « Paluel » ; ancien numéro absent. Item 26a OK (`/agence-web-lyon` : 2 liens vers le guide délais). Rien de cassé.
@@ -781,6 +787,18 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-02 (mercredi) — Guide « Site internet en location ou acheté : que choisir ? » (`/site-internet-location-ou-achat`)
+
+- Pourquoi : angle « contenu » suggéré par le run du 01/12 (technique 01/12, maillage 30/11, ville 29/11). Question que tout artisan/TPE démarché par un vendeur de site « à 0 € + mensualités » se pose, et que les IA reçoivent telles quelles (« site en location ou acheté ? », « peut-on résilier un contrat de site internet ? »). Différenciant : réponses sourcées sur Légifrance + le mode de paiement réel du studio, ce qu'aucune page concurrente de la région ne publie. Piste « landing page » écartée (déjà 3 Q/R, cannibalisation, cf. 01/12) ; « maintenance » toujours bloquée.
+- Fait :
+  - `src/lib/jsonld.js` : `RENT_OR_BUY_PATH`, `rentOrBuyFaqs` (7 Q/R, réponse directe autonome en tête de chaque H2), `buildRentOrBuyJsonLd` (Article + BreadcrumbList + FAQPage), entrée `GUIDE_DATES` (publié/màj 2 décembre 2026). Q7 (paiement Kota) lit les prix dans `content.js > offer.plans` (aucune valeur en dur).
+  - `src/pages/RentOrBuyPage.jsx` (gabarit identique à GoogleDelayPage : mêmes classes, aucune nouvelle DA) : Q3 → lien guide propriété/domaine ; Q6 → 6 cartes checklist + lien « choisir une agence » ; Q7 → lien page prix ; encadré « information générale, pas un conseil juridique » ; sources datées (consultées le 02/12/2026) ; « Pour aller plus loin » (sur-mesure/WordPress, artisan, que préparer, Haute-Savoie).
+  - Branchement : `src/App.jsx` (route avant le catch-all ville), `scripts/generate-static-heads.mjs`, `scripts/prerender-body.mjs`, footer « Guides » (`content.js` → lien depuis toutes les pages), `public/sitemap.xml` (24 URLs), `public/llms.txt`.
+- Faits externes, tous vérifiés sur Légifrance le 02/12 : art. L221-3 (petits pros ≤ 5 salariés, contrat hors établissement, objet hors activité principale), L221-18 (14 jours), L221-20 (prolongation 12 mois) du Code de la consommation ; Cass. 1re civ., 12/09/2018, n° 17-17.319 (architecte d'intérieur sans salarié, contrat de création + licence de site signé hors établissement → rétractation admise) ; Cass. ch. mixte, 17/05/2013, n° 11-22.768 (contrats d'une opération incluant une location financière = interdépendants, clauses contraires réputées non écrites). « Souvent pas d'option d'achat / 48 mois » : source secondaire Ellipsis Avocats (04/05/2026), formulé avec « souvent » et cité. Le « 100 € × 48 mois = 4 800 € » est présenté comme exemple purement arithmétique, pas comme un tarif observé.
+- Écarté volontairement : arrêt « 28 mai 2026, n° 25-14.507 » (rétractation qui court dès la signature pour un site personnalisé) et « Cass. crim. 6 janv. 2026, n° 24-81.212 » — uniquement vus sur des blogs, non vérifiés sur Légifrance → non cités. Aucune affirmation « Kota ne fait jamais de location financière » ni « site à votre nom » : non confirmé par Yanis (voir Hypothèses).
+- Vérifs avant push : build OK (30 routes + 404) ; HTML pré-rendu : title/canonical propres, 1 H1, 2 blocs JSON-LD, **les 7 Q et 7 R du FAQPage présentes mot pour mot dans le texte visible**, datePublished/dateModified 2026-12-02 = date visible ; tous les JSON-LD de `dist/` = JSON valide ; lien footer servi sur `/agence-web-lyon`. Playwright iPhone 13 (vite preview) sur la nouvelle page, `/`, `/agence-web-lyon` : scrollWidth 390 = viewport, 2 JSON-LD après hydratation, 0 erreur JS ; captures du haut de page et des cartes checklist : lisibles, même rendu que les autres guides.
+
 
 ### 2026-12-01 (mardi) — Données structurées : JSON-LD de l'entité réaligné sur le contenu visible (prix « à partir de », description, fondateur)
 
@@ -2574,6 +2592,8 @@ Par ordre de priorité pour les prochains runs :
 
 27. **Après le run du 01/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/ | grep -c minPrice` ≥ 2 et `grep -c "À partir de 790"` ≥ 1. (b) **Règle** : à chaque changement de texte ou de prix dans `content.js > whatWeDo` / `offer`, répercuter à la main dans le JSON-LD d'`index.html` (descriptions des 2 Service, `priceRange`, `minPrice`). (c) Prochain angle suggéré : contenu ou page ville (technique 01/12, maillage 30/11). Pistes : chercher une question réelle non couverte par SERP (vérifier la non-cannibalisation par grep des `q:`) ; maillage vers les 3 pages à 5 liens (sur-mesure/WordPress, réseaux sociaux, pages d'un site vitrine). (d) Lundi 07/12 : recherche état de l'art + Business Hub + core update de décembre.
 
+28. **Après le run du 02/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/site-internet-location-ou-achat | grep -c FAQPage` ≥ 1 et 200 (IndexNow : voir historique du 02/12). (b) Le nouveau guide ne reçoit que des liens footer : piste maillage → depuis `/nom-de-domaine-et-propriete-du-site` (Q hébergement / « 4 questions »), `/comment-choisir-une-agence-web` (Q « signaux d'alerte »), `/creation-site-internet-artisan` et la page prix (bloc « Pour aller plus loin »). (c) Dès que Yanis confirme (voir Hypothèses 02/12) : compléter la Q7 (pas de location financière, frais après livraison, domaine au nom du client) + mettre à jour `GUIDE_DATES` et le lastmod. (d) Prochain angle suggéré : maillage (item b) ou page ville ; lundi 07/12 = recherche état de l'art + Business Hub + core update de décembre.
+
 26. **Après le run du 30/11** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/agence-web-lyon | grep -c combien-de-temps-pour-apparaitre` ≥ 2 (contexte + footer). (b) Prochain angle suggéré : technique ou contenu (maillage 30/11, ville 29/11, contenu 28/11). Piste contenu à vérifier par SERP : une question réelle non couverte (ex. « que comprend la maintenance d'un site » — **bloqué tant que Yanis n'a pas donné le contenu/prix de la maintenance**, ne pas écrire sans) ; piste technique : contrôler que le JSON-LD de la home dans `index.html` est toujours aligné sur `content.js` (item 10). (c) Lundi 07/12 : recherche état de l'art + Business Hub (toujours US seulement pour les commerces locaux au 30/11) + date de lancement du core update de décembre pré-annoncé.
 
 25. **Après le run du 29/11** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/creation-site-internet-chambery | grep -c FAQPage` ≥ 1 et 200 (IndexNow déjà pingé le 29/11 si noté dans l'historique). (b) Lundi 30/11 = recherche état de l'art (étape 5) + revérifier Business Hub (item 19b). (c) Prochain angle suggéré : maillage (item 24b toujours ouvert : guide « délais Google » ne reçoit que 2 liens contextuels ; piste = lien sous la Q4 Chambéry vers ce guide ou la page IA via un champ optionnel `relatedLink` dans cities.js rendu par CityPage, ou depuis la page refonte « risque de perte de référencement ») ou technique. Pistes villes restantes : Genève (bloqué), Aix-les-Bains n'a pas besoin de page séparée (couverte ici) ; Bourg-en-Bresse / Grenoble seulement si Yanis confirme qu'il veut y prospecter.
@@ -2585,6 +2605,9 @@ Par ordre de priorité pour les prochains runs :
 ---
 
 ## Hypothèses à vérifier
+
+- **Guide « location ou achat » (2026-12-02)** : (1) Yanis confirme-t-il que Kota Studio ne propose **jamais** de paiement en mensualités ni de location financière ? Si oui, la Q7 pourra le dire explicitement (argument fort face aux vendeurs de sites en leasing). (2) Une fois le site livré, que paie le client chaque année (domaine, hébergement) et à qui ? (3) Le domaine et l'hébergement sont-ils au nom du client, et quels droits (code, design) lui sont cédés après le solde ? Ces 3 réponses manquent aussi à la page propriété et au guide « Que préparer ». (4) Un paiement en plusieurs fois (au-delà de 50 % / 50 %) est-il possible ? Ne rien écrire avant réponse.
+
 
 - **Page Chambéry (2026-11-29)** : Yanis confirme-t-il vouloir prospecter en Savoie (Chambéry, Aix-les-Bains) ? La page dit « suivi en visio, rendez-vous en présentiel possible si besoin » comme pour Lyon. Si non, retirer l'entrée de `cities.js`, du footer, de `index.html` (areaServed), du sitemap et de llms.txt. Si un client savoyard existe déjà, le citer (avec accord) renforcerait fortement la Q1.
 
@@ -3457,6 +3480,11 @@ Après déploiement (`c815c33`) : `/agence-web-lyon` sert le lien vers le guide 
 
 Absent sur « création site internet Annecy » et « freelance création site internet Genève » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (13 semaines sans aucune page indexée).
 Après déploiement (`3f3c359`) : `/` en 200 et sert 2 `minPrice` ; `/agence-web-lyon` sert `minPrice` (offres ville + entité) et « À partir de 790 € ». Item 27(a) déjà fait. Pas d'IndexNow (balisage seul).
+
+### 2026-12-02
+
+Absent sur « création site vitrine Haute-Savoie » et « agence web Lyon création site internet » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (13 semaines sans aucune page indexée).
+Après déploiement (`1e0f94a`) : `/site-internet-location-ou-achat` en 200 en prod (title + canonical propres, FAQPage servi), présente dans le sitemap et llms.txt servis, lien footer servi sur `/`, `/` en 200. IndexNow (nouvelle page + sitemap + llms.txt) : HTTP 200. Item 28(a) déjà fait.
 
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
 
