@@ -51,6 +51,7 @@ import {
   buildArtisanSiteJsonLd,
   buildPrepareSiteJsonLd,
   buildGoogleDelayJsonLd,
+  buildRentOrBuyJsonLd,
   buildAiVisibilityJsonLd,
   buildProjectJsonLd,
   PAGE_SCHEMA_ATTR,
@@ -246,6 +247,14 @@ writeRoute("/combien-de-temps-pour-apparaitre-sur-google", {
     "Délai réel pour qu'un nouveau site apparaisse sur Google, indexation ou classement, comment l'accélérer, Google Maps, ChatGPT et AI Overviews : ce que dit Google, sans promesse.",
   schemaId: "google-delay",
   jsonLd: buildGoogleDelayJsonLd(),
+});
+
+writeRoute("/site-internet-location-ou-achat", {
+  title: "Site internet en location ou acheté : que choisir ? | Kota Studio",
+  description:
+    "Site internet en location (abonnement, location financière) ou acheté : coût total, propriété, résiliation, droit de rétractation des petits professionnels et questions à poser avant de signer.",
+  schemaId: "rent-or-buy",
+  jsonLd: buildRentOrBuyJsonLd(),
 });
 
 writeRoute("/yanis", {

@@ -826,6 +826,82 @@ export function buildGoogleDelayJsonLd() {
   };
 }
 
+export const RENT_OR_BUY_PATH = "/site-internet-location-ou-achat";
+
+/* Les 7 questions/réponses affichées sur RentOrBuyPage.jsx, reprises mot pour
+   mot dans le JSON-LD FAQPage. Page ajoutée le 2026-12-02 (requête réelle
+   « location site internet abonnement ou achat » : SERP occupée par des blogs
+   de prestataires et d'avocats, aucune page d'agence locale qui affiche son
+   propre mode de paiement). Faits juridiques vérifiés le 2026-12-02 sur
+   Légifrance uniquement : art. L221-3, L221-18 et L221-20 du Code de la
+   consommation ; Cass. 1re civ., 12 sept. 2018, n° 17-17.319 (contrat de
+   création et licence de site, architecte sans salarié) ; Cass. ch. mixte,
+   17 mai 2013, n° 11-22.768 (interdépendance des contrats incluant une
+   location financière). Faits propres au studio : content.js (offer.plans,
+   offer.extras) et FAQ de l'accueil (paiement 50 % / solde). Le calcul
+   « 100 € × 48 mois » est une illustration arithmétique, pas un tarif
+   observé. Aucun conseil juridique individuel, renvoi vers un avocat. */
+export const rentOrBuyFaqs = [
+  {
+    q: "Qu'est-ce qu'un site internet en location ?",
+    a: "C'est un site que l'on paie par mensualités pendant une durée d'engagement fixe, souvent plusieurs années, au lieu de le payer une fois. Il existe deux formes : l'abonnement payé directement au prestataire, et la location financière, où le prestataire transfère le contrat à une société de financement qui encaisse ensuite les loyers. Dans ce second cas, vous avez deux interlocuteurs : le prestataire pour le site, l'organisme financier pour les paiements.",
+  },
+  {
+    q: "Site en location ou site acheté : lequel revient le moins cher ?",
+    a: "Pour le savoir, multipliez la mensualité par le nombre de mois d'engagement, puis comparez ce total au prix d'achat additionné des frais qui continuent après la livraison (nom de domaine, hébergement, maintenance éventuelle). Exemple purement arithmétique : 100 € par mois pendant 48 mois font 4 800 €. La location étale la dépense et inclut parfois des services ; l'achat demande une somme de départ, mais le montant total est connu dès la signature.",
+  },
+  {
+    q: "Suis-je propriétaire d'un site internet en location ?",
+    a: "Non : pendant la location, vous payez un droit d'utiliser le site, vous ne l'achetez pas. Les contrats de location financière de site ne prévoient souvent pas d'option d'achat à la fin. Avant de signer, vérifiez à quel nom est enregistré le nom de domaine, quels droits vous sont cédés sur le design, les textes et le code, et ce que vous récupérez à la fin du contrat.",
+  },
+  {
+    q: "Peut-on résilier un contrat de location de site internet avant la fin ?",
+    a: "En principe, l'engagement court jusqu'à son terme : c'est la clause de résiliation anticipée du contrat qui dit si une sortie est possible et combien elle coûte, d'où l'importance de la lire avant de signer. Deux protections existent toutefois. Le droit de rétractation des petits professionnels, détaillé ci-dessous, et l'interdépendance des contrats : la Cour de cassation juge que les contrats d'une même opération incluant une location financière sont interdépendants (chambre mixte, 17 mai 2013, n° 11-22.768), ce qui permet, si le contrat avec le prestataire tombe, de remettre en cause la location. Chaque situation se juge au cas par cas : pour un contrat déjà signé, consultez un avocat.",
+  },
+  {
+    q: "Un professionnel peut-il se rétracter après avoir signé pour un site internet ?",
+    a: "Oui, si trois conditions sont réunies selon l'article L221-3 du Code de la consommation : le contrat a été signé hors établissement (par exemple chez vous ou dans vos locaux, à la suite d'une visite commerciale), son objet n'entre pas dans le champ de votre activité principale, et vous employez cinq salariés au plus. Vous disposez alors de 14 jours pour vous rétracter, délai prolongé de 12 mois si le contrat ne vous informait pas de ce droit. La Cour de cassation l'a admis pour une architecte d'intérieur sans salarié qui avait signé un contrat de création de site internet (1re chambre civile, 12 septembre 2018, n° 17-17.319).",
+  },
+  {
+    q: "Quelles questions poser avant de signer un site en abonnement ?",
+    a: "Six questions suffisent, réponses par écrit : combien coûte le contrat au total sur toute la durée ; qui encaisse les mensualités, le prestataire ou une société de financement ; ce que comprend la mensualité (hébergement, modifications, maintenance) ; à quel nom est le nom de domaine ; ce qui se passe à la fin du contrat ; et ce que coûte une résiliation anticipée. Une réponse floue sur l'une d'elles est un signal d'alerte.",
+  },
+  {
+    q: "Comment se paie un site chez Kota Studio ?",
+    a: `Chez Kota Studio, le site est vendu au forfait, avec un prix de départ affiché : ${offer.plans[0].price} pour une landing page, ${offer.plans[1].price} pour un site sur-mesure. Le paiement se fait par virement : 50 % d'acompte pour lancer le projet, le solde à la livraison, prévue en 14 jours. La maintenance mensuelle est une option, sur devis, pas une condition pour avoir son site.`,
+  },
+];
+
+export function buildRentOrBuyJsonLd() {
+  const pageUrl = `${SITE_URL}${RENT_OR_BUY_PATH}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildArticleNode(RENT_OR_BUY_PATH, "Site internet en location ou acheté : que choisir ?"),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Site internet en location ou acheté ?",
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: rentOrBuyFaqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  };
+}
+
 /* ============================================================================
    Dates des pages de fond (ajout 2026-11-26). `updated` est la SEULE source de
    la date « Dernière mise à jour » affichée sur chaque guide (les pages
@@ -847,6 +923,7 @@ export const GUIDE_DATES = {
   [ARTISAN_SITE_PATH]: { published: "2026-11-17", updated: "17 novembre 2026" },
   [PREPARE_SITE_PATH]: { published: "2026-11-25", updated: "25 novembre 2026" },
   [GOOGLE_DELAY_PATH]: { published: "2026-11-28", updated: "28 novembre 2026" },
+  [RENT_OR_BUY_PATH]: { published: "2026-12-02", updated: "2 décembre 2026" },
 };
 
 /* Première mise en ligne des pages villes/zones (SEO-JOURNAL.md). La date de

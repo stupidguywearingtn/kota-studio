@@ -99,6 +99,10 @@ const routes = [
     filePath: path.join(distDir, "combien-de-temps-pour-apparaitre-sur-google", "index.html"),
   },
   {
+    routePath: "/site-internet-location-ou-achat",
+    filePath: path.join(distDir, "site-internet-location-ou-achat", "index.html"),
+  },
+  {
     routePath: "/mentions-legales",
     filePath: path.join(distDir, "mentions-legales", "index.html"),
   },
