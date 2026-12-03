@@ -3508,6 +3508,7 @@ Après déploiement (`1e0f94a`) : `/site-internet-location-ou-achat` en 200 en p
 ### 2026-12-03
 
 Absent sur « création site internet Saint-Julien-en-Genevois » et « refonte site internet Haute-Savoie » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (13 semaines sans aucune page indexée).
+Après déploiement (`4e9fe77`) : les 4 pages (prix, propriété/domaine, artisans, choisir une agence) en 200 servent 2 liens vers `/site-internet-location-ou-achat` (contexte + footer). Item 29(a) déjà fait.
 
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
 
