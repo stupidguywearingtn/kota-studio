@@ -37,6 +37,12 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-03 (jeudi — pas de recherche du lundi, étape 5 non applicable) :**
+
+- Prod : `main` distant = `7167ec5` avant run (vérifié par `git ls-remote`, = HEAD local). `/`, `/site-internet-location-ou-achat` (FAQPage servi : **item 28a OK**), `/agence-web-lyon`, page prix, sitemap.xml, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619, « Paluel » ; ancien numéro absent. TXT google-site-verification toujours publié. Rien de cassé.
+- Positions (WebSearch, jamais la marque) : **kotastudio.fr absent** sur "création site internet Saint-Julien-en-Genevois" (Aladom, Infomaniak partenaire Genevois Informatique ×6, 118712 ×2, PagesJaunes, edana.ch, lucasfonseque Genève, haute-savoie-tourisme) et "refonte site internet Haute-Savoie" (TED/BOAMP ×4, Ametys, 118712, Malt ×2, lucasfonseque ×2, Infomaniak partenaires ×3, Syane). `site:kotastudio.fr` : 0 page du domaine (Contra AUREA seule). Inchangé depuis le 07/09 (13 semaines) : le blocage reste l'indexation (Search Console + Bing Webmaster Tools côté Yanis).
+- Audit des liens contextuels reçus (HTML pré-rendu, hors header/nav/footer) : **`/site-internet-location-ou-achat` = 0** (footer seul). Chantier : maillage vers ce guide (item 28b). Voir "Chantiers faits".
+
 **Au 2026-12-02 (mercredi — pas de recherche du lundi, étape 5 non applicable) :**
 
 - Prod : `main` distant = `fa429ef` avant run (vérifié par `git ls-remote` : la ref locale `origin/main` du conteneur était encore périmée à `26a9c2e`, même piège que le 25/11). `/`, `/agence-web-lyon`, page prix, sitemap.xml, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619 ×3, « Paluel » ×1 ; ancien numéro absent. **Item 27a OK** : `/` sert 2 `minPrice` et « À partir de 790 € ». Rien de cassé.
@@ -787,6 +793,17 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-03 (jeudi) — Maillage interne : guide « location ou achat » (0 → 4 liens contextuels)
+
+- Pourquoi : angle suggéré par le run du 02/12 (item 28b) ; alternance respectée (contenu 02/12, données structurées 01/12, maillage 30/11). Un guide neuf qui ne reçoit que le lien du footer est mal découvert et pèse peu ; les 4 pages qui posent déjà la question en amont (prix, propriété/hébergement, artisans, signaux d'alerte avant signature) sont exactement celles où un prospect démarché par un vendeur de site en mensualités se trouve.
+- Fait (aucun texte de Q/R modifié, aucun JSON-LD touché, styles de lien existants réutilisés, chemin importé depuis `jsonld.js` > `RENT_OR_BUY_PATH`) :
+  - `src/pages/PricingGuidePage.jsx` : sous la Q1 (prix, après les formules/options) → « Payer en une fois ou au mois : site en location ou acheté, que choisir ? → ».
+  - `src/pages/DomainOwnershipPage.jsx` : sous la Q3 (« l'hébergement est un abonnement distinct… ») → « Et si tout le site est en abonnement ? Site en location ou acheté : qui est propriétaire → » (renvoie à la Q3 du guide « Suis-je propriétaire d'un site en location ? »).
+  - `src/pages/ArtisanSitePage.jsx` : sous la Q4 (combien coûte un site pour un artisan) → « On vous propose un site payé par mensualités ? Location ou achat : ce qui change → ». (Première formulation « site offert » écartée : le guide ne parle pas de site offert, le libellé doit promettre ce que la page contient.)
+  - `src/pages/ChooseAgencyGuidePage.jsx` : sous la Q4 (signaux d'alerte), après le lien ChatGPT → « On vous propose un site payé au mois ? Location ou achat : ce qu'il faut vérifier avant de signer → » (le guide a une Q6 checklist avant signature).
+- Vérifs : build OK (30 routes + 404) ; audit par script : guide location **0 → 4** liens contextuels ; 57 blocs JSON-LD dans `dist/`, tous valides. Playwright iPhone 13 (vite preview) sur les 4 pages + accueil : scrollWidth 390 = viewport, 1 lien hors footer par page, 2 blocs JSON-LD après hydratation, 0 erreur JS ; captures artisan et choisir une agence relues (liens sur 2 lignes, lisibles, même style que les liens voisins).
+- NE PAS fait : aucune date « Dernière mise à jour » / dateModified / lastmod changés (ajout de liens ≠ mise à jour de contenu, règle du 12/11) ; pas d'IndexNow (contenu visible des réponses identique) ; pas de lien depuis les pages villes (le gabarit commun porte déjà 3 liens sous la Q délai, en ajouter un sous la Q prix de 9 pages = dilution ; à reconsidérer si le guide reste peu lié) ; pas de lien depuis l'accueil (sections validées) ; aucune phrase ajoutée sur la pratique de Kota (pas de location financière, domaine au nom du client) : toujours non confirmé par Yanis.
 
 ### 2026-12-02 (mercredi) — Guide « Site internet en location ou acheté : que choisir ? » (`/site-internet-location-ou-achat`)
 
@@ -2594,6 +2611,8 @@ Par ordre de priorité pour les prochains runs :
 
 28. **Après le run du 02/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/site-internet-location-ou-achat | grep -c FAQPage` ≥ 1 et 200 (IndexNow : voir historique du 02/12). (b) Le nouveau guide ne reçoit que des liens footer : piste maillage → depuis `/nom-de-domaine-et-propriete-du-site` (Q hébergement / « 4 questions »), `/comment-choisir-une-agence-web` (Q « signaux d'alerte »), `/creation-site-internet-artisan` et la page prix (bloc « Pour aller plus loin »). (c) Dès que Yanis confirme (voir Hypothèses 02/12) : compléter la Q7 (pas de location financière, frais après livraison, domaine au nom du client) + mettre à jour `GUIDE_DATES` et le lastmod. (d) Prochain angle suggéré : maillage (item b) ou page ville ; lundi 07/12 = recherche état de l'art + Business Hub + core update de décembre.
 
+29. **Après le run du 03/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/creation-site-internet-artisan | grep -c site-internet-location-ou-achat` ≥ 2 (contexte + footer). (b) Prochain angle suggéré : page ville ou contenu (maillage 03/12, contenu 02/12, données structurées 01/12). Pistes : SERP d'une ville non couverte (La Roche-sur-Foron, Sallanches/Passy — vérifier qu'un angle propre existe, sinon pas de page mince) ; maillage restant : sur-mesure/WordPress 6, réseaux sociaux 5, pages d'un site vitrine 5 (correct, pas urgent). (c) Lundi 07/12 : recherche état de l'art + Business Hub + core update de décembre.
+
 26. **Après le run du 30/11** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/agence-web-lyon | grep -c combien-de-temps-pour-apparaitre` ≥ 2 (contexte + footer). (b) Prochain angle suggéré : technique ou contenu (maillage 30/11, ville 29/11, contenu 28/11). Piste contenu à vérifier par SERP : une question réelle non couverte (ex. « que comprend la maintenance d'un site » — **bloqué tant que Yanis n'a pas donné le contenu/prix de la maintenance**, ne pas écrire sans) ; piste technique : contrôler que le JSON-LD de la home dans `index.html` est toujours aligné sur `content.js` (item 10). (c) Lundi 07/12 : recherche état de l'art + Business Hub (toujours US seulement pour les commerces locaux au 30/11) + date de lancement du core update de décembre pré-annoncé.
 
 25. **Après le run du 29/11** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/creation-site-internet-chambery | grep -c FAQPage` ≥ 1 et 200 (IndexNow déjà pingé le 29/11 si noté dans l'historique). (b) Lundi 30/11 = recherche état de l'art (étape 5) + revérifier Business Hub (item 19b). (c) Prochain angle suggéré : maillage (item 24b toujours ouvert : guide « délais Google » ne reçoit que 2 liens contextuels ; piste = lien sous la Q4 Chambéry vers ce guide ou la page IA via un champ optionnel `relatedLink` dans cities.js rendu par CityPage, ou depuis la page refonte « risque de perte de référencement ») ou technique. Pistes villes restantes : Genève (bloqué), Aix-les-Bains n'a pas besoin de page séparée (couverte ici) ; Bourg-en-Bresse / Grenoble seulement si Yanis confirme qu'il veut y prospecter.
@@ -3485,6 +3504,10 @@ Après déploiement (`3f3c359`) : `/` en 200 et sert 2 `minPrice` ; `/agence-web
 
 Absent sur « création site vitrine Haute-Savoie » et « agence web Lyon création site internet » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (13 semaines sans aucune page indexée).
 Après déploiement (`1e0f94a`) : `/site-internet-location-ou-achat` en 200 en prod (title + canonical propres, FAQPage servi), présente dans le sitemap et llms.txt servis, lien footer servi sur `/`, `/` en 200. IndexNow (nouvelle page + sitemap + llms.txt) : HTTP 200. Item 28(a) déjà fait.
+
+### 2026-12-03
+
+Absent sur « création site internet Saint-Julien-en-Genevois » et « refonte site internet Haute-Savoie » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (13 semaines sans aucune page indexée).
 
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
 

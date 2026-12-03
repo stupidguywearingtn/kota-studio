@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { setupReveals } from "../lib/reveal";
-import { GUIDE_DATES, buildAgencyGuideJsonLd, agencyGuideFaqs, PAGE_SCHEMA_ATTR } from "../lib/jsonld";
+import { GUIDE_DATES, buildAgencyGuideJsonLd, agencyGuideFaqs, PAGE_SCHEMA_ATTR, RENT_OR_BUY_PATH } from "../lib/jsonld";
 import { promises, whatsapp } from "../data/content";
 import { cities } from "../data/cities";
 import Logo from "../components/Logo";
@@ -220,6 +220,12 @@ export default function ChooseAgencyGuidePage() {
                     className="mt-4 inline-block text-sm font-semibold text-or hover:underline"
                   >
                     Et dans ChatGPT ? Comment apparaître dans les IA quand on a un site local →
+                  </Link>
+                  <Link
+                    to={RENT_OR_BUY_PATH}
+                    className="mt-2 block text-sm font-semibold text-or hover:underline"
+                  >
+                    On vous propose un site payé au mois ? Location ou achat : ce qu'il faut vérifier avant de signer →
                   </Link>
                 </>
               )}

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { setupReveals } from "../lib/reveal";
-import { GUIDE_DATES, buildArtisanSiteJsonLd, artisanSiteFaqs, PAGE_SCHEMA_ATTR } from "../lib/jsonld";
+import { GUIDE_DATES, buildArtisanSiteJsonLd, artisanSiteFaqs, PAGE_SCHEMA_ATTR, RENT_OR_BUY_PATH } from "../lib/jsonld";
 import { whatsapp } from "../data/content";
 import Logo from "../components/Logo";
 import Button from "../components/Button";
@@ -175,6 +175,15 @@ export default function ArtisanSitePage() {
                     </a>
                   </div>
                 </div>
+              )}
+
+              {/* Q4 (prix) -> guide location ou achat (offres de site payé par mensualités) */}
+              {i === 3 && (
+                <p className="mt-4 text-sm">
+                  <Link to={RENT_OR_BUY_PATH} className="font-semibold text-or hover:underline">
+                    On vous propose un site payé par mensualités ? Location ou achat : ce qui change →
+                  </Link>
+                </p>
               )}
             </div>
           ))}

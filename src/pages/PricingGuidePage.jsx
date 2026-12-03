@@ -15,6 +15,7 @@ import {
   AI_VISIBILITY_PATH,
   PREPARE_SITE_PATH,
   GOOGLE_DELAY_PATH,
+  RENT_OR_BUY_PATH,
 } from "../lib/jsonld";
 import { offer, process, whatWeDo, promises, whatsapp } from "../data/content";
 import { cities } from "../data/cities";
@@ -178,6 +179,14 @@ export default function PricingGuidePage() {
                     </ul>
                   </div>
                 </div>
+              )}
+
+              {i === 0 && (
+                <p className="mt-4 text-sm">
+                  <Link to={RENT_OR_BUY_PATH} className="font-semibold text-or hover:underline">
+                    Payer en une fois ou au mois : site en location ou acheté, que choisir ? →
+                  </Link>
+                </p>
               )}
 
               {/* Q2 (délai) -> étapes du process (source : content.js > process) */}
