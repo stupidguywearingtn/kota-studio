@@ -37,6 +37,12 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-04 (vendredi — pas de recherche du lundi, étape 5 non applicable) :**
+
+- Prod : `main` distant = `c85f852` avant run (vérifié par `git ls-remote`, = HEAD local). `/`, `/creation-site-internet-artisan` (2 liens vers le guide location : **item 29a OK**), page prix, sitemap.xml, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619, « Paluel » ; ancien numéro absent. Rien de cassé.
+- Positions (WebSearch, jamais la marque) : **kotastudio.fr absent** sur "agence web Annemasse création site internet" (La Fabrique du Net ×4, Gralon, 118712 ×3, Malt, Aladom ×3, Sortlist, Infomaniak partenaires, francenum, MaFormation) et "création site internet Sallanches" (haute-savoie-tourisme ×2, 118712 ×n, Paperblog Altitude Dev, PagesJaunes, Malt). `site:kotastudio.fr` : 0 page du domaine (Contra AUREA seule). Inchangé depuis le 07/09 (13 semaines) : le blocage reste l'indexation (Search Console + Bing Webmaster Tools côté Yanis).
+- Piste ville Sallanches écartée : SERP = 4 prestataires locaux réels (Altitude Dev, Web Valley, Buzzolini, Digicîmes), 64 km, déjà citée dans la page Cluses → page mince sans angle propre. Question réelle non couverte trouvée : « mentions légales obligatoires site internet » (SERP : Bercy, LegalPlace, HubSpot, cabinets d'avocats ; plusieurs modèles citent encore l'ancien art. 6 LCEN). `grep` dans `src/` : sujet seulement effleuré (1 carte sur « pages d'un site vitrine » et « artisan ») → pas de cannibalisation. Chantier : nouveau guide. Voir "Chantiers faits".
+
 **Au 2026-12-03 (jeudi — pas de recherche du lundi, étape 5 non applicable) :**
 
 - Prod : `main` distant = `7167ec5` avant run (vérifié par `git ls-remote`, = HEAD local). `/`, `/site-internet-location-ou-achat` (FAQPage servi : **item 28a OK**), `/agence-web-lyon`, page prix, sitemap.xml, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619, « Paluel » ; ancien numéro absent. TXT google-site-verification toujours publié. Rien de cassé.
@@ -793,6 +799,18 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-04 (vendredi) — Guide « Mentions légales obligatoires d'un site internet professionnel » (`/mentions-legales-obligatoires-site-internet`)
+
+- Pourquoi : angle « contenu / page ville » suggéré par le run du 03/12 (maillage 03/12, contenu 02/12, données structurées 01/12). Sallanches vérifiée et écartée (voir État des lieux). Question que tout prospect pose à une IA au moment de lancer son site (« quelles mentions légales sur mon site ? », « faut-il un bandeau cookies sur un site vitrine ? ») ; différenciant : à jour de la réforme SREN (art. 1-1 LCEN depuis le 23/05/2024, alors que de nombreux modèles citent encore l'art. 6), texte vérifié sur Légifrance, réponses courtes et autonomes.
+- Fait :
+  - `src/lib/jsonld.js` : `LEGAL_NOTICE_PATH`, `legalNoticeFaqs` (8 Q/R, réponse directe en tête), `buildLegalNoticeJsonLd` (Article + BreadcrumbList + FAQPage), `GUIDE_DATES` (publié/màj 4 décembre 2026).
+  - `src/pages/LegalNoticeGuidePage.jsx` (gabarit identique à RentOrBuyPage, aucune nouvelle classe/DA) : Q1 → 5 cartes = les 5 blocs de l'art. 1-1 I ; Q2 → lien « Que préparer » ; Q8 → lien « choisir une agence » ; encadré « information générale » ; sources datées (04/12/2026) ; « Pour aller plus loin » (pages d'un site vitrine, artisan, propriété/domaine, Haute-Savoie).
+  - Branchement : `src/App.jsx` (route avant le catch-all ville), `scripts/generate-static-heads.mjs`, `scripts/prerender-body.mjs`, footer « Guides » (`content.js`), `public/sitemap.xml` (25 URLs), `public/llms.txt`.
+  - Maillage : lien contextuel sous les cartes « Mentions légales » de `/quelles-pages-pour-un-site-vitrine` (Q1) et `/creation-site-internet-artisan` (Q2) → 2 liens contextuels dès la mise en ligne (dates de ces 2 pages non changées : ajout de lien ≠ mise à jour de contenu).
+- Faits externes vérifiés le 04/12 : **Légifrance** LCEN art. 1-1 (I 1° à 5° : personne physique nom/prénoms/domicile/téléphone + n° RCS ou RNE métiers-artisanat ; personne morale dénomination/siège/téléphone + n° d'inscription/capital ; directeur de publication ; hébergeur nom/adresse/**téléphone** ; stockeurs de données le cas échéant ; II anonymat des non-professionnels) et art. 1-2 (1 an + 75 000 €), créés par loi n° 2024-449 art. 48, en vigueur depuis le 23/05/2024. **Justice.fr** (fiche EI, màj 31/07/2023) : mention « EI », TVA, autorité d'activité réglementée, CGV obligatoires en ligne si vente aux consommateurs / sur demande entre pros, information à la collecte de données, résiliation en ligne des abonnements (1/06/2023). **CNIL** (04/07/2025) : conditions d'exemption des outils de mesure d'audience. **Entreprendre.Service-Public F31228** : consentement avant dépôt, refus aussi simple, poursuite de navigation ≠ consentement.
+- Écarté volontairement : montant de l'amende pour les personnes morales (375 000 € vu uniquement chez des avocats, non lu dans l'art. 1-2 → « une société peut aussi être poursuivie ») ; amendes CGV/données de Justice.fr (fiche de 2023, non revérifiées dans les codes) ; toute affirmation sur ce que Kota inclut (rédaction des mentions légales, bandeau cookies, politique de confidentialité) : non confirmé par Yanis ; CTA « site en règle » remplacé par « site professionnel livré en 14 jours ».
+- Vérifs avant push : build OK (31 routes + 404) ; HTML pré-rendu : title/canonical propres, 1 H1, 2 blocs JSON-LD, **les 8 Q et 8 R du FAQPage présentes mot pour mot dans le texte visible**, datePublished/dateModified 2026-12-04 = date visible ; 0 JSON-LD invalide dans `dist/`. Playwright iPhone 13 (vite preview) sur la nouvelle page, artisan, pages d'un site vitrine, `/` : scrollWidth 390 = viewport, 2 JSON-LD après hydratation, 0 erreur JS ; captures haut de page + cartes relues (même rendu que les autres guides).
 
 ### 2026-12-03 (jeudi) — Maillage interne : guide « location ou achat » (0 → 4 liens contextuels)
 
@@ -2613,6 +2631,8 @@ Par ordre de priorité pour les prochains runs :
 
 29. **Après le run du 03/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/creation-site-internet-artisan | grep -c site-internet-location-ou-achat` ≥ 2 (contexte + footer). (b) Prochain angle suggéré : page ville ou contenu (maillage 03/12, contenu 02/12, données structurées 01/12). Pistes : SERP d'une ville non couverte (La Roche-sur-Foron, Sallanches/Passy — vérifier qu'un angle propre existe, sinon pas de page mince) ; maillage restant : sur-mesure/WordPress 6, réseaux sociaux 5, pages d'un site vitrine 5 (correct, pas urgent). (c) Lundi 07/12 : recherche état de l'art + Business Hub + core update de décembre.
 
+30. **Après le run du 04/12** : (a) ~~Vérifier en prod~~ fait le 04/12 même (200, FAQPage, IndexNow 200). Contrôle de routine au prochain run : `curl -s https://kotastudio.fr/mentions-legales-obligatoires-site-internet | grep -c FAQPage` ≥ 1 et 200 (IndexNow : voir historique du 04/12). (b) **Page /mentions-legales du site lui-même** : l'hébergeur Vercel y figure sans numéro de téléphone alors que l'art. 1-1 I 4° l'exige → à compléter dès que Yanis fournit/valide le numéro (ne pas inventer). (c) Prochain angle suggéré : technique/données structurées ou maillage (contenu 02 et 04/12). Pistes : lien vers le nouveau guide depuis « choisir une agence » (Q questions à poser) et « que préparer » ; lundi 07/12 = recherche état de l'art + Business Hub + core update de décembre.
+
 26. **Après le run du 30/11** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/agence-web-lyon | grep -c combien-de-temps-pour-apparaitre` ≥ 2 (contexte + footer). (b) Prochain angle suggéré : technique ou contenu (maillage 30/11, ville 29/11, contenu 28/11). Piste contenu à vérifier par SERP : une question réelle non couverte (ex. « que comprend la maintenance d'un site » — **bloqué tant que Yanis n'a pas donné le contenu/prix de la maintenance**, ne pas écrire sans) ; piste technique : contrôler que le JSON-LD de la home dans `index.html` est toujours aligné sur `content.js` (item 10). (c) Lundi 07/12 : recherche état de l'art + Business Hub (toujours US seulement pour les commerces locaux au 30/11) + date de lancement du core update de décembre pré-annoncé.
 
 25. **Après le run du 29/11** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/creation-site-internet-chambery | grep -c FAQPage` ≥ 1 et 200 (IndexNow déjà pingé le 29/11 si noté dans l'historique). (b) Lundi 30/11 = recherche état de l'art (étape 5) + revérifier Business Hub (item 19b). (c) Prochain angle suggéré : maillage (item 24b toujours ouvert : guide « délais Google » ne reçoit que 2 liens contextuels ; piste = lien sous la Q4 Chambéry vers ce guide ou la page IA via un champ optionnel `relatedLink` dans cities.js rendu par CityPage, ou depuis la page refonte « risque de perte de référencement ») ou technique. Pistes villes restantes : Genève (bloqué), Aix-les-Bains n'a pas besoin de page séparée (couverte ici) ; Bourg-en-Bresse / Grenoble seulement si Yanis confirme qu'il veut y prospecter.
@@ -2625,6 +2645,7 @@ Par ordre de priorité pour les prochains runs :
 
 ## Hypothèses à vérifier
 
+- **Guide « mentions légales » (2026-12-04)** : (1) Kota rédige-t-il et intègre-t-il la page mentions légales / politique de confidentialité des sites clients (et, si oui, est-ce inclus dans le forfait) ? Si oui, une Q/R « Chez Kota Studio… » pourra le dire. (2) Les sites livrés ont-ils un bandeau cookies, ou sont-ils faits sans traceur non essentiel ? (3) **Site de Kota lui-même** : la page /mentions-legales cite Vercel sans téléphone (exigé par l'art. 1-1 I 4°) ; le widget Calendly est chargé avec `hide_gdpr_banner` (bandeau cookies Calendly masqué) alors qu'il ne se charge qu'à la demande — à faire valider par Yanis (risque CNIL faible mais réel). Ne rien changer sans accord.
 - **Guide « location ou achat » (2026-12-02)** : (1) Yanis confirme-t-il que Kota Studio ne propose **jamais** de paiement en mensualités ni de location financière ? Si oui, la Q7 pourra le dire explicitement (argument fort face aux vendeurs de sites en leasing). (2) Une fois le site livré, que paie le client chaque année (domaine, hébergement) et à qui ? (3) Le domaine et l'hébergement sont-ils au nom du client, et quels droits (code, design) lui sont cédés après le solde ? Ces 3 réponses manquent aussi à la page propriété et au guide « Que préparer ». (4) Un paiement en plusieurs fois (au-delà de 50 % / 50 %) est-il possible ? Ne rien écrire avant réponse.
 
 
@@ -3510,7 +3531,14 @@ Après déploiement (`1e0f94a`) : `/site-internet-location-ou-achat` en 200 en p
 Absent sur « création site internet Saint-Julien-en-Genevois » et « refonte site internet Haute-Savoie » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (13 semaines sans aucune page indexée).
 Après déploiement (`4e9fe77`) : les 4 pages (prix, propriété/domaine, artisans, choisir une agence) en 200 servent 2 liens vers `/site-internet-location-ou-achat` (contexte + footer). Item 29(a) déjà fait.
 
+### 2026-12-04
+
+Absent sur « agence web Annemasse création site internet » et « création site internet Sallanches » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (13 semaines sans aucune page indexée).
+Après déploiement (`3441019`) : `/mentions-legales-obligatoires-site-internet` en 200 en prod (FAQPage servi), présente dans le sitemap et llms.txt servis, `/creation-site-internet-artisan` sert 2 liens vers le guide (contexte + footer), `/` en 200. IndexNow (nouvelle page + sitemap + llms.txt) : HTTP 200. Item 30(a) déjà fait.
+
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
+
+0terdecies. **Mentions légales (04/12)** : numéro de téléphone de l'hébergeur à ajouter sur /mentions-legales (exigence légale) ; dire si Kota fournit mentions légales + politique de confidentialité + bandeau cookies aux clients (pour l'écrire sur le guide).
 
 0duodecies. **Horaires (rappel 01/12)** : le JSON-LD annonce lun–ven 9 h–18 h, la fiche Google dit « sur rendez-vous » : lequel est vrai ? (NAP + horaires doivent être identiques partout).
 
