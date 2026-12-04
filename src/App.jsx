@@ -21,6 +21,7 @@ import ArtisanSitePage from "./pages/ArtisanSitePage";
 import PrepareSitePage from "./pages/PrepareSitePage";
 import GoogleDelayPage from "./pages/GoogleDelayPage";
 import RentOrBuyPage from "./pages/RentOrBuyPage";
+import LegalNoticeGuidePage from "./pages/LegalNoticeGuidePage";
 import YanisPage from "./pages/YanisPage";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -132,6 +133,10 @@ export default function App() {
         <Route
           path="/site-internet-location-ou-achat"
           element={<RentOrBuyPage />}
+        />
+        <Route
+          path="/mentions-legales-obligatoires-site-internet"
+          element={<LegalNoticeGuidePage />}
         />
         {/* Pages villes SEO local (src/data/cities.js) — catch-all volontaire,
             gère aussi le 404 propre pour un slug inconnu (comme /projets/:slug). */}

@@ -902,6 +902,87 @@ export function buildRentOrBuyJsonLd() {
   };
 }
 
+export const LEGAL_NOTICE_PATH = "/mentions-legales-obligatoires-site-internet";
+
+/* Les 8 questions/réponses affichées sur LegalNoticeGuidePage.jsx, reprises mot
+   pour mot dans le JSON-LD FAQPage. Page ajoutée le 2026-12-04 (question réelle
+   « mentions légales obligatoires site internet » : SERP occupée par des
+   éditeurs juridiques et des blogs, dont des modèles qui citent encore
+   l'ancien article 6 de la LCEN). Faits vérifiés le 2026-12-04 :
+   - Légifrance, loi n° 2004-575 (LCEN) : art. 1-1 (I 1° à 5°, II) et 1-2,
+     créés par la loi n° 2024-449 du 21 mai 2024 (art. 48), en vigueur depuis
+     le 23 mai 2024 ; 1 an + 75 000 € (art. 1-2).
+   - Justice.fr, fiche « mentions obligatoires d'un site internet
+     (entrepreneur individuel) », mise à jour le 31/07/2023 : mention « EI »,
+     TVA, autorité d'une activité réglementée, CGV, médiation, données.
+   - CNIL (page mesure d'audience, 04/07/2025) et Entreprendre.Service-Public
+     (cookies) : consentement, refus aussi simple, exemption audience.
+   Aucune pratique propre au studio affirmée (non confirmée par Yanis). */
+export const legalNoticeFaqs = [
+  {
+    q: "Quelles mentions légales sont obligatoires sur un site internet professionnel ?",
+    a: "Tout site édité par un professionnel doit permettre d'identifier qui le publie. La loi pour la confiance dans l'économie numérique (article 1-1) exige cinq blocs d'informations : l'identité de l'entreprise (nom ou dénomination, adresse ou siège, téléphone, numéro d'immatriculation), le nom du directeur de la publication, l'identité de l'hébergeur (nom, adresse, téléphone) et, le cas échéant, celle des prestataires qui stockent des données du site. Seuls les éditeurs non professionnels peuvent rester anonymes.",
+  },
+  {
+    q: "Que doit afficher un entrepreneur individuel ou un micro-entrepreneur ?",
+    a: "Un entrepreneur individuel, micro-entrepreneur compris, affiche ses nom et prénom suivis de la mention « entrepreneur individuel » ou des initiales « EI », son adresse, un téléphone et un e-mail de contact. S'ajoutent son numéro d'immatriculation (RCS, ou Registre national des entreprises pour un artisan), son numéro de TVA s'il en a un, et, pour une activité réglementée, le nom et l'adresse de l'autorité qui l'a autorisée.",
+  },
+  {
+    q: "Que faut-il indiquer pour une société (SARL, SAS, EURL) ?",
+    a: "Une société indique sa dénomination ou raison sociale, l'adresse de son siège social, un numéro de téléphone, son numéro d'immatriculation et son capital social. Le nom du directeur de la publication est aussi obligatoire : en principe le représentant légal, c'est-à-dire le gérant ou le président.",
+  },
+  {
+    q: "Faut-il indiquer l'hébergeur du site, et quoi exactement ?",
+    a: "Oui, l'hébergeur doit figurer dans les mentions légales, même si l'hébergement est gratuit ou inclus dans une offre. La loi demande trois éléments : son nom ou sa raison sociale, son adresse et son numéro de téléphone. Un simple lien vers le site de l'hébergeur ne remplace pas ces trois informations.",
+  },
+  {
+    q: "Faut-il un bandeau cookies sur un site vitrine ?",
+    a: "Seulement si le site dépose des traceurs qui ne sont pas strictement nécessaires : publicité, boutons de réseaux sociaux, outils de statistiques qui ne remplissent pas les conditions d'exemption, certaines vidéos ou certains widgets intégrés. Dans ce cas, le consentement doit être demandé avant tout dépôt, refuser doit être aussi simple qu'accepter, et continuer à naviguer ne vaut pas accord. Un outil de mesure d'audience peut être dispensé de consentement s'il sert uniquement aux statistiques du site, produit des données anonymes et ne suit pas l'internaute sur d'autres sites.",
+  },
+  {
+    q: "Faut-il des CGV et une politique de confidentialité sur un site vitrine ?",
+    a: "Dès que le site collecte des données personnelles, par exemple avec un formulaire de contact ou de devis, il doit informer les personnes de qui traite leurs données, pourquoi, combien de temps et de leurs droits, dont celui de saisir la CNIL : c'est le rôle de la politique de confidentialité. Les CGV ne sont obligatoires en ligne que si vous vendez à des particuliers sur le site ; entre professionnels, elles doivent être fournies sur demande. Un site qui permet à des particuliers de souscrire un abonnement doit aussi proposer une résiliation en ligne.",
+  },
+  {
+    q: "Que risque-t-on sans mentions légales ?",
+    a: "Ne pas publier les informations d'identification est un délit : jusqu'à un an d'emprisonnement et 75 000 € d'amende pour une personne physique (article 1-2 de la loi du 21 juin 2004), et une société peut aussi être poursuivie. En pratique, une page absente ou incomplète coûte aussi en confiance : un prospect qui ne trouve ni adresse ni numéro d'immatriculation hésite à demander un devis.",
+  },
+  {
+    q: "Qui rédige les mentions légales : l'agence web ou le client ?",
+    a: "Le responsable est l'éditeur du site, c'est-à-dire l'entreprise qui le publie, pas l'agence qui l'a fabriqué : c'est vous qui fournissez les informations (immatriculation, TVA, autorité de tutelle). L'agence peut créer la page et la relier en pied de chaque page. À la livraison, vérifiez qu'aucune ligne n'est restée vide ou entre crochets, et qu'un modèle ne cite pas encore « l'article 6 » de la loi : depuis le 23 mai 2024, ces obligations figurent à l'article 1-1.",
+  },
+];
+
+export function buildLegalNoticeJsonLd() {
+  const pageUrl = `${SITE_URL}${LEGAL_NOTICE_PATH}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildArticleNode(LEGAL_NOTICE_PATH, "Mentions légales obligatoires d'un site internet professionnel"),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Mentions légales obligatoires d'un site",
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: legalNoticeFaqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  };
+}
+
 /* ============================================================================
    Dates des pages de fond (ajout 2026-11-26). `updated` est la SEULE source de
    la date « Dernière mise à jour » affichée sur chaque guide (les pages
@@ -924,6 +1005,7 @@ export const GUIDE_DATES = {
   [PREPARE_SITE_PATH]: { published: "2026-11-25", updated: "25 novembre 2026" },
   [GOOGLE_DELAY_PATH]: { published: "2026-11-28", updated: "28 novembre 2026" },
   [RENT_OR_BUY_PATH]: { published: "2026-12-02", updated: "2 décembre 2026" },
+  [LEGAL_NOTICE_PATH]: { published: "2026-12-04", updated: "4 décembre 2026" },
 };
 
 /* Première mise en ligne des pages villes/zones (SEO-JOURNAL.md). La date de

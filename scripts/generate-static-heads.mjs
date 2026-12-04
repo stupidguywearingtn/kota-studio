@@ -52,6 +52,7 @@ import {
   buildPrepareSiteJsonLd,
   buildGoogleDelayJsonLd,
   buildRentOrBuyJsonLd,
+  buildLegalNoticeJsonLd,
   buildAiVisibilityJsonLd,
   buildProjectJsonLd,
   PAGE_SCHEMA_ATTR,
@@ -255,6 +256,14 @@ writeRoute("/site-internet-location-ou-achat", {
     "Site internet en location (abonnement, location financière) ou acheté : coût total, propriété, résiliation, droit de rétractation des petits professionnels et questions à poser avant de signer.",
   schemaId: "rent-or-buy",
   jsonLd: buildRentOrBuyJsonLd(),
+});
+
+writeRoute("/mentions-legales-obligatoires-site-internet", {
+  title: "Mentions légales obligatoires d'un site internet pro | Kota Studio",
+  description:
+    "Mentions légales obligatoires d'un site professionnel en 2026 : entrepreneur individuel, société, hébergeur, cookies, CGV, sanctions. Textes vérifiés sur Légifrance, à jour de la loi SREN.",
+  schemaId: "legal-notice",
+  jsonLd: buildLegalNoticeJsonLd(),
 });
 
 writeRoute("/yanis", {

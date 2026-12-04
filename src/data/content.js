@@ -501,6 +501,7 @@ export const footer = {
         { label: "Que préparer avant de créer son site ?", href: "/que-preparer-avant-de-creer-son-site-internet" },
         { label: "Combien de temps pour apparaître sur Google ?", href: "/combien-de-temps-pour-apparaitre-sur-google" },
         { label: "Site en location ou acheté ?", href: "/site-internet-location-ou-achat" },
+        { label: "Mentions légales obligatoires", href: "/mentions-legales-obligatoires-site-internet" },
       ],
     },
     {

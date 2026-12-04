@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { setupReveals } from "../lib/reveal";
-import { GUIDE_DATES, buildArtisanSiteJsonLd, artisanSiteFaqs, PAGE_SCHEMA_ATTR, RENT_OR_BUY_PATH } from "../lib/jsonld";
+import { GUIDE_DATES, buildArtisanSiteJsonLd, artisanSiteFaqs, PAGE_SCHEMA_ATTR, LEGAL_NOTICE_PATH, RENT_OR_BUY_PATH } from "../lib/jsonld";
 import { whatsapp } from "../data/content";
 import Logo from "../components/Logo";
 import Button from "../components/Button";
@@ -131,6 +131,7 @@ export default function ArtisanSitePage() {
 
               {/* Q2 : checklist des contenus */}
               {i === 1 && (
+                <>
                 <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {[
                     { title: "Prestations", text: "Une description par service : ce que vous faites, pour qui, avec quel matériel ou quelle garantie." },
@@ -149,6 +150,12 @@ export default function ArtisanSitePage() {
                     </li>
                   ))}
                 </ul>
+                <p className="mt-4 text-sm">
+                  <Link to={LEGAL_NOTICE_PATH} className="font-semibold text-or hover:underline">
+                    Mentions légales d'un site pro : la liste exacte, entrepreneur individuel compris →
+                  </Link>
+                </p>
+                </>
               )}
 
               {/* Q3 : exemple réel d'un site livré à une entreprise de travaux */}

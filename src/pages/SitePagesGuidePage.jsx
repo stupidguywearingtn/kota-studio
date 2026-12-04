@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { setupReveals } from "../lib/reveal";
-import { GUIDE_DATES, buildSitePagesJsonLd, sitePagesFaqs, PAGE_SCHEMA_ATTR } from "../lib/jsonld";
+import { GUIDE_DATES, buildSitePagesJsonLd, sitePagesFaqs, PAGE_SCHEMA_ATTR, LEGAL_NOTICE_PATH } from "../lib/jsonld";
 import { offer, promises, whatsapp } from "../data/content";
 import Logo from "../components/Logo";
 import Button from "../components/Button";
@@ -131,6 +131,7 @@ export default function SitePagesGuidePage() {
 
               {/* Q1 -> les 5 pages de base + mentions légales */}
               {i === 0 && (
+                <>
                 <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {[
                     { title: "Accueil", text: "Dit en quelques secondes qui vous êtes et ce que vous proposez." },
@@ -149,6 +150,12 @@ export default function SitePagesGuidePage() {
                     </li>
                   ))}
                 </ul>
+                <p className="mt-4 text-sm">
+                  <Link to={LEGAL_NOTICE_PATH} className="font-semibold text-or hover:underline">
+                    Mentions légales obligatoires : ce que la page doit contenir →
+                  </Link>
+                </p>
+                </>
               )}
 
               {/* Q3 (landing page) -> prix réels (source : content.js > offer) + lien détail */}
