@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { setupReveals } from "../lib/reveal";
-import { GUIDE_DATES, buildPrepareSiteJsonLd, prepareSiteFaqs, PAGE_SCHEMA_ATTR } from "../lib/jsonld";
+import { GUIDE_DATES, buildPrepareSiteJsonLd, prepareSiteFaqs, PAGE_SCHEMA_ATTR, LEGAL_NOTICE_PATH } from "../lib/jsonld";
 import { whatsapp } from "../data/content";
 import Logo from "../components/Logo";
 import Button from "../components/Button";
@@ -149,6 +149,15 @@ export default function PrepareSitePage() {
                     </li>
                   ))}
                 </ul>
+              )}
+
+              {/* Q2 : renvoi vers le guide mentions légales (informations que seul le client peut fournir) */}
+              {i === 1 && (
+                <p className="mt-4 text-sm">
+                  <Link to={LEGAL_NOTICE_PATH} className="font-semibold text-or hover:underline">
+                    À prévoir aussi : vos informations légales (immatriculation, TVA…). Mentions légales obligatoires →
+                  </Link>
+                </p>
               )}
 
               {/* Q3 : renvoi vers le guide propriété du domaine */}

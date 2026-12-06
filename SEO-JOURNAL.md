@@ -37,6 +37,12 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-06 (dimanche — pas de recherche du lundi, étape 5 non applicable ; aucun run le 05/12) :**
+
+- Prod : `main` distant = `e0ca233` avant run (vérifié par `git ls-remote`, = HEAD local). `/`, `/mentions-legales-obligatoires-site-internet` (FAQPage servi : **item 30a OK**), choisir une agence, que préparer, sitemap.xml, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619, « Paluel » ; ancien numéro absent. Audit des 25 URLs du sitemap en prod : 1 seul H1 partout, canonical = URL propre partout, titles 31–87 car., descriptions 91–201 car. ; JSON-LD par page complet (ProfessionalService/WebSite/Service/OfferCatalog sur `/`, Service+BreadcrumbList+FAQPage sur les 9 villes/zones, Article+BreadcrumbList+FAQPage sur les 13 guides, +HowTo sur la page prix). **Aucun défaut technique ni donnée structurée manquante trouvés** → pas de chantier technique justifié aujourd'hui.
+- Positions (WebSearch, jamais la marque) : **kotastudio.fr absent** sur "création site internet Annecy" (La Fabrique du Net, 118712 ×2, lucasfonseque, Infomaniak partenaires, avis-verifies Local.fr ×5, Aladom, Codeur, Mappy, Sortlist Webies) et "création site vitrine Haute-Savoie" (lucasfonseque ×3, Malt ×3, 118712 ×n, La Fabrique du Net Annecy/Chambéry, Codeur, Sortlist Webies). `site:kotastudio.fr` : 0 page du domaine (Contra AUREA seule). Inchangé depuis le 07/09 (13 semaines) : le blocage reste l'indexation (Search Console + Bing Webmaster Tools côté Yanis).
+- Chantier : maillage vers le guide « mentions légales » (item 30c, 2 liens contextuels seulement). Voir "Chantiers faits".
+
 **Au 2026-12-04 (vendredi — pas de recherche du lundi, étape 5 non applicable) :**
 
 - Prod : `main` distant = `c85f852` avant run (vérifié par `git ls-remote`, = HEAD local). `/`, `/creation-site-internet-artisan` (2 liens vers le guide location : **item 29a OK**), page prix, sitemap.xml, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619, « Paluel » ; ancien numéro absent. Rien de cassé.
@@ -799,6 +805,16 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-06 (dimanche) — Maillage interne : guide « mentions légales obligatoires » (2 → 5 liens contextuels)
+
+- Pourquoi : angle suggéré par le run du 04/12 (item 30c : technique/données structurées ou maillage). L'audit technique + JSON-LD des 25 URLs en prod n'a trouvé aucun défaut (voir État des lieux) → maillage. Le guide publié le 04/12 ne recevait que 2 liens contextuels (pages d'un site vitrine, artisan) ; les 3 pages ajoutées sont celles où le prospect se pose la question juste avant (ce qu'il doit fournir, ce qu'il doit demander à l'agence, l'hébergeur).
+- Fait (aucun texte de Q/R modifié, aucun JSON-LD touché, styles de lien existants réutilisés, chemin importé depuis `jsonld.js` > `LEGAL_NOTICE_PATH`) :
+  - `src/pages/PrepareSitePage.jsx` : sous la Q2 (éléments à fournir), après les 6 cartes → « À prévoir aussi : vos informations légales (immatriculation, TVA…). Mentions légales obligatoires → » (renvoie aux Q2/Q3/Q8 du guide : c'est le client, éditeur, qui fournit ces informations).
+  - `src/pages/ChooseAgencyGuidePage.jsx` : sous la Q5 (questions à poser), après le lien « que préparer » → « Mentions légales, cookies, confidentialité : qui s'en charge, l'agence ou vous ? → » (Q8 + Q5 + Q6 du guide).
+  - `src/pages/DomainOwnershipPage.jsx` : sous la Q3 (hébergement), après le lien location/achat → « L'hébergeur doit aussi figurer dans vos mentions légales : nom, adresse, téléphone → » (Q4 du guide, art. 1-1 I 4° LCEN).
+- Vérifs : build OK (31 routes + 404) ; audit `dist/` hors footer : guide **2 → 5** liens contextuels ; 59 blocs JSON-LD dans `dist/`, 0 invalide. Playwright iPhone 13 (vite preview) sur les 3 pages + `/` : scrollWidth 390 = viewport, 2 JSON-LD après hydratation, 0 erreur JS ; captures relues (liens sur 2–3 lignes, même style que les liens voisins).
+- NE PAS fait : aucune date « Dernière mise à jour » / dateModified / lastmod changés (ajout de liens ≠ mise à jour de contenu) ; pas d'IndexNow (texte des réponses inchangé) ; pas de lien depuis la page `/mentions-legales` du studio (page légale, et elle a elle-même un écart à corriger côté Yanis — téléphone de l'hébergeur) ; pas de lien depuis les pages villes (gabarit commun déjà chargé) ; aucune phrase sur ce que Kota fournit (mentions légales, bandeau cookies) : toujours non confirmé par Yanis.
 
 ### 2026-12-04 (vendredi) — Guide « Mentions légales obligatoires d'un site internet professionnel » (`/mentions-legales-obligatoires-site-internet`)
 
@@ -2633,6 +2649,8 @@ Par ordre de priorité pour les prochains runs :
 
 30. **Après le run du 04/12** : (a) ~~Vérifier en prod~~ fait le 04/12 même (200, FAQPage, IndexNow 200). Contrôle de routine au prochain run : `curl -s https://kotastudio.fr/mentions-legales-obligatoires-site-internet | grep -c FAQPage` ≥ 1 et 200 (IndexNow : voir historique du 04/12). (b) **Page /mentions-legales du site lui-même** : l'hébergeur Vercel y figure sans numéro de téléphone alors que l'art. 1-1 I 4° l'exige → à compléter dès que Yanis fournit/valide le numéro (ne pas inventer). (c) Prochain angle suggéré : technique/données structurées ou maillage (contenu 02 et 04/12). Pistes : lien vers le nouveau guide depuis « choisir une agence » (Q questions à poser) et « que préparer » ; lundi 07/12 = recherche état de l'art + Business Hub + core update de décembre.
 
+31. **Après le run du 06/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/comment-choisir-une-agence-web | grep -c mentions-legales-obligatoires` ≥ 2 (contexte + footer). (b) **Lundi 07/12 = recherche état de l'art** (étape 5) + Business Hub (item 19b) + core update de décembre éventuel. (c) Prochain angle suggéré : contenu ou page ville (maillage 06/12 et 03/12, contenu 04/12). Pistes : question réelle non couverte à trouver par SERP (vérifier la non-cannibalisation par grep des `q:`) ; La Roche-sur-Foron (SERP à vérifier, angle propre sinon pas de page) ; maillage restant après ce run : tous les guides ≥ 4 liens contextuels sauf vérif à refaire par script si une nouvelle page est créée.
+
 26. **Après le run du 30/11** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/agence-web-lyon | grep -c combien-de-temps-pour-apparaitre` ≥ 2 (contexte + footer). (b) Prochain angle suggéré : technique ou contenu (maillage 30/11, ville 29/11, contenu 28/11). Piste contenu à vérifier par SERP : une question réelle non couverte (ex. « que comprend la maintenance d'un site » — **bloqué tant que Yanis n'a pas donné le contenu/prix de la maintenance**, ne pas écrire sans) ; piste technique : contrôler que le JSON-LD de la home dans `index.html` est toujours aligné sur `content.js` (item 10). (c) Lundi 07/12 : recherche état de l'art + Business Hub (toujours US seulement pour les commerces locaux au 30/11) + date de lancement du core update de décembre pré-annoncé.
 
 25. **Après le run du 29/11** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/creation-site-internet-chambery | grep -c FAQPage` ≥ 1 et 200 (IndexNow déjà pingé le 29/11 si noté dans l'historique). (b) Lundi 30/11 = recherche état de l'art (étape 5) + revérifier Business Hub (item 19b). (c) Prochain angle suggéré : maillage (item 24b toujours ouvert : guide « délais Google » ne reçoit que 2 liens contextuels ; piste = lien sous la Q4 Chambéry vers ce guide ou la page IA via un champ optionnel `relatedLink` dans cities.js rendu par CityPage, ou depuis la page refonte « risque de perte de référencement ») ou technique. Pistes villes restantes : Genève (bloqué), Aix-les-Bains n'a pas besoin de page séparée (couverte ici) ; Bourg-en-Bresse / Grenoble seulement si Yanis confirme qu'il veut y prospecter.
@@ -3535,6 +3553,10 @@ Après déploiement (`4e9fe77`) : les 4 pages (prix, propriété/domaine, artisa
 
 Absent sur « agence web Annemasse création site internet » et « création site internet Sallanches » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (13 semaines sans aucune page indexée).
 Après déploiement (`3441019`) : `/mentions-legales-obligatoires-site-internet` en 200 en prod (FAQPage servi), présente dans le sitemap et llms.txt servis, `/creation-site-internet-artisan` sert 2 liens vers le guide (contexte + footer), `/` en 200. IndexNow (nouvelle page + sitemap + llms.txt) : HTTP 200. Item 30(a) déjà fait.
+
+### 2026-12-06
+
+Absent sur « création site internet Annecy » et « création site vitrine Haute-Savoie » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (13 semaines sans aucune page indexée).
 
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
 
