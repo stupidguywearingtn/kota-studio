@@ -3557,6 +3557,7 @@ Après déploiement (`3441019`) : `/mentions-legales-obligatoires-site-internet`
 ### 2026-12-06
 
 Absent sur « création site internet Annecy » et « création site vitrine Haute-Savoie » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (13 semaines sans aucune page indexée).
+Après déploiement (`498646c`) : les 3 pages servent 2 liens vers le guide (contexte + footer), `/` en 200. Item 31(a) déjà fait.
 
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
 
