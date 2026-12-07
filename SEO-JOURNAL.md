@@ -3584,6 +3584,7 @@ Après déploiement (`498646c`) : les 3 pages servent 2 liens vers le guide (con
 ### 2026-12-07
 
 Absent sur « création site internet Saint-Julien-en-Genevois » et « agence web Lyon création site internet » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (13 semaines sans aucune page indexée).
+Après déploiement (`04bcbe3`) : `/creation-site-internet-la-roche-sur-foron` en 200 en prod (FAQPage servi), présente dans le sitemap et llms.txt servis, `/` en 200. IndexNow (nouvelle page + sitemap + llms.txt) : HTTP 200. Item 32(a) déjà fait.
 
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
 
