@@ -483,6 +483,7 @@ export const footer = {
         { label: "Site internet dans le Pays de Gex", href: "/creation-site-internet-pays-de-gex" },
         { label: "Site internet à Cluses · vallée de l'Arve", href: "/creation-site-internet-cluses" },
         { label: "Site internet à Chambéry · Aix-les-Bains", href: "/creation-site-internet-chambery" },
+        { label: "Site internet à La Roche-sur-Foron", href: "/creation-site-internet-la-roche-sur-foron" },
         { label: "Création & refonte de site en Haute-Savoie", href: "/creation-refonte-site-internet-haute-savoie" },
       ],
     },

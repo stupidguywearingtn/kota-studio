@@ -1020,6 +1020,7 @@ const CITY_PUBLISHED = {
   "creation-site-internet-pays-de-gex": "2026-11-20",
   "creation-site-internet-cluses": "2026-11-24",
   "creation-site-internet-chambery": "2026-11-29",
+  "creation-site-internet-la-roche-sur-foron": "2026-12-07",
 };
 
 const FR_MONTHS = [

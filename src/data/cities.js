@@ -291,6 +291,41 @@ export const cities = [
     ],
   },
   {
+    slug: "creation-site-internet-la-roche-sur-foron",
+    cityName: "La Roche-sur-Foron",
+    badge: "La Roche-sur-Foron · Pays Rochois",
+    crossLinkLabel: "Création de site internet à La Roche-sur-Foron et dans le Pays Rochois",
+    metaTitle: "Création de site internet à La Roche-sur-Foron | Kota Studio",
+    metaDescription:
+      "Sites sur-mesure pour les commerces, artisans et indépendants de La Roche-sur-Foron et du Pays Rochois : prix fixe dès 790 €, livraison en 14 jours, à 30 minutes du studio.",
+    h1: "Création de site internet à La Roche-sur-Foron",
+    intro:
+      "Kota Studio conçoit des sites internet sur-mesure pour les commerces, artisans, entreprises et indépendants de La Roche-sur-Foron et du Pays Rochois (Amancy, Saint-Pierre-en-Faucigny, Arenthon, Cornier). L'agence est basée à Saint-Julien-en-Genevois, à environ 36 km de La Roche-sur-Foron, soit une trentaine de minutes de route : le projet se suit en visio, avec un rendez-vous en présentiel possible si besoin.",
+    updatedAt: "7 décembre 2026",
+    faqs: [
+      {
+        q: "Kota Studio a-t-il un bureau à La Roche-sur-Foron ?",
+        a: "Non : Kota Studio est basé à Saint-Julien-en-Genevois, à environ 36 km de La Roche-sur-Foron, soit une trentaine de minutes de route. Les entreprises du Pays Rochois sont suivies en visio du premier appel à la mise en ligne, avec un rendez-vous en présentiel possible si votre activité le demande. Vous avez un seul interlocuteur sur tout le projet.",
+      },
+      {
+        q: "Combien coûte un site internet à La Roche-sur-Foron ?",
+        a: "Une landing page démarre à 790 € et un site sur-mesure complet à partir de 1 290 €, tout compris, que vous soyez à La Roche-sur-Foron, à Amancy ou ailleurs dans le Pays Rochois. Le montant exact dépend du nombre de pages et des options choisies : un devis à prix fixe est donné après un appel de 15 minutes, sans engagement.",
+      },
+      {
+        q: "Combien de temps faut-il pour créer un site internet à La Roche-sur-Foron ?",
+        a: "14 jours du premier échange à la mise en ligne, avec un processus cadré en 5 étapes détaillé ci-dessous. La distance ne rallonge pas ce délai : brief, maquettes, retours et validations se font à distance, et c'est la rapidité de vos retours (textes, photos, validations) qui fait tenir le planning.",
+      },
+      {
+        q: "Je suis commerçant ou artisan à La Roche-sur-Foron : où être visible en ligne, en plus de mon site ?",
+        a: "Commencez par les vitrines locales qui existent déjà, puis faites-les toutes pointer vers votre site. Selon le livret d'accueil des commerçants 2025-2026 de la Ville, la mairie propose d'intégrer vos informations au site internet de la Ville (il suffit de les lui transmettre), et l'adhésion à l'Office de Tourisme du Pays Rochois permet de publier une page dédiée dans l'annuaire des professionnels de son site. L'Union des Commerçants et Artisans du Pays Rochois (UCAPR) fédère aussi les commerces et artisans de proximité autour d'actions de communication et d'événements. Ajoutez une fiche Google Business Profile à votre adresse, avec exactement les mêmes nom, adresse et téléphone partout : Google compte la notoriété (liens d'autres sites, avis) parmi ses trois critères de classement local, et ces liens locaux peuvent y contribuer. Votre site reste la page qui présente vos services en détail et reçoit les demandes.",
+      },
+      {
+        q: "Qu'est-ce qui est inclus dans un projet Kota Studio ?",
+        a: "Un site 100% codé sur-mesure (aucun template), un design responsive pensé mobile en premier, un espace admin pour modifier le contenu vous-même, l'optimisation des performances et des révisions illimitées jusqu'à validation.",
+      },
+    ],
+  },
+  {
     slug: "creation-refonte-site-internet-haute-savoie",
     cityName: "Haute-Savoie",
     badge: "Haute-Savoie",
