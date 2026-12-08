@@ -37,6 +37,12 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-08 (mardi — pas de recherche du lundi, étape 5 non applicable) :**
+
+- Prod : `main` distant = `b248e18` avant run (vérifié par `git ls-remote` ; la ref locale `origin/main` était encore périmée à `6275de4` avant `git fetch`). `/`, `/creation-site-internet-la-roche-sur-foron` (FAQPage servi : **item 32a OK**), sitemap.xml (26 URLs), llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619, « Paluel » ; ancien numéro absent. Rien de cassé.
+- Positions (WebSearch, jamais la marque) : **kotastudio.fr absent** sur "création site internet Annecy" (La Fabrique du Net, 118712 ×2, lucasfonseque, Infomaniak partenaires, avis-verifies Local.fr ×5, Aladom, Codeur, Mappy, Sortlist Webies) et "refonte site internet Haute-Savoie" (TED/BOAMP ×4, Ametys, 118712, Malt ×2, lucasfonseque ×2, Infomaniak partenaires ×4, Syane, Wikipédia). `site:kotastudio.fr` : 0 page du domaine (Contra AUREA seule). Inchangé depuis le 07/09 (14 semaines) : le blocage reste l'indexation (Search Console + Bing Webmaster Tools côté Yanis).
+- Constat : la page départementale `/creation-refonte-site-internet-haute-savoie` (cible de "refonte site internet Haute-Savoie" et "création site vitrine Haute-Savoie") n'avait pas été mise à jour depuis le 20/09 et sa Q1 listait 5 pages dédiées sur 8 (manquaient Pays de Gex, Chambéry, La Roche-sur-Foron) → information fausse par omission dans un passage extractible par les IA. Chantier : item 32(b). Voir "Chantiers faits".
+
 **Au 2026-12-07 (lundi — recherche du lundi faite) :**
 
 - Prod : `main` distant = `6275de4` avant run (vérifié par `git ls-remote`, = HEAD local). `/`, `/comment-choisir-une-agence-web` (2 liens vers le guide mentions légales : **item 31a OK**), `/mentions-legales-obligatoires-site-internet`, sitemap.xml, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619 ×3, « Paluel » ×1 ; ancien numéro absent. Rien de cassé.
@@ -812,6 +818,16 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-08 (mardi) — Page Haute-Savoie : Q1 remise à jour + liens contextuels vers les pages dédiées par secteur
+
+- Pourquoi : item 32(b) ; angle « maillage / mise à jour de contenu » (ville 07/12, maillage 06/12, contenu 04/12). La page départementale vise deux requêtes de la rotation où le site est absent ("refonte site internet Haute-Savoie", "création site vitrine Haute-Savoie"). Sa Q1 (« Kota Studio intervient-il dans toute la Haute-Savoie ? ») est exactement la question qu'on pose à une IA, mais sa réponse datait du 20/09 et omettait 3 des 8 pages de zone. Les liens vers les autres villes n'existaient qu'en bas de page (« Nos autres zones », liste à plat) : aucun lien dans le contexte de la question.
+- Fait :
+  - `src/data/cities.js` (entrée Haute-Savoie) : Q1 réécrite en réponse directe autonome — « Oui » + même prix/même délai dans tout le département (déjà dit en Q2/Q3) + les 6 secteurs du département qui ont une page (Saint-Julien et Annemasse/Genevois, Annecy/bassin annécien, Thonon/Chablais, Cluses-vallée de l'Arve, La Roche-sur-Foron-Pays Rochois) + autres communes (Sallanches, Rumilly, Évian) renvoyées vers cette page + hors département : Pays de Gex (Ain), Chambéry/Aix (Savoie), Lyon. Le FAQPage reprend automatiquement le texte (même source). `updatedAt` → « 8 décembre 2026 » (date visible + `dateModified`). Nouveau champ optionnel `localPages` (secteur → slugs), commenté « à tenir à jour avec le texte de la Q1 ».
+  - `src/pages/CityPage.jsx` : sous la Q1, si `city.localPages` existe (seule la page Haute-Savoie en a), grille de liens groupés par secteur (H3 `text-or` uppercase + liens `font-semibold text-or`, classes déjà utilisées sous la Q prix, aucune nouvelle classe). Libellés = `crossLinkLabel` ou « Création de site internet à {ville} », comme ailleurs. Aucune autre page ville ne change (vérifié : Annecy identique).
+  - `public/sitemap.xml` : lastmod 2026-12-08 pour la page ; `public/llms.txt` : description de la page complétée par les 6 pages dédiées.
+- Vérifs avant push : build OK (32 routes + 404) ; HTML pré-rendu : 1 H1, 2 blocs JSON-LD, **les 5 Q et 5 R du FAQPage présentes mot pour mot dans le texte visible**, WebPage datePublished 2026-09-20 / dateModified 2026-12-08, « 8 décembre » visible ; chacune des 9 autres pages de zone reçoit désormais 2 liens hors footer depuis la page Haute-Savoie (Q1 + « Nos autres zones ») ; 61 blocs JSON-LD dans `dist/`, 0 invalide. Playwright iPhone 13 (vite preview) sur la page, Annecy, `/` : scrollWidth 390 = viewport, 2 JSON-LD après hydratation, 0 erreur JS ; capture de la grille relue (liens lisibles, sur 1–2 lignes).
+- NE PAS fait : Q2–Q5 inchangées (rien de faux) ; pas de bloc équivalent sur les pages villes (la liste « Nos autres zones » suffit, éviter la dilution) ; aucune affirmation de client réel ni de présentiel par commune ; pas de page Rumilly (une page = un angle propre à la source primaire, pas trouvé aujourd'hui) ; « Sallanches, Rumilly, Évian » cités comme communes couvertes car la page disait déjà « tout le département ».
 
 ### 2026-12-07 (lundi) — Nouvelle page ville « Création de site internet à La Roche-sur-Foron » (`/creation-site-internet-la-roche-sur-foron`)
 
@@ -2677,6 +2693,8 @@ Par ordre de priorité pour les prochains runs :
 
 32. **Après le run du 07/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/creation-site-internet-la-roche-sur-foron | grep -c FAQPage` ≥ 1 et 200 (IndexNow : voir historique du 07/12). (b) Page Haute-Savoie : la Q1 liste les pages dédiées « Saint-Julien, Annecy, Annemasse, Thonon, Cluses » alors qu'il existe aussi Pays de Gex, Chambéry, La Roche-sur-Foron → mise à jour de contenu à faire (texte + `updatedAt` + lastmod), et en profiter pour lier ces pages. (c) Prochain angle suggéré : maillage ou technique (ville 07/12, maillage 06/12, contenu 04/12). Piste ville suivante : Rumilly / Albanais (SERP faible vérifiée le 07/12, angle propre à trouver à la source primaire, sinon pas de page). (d) **Dès que Search Console est validée** : vérifier le réglage « Search generative AI » (inclure) et ouvrir le rapport de performances IA (voir Techniques apprises 07/12).
 
+33. **Après le run du 08/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/creation-refonte-site-internet-haute-savoie | grep -c "8 décembre 2026"` ≥ 1 et `grep -c "la-roche-sur-foron"` ≥ 3 (Q1 + autres zones + footer). (b) **Règle** : toute nouvelle page de zone doit aussi être ajoutée au texte de la Q1 ET à `localPages` de l'entrée Haute-Savoie (ou dans « Hors Haute-Savoie »), avec mise à jour de `updatedAt` + lastmod. (c) Prochain angle suggéré : contenu (question réelle non couverte, par SERP + grep des `q:`) ou données structurées. Piste ville : Rumilly/Albanais seulement avec un angle propre sourcé. (d) Lundi 14/12 : recherche état de l'art + Business Hub + état du core update de décembre.
+
 ---
 
 ## Hypothèses à vérifier
@@ -3585,6 +3603,10 @@ Après déploiement (`498646c`) : les 3 pages servent 2 liens vers le guide (con
 
 Absent sur « création site internet Saint-Julien-en-Genevois » et « agence web Lyon création site internet » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (13 semaines sans aucune page indexée).
 Après déploiement (`04bcbe3`) : `/creation-site-internet-la-roche-sur-foron` en 200 en prod (FAQPage servi), présente dans le sitemap et llms.txt servis, `/` en 200. IndexNow (nouvelle page + sitemap + llms.txt) : HTTP 200. Item 32(a) déjà fait.
+
+### 2026-12-08
+
+Absent sur « création site internet Annecy » et « refonte site internet Haute-Savoie » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (14 semaines sans aucune page indexée).
 
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
 

@@ -148,6 +148,34 @@ export default function CityPage() {
               <h2 className="kota-title text-2xl lg:text-3xl">{f.q}</h2>
               <p className="mt-4 leading-relaxed text-taupe">{f.a}</p>
 
+              {/* Q1 d'une page de zone -> pages dédiées par secteur (cities.js > localPages) */}
+              {i === 0 && city.localPages && (
+                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {city.localPages.map((group) => (
+                    <div key={group.area}>
+                      <h3 className="text-sm font-bold uppercase tracking-widest text-or">
+                        {group.area}
+                      </h3>
+                      <ul className="mt-2 flex flex-col gap-1.5 text-sm">
+                        {group.slugs
+                          .map((slug) => cities.find((c) => c.slug === slug))
+                          .filter(Boolean)
+                          .map((c) => (
+                            <li key={c.slug}>
+                              <Link
+                                to={`/${c.slug}`}
+                                className="font-semibold text-or hover:underline"
+                              >
+                                {c.crossLinkLabel || `Création de site internet à ${c.cityName}`} →
+                              </Link>
+                            </li>
+                          ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
+
               {/* Question prix -> détail inclus / extras (source : content.js > offer) */}
               {i === 1 && (
                 <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">

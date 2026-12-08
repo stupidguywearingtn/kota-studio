@@ -337,11 +337,20 @@ export const cities = [
     h1: "Création et refonte de site internet en Haute-Savoie",
     intro:
       "Kota Studio conçoit et refond des sites internet sur-mesure pour les entreprises, artisans et indépendants de toute la Haute-Savoie. L'agence est basée à Saint-Julien-en-Genevois : les rendez-vous se font en visio pour l'essentiel du projet, avec un présentiel possible selon votre localisation dans le département.",
-    updatedAt: "20 septembre 2026",
+    updatedAt: "8 décembre 2026",
+    /* Liens contextuels affichés sous la Q1 (CityPage) : les pages dédiées,
+       groupées par secteur. À tenir à jour avec le texte de la Q1. */
+    localPages: [
+      { area: "Genevois", slugs: ["creation-site-internet-saint-julien-en-genevois", "agence-web-annemasse"] },
+      { area: "Bassin annécien", slugs: ["creation-site-internet-annecy"] },
+      { area: "Chablais", slugs: ["creation-site-internet-thonon-les-bains"] },
+      { area: "Faucigny", slugs: ["creation-site-internet-cluses", "creation-site-internet-la-roche-sur-foron"] },
+      { area: "Hors Haute-Savoie", slugs: ["creation-site-internet-pays-de-gex", "creation-site-internet-chambery", "agence-web-lyon"] },
+    ],
     faqs: [
       {
         q: "Kota Studio intervient-il dans toute la Haute-Savoie ?",
-        a: "Oui. Basée à Saint-Julien-en-Genevois, l'agence conçoit des sites internet pour des entreprises, artisans et indépendants dans tout le département : Genevois, bassin annécien, Chablais, Faucigny (Annecy, Annemasse, Thonon-les-Bains, Cluses, Sallanches, La Roche-sur-Foron…). Des pages dédiées existent déjà pour Saint-Julien-en-Genevois, Annecy, Annemasse, Thonon-les-Bains et Cluses (vallée de l'Arve) ; cette page centralise les informations valables pour le reste du département.",
+        a: "Oui. Basée à Saint-Julien-en-Genevois, Kota Studio crée et refond des sites internet pour les entreprises, artisans et indépendants de toute la Haute-Savoie, au même prix et dans le même délai quelle que soit la commune. Six secteurs du département ont une page dédiée : Saint-Julien-en-Genevois et Annemasse (Genevois), Annecy (bassin annécien), Thonon-les-Bains (Chablais), Cluses et la vallée de l'Arve, La Roche-sur-Foron et le Pays Rochois. Pour les autres communes (Sallanches, Rumilly, Évian-les-Bains…), cette page centralise les informations valables dans tout le département. Hors Haute-Savoie, l'agence couvre aussi le Pays de Gex (Ain), Chambéry et Aix-les-Bains (Savoie) et Lyon.",
       },
       {
         q: "Combien coûte un site internet en Haute-Savoie ?",
