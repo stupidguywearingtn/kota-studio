@@ -3607,6 +3607,7 @@ Après déploiement (`04bcbe3`) : `/creation-site-internet-la-roche-sur-foron` e
 ### 2026-12-08
 
 Absent sur « création site internet Annecy » et « refonte site internet Haute-Savoie » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (14 semaines sans aucune page indexée).
+Après déploiement (`a89407f`) : `/creation-refonte-site-internet-haute-savoie` en 200 en prod, sert « 8 décembre 2026 », FAQPage, 3 liens vers La Roche-sur-Foron (Q1 + autres zones + footer) ; lastmod 2026-12-08 servi dans le sitemap ; `/` en 200. IndexNow (page + sitemap + llms.txt) : HTTP 200. Item 33(a) déjà fait.
 
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
 
