@@ -435,7 +435,7 @@ export const legal = {
     rcs: "Non applicable (entreprise individuelle)",
     capital: "Non applicable (entreprise individuelle)",
     vat: "TVA non applicable, art. 293 B du CGI",
-    address: "13 rue du Docteur Paluel, 74160 Saint-Julien-en-Genevois, France",
+    address: "13 avenue du Docteur Palluel, 74160 Saint-Julien-en-Genevois, France",
     email: "yanisouammou063@gmail.com",
     phone: "+33 6 15 80 26 19",
     director: "Yanis Ouammou",
