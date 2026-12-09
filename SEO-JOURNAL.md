@@ -3635,6 +3635,7 @@ Après déploiement (`a89407f`) : `/creation-refonte-site-internet-haute-savoie`
 ### 2026-12-09
 
 Absent sur « agence web Annemasse création site internet » et « création site vitrine Haute-Savoie » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (14 semaines sans aucune page indexée).
+Après déploiement (`9517f53`) : `/aide-subvention-creation-site-internet` en 200 en prod (FAQPage + HowTo servis, « 9 décembre 2026 »), présente dans le sitemap et llms.txt servis, `/` en 200. IndexNow (nouvelle page + sitemap + llms.txt + page prix) : HTTP 200. Item 34(a) déjà fait.
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
 
 0quindecies. **Guide aides (09/12)** : devis non signé possible pour un dossier d'aide ? prix indicatif d'une boutique en ligne ? clients commerçants dans l'agglo d'Annemasse ?
