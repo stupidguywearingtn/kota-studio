@@ -66,7 +66,7 @@ export const hero = {
   primaryCta: { label: "Réserver un appel gratuit", href: "#contact" },
   secondaryCta: { label: "Voir les réalisations", href: "#realisations" },
   facts: ["Dès 790 €", "En ligne en 14 jours", "Appel offert"],
-  reel: { desktop: "/work/video/hero-screen-d", mobile: "/work/video/hero-screen-m", seg: 6 },
+  reel: { desktop: "/work/video/hero-screen-d", mobile: "/work/video/hero-screen-m", phoneSolo: "/work/video/hero-solo-m", seg: 6 },
   slides: [
     {
       word: "vend",

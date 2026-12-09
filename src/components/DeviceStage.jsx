@@ -135,7 +135,14 @@ export default function DeviceStage({ variant = "desktop", reel, laptopRef, phon
           )}
           {phone && (
             <Screen quad={phone.quad} mask={phone.mask} W={W} H={H}>
-              <ReelVideo base={reel.mobile} videoRef={phoneRef} eager width="720" height="1808" label="Vidéo : les mêmes sites sur téléphone" />
+              <ReelVideo
+                base={variant === "mobile" && v.solo && reel.phoneSolo ? reel.phoneSolo : reel.mobile}
+                videoRef={phoneRef}
+                eager
+                width="720"
+                height={variant === "mobile" && v.solo ? "1524" : "1808"}
+                label="Vidéo : les sites Tel & Cash, Markus Immobilier et HCE BTP sur téléphone"
+              />
             </Screen>
           )}
           <Img base={v.src} w={W} h={H} alt="" className="kd__devices" eager />

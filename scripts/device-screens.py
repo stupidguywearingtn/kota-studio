@@ -151,7 +151,11 @@ def build(rgba):
         if cv2.contourArea(c) > 0.004 * hard.size:
             cv2.drawContours(filled, [c], -1, 1, -1)
     hole = filled.astype(bool) & ~hard.astype(bool)
-    dark_hole = hole & (cv2.cvtColor(np.ascontiguousarray(rgba[..., :3]), cv2.COLOR_RGB2HSV)[..., 2] > 25)
+    hsv_ = cv2.cvtColor(np.ascontiguousarray(rgba[..., :3]), cv2.COLOR_RGB2HSV)
+    hh = hsv_[..., 0].astype(np.int16)
+    # trou rempli seulement s'il est encore vert (dégradé sombre) : la lentille
+    # de la caméra (bleutée) et la Dynamic Island (noire) restent visibles
+    dark_hole = hole & (hh >= 38) & (hh <= 86) & (hsv_[..., 1] > 90) & (hsv_[..., 2] > 18)
     hard = (hard.astype(bool) | dark_hole).astype(np.uint8)
     n, lab, stats, _ = cv2.connectedComponentsWithStats(hard, 8)
     comps = sorted([i for i in range(1, n) if stats[i, cv2.CC_STAT_AREA] > 0.004 * hard.size], key=lambda i: -stats[i, cv2.CC_STAT_AREA])
@@ -200,6 +204,9 @@ def main():
     ap.add_argument("--max-width", type=int, default=2400)
     ap.add_argument("--mobile-scale", type=float, default=2.6,
                     help="la version téléphone est détourée sur une image agrandie (bords lisses en 3x)")
+    ap.add_argument("--phone-image", default=None,
+                    help="image d'un iPhone seul (plus grand) pour la version téléphone")
+    ap.add_argument("--phone-solo-poster", default=os.path.join(ROOT, "public/work/video/hero-solo-m-poster.webp"))
     ap.add_argument("--debug", default=None, help="chemin d'une image de contrôle (coins dessinés)")
     a = ap.parse_args()
 
@@ -252,9 +259,40 @@ def main():
         if sc:
             cfg["screens"][key] = {"quad": quad_json(sc["quad"]), "mask": save_mask(sc, key)}
 
+    # ---- téléphone seul (mobile) depuis une image dédiée ----
+    if a.phone_image:
+        pi = np.array(Image.open(a.phone_image).convert("RGBA"))
+        # halo gris semi-transparent autour du téléphone : supprimé. On garde la
+        # silhouette (alpha franc), trous bouchés, bord antialiasé propre.
+        sil = (pi[..., 3] > 180).astype(np.uint8)
+        sil = cv2.morphologyEx(sil, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+        n_, lab_, st_, _ = cv2.connectedComponentsWithStats(sil, 8)
+        keep = 1 + int(np.argmax(st_[1:, cv2.CC_STAT_AREA]))
+        sil = (lab_ == keep).astype(np.uint8)
+        cs2, _ = cv2.findContours(sil, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        silf = np.zeros_like(sil)
+        cv2.drawContours(silf, cs2, -1, 1, -1)
+        soft = cv2.GaussianBlur(silf.astype(np.float32), (0, 0), 0.9)
+        pi[..., 3] = (np.clip(soft, 0, 1) * 255).astype(np.uint8)
+        kb, _, ph = build(pi)
+        pb = warp_into(kb, a.phone_solo_poster, ph["quad"], ph["mask"])
+        h_, w_ = kb.shape[:2]
+        save(kb, f"{a.name}-mobile.webp")
+        save(pb, f"{a.name}-mobile-poster.webp", 84)
+        cfg["mobile"] = {
+            "src": f"/devices/{a.name}-mobile.webp",
+            "poster": f"/devices/{a.name}-mobile-poster.webp",
+            "width": w_,
+            "height": h_,
+            "solo": True,
+            "screens": {"phone": {"quad": quad_json(ph["quad"]), "mask": save_mask(ph, "phone", "-mobile")}},
+        }
+        q = ph["quad"]
+        print("ecran iphone seul : %.0f x %.0f, ratio %.4f" % (np.ptp(q[:, 0]), np.ptp(q[:, 1]), np.ptp(q[:, 0]) / np.ptp(q[:, 1])), file=sys.stderr)
+
     # ---- téléphone seul (mobile), détouré sur une image agrandie ----
-    big = im.resize((round(im.width * a.mobile_scale), round(im.height * a.mobile_scale)), Image.LANCZOS)
-    kb, _, ph = build(np.array(big))
+    big = None if a.phone_image else im.resize((round(im.width * a.mobile_scale), round(im.height * a.mobile_scale)), Image.LANCZOS)
+    kb, _, ph = (None, None, None) if a.phone_image else build(np.array(big))
     if ph:
         pb = warp_into(kb, a.phone_poster, ph["quad"], ph["mask"])
         q = ph["quad"]

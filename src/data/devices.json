@@ -51,26 +51,27 @@
   "mobile": {
     "src": "/devices/hero-devices-mobile.webp",
     "poster": "/devices/hero-devices-mobile-poster.webp",
-    "width": 838,
-    "height": 1908,
+    "width": 790,
+    "height": 1536,
+    "solo": true,
     "screens": {
       "phone": {
         "quad": [
           [
-            70.0,
-            79.0
+            51.0,
+            39.0
           ],
           [
-            769.0,
-            79.0
+            740.0,
+            39.0
           ],
           [
-            769.0,
-            1830.0
+            740.0,
+            1497.0
           ],
           [
-            70.0,
-            1830.0
+            51.0,
+            1497.0
           ]
         ],
         "mask": "/devices/hero-devices-phone-mobile-mask.png"

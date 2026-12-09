@@ -1094,3 +1094,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .kh__prooflink .ks-tabs{align-self:flex-start;margin-bottom:12px}
 @media (min-width:1024px) and (max-width:1279px){.kh__prooflink .ks-tabs button{padding:6px 9px;font-size:13px}}
 @media (max-width:420px){.ks-tabs{flex-wrap:nowrap;gap:2px;padding:3px}.ks-tabs button{padding:7px 8px;font-size:13px}}
+/* iPhone seul (mobile) : photo de face, ombre douce recréée en CSS */
+.kh__devices--m{width:min(70vw,290px)}
+.kd--mobile::before{left:12%;right:12%;bottom:-2.5%;height:6%;filter:blur(8px)}
+.kd--mobile > picture > img,.kd--mobile .kd__devices{filter:drop-shadow(0 22px 26px rgba(4,14,10,.45))}
