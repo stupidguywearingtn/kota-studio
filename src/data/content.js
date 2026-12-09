@@ -23,6 +23,34 @@ export const nav = {
   cta: { label: "Réserver un appel", href: "#contact" },
 };
 
+/* -- Chiffres Tel & Cash (partagés : hero + réalisations + page projet) ----
+   Source : export des commandes du back-office du magasin, 09/12/2026,
+   montants TTC identiques aux totaux du back-office. Panier moyen = montant
+   ÷ commandes (arrondi). Marge et prix d'achat : JAMAIS publiés. */
+export const tcSales = {
+  source: "Source : back-office du magasin, 09/12/2026",
+  periods: [
+    { key: "30j", tab: "30 jours", amount: "8 270 €", orders: 19, basket: "435 €", label: "de ventes en ligne sur les 30 derniers jours", note: "+30 % par rapport aux 30 jours d'avant" },
+    { key: "90j", tab: "90 jours", amount: "24 778 €", orders: 49, basket: "506 €", label: "de ventes en ligne sur les 90 derniers jours", note: "7 000 à 8 700 € de ventes en ligne chaque mois depuis septembre" },
+    { key: "all", tab: "Depuis le lancement", amount: "33 471 €", orders: 66, basket: "507 €", label: "de ventes en ligne depuis la 1re vente, le 24/07/2026", note: "Avant le site : 0 vente en ligne" },
+  ],
+  months: [
+    { m: "Août", v: 5429 },
+    { m: "Sept.", v: 8673 },
+    { m: "Oct.", v: 8143 },
+    { m: "Nov.", v: 7395 },
+    { m: "Déc.", v: 2274, partial: true, note: "au 9" },
+  ],
+  summary: "7 000 à 8 700 € de ventes en ligne chaque mois depuis septembre",
+  /* Relevé réel sur google.fr le 07/12/2026. Ne PAS écrire « 1er sur
+     téléphone reconditionné Angers » : il y est 3e. */
+  google: {
+    title: "sur Google à Angers, sur 4 recherches clés",
+    queries: ["iphone reconditionné angers", "smartphone reconditionné angers", "iphone occasion angers", "samsung reconditionné angers"],
+    source: "Source : google.fr, 07/12/2026",
+  },
+};
+
 /* -- 1. HERO --------------------------------------------------------------- */
 /* Refonte v2 (12/2026) : le titre, la vidéo et la preuve vont ensemble.
    Chaque « slide » = un mot du titre + le site qui passe à l'écran + son
@@ -38,7 +66,7 @@ export const hero = {
   primaryCta: { label: "Réserver un appel gratuit", href: "#contact" },
   secondaryCta: { label: "Voir les réalisations", href: "#realisations" },
   facts: ["Dès 790 €", "En ligne en 14 jours", "Appel offert"],
-  reel: { desktop: "/work/video/hero-d", mobile: "/work/video/hero-m", seg: 6 },
+  reel: { desktop: "/work/video/hero-screen-d", mobile: "/work/video/hero-screen-m", seg: 6 },
   slides: [
     {
       word: "vend",
@@ -46,7 +74,8 @@ export const hero = {
       kind: "Boutique en ligne, Angers",
       big: "8 270 €",
       text: "vendus en ligne sur les 30 derniers jours, partis de zéro vente en ligne",
-      source: "Source : back-office du magasin, 9 déc. 2026",
+      source: "Source : back-office du magasin, 09/12/2026",
+      sales: true,
       href: "/projets/tel-and-cash",
     },
     {
@@ -211,21 +240,9 @@ export const projects = [
     extra: "/work/tc-products-1600.webp",
     pitch: "Une vraie boutique en ligne pour un magasin de centre-ville, au niveau des grandes enseignes du reconditionné.",
     tags: ["Boutique sur-mesure", "Paiement en ligne", "Retrait en magasin", "SEO produit"],
-    /* Chiffres relevés dans le back-office du magasin le 09/12/2026.
-       Marge et prix d'achat : JAMAIS publiés (données privées du client).
-       [À CONFIRMER par Yanis avant affichage : « en tête des recherches
-       locales à Angers ». Non vérifié, donc non affiché.] */
-    metrics: {
-      headline: { big: "8 270 €", text: "de ventes en ligne sur les 30 derniers jours", delta: "+30 % par rapport aux 30 jours d'avant" },
-      items: [
-        { big: "0", text: "vente en ligne avant le site" },
-        { big: "33 471 €", text: "vendus en ligne sur 12 mois" },
-        { big: "66", text: "commandes en ligne sur 12 mois" },
-        { big: "≈ 435 €", text: "panier moyen" },
-      ],
-      source: "Chiffres du back-office du magasin, relevés le 9 décembre 2026.",
-      context: "Le magasin avait déjà une clientèle fidèle en boutique : le site lui a ouvert la vente en ligne, partout en France.",
-    },
+    /* Chiffres : voir tcSales plus haut (périodes, mois, Google). */
+    sales: true,
+    context: "Le magasin avait déjà une clientèle fidèle en boutique : le site lui a ouvert la vente en ligne, partout en France.",
     /* Captures du back-office (à venir). Tant que la liste est vide, rien
        ne s'affiche. Format : { src: "/work/tc-bo-1.webp", alt: "…", caption: "…" } */
     proofs: [],
@@ -241,7 +258,7 @@ export const projects = [
       done:
         "Une boutique codée sur-mesure : catalogue iPhone complet avec grades A, B et C, fiches produit façon grandes enseignes (photos fixes à gauche, infos qui défilent à droite), paiement sécurisé, livraison suivie et retrait gratuit en magasin avec un code sécurisé. Côté coulisses : back-office, suivi des visites et base SEO (données produit lisibles par Google, plan du site mis à jour automatiquement). Projet mené avec un développeur back-end partenaire.",
       result:
-        "Le magasin est passé de zéro vente en ligne à 8 270 € de ventes en ligne sur les 30 derniers jours (19 commandes), en hausse de 30 % sur un mois. Sur 12 mois : 33 471 € et 66 commandes. Le site est suivi chaque mois (maintenance et référencement).",
+        "Le magasin est passé de zéro vente en ligne à 7 000 à 8 700 € de ventes en ligne chaque mois depuis septembre : 33 471 € et 66 commandes depuis la première vente, le 24 juillet 2026 (back-office, 09/12/2026). Sur Google, telandcash.fr est 1er à Angers sur « iphone reconditionné angers », « smartphone reconditionné angers », « iphone occasion angers » et « samsung reconditionné angers » (google.fr, 07/12/2026). Le site est suivi chaque mois (maintenance et référencement).",
       quote: null,
     },
     video: null,

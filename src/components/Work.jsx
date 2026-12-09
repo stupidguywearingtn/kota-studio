@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { work, projects, STATUS_LABEL } from "../data/content";
 import { ReelVideo, BrowserFrame, PhoneFrame } from "./Reel";
+import { SalesPanel } from "./SalesStats";
 
 /* SECTION — NOS RÉALISATIONS (id="realisations")
    Refonte v2 : Tel & Cash en grand (chiffres du back-office + vidéo réelle
@@ -114,8 +115,8 @@ export default function Work() {
               {featured.metaLine || featured.sector}
             </p>
             <h3 className="kw-feat__name">{featured.name}</h3>
-            <Metrics metrics={featured.metrics} />
-            <p className="kw-feat__ctx">{featured.metrics.context}</p>
+            <SalesPanel tone="mat" />
+            <p className="kw-feat__ctx">{featured.context}</p>
             <div className="kw-feat__ctas">
               <Link to={`/projets/${featured.slug}`} className="btn-3d group inline-flex items-center justify-center gap-2.5 rounded-xl bg-hi px-6 py-3.5 text-[15px] font-semibold text-encre">
                 Lire l'étude de cas

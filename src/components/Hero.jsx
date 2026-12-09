@@ -2,7 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { hero } from "../data/content";
 import Button from "./Button";
-import { ReelVideo, BrowserFrame, PhoneFrame, useReelIndex } from "./Reel";
+import { useReelIndex } from "./Reel";
+import DeviceStage from "./DeviceStage";
+import { HeroSales } from "./SalesStats";
 
 const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -16,8 +18,9 @@ export default function Hero() {
   const { slides, reel } = hero;
   const [isDesk, setIsDesk] = useState(false);
   const laptopRef = useRef(null);
-  const phoneRef = useRef(null);
-  const master = isDesk ? laptopRef : phoneRef;
+  const phoneRef = useRef(null); // téléphone de la scène ordinateur
+  const phoneMRef = useRef(null); // téléphone seul (mobile)
+  const master = isDesk ? laptopRef : phoneMRef;
   const idx = useReelIndex(master, { seg: reel.seg, count: slides.length });
   const s = slides[idx];
 
@@ -29,15 +32,19 @@ export default function Hero() {
     return () => mq.removeEventListener("change", on);
   }, []);
 
-  /* Ordinateur : le téléphone suit l'écran principal (même montage). */
+  /* Ordinateur : le téléphone suit l'écran principal (même montage),
+     recalé chaque seconde s'il dérive de plus de 0,15 s. */
   useEffect(() => {
     if (!isDesk) return;
-    const a = laptopRef.current;
-    const b = phoneRef.current;
-    if (!a || !b || a.paused) return;
-    if (Math.abs(a.currentTime - b.currentTime) > 0.2) b.currentTime = a.currentTime;
-    if (b.paused) b.play().catch(() => {});
-  }, [idx, isDesk]);
+    const id = setInterval(() => {
+      const a = laptopRef.current;
+      const b = phoneRef.current;
+      if (!a || !b || a.paused || b.readyState < 2) return;
+      if (Math.abs(a.currentTime - b.currentTime) > 0.15) b.currentTime = a.currentTime;
+      if (b.paused) b.play().catch(() => {});
+    }, 1000);
+    return () => clearInterval(id);
+  }, [isDesk]);
 
   /* Bloc jaune : sa largeur épouse le mot affiché (mesurée, police chargée). */
   const cardRef = useRef(null);
@@ -121,28 +128,8 @@ export default function Hero() {
 
         {/* ---------- Vrais sites, en marche ---------- */}
         <div className="kh__stage">
-          <BrowserFrame url={s.site} className="kh__laptop" tone="paper">
-            <ReelVideo
-              base={reel.desktop}
-              videoRef={laptopRef}
-              active={isDesk}
-              eager
-              width="1600"
-              height="900"
-              label="Vidéo : défilement des sites Tel & Cash, Markus Immobilier et HCE BTP, version ordinateur"
-            />
-          </BrowserFrame>
-
-          <PhoneFrame className="kh__phone">
-            <ReelVideo
-              base={reel.mobile}
-              videoRef={phoneRef}
-              eager
-              width="720"
-              height="1280"
-              label="Vidéo : les mêmes sites sur téléphone"
-            />
-          </PhoneFrame>
+          <DeviceStage variant="desktop" reel={hero.reel} laptopRef={laptopRef} phoneRef={phoneRef} active={isDesk} className="kh__devices kh__devices--d" />
+          <DeviceStage variant="mobile" reel={hero.reel} phoneRef={phoneMRef} active={!isDesk} className="kh__devices kh__devices--m" />
 
           <p className="kh__ticket" aria-live="polite">
             <span className="kh__ticket-url">{s.site}</span>
@@ -160,12 +147,22 @@ export default function Hero() {
         <ol className="kh__proofgrid">
           {slides.map((x, i) => (
             <li key={x.site} className={`kh__proof ${i === idx ? "is-on" : ""}`}>
-              <Link to={x.href} className="kh__prooflink">
-                <span className="kh__big">{x.big}</span>
-                <span className="kh__ptext">{x.text}</span>
+              <div className="kh__prooflink">
+                {x.sales ? (
+                  <HeroSales />
+                ) : (
+                  <>
+                    <span className="kh__big">{x.big}</span>
+                    <span className="kh__ptext">{x.text}</span>
+                  </>
+                )}
                 <span className="kh__psrc">{x.source}</span>
+                <Link to={x.href} className="kh__pmore">
+                  {x.site} : voir le projet
+                  <span aria-hidden="true"> →</span>
+                </Link>
                 {i === idx && <i key={`bar-${idx}`} className="kh__pbar" style={{ animationDuration: `${reel.seg}s` }} aria-hidden="true" />}
-              </Link>
+              </div>
             </li>
           ))}
         </ol>

@@ -5,7 +5,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { setupReveals } from "../lib/reveal";
 import { buildProjectJsonLd, PAGE_SCHEMA_ATTR } from "../lib/jsonld";
 import { projects, projectPage, isProjectPlaceholder, STATUS_LABEL } from "../data/content";
-import { DeviceShot, FeaturedReel, Metrics, domainOf } from "../components/Work";
+import { DeviceShot, FeaturedReel, domainOf } from "../components/Work";
+import { SalesPanel } from "../components/SalesStats";
 import { BrowserFrame } from "../components/Reel";
 import VideoSlot from "../components/VideoSlot";
 import Logo from "../components/Logo";
@@ -173,16 +174,16 @@ export default function ProjectPage() {
         </section>
 
         {/* ---- Résultats chiffrés (sources indiquées) ---- */}
-        {project.metrics && (
+        {project.sales && (
           <section className="k-paper">
             <div className="kc-results mx-auto max-w-7xl px-5 pt-16 sm:px-6 lg:pt-24">
               <h2 className="k-h2 reveal">
                 Le résultat, <span className="k-hl">en chiffres.</span>
               </h2>
-              <div className="reveal mt-10">
-                <Metrics metrics={project.metrics} tone="paper" />
+              <div className="kc-sales reveal mt-6">
+                <SalesPanel tone="paper" showMonths />
               </div>
-              <p className="reveal kc-context">{project.metrics.context}</p>
+              <p className="reveal kc-context">{project.context}</p>
 
               {/* Captures du back-office : affichées seulement quand elles existent */}
               {project.proofs && project.proofs.length > 0 && (
