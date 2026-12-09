@@ -31,7 +31,7 @@ export default function Offer() {
               <li>Formulaire, WhatsApp ou réservation</li>
               <li>SEO de base + mise en ligne</li>
             </ul>
-            <Button href="#contact" variant="secondary" className="mt-2 w-full">
+            <Button href="#contact" variant="secondary" className="mt-2 w-full !font-sans">
               Réserver un appel
             </Button>
           </div>

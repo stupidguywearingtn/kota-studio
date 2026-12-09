@@ -14,7 +14,7 @@ function SceneCall() {
             <p className="font-semibold">Kota Studio</p>
             <p className="font-mono text-[11px] uppercase tracking-[.12em] text-taupe">Appel découverte · 15 min</p>
           </div>
-          <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-[#1F6B50] px-2.5 py-1 font-mono text-[11px] text-white">
+          <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#1F6B50] px-2.5 py-1 font-mono text-[11px] text-white">
             <i className="h-1.5 w-1.5 animate-pulse rounded-full bg-hi" /> en cours
           </span>
         </div>
@@ -28,8 +28,8 @@ function SceneCall() {
           <span className="grid h-11 w-11 place-items-center rounded-full bg-hot text-lg text-white">✕</span>
         </div>
       </div>
-      <div className="postit absolute -bottom-10 -right-4 w-[190px] rotate-[4deg] rounded-[3px] p-4 sm:-right-10">
-        <p className="font-hand text-[22px] leading-[1.05]">
+      <div className="postit absolute -bottom-10 -right-1 w-[170px] rotate-[4deg] rounded-[3px] p-3.5 sm:-right-10 sm:w-[190px] sm:p-4">
+        <p className="font-hand text-[20px] leading-[1.05] sm:text-[22px]">
           ✓ votre activité<br />✓ vos clients<br />✓ les sites que vous aimez
         </p>
       </div>
@@ -202,7 +202,7 @@ export default function Process() {
 
           <div className="k-stage order-first lg:order-none" aria-live="polite">
             <span className="tape" />
-            <div className="relative h-[420px] sm:h-[440px]">
+            <div className="relative h-[300px] sm:h-[440px]">
               {SCENES.map((Scene, i) => (
                 <div key={i} className={`k-scene ${i === cur ? "on" : ""}`} aria-hidden={i !== cur}>
                   <Scene />

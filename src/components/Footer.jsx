@@ -43,7 +43,7 @@ export default function Footer() {
                     const isAnchor = link.href.startsWith("#") && link.href.length > 1;
                     const isInternalPath = link.href.startsWith("/");
                     const cls =
-                      "text-sm text-onmat/85 transition-colors hover:text-hi";
+                      "k-foot-link text-sm text-onmat/85 transition-colors hover:text-hi";
                     return (
                       <li key={link.label}>
                         {isAnchor ? (
@@ -75,7 +75,7 @@ export default function Footer() {
         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
           <div>
             <p className="text-sm text-onmat2">{footer.copyright}</p>
-            <p className="mt-1 text-[11.5px] text-onmat2/70">
+            <p className="mt-1 text-[12px] text-onmat2/70">
               Modèles 3D : « macbook pro M3 16 inch 2024 » par{" "}
               <a className="underline" href="https://sketchfab.com/jackbaeten" target="_blank" rel="noopener">jackbaeten</a>, « Apple iPhone 15 Pro Max Black » par{" "}
               <a className="underline" href="https://sketchfab.com/Polyman_3D" target="_blank" rel="noopener">polyman</a> —{" "}

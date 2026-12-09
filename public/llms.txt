@@ -46,13 +46,16 @@
 
 ## Réalisations
 
-Réalisations en ligne (les pages /projets/ du site ne contiennent pas encore d'étude de cas rédigée : liens directs vers les sites livrés) :
+Chaque réalisation a une page d'étude de cas (le client, ce qui a été fait, le résultat ; aucun chiffre inventé) :
 
-- [Tel & Cash](https://www.telandcash.fr): E-commerce — smartphones reconditionnés.
-- [Markus Immobilier](https://www.markusimmobilier.fr): Agence immobilière premium.
-- [HCE BTP](https://www.hcetp.com): Enrobé et travaux publics, Jura & Ain.
-- Margaux CDR : Soins du corps — beauté / bien-être.
-- Sensoria : Expérience immersive — escape game (pas encore de lien public).
+- [Tel & Cash](/projets/tel-and-cash): E-commerce — smartphones reconditionnés, Angers. En ligne : https://www.telandcash.fr
+- [Markus Immobilier](/projets/markus-immobilier): Site sur-mesure + outil d'estimation — agence immobilière, Villeurbanne. En ligne : https://www.markusimmobilier.fr
+- [HCE BTP](/projets/hce-btp): Site sur-mesure — enrobé et travaux publics, Jura & Ain. En ligne : https://www.hcetp.com
+- [Imperium Hortis](/projets/imperium-hortis): Refonte — paysagiste haut de gamme, Côte d'Azur. En ligne : https://imperiumhortis.com
+- [Margaux CDR](/projets/margaux-cdr): Site sur-mesure — soins du corps et bien-être, Marne. En ligne : https://margauxcdr.com
+- [Magnum Sécurité](/projets/magnum-securite): Refonte en cours — sécurité événementielle, Côte d'Azur.
+- [Phone Lab](/projets/phone-lab): Refonte en cours — réparation de smartphones, Genève.
+- [Sensoria](/projets/sensoria): Site sur-mesure — escape game premium, Belgique (pas de lien public).
 
 ## Contact
 

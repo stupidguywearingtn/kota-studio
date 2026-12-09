@@ -36,7 +36,9 @@ export const hero = {
   subtitle:
     "On conçoit et on code des sites sur-mesure, pensés pour transformer vos visiteurs en clients. Basés à Saint-Julien-en-Genevois, on travaille partout en France et en Suisse.",
   primaryCta: { label: "Réserver un appel", href: "#contact" },
-  secondaryCta: { label: "Voir nos offres", href: "#offre" },
+  secondaryCta: { label: "Voir nos réalisations", href: "#realisations" },
+  // Ligne de repères sous les boutons : le prix, le délai, l'appel gratuit.
+  facts: ["Dès 790 €", "En ligne en 14 jours", "Appel gratuit de 15 min"],
   // Mini-dashboard animé (colonne droite). 4 paliers mensuels : la barre
   // monte, son % se compte, la courbe dorée se dessine. height = % de hauteur.
   dashboard: {
@@ -67,7 +69,7 @@ export const marquee = {
 export const logos = {
   label: "Ils nous font confiance",
   // Vrais clients livrés (noms en texte, en attendant les logos vectoriels).
-  items: ["Tel & Cash", "Markus Immobilier", "Sensoria", "Margaux CDR", "HCE BTP", "Phone Lab", "Emir Wealth"],
+  items: ["Tel & Cash", "Markus Immobilier", "HCE BTP", "Imperium Hortis", "Margaux CDR", "Magnum Sécurité", "Phone Lab", "Sensoria", "Emir Wealth"],
 };
 
 /* -- 3. CE QU'ON FAIT ------------------------------------------------------ */
@@ -150,130 +152,264 @@ export const promises = {
 /* -- 5. NOS RÉALISATIONS --------------------------------------------------- */
 export const work = {
   tag: "Nos réalisations",
-  titleBefore: "Nos projets",
-  titleHighlight: "préférés", // souligné doré
+  title: "De vrais sites,",
+  highlight: "en ligne.",
+  subtitle:
+    "Chaque projet a sa page : le client, ce qu'on a fait, le résultat. Les captures viennent des sites réellement en ligne.",
   cardCta: "Voir le projet",
+  moreTitle: "Aussi à l'atelier",
 };
 
-/* Les 4 projets du portfolio.
-   - cover : aperçu affiché sur la carte (fichier dans public/realisations/).
-   - liveUrl : lien du vrai site en ligne ("#" = pas encore de lien public).
-   - home: false = projet gardé en page, mais absent de la grille d'accueil.
-   - intro / defi / approche / resultat / recette / shots : contenu des pages
-     projet, en placeholder "Bientôt disponible" pour l'instant. */
+/* RÉALISATIONS — une entrée = une page /projets/<slug> + une carte sur l'accueil.
+   RÈGLE : rien d'inventé. Tout vient des fiches projet. Ce qui manque
+   (avis client, chiffres) reste vide et apparaît dans a-fournir.md.
+   - type    : Site sur-mesure / E-commerce / Refonte / Landing page
+   - status  : "live" (en ligne) · "en-cours" · "prive" (pas de lien public)
+   - featured: projet phare (grande carte en tête)
+   - home    : "main" (grande grille) · "more" (rangée compacte) · false
+   - story   : 4 temps. quote = phrase EXACTE du client, sinon null (rien n'est affiché).
+   - video   : emplacement vidéo (voir plan-refonte.md pour le format) — null = pas de bloc. */
 export const projects = [
   {
     slug: "tel-and-cash",
     name: "Tel & Cash",
-    sector: "E-commerce — smartphones reconditionnés",
-    badge: "E-commerce",
+    sector: "Smartphones reconditionnés — Angers",
+    type: "E-commerce",
+    status: "live",
+    featured: true,
+    home: "main",
     year: "2026",
-    cover: "/realisations/site-6.webp",
     liveUrl: "https://www.telandcash.fr",
-    intro: "Bientôt disponible",
-    defi: "Bientôt disponible",
-    approche: "Bientôt disponible",
-    resultat: "Bientôt disponible",
-    recette: ["Bientôt disponible", "Bientôt disponible", "Bientôt disponible"],
-    shots: ["/realisations/site-6.webp"],
+    cover: "/realisations/tel-and-cash-desktop-800.webp",
+    desktop: "/realisations/tel-and-cash-desktop.webp",
+    mobile: "/realisations/tel-and-cash-mobile.webp",
+    extra: "/realisations/tel-and-cash-section-800.webp",
+    pitch: "Une vraie boutique en ligne pour un magasin de centre-ville, au niveau des grandes enseignes du reconditionné.",
+    tags: ["Boutique sur-mesure", "Paiement en ligne", "Retrait en magasin", "SEO produit"],
+    story: {
+      client:
+        "Un magasin de smartphones reconditionnés en plein centre d'Angers. Il lui fallait une boutique en ligne crédible face aux géants du reconditionné, sans perdre son atout : un vrai magasin où l'on peut venir chercher son téléphone.",
+      done:
+        "Une boutique codée sur-mesure : catalogue iPhone complet avec grades A, B et C, fiches produit façon grandes enseignes (photos fixes à gauche, infos qui défilent à droite), paiement sécurisé, livraison suivie et retrait gratuit en magasin avec un code sécurisé. Côté coulisses : back-office, suivi des visites et base SEO (données produit lisibles par Google, plan du site mis à jour automatiquement). Projet mené avec un développeur back-end partenaire.",
+      result:
+        "Le site est en ligne et le magasin est suivi chaque mois (maintenance et référencement). C'est aujourd'hui notre projet le plus complet.",
+      quote: null,
+    },
+    video: null,
   },
   {
     slug: "markus-immobilier",
     name: "Markus Immobilier",
-    sector: "Agence immobilière premium",
-    badge: "Immobilier",
+    sector: "Agence immobilière — Villeurbanne",
+    type: "Site sur-mesure",
+    status: "live",
+    home: "main",
     year: "2026",
-    cover: "/realisations/site-5.webp",
     liveUrl: "https://www.markusimmobilier.fr",
-    intro: "Bientôt disponible",
-    defi: "Bientôt disponible",
-    approche: "Bientôt disponible",
-    resultat: "Bientôt disponible",
-    recette: ["Bientôt disponible", "Bientôt disponible", "Bientôt disponible"],
-    shots: ["/realisations/site-5.webp"],
+    cover: "/realisations/markus-immobilier-desktop-800.webp",
+    desktop: "/realisations/markus-immobilier-desktop.webp",
+    mobile: "/realisations/markus-immobilier-mobile.webp",
+    extra: "/realisations/markus-immobilier-section-800.webp",
+    pitch: "Un site haut de gamme avec un outil d'estimation qui s'appuie sur les ventes réelles du quartier.",
+    tags: ["Outil d'estimation", "Blog + pages quartiers", "Espace admin", "SEO + IA"],
+    story: {
+      client:
+        "Une agence immobilière à Villeurbanne, aux portes de Lyon. Elle voulait un site haut de gamme qui fasse venir des propriétaires vendeurs, pas une simple vitrine d'annonces.",
+      done:
+        "Un site multi-pages aux couleurs de l'agence, avec une vidéo d'intérieur en ouverture (une version ordinateur, une version téléphone), des illustrations qui se dessinent au scroll, des pages par quartier et un blog. La pièce maîtresse : un outil d'estimation en 5 étapes qui compare le bien aux ventes réelles publiées par l'État et envoie un rapport PDF. L'agence modifie ses textes directement sur le site.",
+      result:
+        "D'après l'agence, le site lui a déjà apporté un client, et 3 à 5 personnes l'ont trouvée en posant leur question à ChatGPT et aux IA (point fait fin octobre 2026).",
+      quote: null,
+    },
+    video: null,
   },
   {
     slug: "hce-btp",
     name: "HCE BTP",
     sector: "Enrobé & travaux publics — Jura & Ain",
-    badge: "BTP",
+    type: "Site sur-mesure",
+    status: "live",
+    home: "main",
     year: "2026",
-    cover: "/realisations/site-hce.webp",
     liveUrl: "https://www.hcetp.com",
-    intro: "Bientôt disponible",
-    defi: "Bientôt disponible",
-    approche: "Bientôt disponible",
-    resultat: "Bientôt disponible",
-    recette: ["Bientôt disponible", "Bientôt disponible", "Bientôt disponible"],
-    shots: ["/realisations/site-hce.webp"],
+    cover: "/realisations/hce-btp-desktop-800.webp",
+    desktop: "/realisations/hce-btp-desktop.webp",
+    mobile: "/realisations/hce-btp-mobile.webp",
+    extra: "/realisations/hce-btp-section-800.webp",
+    pitch: "Un site sobre et solide pour une entreprise de terrain, pensé pour recevoir des demandes de devis.",
+    tags: ["Simulateur de projet", "Avant / après", "WhatsApp", "Espace admin"],
+    story: {
+      client:
+        "Une entreprise d'enrobé à chaud, de cours, de parkings et de terrassement dans le Jura et l'Ain. Il lui fallait un site sérieux, à son image, pour recevoir des demandes de devis.",
+      done:
+        "Un site sombre et sobre (noir asphalte, cuivre, crème), des vidéos d'ouverture qui montrent une cour transformée, une page par métier, une galerie avant / après et un simulateur de projet qui estime la surface sans jamais afficher de prix. Bouton WhatsApp direct et espace admin pour changer textes et photos.",
+      result: "Une première demande de devis est arrivée deux jours après la mise en ligne du nom de domaine.",
+      quote: null,
+    },
+    video: null,
   },
   {
-    slug: "sensoria",
-    name: "Sensoria",
-    sector: "Expérience immersive — escape game",
-    badge: "Expérience",
+    slug: "imperium-hortis",
+    name: "Imperium Hortis",
+    sector: "Paysagiste haut de gamme — Côte d'Azur",
+    type: "Refonte",
+    status: "live",
+    home: "main",
     year: "2026",
-    cover: "/realisations/site-1.webp",
-    liveUrl: "#",
-    home: false, // pas encore de lien public : gardé en page projet, retiré de la grille d'accueil
-    intro: "Bientôt disponible",
-    defi: "Bientôt disponible",
-    approche: "Bientôt disponible",
-    resultat: "Bientôt disponible",
-    recette: ["Bientôt disponible", "Bientôt disponible", "Bientôt disponible"],
-    shots: ["/realisations/site-1.webp"],
+    liveUrl: "https://imperiumhortis.com",
+    cover: "/realisations/imperium-hortis-desktop-800.webp",
+    desktop: "/realisations/imperium-hortis-desktop.webp",
+    mobile: "/realisations/imperium-hortis-mobile.webp",
+    extra: "/realisations/imperium-hortis-section-800.webp",
+    pitch: "Un coup de frais sur un site existant : trois langues, un nouvel en-tête, un portfolio.",
+    tags: ["Refonte", "FR · EN · IT", "Portfolio", "Search Console"],
+    story: {
+      client:
+        "Un paysagiste haut de gamme sur la Côte d'Azur. Le client avait monté son site lui-même : il voulait un coup de frais, pas tout recommencer.",
+      done:
+        "Traduction en trois langues (français, anglais, italien), en-tête refait, formulaire de contact réparé, portfolio ajouté, icônes animées dessinées à la main, liens corrigés, nom de domaine et Google Search Console branchés.",
+      result: "Le site est en ligne, en trois langues, avec la même base qu'avant : rien à réapprendre pour le client.",
+      quote: null,
+    },
+    video: null,
   },
   {
     slug: "margaux-cdr",
     name: "Margaux CDR",
-    sector: "Soins du corps — beauté",
-    badge: "Beauté",
+    sector: "Soins du corps & bien-être — Marne",
+    type: "Site sur-mesure",
+    status: "live",
+    home: "main",
     year: "2026",
-    cover: "/realisations/site-3.webp",
     liveUrl: "https://margauxcdr.com",
-    intro: "Bientôt disponible",
-    defi: "Bientôt disponible",
-    approche: "Bientôt disponible",
-    resultat: "Bientôt disponible",
-    recette: ["Bientôt disponible", "Bientôt disponible", "Bientôt disponible"],
-    shots: ["/realisations/site-3.webp"],
+    cover: "/realisations/site-3.webp",
+    desktop: "/realisations/site-3.webp",
+    mobile: "/realisations/mobile-mg.webp",
+    extra: null,
+    pitch: "Un site doux et féminin, une page par soin, et un espace admin pour tout modifier.",
+    tags: ["Une page par soin", "Vidéos", "Espace admin"],
+    story: {
+      client:
+        "Un institut de madérothérapie et de soins du corps dans la Marne. La cliente voulait un site qui explique clairement chaque soin et donne envie de réserver.",
+      done:
+        "Une identité crème rosé avec des touches néon rose, en écho à son logo, des illustrations dessinées à la main, une page par soin avec tarifs et durées, des vidéos des soins, et un espace admin pour modifier textes, photos et vidéos directement sur le site.",
+      result: "Le site est livré et en ligne.",
+      quote: null,
+    },
+    video: null,
+  },
+  {
+    slug: "magnum-securite",
+    name: "Magnum Sécurité",
+    sector: "Sécurité événementielle — Côte d'Azur",
+    type: "Refonte",
+    status: "en-cours",
+    home: "more",
+    year: "2026",
+    liveUrl: null,
+    cover: null,
+    desktop: null,
+    mobile: null,
+    extra: null,
+    pitch: "Refonte complète en cours : nouvelle identité, photos d'événements, SEO local.",
+    tags: ["Refonte", "Nouvelle identité", "SEO local", "Espace admin"],
+    story: {
+      client:
+        "Une société de sécurité événementielle à Cagnes-sur-Mer. Son ancien site était daté, lent, et peu visible sur Google en dehors de sa ville.",
+      done:
+        "Refonte complète en cours : nouvelle direction artistique, visuels d'événements, une page par prestation, base SEO locale (Nice, Cannes, Côte d'Azur) et un espace admin pour que l'équipe modifie tout le site elle-même. On a aussi repris en main le nom de domaine et l'hébergement.",
+      result: null,
+      quote: null,
+    },
+    video: null,
+  },
+  {
+    slug: "phone-lab",
+    name: "Phone Lab",
+    sector: "Réparation de smartphones — Genève",
+    type: "Refonte",
+    status: "en-cours",
+    home: "more",
+    year: "2026",
+    liveUrl: null,
+    cover: "/realisations/phone-lab-desktop-800.webp",
+    desktop: "/realisations/phone-lab-desktop.webp",
+    mobile: "/realisations/phone-lab-mobile.webp",
+    extra: "/realisations/phone-lab-section-800.webp",
+    pitch: "Une refonte inspirée d'Apple, effets de verre et estimation instantanée.",
+    tags: ["Refonte", "Effets de verre", "Estimation instantanée"],
+    story: {
+      client:
+        "Un atelier de réparation de smartphones à Genève, avec un site qui attire déjà du trafic. Le gérant le trouvait plat et voulait un vrai effet « waouh ».",
+      done:
+        "Une refonte complète inspirée d'Apple : effets de verre sur toutes les sections, iPhone photoréaliste en ouverture, configurateur d'estimation instantanée et animations au scroll.",
+      result: null,
+      quote: null,
+    },
+    video: null,
+  },
+  {
+    slug: "sensoria",
+    name: "Sensoria",
+    sector: "Escape game premium — Belgique",
+    type: "Site sur-mesure",
+    status: "prive",
+    home: "more",
+    year: "2026",
+    liveUrl: null,
+    cover: "/realisations/site-1.webp",
+    desktop: "/realisations/site-1.webp",
+    mobile: null,
+    extra: null,
+    pitch: "Noir et orange néon, animations lumineuses, site en trois langues.",
+    tags: ["FR · NL · EN", "Animations néon", "Vidéos"],
+    story: {
+      client: "Un escape game premium en Belgique, construit autour d'une expérience immersive « avec tous vos sens ».",
+      done:
+        "Un site noir et orange néon, des animations lumineuses qui suivent le scroll, des vidéos d'ambiance, un site en trois langues (français, néerlandais, anglais) et une carte Google intégrée au pied de page.",
+      result: null,
+      quote: null,
+    },
+    video: null,
   },
 ];
 
-/* Libellés de la page projet (architecture en place, contenu à compléter). */
+export const STATUS_LABEL = { live: "En ligne", "en-cours": "En cours", prive: "Sans lien public" };
+
+/* Libellés de la page projet. */
 export const projectPage = {
-  back: "Revenir au portfolio",
+  back: "Toutes les réalisations",
   liveCta: "Voir le site en ligne",
   comingSoon: "Bientôt disponible",
-  sectionTitles: {
-    defi: "Le défi",
-    approche: "Notre approche",
-    resultat: "Le résultat",
-    recette: "La recette Kota",
+  steps: {
+    client: "Le client et son besoin",
+    done: "Ce qu'on a fait",
+    result: "Le résultat",
+    quote: "Le mot du client",
   },
+  noResult: {
+    "en-cours": "Projet en cours : le résultat sera ajouté après la mise en ligne.",
+    prive: "Pas encore de lien public. On vous le montre volontiers pendant l'appel.",
+    live: "",
+  },
+  next: "Projet suivant",
   sticky: {
-    title: "C'est à votre tour ?",
-    text: "On peut concevoir le même type de site pour votre marque. Parlons de votre projet.",
+    title: "C'est à votre tour\u00a0?",
+    text: "On peut concevoir le même type de site pour votre activité. Parlons-en 15 minutes, gratuitement.",
     primary: { label: "Réserver un appel", href: "/#contact" },
-    secondary: { label: "Découvrir Kota Studio", href: "/" },
+    secondary: { label: "Voir les tarifs", href: "/#offre" },
   },
 };
 
-/* SEO (2026-11-15) : une page projet n'est indexable que si son contenu a été
-   rempli. Tant que l'intro vaut le placeholder « Bientôt disponible », la
-   page ne contient aucun texte propre (contenu mince, quasi identique pour
-   les 5 projets) : elle reçoit <meta name="robots" content="noindex, follow">
-   (pré-rendu + client) et reste hors du sitemap. Dès que Yanis remplit
-   intro/défi/approche/résultat, elle redevient indexable automatiquement —
-   il faudra alors la remettre dans public/sitemap.xml. */
-export const isProjectPlaceholder = (project) =>
-  !project.intro || project.intro === projectPage.comingSoon;
+/* SEO : une page projet n'est indexable que si son étude de cas est rédigée
+   (story présente). Sinon : noindex, follow et hors sitemap. */
+export const isProjectPlaceholder = (project) => !project.story || !project.story.client;
 
 /* -- 6. NOTRE PROCESS (fond encre, signature) ------------------------------ */
 export const process = {
   tag: "Comment ça se passe",
-  title: "De l'appel à votre site en ligne,",
-  highlight: "en 5 étapes.",
+  title: "De l'idée au site.",
+  highlight: "En 14 jours.",
   subtitle: "Un déroulé clair en 5 étapes, de l'appel découverte à la mise en ligne en 14 jours.",
   steps: [
     {

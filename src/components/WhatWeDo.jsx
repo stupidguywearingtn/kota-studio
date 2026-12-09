@@ -70,17 +70,15 @@ export default function WhatWeDo() {
               </div>
 
               <div className="flex flex-1 flex-col px-3 pb-3 pt-6 sm:px-5 sm:pb-5">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className={`k-eyebrow ${dark ? "text-hi" : "text-hot"}`}>
-                      Formule {c.num} · {c.label}
-                    </p>
-                    <h3 className="mt-2 font-display text-[28px] font-extrabold uppercase leading-none tracking-[-.04em] sm:text-[34px]">
-                      {c.title}
-                    </h3>
-                  </div>
-                  <span className="price mt-1">{c.price}</span>
+                <div className="flex items-center justify-between gap-3">
+                  <p className={`k-eyebrow ${dark ? "text-hi" : "text-hot"}`}>
+                    Formule {c.num}<span className="hidden sm:inline"> · {c.label}</span>
+                  </p>
+                  <span className="price">{c.price}</span>
                 </div>
+                <h3 className="mt-3 font-display font-extrabold uppercase leading-none tracking-[-.04em]">
+                  {c.title}
+                </h3>
 
                 <p className={`mt-4 text-[16px] leading-relaxed ${dark ? "text-onmat2" : "text-taupe"}`}>{c.text}</p>
 

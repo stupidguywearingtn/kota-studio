@@ -142,10 +142,14 @@ export default function Home() {
       }
 
       const n = words.length;
-      const HOLD = 2.4; // temps d'affichage (≈ HOLD - OVERLAP ≈ 2,2 s visible)
-      const DUR = 0.7; // durée du "rouleau"
-      const OVERLAP = 0.18; // léger chevauchement sortie/entrée
-      const SLIDE = 120; // % de la hauteur du mot (clippé par la carte)
+      const HOLD = 2.2; // temps d'affichage d'un mot
+      const DUR = 0.55; // durée du "rouleau"
+      // Refonte 12/2026 : sortie et entrée PARFAITEMENT simultanées (rouleau).
+      // Avant, l'entrée démarrait 0,18 s après la sortie et le mot sortant
+      // partait à -120 % : pendant un instant le bandeau jaune était VIDE.
+      // Maintenant, à mi-course, la moitié de chaque mot est visible.
+      const OVERLAP = 0;
+      const SLIDE = 104; // % de la hauteur du mot (clippé par la carte)
       const STEP = HOLD + DUR; // période par mot — STRICTEMENT identique pour tous
 
       // État initial : seul le 1er mot est posé (calé à gauche), les autres en bas.

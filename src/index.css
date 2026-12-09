@@ -666,3 +666,115 @@ h1 .text-or, h2 .text-or, h3 .text-or{
 .k-ringed{position:relative;display:inline-block}
 .k-ringed svg{position:absolute;left:-16px;top:-14px;width:calc(100% + 30px);height:calc(100% + 26px);pointer-events:none}
 .k-plan.pi .from{margin-bottom:6px}
+
+/* =====================================================================
+   REFONTE 2026-12 — corrections + section Réalisations / pages projet.
+   Même DA « atelier » (vert tapis, papier, jaune surligneur, encre,
+   ombres dures) : on corrige l'exécution, on ne change pas le style.
+   ===================================================================== */
+
+/* -- Hero : CTA plus confortables au pouce (54 px), repères lisibles -- */
+.hero-cta{min-height:54px}
+.hero-facts li{white-space:nowrap}
+/* le É de FIDÉLISE n'est plus rogné en haut du bandeau jaune */
+.hero-title .hero-card{padding-top:.14em !important;padding-bottom:.12em !important}
+.hero-title .hero-word-stage{height:1.04em}
+.hero-title .hero-word{line-height:1.04}
+.hero-title .hero-rotor{height:1.62em}
+
+/* -- Formules : la liste n'est plus collée au paragraphe (margin:0 écrasait mt-5) -- */
+.k-offer ul{margin-top:18px}
+.k-offer h3{hyphens:none;white-space:nowrap;font-size:clamp(21px,6.3vw,34px)}
+
+/* -- Bento : le bloc de code remplit la carte noire (plus de vide) -- */
+.k-bx--code{display:flex;flex-direction:column}
+.k-bx--code .k-code-fill{flex:1;margin-top:6px}
+@media (max-width:639px){.k-bx--code .k-code-fill{font-size:11.5px}}
+
+/* -- Process : plus de hauteur fixe énorme sur mobile -- */
+@media (max-width:1023px){.k-stage{min-height:0;padding:16px}}
+.k-how li button small{font-size:12px}
+
+/* -- Tarifs : tableau des options lisible sur mobile (prix coupés avant) -- */
+.k-cmp table{min-width:0}
+@media (max-width:639px){
+  .k-cmp th,.k-cmp td{padding:12px 4px;font-size:15px}
+  .k-cmp td:last-child{white-space:nowrap;padding-left:12px}
+}
+
+/* -- FAQ / footer : cibles tactiles ≥ 40 px -- */
+.k-faq summary{padding:8px 0;min-height:44px;align-items:center}
+.k-foot-link{display:inline-block;padding:6px 0}
+
+/* -- Réalisations : étiquettes -- */
+.k-type{display:inline-flex;align-items:center;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#FBFAF5;border-radius:7px;padding:5px 9px;line-height:1}
+.k-type--sm{font-size:11px;padding:4px 7px}
+.k-type--light{background:#FBFAF5;color:var(--ink);box-shadow:3px 3px 0 #0b1a14}
+.k-type--ghost{background:transparent;color:var(--onmat2);border:1.5px solid var(--grid2)}
+.k-status{display:inline-flex;align-items:center;gap:6px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:7px;padding:4px 8px;line-height:1;background:#FBFAF5;color:var(--ink)}
+.k-status::before{content:"";width:7px;height:7px;border-radius:99px;background:currentColor}
+.k-status--live{background:#DDEBDD;color:#1F6B50;border-color:#1F6B50}
+.k-status--en-cours{background:var(--hi);color:var(--ink)}
+.k-status--prive{background:#ECEAE2;color:var(--ink2);border-color:#B9B6AA}
+.k-hand-note{font-size:22px;color:var(--hot);transform:rotate(-3deg);margin-left:4px}
+
+/* capture desktop dans un navigateur + téléphone posé dessus */
+.k-shot{position:relative;padding:0 0 18px}
+.k-shot--lg{padding:0 6% 26px 0}
+.k-shot__browser{position:relative;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;box-shadow:6px 6px 0 var(--ink)}
+.mat .k-shot__browser{box-shadow:8px 8px 0 #0b1a14}
+.k-shot__bar{display:flex;align-items:center;gap:5px;height:28px;padding:0 10px;background:#F2F1EC;border-bottom:1.5px solid var(--ink)}
+.k-shot__bar i{width:9px;height:9px;border-radius:99px;background:#d9d6cc}
+.k-shot__bar i:first-child{background:var(--hot)}
+.k-shot__bar i:nth-child(2){background:var(--hi)}
+.k-shot__bar span{margin:0 auto;font:12px "JetBrains Mono",monospace;color:var(--ink2);background:#fff;border-radius:6px;padding:2px 10px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k-shot__browser img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.group:hover .k-shot__browser img{transform:scale(1.03)}
+.k-shot__phone{position:absolute;right:-4px;bottom:0;width:23%;max-width:150px;border-radius:18px;padding:4px;background:#0b0c0b;box-shadow:4px 4px 0 var(--ink)}
+.k-shot--lg .k-shot__phone{right:0;width:21%;max-width:190px;border-radius:24px;padding:5px}
+.mat .k-shot__phone{box-shadow:6px 6px 0 #0b1a14}
+.k-shot__phone img{display:block;width:100%;aspect-ratio:585/1266;object-fit:cover;object-position:top;border-radius:14px}
+.k-shot--lg .k-shot__phone img{border-radius:19px}
+.k-shot--empty{display:grid;place-items:center;aspect-ratio:16/10;border:2px dashed #14171455;border-radius:14px;background:repeating-linear-gradient(45deg,#E3E1D8 0 10px,#ECEAE2 10px 20px)}
+.k-shot__wip{font:600 13px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;background:var(--hi);border:1.5px solid var(--ink);border-radius:8px;padding:7px 11px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg)}
+
+/* projet phare */
+.k-feat{display:grid;gap:28px;align-items:center;border:2px solid var(--ink);border-radius:22px;background:#FBFAF5;padding:18px;box-shadow:7px 7px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.k-feat:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--ink)}
+@media (min-width:1024px){.k-feat{grid-template-columns:1.25fr .75fr;padding:28px;gap:40px}}
+.k-feat__name{font-family:"Unbounded",sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.05em;line-height:.95;font-size:clamp(34px,5vw,60px);margin-top:14px}
+.k-feat__sector{margin-top:8px;color:var(--ink2);font-size:16px}
+.k-feat__pitch{margin-top:14px;font-size:17px;line-height:1.5}
+.k-feat__cta{margin-top:22px;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:12px;background:var(--hi);font-weight:600;font-size:15px}
+.k-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;list-style:none;padding:0}
+.k-tags li{font-size:13.5px;border:1.5px solid var(--ink);border-radius:999px;padding:5px 11px;background:#fff}
+
+/* cartes de la grille */
+.k-card{display:flex;flex-direction:column;gap:18px;border:2px solid var(--ink);border-radius:20px;background:#FBFAF5;padding:14px;box-shadow:5px 5px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.k-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.k-card__txt{padding:0 6px 6px}
+.k-card__name{font-family:"Unbounded",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:1;font-size:clamp(22px,2.4vw,28px);margin-top:12px}
+.k-card__sector{margin-top:6px;color:var(--ink2);font-size:15px}
+.k-card__pitch{margin-top:10px;font-size:15.5px;line-height:1.5}
+.k-card__more{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:600;border-bottom:2px solid var(--hi);padding-bottom:2px}
+
+/* rangée compacte */
+.k-mini{display:flex;align-items:center;gap:14px;border:1.5px solid var(--ink);border-radius:16px;background:#fff8;padding:10px 14px 10px 10px;min-height:88px;transition:background .2s,transform .2s}
+.k-mini:hover{background:#fff;transform:translateY(-2px)}
+.k-mini__img{flex:0 0 96px;height:64px;border-radius:9px;overflow:hidden;border:1.5px solid var(--ink);background:repeating-linear-gradient(45deg,#E3E1D8 0 8px,#ECEAE2 8px 16px);display:grid;place-items:center}
+.k-mini__img img{width:100%;height:100%;object-fit:cover;object-position:top}
+.k-mini__img span{font:600 11px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em}
+.k-mini__name{font-family:"Unbounded",sans-serif;font-weight:700;letter-spacing:-.03em;font-size:16px;margin-top:6px}
+.k-mini__sector{font-size:13.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* page projet */
+.k-proj-title{font-family:"Unbounded",sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.05em;line-height:.92;font-size:clamp(38px,5.2vw,64px);color:var(--onmat);margin-top:18px;overflow-wrap:anywhere}
+.k-story{list-style:none;margin:0;padding:0;display:grid;gap:34px}
+.k-story li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding-top:22px;border-top:1.5px solid var(--ink)}
+.k-story__n{font-family:"Unbounded",sans-serif;font-weight:900;font-size:40px;letter-spacing:-.06em;line-height:1;color:var(--paper);--o:1.4px;--oc:var(--ink);text-shadow:var(--o) 0 0 var(--oc),calc(var(--o)*-1) 0 0 var(--oc),0 var(--o) 0 var(--oc),0 calc(var(--o)*-1) 0 var(--oc),var(--o) var(--o) 0 var(--oc),calc(var(--o)*-1) calc(var(--o)*-1) 0 var(--oc),var(--o) calc(var(--o)*-1) 0 var(--oc),calc(var(--o)*-1) var(--o) 0 var(--oc)}
+.k-story__t{font-family:"Unbounded",sans-serif;font-weight:700;font-size:clamp(19px,2.2vw,24px);letter-spacing:-.03em;line-height:1.1}
+.k-story__p{margin-top:10px;font-size:17px;line-height:1.62;color:#2b302b;max-width:62ch}
+.k-quote{margin-top:10px;font-family:"Caveat",cursive;font-weight:700;font-size:30px;line-height:1.15}
+@media (max-width:639px){.k-story li{grid-template-columns:44px minmax(0,1fr);gap:12px}.k-story__n{font-size:30px}.k-story__p{font-size:16px}}
+.k-sticky{border:2px solid var(--ink);border-radius:20px;background:#FBFAF5;padding:24px;box-shadow:6px 6px 0 var(--ink)}
+.k-video{position:relative;overflow:hidden;border:2px solid var(--ink);border-radius:14px;background:#0b0d0b;box-shadow:6px 6px 0 var(--ink)}

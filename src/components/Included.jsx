@@ -12,18 +12,28 @@ export default function Included() {
         </header>
 
         <div className="k-bento reveal-stagger mt-12">
-          <div className="k-bx k wide tall">
+          <div className="k-bx k wide tall k-bx--code">
             <b>Codé à la main, ligne par ligne</b>
             <p>Pas de thème acheté, pas de constructeur. Un code propre, rapide, qui vous appartient.</p>
-            <code>{`<section class="hero">
+            {/* Refonte 12/2026 : le bloc de code remplit toute la carte (avant :
+                moitié basse de la carte noire vide sur ordinateur). */}
+            <code className="k-code-fill">{`<section class="hero">
   <h1>Un site qui <em>vend</em></h1>
   <p>Pensé pour vos clients,
      pas pour un template.</p>
   <a href="#appel">Réserver un appel</a>
 </section>
 
-/* chargé en moins d'une seconde,
-   lisible par Google et par les IA */`}</code>
+<!-- votre fiche d'identité pour
+     Google et les IA -->
+<script type="application/ld+json">
+{
+  "@type": "LocalBusiness",
+  "name": "Votre entreprise",
+  "areaServed": "Haute-Savoie",
+  "openingHours": "Mo-Fr 09:00-18:00"
+}
+</script>`}<span className="k-caret" aria-hidden="true" /></code>
           </div>
 
           <div className="k-bx y">
@@ -53,8 +63,8 @@ export default function Included() {
             <p>Titres, balises, sitemap, fiche Google : les bonnes bases posées dès le premier jour.</p>
           </div>
           <div className="k-bx">
-            <b>Visible dans les IA</b>
-            <p>Un site structuré pour que ChatGPT & co comprennent qui vous êtes et où vous travaillez.</p>
+            <b>Lisible par les IA</b>
+            <p>Un site structuré pour que ChatGPT & co comprennent qui vous êtes et où vous travaillez. Sans promesse d'être cité : personne ne la tient.</p>
           </div>
           <div className="k-bx">
             <b>Espace admin</b>

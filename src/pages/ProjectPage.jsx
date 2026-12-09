@@ -4,21 +4,13 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { setupReveals } from "../lib/reveal";
 import { buildProjectJsonLd, PAGE_SCHEMA_ATTR } from "../lib/jsonld";
-import { projects, projectPage, isProjectPlaceholder } from "../data/content";
+import { projects, projectPage, isProjectPlaceholder, STATUS_LABEL } from "../data/content";
+import { DeviceShot } from "../components/Work";
+import VideoSlot from "../components/VideoSlot";
 import Logo from "../components/Logo";
 import Button from "../components/Button";
 import Footer from "../components/Footer";
 import FloatingWhatsApp from "../components/FloatingWhatsApp";
-
-/* Bloc placeholder "Bientôt disponible" (contenu à compléter plus tard). */
-function ComingSoon({ height = "h-auto" }) {
-  return (
-    <div className={`mt-4 flex items-center gap-2.5 rounded-2xl border border-dashed border-encre/15 bg-sable/50 px-5 py-5 ${height}`}>
-      <iconify-icon icon="solar:hourglass-line-linear" class="text-lg text-or" aria-hidden="true"></iconify-icon>
-      <span className="text-sm font-medium italic text-taupe">{projectPage.comingSoon}</span>
-    </div>
-  );
-}
 
 export default function ProjectPage() {
   const { slug } = useParams();
@@ -43,14 +35,14 @@ export default function ProjectPage() {
   useEffect(() => {
     if (!project) return;
     const prevTitle = document.title;
-    document.title = `${project.name} — ${project.sector} | Kota Studio`;
+    document.title = `${project.name} — ${project.type} | Réalisation Kota Studio`;
 
     let metaDesc = document.querySelector('meta[name="description"]');
     const prevDesc = metaDesc ? metaDesc.getAttribute("content") : null;
     if (metaDesc) {
       metaDesc.setAttribute(
         "content",
-        `${project.name} (${project.sector}) — réalisation Kota Studio, agence de création de sites web sur-mesure.`
+        `${project.name} (${project.sector}) : ${project.pitch} Étude de cas Kota Studio.`.slice(0, 300)
       );
     }
 
@@ -114,131 +106,127 @@ export default function ProjectPage() {
     );
   }
 
-  const isLive = project.liveUrl && project.liveUrl !== "#";
-  const liveProps = isLive ? { target: "_blank", rel: "noopener noreferrer" } : {};
+  const isLive = project.status === "live" && project.liveUrl;
+  const domain = isLive ? project.liveUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") : "";
+  const idx = projects.findIndex((p) => p.slug === project.slug);
+  const next = projects[(idx + 1) % projects.length];
+  const st = project.story || {};
+  const steps = [
+    { key: "client", n: "01", title: t.steps.client, text: st.client },
+    { key: "done", n: "02", title: t.steps.done, text: st.done },
+    { key: "result", n: "03", title: t.steps.result, text: st.result || t.noResult[project.status] },
+  ];
 
   return (
     <div ref={mainRef} className="relative overflow-x-hidden">
       {/* ---- Barre du haut : logo + retour ---- */}
-      <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
-        <Logo className="text-2xl" />
-        <Link
-          to="/#realisations"
-          className="group inline-flex items-center gap-2 rounded-full border border-encre/15 bg-creme px-5 py-2.5 text-sm font-semibold text-encre shadow-soft transition-colors hover:border-encre/30"
-        >
-          <iconify-icon
-            icon="solar:arrow-left-linear"
-            class="text-lg transition-transform group-hover:-translate-x-0.5"
-            aria-hidden="true"
-          ></iconify-icon>
-          {t.back}
-        </Link>
+      <header className="sticky top-0 z-50 border-b border-grid2 bg-mat2/95 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-6">
+          <Logo onDark className="text-lg sm:text-xl" />
+          <Link
+            to="/#realisations"
+            className="group inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-creme px-4 text-sm font-semibold text-encre"
+          >
+            <iconify-icon icon="solar:arrow-left-linear" class="text-lg transition-transform group-hover:-translate-x-0.5" aria-hidden="true"></iconify-icon>
+            <span className="hidden sm:inline">{t.back}</span>
+            <span className="sm:hidden">Réalisations</span>
+          </Link>
+        </div>
       </header>
 
       <main>
-        {/* ---- Hero projet ---- */}
-        <section className="reveal mx-auto max-w-7xl px-6 pt-6 pb-10 lg:pt-12">
-          <nav aria-label="Fil d'Ariane" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-taupe">
-            <Link to="/" className="hover:text-or">Accueil</Link>
-            <span aria-hidden="true">/</span>
-            <Link to="/#realisations" className="hover:text-or">Réalisations</Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-encre">{project.name}</span>
-          </nav>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-full bg-encre px-3.5 py-1.5 text-xs font-bold text-creme">
-              {project.badge}
-            </span>
-            <span className="rounded-full border border-encre/15 px-3.5 py-1.5 text-xs font-bold text-taupe">
-              {project.year}
-            </span>
-          </div>
-          <h1 className="kota-title mt-5 text-5xl lg:text-7xl">{project.name}</h1>
-          <p className="mt-3 max-w-2xl text-lg text-taupe">{project.sector}</p>
-          <div className="mt-7">
-            <Button
-              href={project.liveUrl}
-              variant="primary"
-              icon="solar:arrow-right-up-linear"
-              {...liveProps}
-            >
-              {t.liveCta}
-            </Button>
-          </div>
-        </section>
-
-        {/* ---- Rangée de captures ---- */}
-        <section className="reveal mx-auto max-w-7xl px-6 pb-14">
-          {/* Capture principale */}
-          <div className="overflow-hidden rounded-[28px] border border-encre/10 shadow-soft-lg">
-            <img
-              src={project.cover}
-              alt={`Aperçu du site ${project.name}`}
-              className="aspect-[16/8] w-full object-cover object-top"
-            />
-          </div>
-          {/* Vues supplémentaires (placeholders à compléter) */}
-          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {[0, 1, 2].map((k) => (
-              <div
-                key={k}
-                className="flex aspect-[16/10] items-center justify-center rounded-2xl border border-dashed border-encre/15 bg-sable/50"
-              >
-                <span className="inline-flex items-center gap-2 text-sm font-medium italic text-taupe">
-                  <iconify-icon icon="solar:gallery-wide-linear" class="text-lg text-or/60" aria-hidden="true"></iconify-icon>
-                  {t.comingSoon}
-                </span>
+        {/* ---- Hero projet (tapis vert) ---- */}
+        <section className="mat relative overflow-hidden">
+          <div className="reveal mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-10 sm:px-6 lg:grid-cols-[.9fr_1.1fr] lg:gap-14 lg:pb-24 lg:pt-16">
+            <div>
+              <nav aria-label="Fil d'Ariane" className="mb-6 flex flex-wrap items-center gap-2 font-mono text-[12px] uppercase tracking-[.1em] text-onmat2">
+                <Link to="/" className="hover:text-hi">Accueil</Link>
+                <span aria-hidden="true">/</span>
+                <Link to="/#realisations" className="hover:text-hi">Réalisations</Link>
+                <span aria-hidden="true">/</span>
+                <span className="text-onmat">{project.name}</span>
+              </nav>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="k-type k-type--light">{project.type}</span>
+                <span className={`k-status k-status--${project.status}`}>{STATUS_LABEL[project.status]}</span>
+                <span className="k-type k-type--ghost">{project.year}</span>
               </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ---- Contenu : 2 colonnes (descriptions + carte sticky) ---- */}
-        <section className="mx-auto max-w-7xl px-6 pb-24">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-3 lg:gap-12">
-            {/* Colonne gauche : descriptions */}
-            <div className="space-y-10 lg:col-span-2">
-              <div className="reveal">
-                <h2 className="kota-title text-2xl lg:text-3xl">{t.sectionTitles.defi}</h2>
-                <ComingSoon />
-              </div>
-              <div className="reveal">
-                <h2 className="kota-title text-2xl lg:text-3xl">{t.sectionTitles.approche}</h2>
-                <ComingSoon />
-              </div>
-              <div className="reveal">
-                <h2 className="kota-title text-2xl lg:text-3xl">{t.sectionTitles.resultat}</h2>
-                <ComingSoon />
-              </div>
-
-              {/* La recette Kota */}
-              <div className="reveal rounded-[28px] border border-encre/10 bg-creme p-7 shadow-soft lg:p-8">
-                <h2 className="kota-title text-2xl lg:text-3xl">{t.sectionTitles.recette}</h2>
-                <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  {project.recette.map((_, i) => (
-                    <div
-                      key={i}
-                      className="flex items-center gap-2.5 rounded-2xl border border-dashed border-or/30 bg-sable/40 px-4 py-4"
-                    >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-or/15 text-xs font-bold text-or">
-                        {i + 1}
-                      </span>
-                      <span className="text-sm font-medium italic text-taupe">{t.comingSoon}</span>
-                    </div>
-                  ))}
-                </div>
+              <h1 className="k-proj-title">{project.name}</h1>
+              <p className="mt-3 text-lg text-onmat2">{project.sector}</p>
+              <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-onmat">{project.pitch}</p>
+              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+                {isLive ? (
+                  <Button href={project.liveUrl} variant="primary" icon="solar:arrow-right-up-linear" target="_blank" rel="noopener noreferrer">
+                    {t.liveCta}
+                  </Button>
+                ) : (
+                  <Button href="/#contact" variant="primary">Réserver un appel</Button>
+                )}
+                {isLive && <span className="self-start font-mono text-[13px] text-onmat2 sm:self-center">{domain} ↗</span>}
               </div>
             </div>
+            <DeviceShot project={project} size="lg" eager />
+          </div>
+        </section>
 
-            {/* Colonne droite : carte sticky CTA */}
+        {/* ---- Étude de cas en 4 temps + carte sticky ---- */}
+        <section className="k-paper">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 py-16 sm:px-6 lg:grid-cols-3 lg:gap-14 lg:py-24">
+            <div className="lg:col-span-2">
+              <p className="k-eyebrow">Étude de cas</p>
+              <ol className="k-story mt-6">
+                {steps.map((s) =>
+                  s.text ? (
+                    <li key={s.key} className="reveal">
+                      <span className="k-story__n" aria-hidden="true">{s.n}</span>
+                      <div>
+                        <h2 className="k-story__t">{s.title}</h2>
+                        <p className="k-story__p">{s.text}</p>
+                      </div>
+                    </li>
+                  ) : null
+                )}
+                {st.quote && (
+                  <li className="reveal">
+                    <span className="k-story__n" aria-hidden="true">04</span>
+                    <div>
+                      <h2 className="k-story__t">{t.steps.quote}</h2>
+                      <blockquote className="k-quote">« {st.quote} »</blockquote>
+                    </div>
+                  </li>
+                )}
+              </ol>
+
+              <ul className="k-tags reveal mt-10">
+                {project.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+
+              {/* Vidéo du projet : bloc affiché seulement si une vidéo existe */}
+              {project.video && (
+                <div className="reveal mt-12">
+                  <VideoSlot {...project.video} label={`Vidéo du site ${project.name}`} />
+                </div>
+              )}
+
+              {/* Vue supplémentaire (capture réelle d'une autre section du site) */}
+              {project.extra && (
+                <figure className="reveal mt-12">
+                  <div className="k-shot__browser">
+                    <div className="k-shot__bar" aria-hidden="true"><i /><i /><i /><span>{domain || "aperçu"}</span></div>
+                    <img src={project.extra} alt={`Une autre section du site ${project.name}`} loading="lazy" decoding="async" width="800" height="500" />
+                  </div>
+                  <figcaption className="mt-3 font-mono text-[12px] uppercase tracking-[.1em] text-taupe">Capture du site, plus bas dans la page</figcaption>
+                </figure>
+              )}
+            </div>
+
+            {/* Carte sticky */}
             <aside className="lg:col-span-1">
-              <div className="reveal rounded-[28px] border border-encre/10 bg-creme p-7 shadow-soft-lg lg:sticky lg:top-24">
-                <span className="inline-flex items-center gap-2 rounded-full border border-or/30 bg-or/10 px-3.5 py-1.5 text-xs font-semibold text-or">
-                  <span className="h-1.5 w-1.5 rounded-full bg-or" />
-                  Kota Studio
-                </span>
-                <h3 className="kota-title mt-5 text-2xl lg:text-3xl">{t.sticky.title}</h3>
+              <div className="k-sticky reveal lg:sticky lg:top-24">
+                <p className="k-eyebrow">Kota Studio</p>
+                <h3 className="mt-3 font-display text-[24px] font-extrabold uppercase leading-none tracking-[-.04em]">{t.sticky.title}</h3>
                 <p className="mt-3 text-taupe">{t.sticky.text}</p>
                 <div className="mt-6 flex flex-col gap-3">
                   <Button href={t.sticky.primary.href} variant="primary" className="w-full">
@@ -252,6 +240,24 @@ export default function ProjectPage() {
             </aside>
           </div>
         </section>
+
+        {/* ---- Projet suivant ---- */}
+        {next && next.slug !== project.slug && (
+          <section className="mat">
+            <Link to={`/projets/${next.slug}`} className="group mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-12 sm:px-6 lg:py-16">
+              <div>
+                <p className="k-eyebrow">{t.next}</p>
+                <p className="mt-2 font-display text-[clamp(28px,5vw,56px)] font-black uppercase leading-none tracking-[-.05em] text-onmat transition-colors group-hover:text-hi">
+                  {next.name}
+                </p>
+                <p className="mt-2 text-onmat2">{next.sector}</p>
+              </div>
+              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-hi text-encre shadow-[4px_4px_0_#0b1a14]">
+                <iconify-icon icon="solar:arrow-right-linear" class="arrow-advance text-2xl" aria-hidden="true"></iconify-icon>
+              </span>
+            </Link>
+          </section>
+        )}
       </main>
 
       <Footer />

@@ -39,12 +39,12 @@ export default function MarqueeLogos() {
 
       {/* PART B — logos clients (section claire) */}
       <section className="relative mx-auto max-w-7xl px-6 py-16">
-        <p className="reveal mb-10 text-center text-sm uppercase tracking-widest text-taupe">
+        <p className="k-eyebrow reveal mb-8 text-center text-taupe">
           {logos.label}
         </p>
 
         {/* Même système : 4 copies + w-max + mq-slow (lent). Fondu sur les bords. */}
-        <div className="reveal overflow-hidden edge-fade">
+        <div className="reveal overflow-hidden edge-fade py-2">
           <div className="flex w-max mq-slow">
             {logoItems.map((logo, i) => (
               /* Remplacer "LOGO" par un vrai <img src="..." alt="Nom du client" className="h-10 object-contain" /> */

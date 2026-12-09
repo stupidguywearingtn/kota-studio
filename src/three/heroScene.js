@@ -1,5 +1,9 @@
-/* Scène 3D du hero Kota Studio : MacBook Pro (film motion de Thomas à l'écran)
-   + iPhone 15 Pro Max (vrai site client qui défile).
+/* Scène 3D du hero Kota Studio : MacBook Pro + iPhone 15 Pro Max qui montrent
+   les VRAIS sites clients en ligne, en version desktop dans le MacBook et en
+   version mobile dans l'iPhone, synchronisés (même site en même temps).
+   Refonte 12/2026 : l'ancien film 16:10 était une compo 9:16 posée au centre
+   (bandes crème vides, texte illisible) et pesait 2,2 Mo — remplacé par des
+   captures réelles (~100 Ko chacune) qui défilent dans un canvas.
    Modèles Sketchfab CC BY 4.0 — crédits dans le footer du site.
    Chargé en import dynamique : three.js n'entre jamais dans le bundle initial. */
 import * as THREE from "three";
@@ -15,11 +19,14 @@ export function mountHeroScene(container, opts = {}) {
   const {
     macUrl = "/3d/macbook.glb",
     phoneUrl = "/3d/iphone.glb",
-    videoSources = [
-      { src: "/video/kota-motion-1610.webm", type: "video/webm" },
-      { src: "/video/kota-motion-1610.mp4", type: "video/mp4" },
+    // Un « écran » = un site client : capture longue desktop (1024 px de large)
+    // + capture longue mobile (480 px de large), dans public/3d/screens/.
+    screens = [
+      { desktop: "/3d/screens/telandcash-desktop.webp", mobile: "/3d/screens/telandcash-mobile.webp" },
+      { desktop: "/3d/screens/markus-desktop.webp", mobile: "/3d/screens/markus-mobile.webp" },
+      { desktop: "/3d/screens/hce-desktop.webp", mobile: "/3d/screens/hce-mobile.webp" },
+      { desktop: "/3d/screens/imperium-desktop.webp", mobile: "/3d/screens/imperium-mobile.webp" },
     ],
-    phoneShotUrl = "/3d/telandcash-mobile.webp",
     onReady = () => {},
     manual = false, // true = pas de boucle rAF (rendu image par image pour les tests)
   } = opts;
@@ -70,22 +77,52 @@ export function mountHeroScene(container, opts = {}) {
   const world = new THREE.Group();
   scene.add(world);
 
-  // --- écran du MacBook : la vidéo de Thomas (format 16:10, rien n'est rogné)
-  const video = document.createElement("video");
-  Object.assign(video, { muted: true, loop: true, playsInline: true, preload: "auto", crossOrigin: "anonymous" });
-  video.setAttribute("playsinline", "");
-  video.setAttribute("muted", "");
-  const pick = videoSources.find((v) => video.canPlayType(v.type)) || videoSources[videoSources.length - 1];
-  video.src = pick.src;
-  const vtex = new THREE.VideoTexture(video);
-  vtex.colorSpace = THREE.SRGBColorSpace;
-  vtex.flipY = true;
-  const macScreenMat = new THREE.MeshBasicMaterial({ color: 0x111111, toneMapped: false });
+  // --- écran du MacBook : canvas 16:10 dans lequel on peint la capture desktop
+  // du site courant (défilement + fondu enchaîné entre deux sites).
+  const SCR_W = 1024, SCR_H = 640;
+  const macCanvas = document.createElement("canvas");
+  macCanvas.width = SCR_W;
+  macCanvas.height = SCR_H;
+  const mctx = macCanvas.getContext("2d");
+  mctx.fillStyle = "#f4f3ee";
+  mctx.fillRect(0, 0, SCR_W, SCR_H);
+  const macTex = new THREE.CanvasTexture(macCanvas);
+  macTex.colorSpace = THREE.SRGBColorSpace;
+  macTex.anisotropy = 8;
+  const macScreenMat = new THREE.MeshBasicMaterial({ map: macTex, toneMapped: false });
 
-  // --- écran de l'iPhone : capture longue d'un vrai site client qui défile
+  // --- écran de l'iPhone : capture longue mobile du MÊME site, qui défile
   const phoneScreenMat = new THREE.MeshBasicMaterial({ color: 0xf2f2f2, toneMapped: false });
-  let shotTex = null;
-  const VIEW = 0.248; // part de la capture visible à l'écran (ratio écran / hauteur capture)
+  const PHONE_RATIO = 2.165; // hauteur / largeur de l'écran de l'iPhone 15 Pro Max
+
+  // Chargement progressif : le 1er site d'abord (ce qu'on voit tout de suite),
+  // les suivants ensuite, sans bloquer.
+  const imgs = screens.map(() => ({ desktop: null, mobile: null }));
+  const phoneTex = screens.map(() => null);
+  const loadImg = (src) => new Promise((res) => { const im = new Image(); im.decoding = "async"; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+  // Chargement à la demande : le site affiché + le suivant seulement
+  // (≈ 200 Ko au départ au lieu de tout charger d'un coup).
+  const requested = new Set();
+  function ensure(i) {
+    if (requested.has(i)) return;
+    requested.add(i);
+    Promise.all([loadImg(screens[i].desktop), loadImg(screens[i].mobile)]).then(([d, m]) => {
+      imgs[i].desktop = d;
+      imgs[i].mobile = m;
+      if (m) {
+        const t = new THREE.Texture(m);
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = 8;
+        const view = Math.min(1, PHONE_RATIO / (m.naturalHeight / m.naturalWidth));
+        t.repeat.set(1, view);
+        t.offset.set(0, 1 - view);
+        t.userData.view = view;
+        t.needsUpdate = true;
+        phoneTex[i] = t;
+      }
+    });
+  }
+  ensure(0);
 
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const load = (u) => new Promise((res, rej) => loader.load(u, res, undefined, rej));
@@ -161,23 +198,6 @@ export function mountHeroScene(container, opts = {}) {
     resize();
   }).catch((e) => console.warn("[hero3d]", e));
 
-  new THREE.TextureLoader().load(phoneShotUrl, (t) => {
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 8;
-    t.repeat.set(1, VIEW);
-    t.offset.set(0, 1 - VIEW);
-    shotTex = t;
-    phoneScreenMat.map = t;
-    phoneScreenMat.color.set(0xffffff);
-    phoneScreenMat.needsUpdate = true;
-  });
-
-  video.addEventListener("playing", () => {
-    macScreenMat.map = vtex;
-    macScreenMat.color.set(0xffffff);
-    macScreenMat.needsUpdate = true;
-  });
-
   // --- cadrage
   let W = 1, H = 1;
   function resize() {
@@ -206,8 +226,6 @@ export function mountHeroScene(container, opts = {}) {
   let visible = true;
   const io = new IntersectionObserver(([en]) => {
     visible = en.isIntersecting;
-    if (visible) video.play().catch(() => {});
-    else video.pause();
   });
   io.observe(container);
 
@@ -215,18 +233,36 @@ export function mountHeroScene(container, opts = {}) {
   const ease = (x) => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
   const easeIO = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
   let t0 = null;
-  let started = false;
   let announced = false;
+
+  let lastPaint = -1;
+  function drawSite(i, prog, alpha) {
+    const im = imgs[i] && imgs[i].desktop;
+    if (!im) return false;
+    const sw = im.naturalWidth;
+    const sh = Math.round(sw * (SCR_H / SCR_W));
+    const maxY = Math.max(0, im.naturalHeight - sh);
+    const sy = Math.round(prog * Math.min(maxY, sh * 2));
+    mctx.globalAlpha = alpha;
+    mctx.drawImage(im, 0, sy, sw, sh, 0, 0, SCR_W, SCR_H);
+    mctx.globalAlpha = 1;
+    return true;
+  }
+  function paintScreen(i, prog, c, next, fade, cyc, tSec) {
+    // ~30 images/s suffisent pour un défilement lent : moins d'envois au GPU
+    const key = Math.round(tSec * 30) * 100 + i;
+    if (key === lastPaint) return;
+    lastPaint = key;
+    if (!drawSite(i, prog, 1)) return;
+    if (c > cyc - fade && next !== i) drawSite(next, 0, (c - (cyc - fade)) / fade);
+    macTex.needsUpdate = true;
+  }
 
   function frame(tMs) {
     if (!ready) return;
     if (t0 === null) t0 = tMs;
     const t = (tMs - t0) / 1000;
 
-    if (!started && t > 0.2) {
-      started = true;
-      video.play().catch(() => {});
-    }
 
     // ouverture du capot (entrée)
     const open = reduce ? 1 : ease((t - 0.15) / 1.5);
@@ -239,19 +275,29 @@ export function mountHeroScene(container, opts = {}) {
     pw.scale.setScalar(0.6 + 0.4 * pin);
     phone.userData.tilt.rotation.z = -0.08 + (reduce ? 0 : Math.sin(t * 0.9) * 0.02);
 
-    // défilement du site sur l'iPhone : 4 s de lecture, 3 s de scroll, retour
-    if (shotTex) {
-      const max = 1 - VIEW;
-      const cyc = 14;
-      const c = t < 2 ? 0 : (t - 2) % cyc;
-      let p;
-      if (c < 3) p = 0;
-      else if (c < 6) p = easeIO((c - 3) / 3) * 0.45;
-      else if (c < 8) p = 0.45;
-      else if (c < 11) p = 0.45 + easeIO((c - 8) / 3) * 0.55;
-      else if (c < 12.2) p = 1;
-      else p = 1 - easeIO((c - 12.2) / 1.8);
-      shotTex.offset.y = max - p * max;
+    // écrans : un site toutes les CYC secondes. Le site est lu en haut 2 s,
+    // défile doucement, puis fondu enchaîné vers le suivant (desktop) et coupe
+    // franche synchronisée sur l'iPhone.
+    const CYC = 7.5, FADE = 0.6;
+    const tt = Math.max(0, t - 1.2);
+    const n = screens.length;
+    let idx = Math.floor(tt / CYC) % n;
+    const c = tt % CYC;
+    ensure(idx);
+    ensure((idx + 1) % n);
+    // si le site suivant n'est pas encore chargé, on reste sur le précédent
+    if (!imgs[idx].desktop) idx = imgs.findIndex((x) => x.desktop) >= 0 ? imgs.findIndex((x) => x.desktop) : idx;
+    const prog = reduce ? 0 : c < 1.6 ? 0 : easeIO(Math.min(1, (c - 1.6) / (CYC - 2.4)));
+    paintScreen(idx, prog, c, (idx + 1) % n, FADE, CYC, t);
+    const pt = phoneTex[idx] || phoneTex.find(Boolean);
+    if (pt) {
+      if (phoneScreenMat.map !== pt) {
+        phoneScreenMat.map = pt;
+        phoneScreenMat.color.set(0xffffff);
+        phoneScreenMat.needsUpdate = true;
+      }
+      const v = pt.userData.view;
+      pt.offset.y = (1 - v) - prog * 0.85 * (1 - v);
     }
 
     // parallaxe souris
@@ -276,14 +322,13 @@ export function mountHeroScene(container, opts = {}) {
 
   return {
     renderAt(sec) { t0 = 0; frame(sec * 1000); },
-    video,
     dispose() {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
       removeEventListener("pointermove", onMove);
-      video.pause();
-      video.removeAttribute("src");
+      macTex.dispose();
+      phoneTex.forEach((t) => t && t.dispose());
       renderer.dispose();
       pmrem.dispose();
       canvas.remove();
