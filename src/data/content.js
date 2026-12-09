@@ -503,6 +503,7 @@ export const footer = {
         { label: "Combien de temps pour apparaître sur Google ?", href: "/combien-de-temps-pour-apparaitre-sur-google" },
         { label: "Site en location ou acheté ?", href: "/site-internet-location-ou-achat" },
         { label: "Mentions légales obligatoires", href: "/mentions-legales-obligatoires-site-internet" },
+        { label: "Aide pour financer son site", href: "/aide-subvention-creation-site-internet" },
       ],
     },
     {

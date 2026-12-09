@@ -37,6 +37,12 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-09 (mercredi — pas de recherche du lundi, étape 5 non applicable) :**
+
+- Prod : `main` distant = `7ab768f` avant run (vérifié par `git ls-remote`, = HEAD local). `/`, `/creation-refonte-site-internet-haute-savoie` (sert « 8 décembre 2026 » ×1 et `la-roche-sur-foron` ×3 : **item 33a OK**), sitemap.xml, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619, « Paluel » ; ancien numéro absent. Rien de cassé.
+- Positions (WebSearch, jamais la marque) : **kotastudio.fr absent** sur "agence web Annemasse création site internet" (La Fabrique du Net ×3, Gralon, 118712 ×4, Malt, Sortlist, Aladom ×3, Infomaniak partenaires, francenum, MaFormation) et "création site vitrine Haute-Savoie" (lucasfonseque ×3, Malt ×3, 118712 ×n, La Fabrique du Net Annecy/Chambéry, Codeur, Sortlist Webies). `site:kotastudio.fr` : 0 page du domaine (Contra AUREA seule). Inchangé depuis le 07/09 (14 semaines) : le blocage reste l'indexation (Search Console + Bing Webmaster Tools côté Yanis).
+- Question réelle non couverte trouvée : « aide / subvention création site internet » — SERP = blogs d'agences qui se contredisent (petitefabrik, propulselab, sk-web, agencehic, cerclai…) et agrégateurs ; **aucune page qui lit le règlement d'Annemasse Agglo**, qui cite pourtant « sites marchands ». `grep -i "subvention|chèque|aide "` dans `src/` : 0 contenu sur le sujet → pas de cannibalisation. Chantier : nouveau guide. Voir "Chantiers faits".
+
 **Au 2026-12-08 (mardi — pas de recherche du lundi, étape 5 non applicable) :**
 
 - Prod : `main` distant = `b248e18` avant run (vérifié par `git ls-remote` ; la ref locale `origin/main` était encore périmée à `6275de4` avant `git fetch`). `/`, `/creation-site-internet-la-roche-sur-foron` (FAQPage servi : **item 32a OK**), sitemap.xml (26 URLs), llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619, « Paluel » ; ancien numéro absent. Rien de cassé.
@@ -818,6 +824,18 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-09 (mercredi) — Guide « Aide et subvention pour créer son site internet en 2026 » (`/aide-subvention-creation-site-internet`)
+
+- Pourquoi : angle « contenu (question réelle non couverte) » suggéré par le run du 08/12 (ville 07/12, maillage/mise à jour 06 et 08/12). « Existe-t-il une aide pour créer mon site ? » est une question que les TPE posent à voix haute à une IA ; les pages qui y répondent sont des blogs nationaux contradictoires. Angle local et propre : le règlement d'Annemasse Agglo (cible "agence web Annemasse", absente) et la fiche officielle de la Région, lus à la source.
+- Sources primaires lues le 09/12 : (1) fiche Région AURA « Financer l'investissement de mon point de vente » (lue via Playwright, la page est derrière un défi JS) : TPE < 10 salariés et ≤ 2 M€ CA, 20 % des dépenses entre 10 000 et 50 000 € HT, « liés au numérique » sans citer le site, communes < 100 000 hab., cofinancement EPCI/commune ≥ 10 % obligatoire, rien d'engagé (devis signé) avant le dépôt ; (2) règlement Annemasse Agglo (délib. CC_2024_0150 du 27/11/2024, PDF) : 12 communes, « sites marchands » éligibles, 25 % de 20 000 € HT max = 5 000 €, plancher 5 000 € HT, complément régional dès 10 000 € HT, lettre d'intention avant tout devis signé, exclusions (professions libérales, agences immo, auto-écoles, restauration rapide, ambulants, production sans point de vente), leasing exclu, une fois / 3 ans, enveloppes annuelles ; (3) délib. CC_2025_0088 du 18/06/2025 : avance remboursable « (Re)bond centre-ville » ; (4) chèque France Num : décret n° 2021-69 (Légifrance JORFTEXT000043059724, ID confirmé par recherche) — **la date de clôture du 31/07/2021 vient de sources secondaires concordantes** (les-aides.fr bilan, legifiscal), Légifrance bloqué (403/timeout) depuis le conteneur.
+- Fait :
+  - `src/lib/jsonld.js` : `WEBSITE_AID_PATH`, `websiteAidFaqs` (7 Q/R à réponse directe), `websiteAidSteps` (5 étapes), `buildWebsiteAidJsonLd()` (Article + BreadcrumbList + FAQPage + **HowTo** identiques au visible), `GUIDE_DATES` (publié/maj 2026-12-09).
+  - `src/pages/WebsiteAidPage.jsx` (gabarit de LegalNoticeGuidePage, aucune nouvelle classe) : liens contextuels sous Q2/Q4 (page prix), Q3 (`/agence-web-annemasse`), Q5 (guide location/achat, leasing exclu), Q7 (page Saint-Julien) ; étapes en cartes sous Q6 ; avertissement « Kota n'instruit aucune demande, enveloppes annuelles » ; sources datées.
+  - Route (`App.jsx`), pré-rendu (`generate-static-heads.mjs`, `prerender-body.mjs`), footer Guides (`content.js`), `sitemap.xml` (27 URLs), `llms.txt`, + 1 lien dans le bloc « Pour aller plus loin » de la page prix.
+  - Donnée propre au studio utilisée honnêtement (Q4) : un site Kota (dès 790 € / 1 290 €) est **sous les planchers** (5 000 / 10 000 € HT) → la page le dit au lieu de faire miroiter une aide ; la boutique en ligne (sur devis, carte « Projet » de l'accueil) correspond aux « sites marchands ».
+- Vérifs avant push : build OK (33 routes + 404) ; HTML pré-rendu : title/canonical propres, 1 H1, 2 blocs JSON-LD, **7 Q + 7 R du FAQPage et 5 étapes du HowTo présentes mot pour mot dans le texte visible**, Article 2026-12-09/2026-12-09, « 9 décembre 2026 » visible ; 63 blocs JSON-LD dans `dist/`, 0 invalide ; lien footer servi sur `/`. Playwright iPhone 13 (vite preview) sur la page, `/`, guide mentions légales : scrollWidth 390 = viewport, 2 JSON-LD après hydratation, 0 erreur JS ; captures haut de page + étapes relues (un « ; » orphelin en début de ligne corrigé en « , mais »).
+- NE PAS fait : aucune aide nommée pour la CC du Genevois, le Grand Annecy ou Thonon (aucun règlement trouvé — la page dit seulement qu'on n'en a pas trouvé pour la CC du Genevois et renvoie au service éco) ; pas de mention du « prêt d'honneur » régional ni d'« Atouts numériques » (vus seulement sur des agrégateurs/blogs, non lus à la source) ; pas de montant TVA (Kota en franchise art. 293 B, impact sur le calcul HT non confirmé) ; aucune promesse que Kota aide à monter le dossier ; pas de lien depuis la page ville Annemasse (gabarit commun, à faire proprement via un champ optionnel un autre jour) ; aucune date/lastmod changés sur la page prix (ajout d'un lien ≠ mise à jour).
 
 ### 2026-12-08 (mardi) — Page Haute-Savoie : Q1 remise à jour + liens contextuels vers les pages dédiées par secteur
 
@@ -2695,9 +2713,13 @@ Par ordre de priorité pour les prochains runs :
 
 33. **Après le run du 08/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/creation-refonte-site-internet-haute-savoie | grep -c "8 décembre 2026"` ≥ 1 et `grep -c "la-roche-sur-foron"` ≥ 3 (Q1 + autres zones + footer). (b) **Règle** : toute nouvelle page de zone doit aussi être ajoutée au texte de la Q1 ET à `localPages` de l'entrée Haute-Savoie (ou dans « Hors Haute-Savoie »), avec mise à jour de `updatedAt` + lastmod. (c) Prochain angle suggéré : contenu (question réelle non couverte, par SERP + grep des `q:`) ou données structurées. Piste ville : Rumilly/Albanais seulement avec un angle propre sourcé. (d) Lundi 14/12 : recherche état de l'art + Business Hub + état du core update de décembre.
 
+34. **Après le run du 09/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/aide-subvention-creation-site-internet | grep -c FAQPage` ≥ 1 et 200 (IndexNow : voir historique du 09/12). (b) Maillage : le guide ne reçoit qu'1 lien contextuel (page prix) → pistes : sous la Q « prix » de la page Annemasse (champ optionnel `relatedLink` dans `cities.js`, rendu seulement si présent), depuis la page artisan (artisans avec point de vente) et le guide location/achat (Q leasing). (c) **Revalider chaque trimestre** les montants (Région : fiche officielle ; Annemasse : règlement 2024) — enveloppes annuelles, règlement modifiable par avenant ; si changement : texte + `GUIDE_DATES.updated` + lastmod. (d) Prochain angle suggéré : maillage (item b) ou données structurées/technique ; lundi 14/12 = recherche état de l'art + Business Hub + core update de décembre.
+
 ---
 
 ## Hypothèses à vérifier
+
+- **Guide aides (2026-12-09)** : (1) Kota Studio peut-il fournir un devis détaillé non signé pour un dossier d'aide, et accepte-t-il d'attendre l'accusé de réception avant l'acompte ? Si oui, la Q6 pourra le dire (« Chez Kota Studio… »). (2) Prix indicatif d'une boutique en ligne (aujourd'hui « sur devis ») : permettrait de dire si elle atteint seule le plancher de 5 000 € HT d'Annemasse Agglo. (3) Yanis a-t-il des clients commerçants à Annemasse/Gaillard/Ville-la-Grand ? Un exemple réel renforcerait la Q3.
 
 - **2026-12-07 — La Roche-sur-Foron** : Kota a-t-il (ou a-t-il eu) des clients dans le Pays Rochois ? Un rendez-vous en présentiel y est-il réellement possible (la page dit « possible si besoin », comme les autres villes) ? Si Yanis adhère à l'UCAPR ou connaît un commerçant rochois client, un lien depuis l'annuaire de l'UCAPR / de l'Office de Tourisme serait un vrai signal local.
 
@@ -3609,7 +3631,13 @@ Après déploiement (`04bcbe3`) : `/creation-site-internet-la-roche-sur-foron` e
 Absent sur « création site internet Annecy » et « refonte site internet Haute-Savoie » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (14 semaines sans aucune page indexée).
 Après déploiement (`a89407f`) : `/creation-refonte-site-internet-haute-savoie` en 200 en prod, sert « 8 décembre 2026 », FAQPage, 3 liens vers La Roche-sur-Foron (Q1 + autres zones + footer) ; lastmod 2026-12-08 servi dans le sitemap ; `/` en 200. IndexNow (page + sitemap + llms.txt) : HTTP 200. Item 33(a) déjà fait.
 
+
+### 2026-12-09
+
+Absent sur « agence web Annemasse création site internet » et « création site vitrine Haute-Savoie » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (14 semaines sans aucune page indexée).
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
+
+0quindecies. **Guide aides (09/12)** : devis non signé possible pour un dossier d'aide ? prix indicatif d'une boutique en ligne ? clients commerçants dans l'agglo d'Annemasse ?
 
 
 0quattuordecies. **NOUVEAU (07/12)** : (a) une fois Search Console validée, menu Paramètres → « Search generative AI » : vérifier que le site est **inclus**, puis regarder le rapport « Generative AI » (performances dans les AI Overviews / AI Mode) — c'est la première mesure GEO disponible ; (b) La Roche-sur-Foron : clients réels dans le Pays Rochois ? présentiel possible ?

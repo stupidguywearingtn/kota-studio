@@ -13,6 +13,7 @@ import {
   SITE_PAGES_PATH,
   SOCIAL_VS_SITE_PATH,
   AI_VISIBILITY_PATH,
+  WEBSITE_AID_PATH,
   PREPARE_SITE_PATH,
   GOOGLE_DELAY_PATH,
   RENT_OR_BUY_PATH,
@@ -298,6 +299,11 @@ export default function PricingGuidePage() {
               <li>
                 <Link to={AI_VISIBILITY_PATH} className="font-semibold text-or hover:underline">
                   Comment apparaître dans ChatGPT et les IA avec un site local ? →
+                </Link>
+              </li>
+              <li>
+                <Link to={WEBSITE_AID_PATH} className="font-semibold text-or hover:underline">
+                  Existe-t-il une aide pour financer son site internet ? →
                 </Link>
               </li>
             </ul>

@@ -983,6 +983,110 @@ export function buildLegalNoticeJsonLd() {
   };
 }
 
+export const WEBSITE_AID_PATH = "/aide-subvention-creation-site-internet";
+
+/* Les 7 questions/réponses affichées sur WebsiteAidPage.jsx, reprises mot pour
+   mot dans le JSON-LD FAQPage. Page ajoutée le 2026-12-09 (question réelle
+   « aide / subvention création site internet » : SERP occupée par des blogs
+   d'agences qui se contredisent, aucune page qui lit les règlements locaux).
+   Faits vérifiés le 2026-12-09 à la source primaire :
+   - auvergnerhonealpes.fr, fiche « [Région Commerce et Artisanat] Financer
+     l'investissement de mon point de vente » : TPE (CA ≤ 2 M€, < 10 salariés),
+     20 % des dépenses éligibles comprises entre 10 000 et 50 000 € HT,
+     investissements amortissables « liés au numérique » (entre autres), hors
+     location/crédit-bail/leasing, communes < 100 000 hab., cofinancement EPCI
+     ou commune ≥ 10 % obligatoire, aucune dépense engagée (devis signé…)
+     avant le dépôt sur le Portail des aides.
+   - Annemasse Agglo, règlement « Aide aux entreprises de proximité avec point
+     de vente » (délibération CC_2024_0150 du 27/11/2024) : 12 communes,
+     dépenses « liées au numérique (équipements informatiques/numériques et
+     sites marchands) », 25 % de 20 000 € HT max = 5 000 €, plancher 5 000 €
+     HT, complément régional à partir de 10 000 € HT, lettre d'intention avant
+     toute signature de devis, une fois par 3 ans, versement sur factures
+     acquittées, jusqu'à épuisement des enveloppes annuelles, leasing exclu.
+   - Annemasse Agglo, délibération CC_2025_0088 du 18/06/2025 : avance
+     remboursable « (Re)bond centre-ville » (prêt à taux nul, centre-ville
+     élargi d'Annemasse, 25 000 € / 10 000 € max, communication possible).
+   - Chèque France Num 500 € (décret n° 2021-69 du 27 janvier 2021) : dépôt
+     clos le 31 juillet 2021.
+   Le site Kota (dès 790 € / 1 290 €) est sous les deux planchers : la page le
+   dit au lieu de laisser croire à une aide. Aucune pratique propre au studio
+   affirmée au-delà des prix publiés. */
+export const websiteAidFaqs = [
+  {
+    q: "Existe-t-il une aide pour faire créer son site internet en 2026 ?",
+    a: "Pas d'aide nationale ouverte à toutes les entreprises : le chèque France Num de 500 €, créé par le décret du 27 janvier 2021, ne reçoit plus de demandes depuis le 31 juillet 2021. En Auvergne-Rhône-Alpes, un site peut être financé en partie seulement dans un cas précis : une très petite entreprise du commerce ou de l'artisanat qui investit dans son point de vente, avec un cofinancement de sa commune ou de son intercommunalité. Pour la plupart des indépendants sans boutique, il n'existe pas de subvention dédiée au site.",
+  },
+  {
+    q: "Quelle aide de la Région Auvergne-Rhône-Alpes peut financer un site internet ?",
+    a: "C'est l'aide « Financer l'investissement de mon point de vente » de la Région. Elle finance 20 % des dépenses éligibles, à condition qu'elles soient comprises entre 10 000 et 50 000 € HT, soit une aide de 2 000 à 10 000 €. Elle vise les entreprises de moins de 10 salariés et de 2 millions d'euros de chiffre d'affaires au plus, commerciales ou artisanales, dans une commune de moins de 100 000 habitants. Les investissements « liés au numérique » en font partie, mais la fiche de la Région ne cite pas le site internet en toutes lettres : faites confirmer votre projet avant de déposer.",
+  },
+  {
+    q: "Quelle aide existe à Annemasse et dans son agglomération ?",
+    a: "Annemasse Agglo complète l'aide régionale pour les commerces et artisans avec point de vente installés dans l'une de ses 12 communes (Ambilly, Annemasse, Bonne, Cranves-Sales, Étrembières, Gaillard, Juvigny, Lucinges, Machilly, Saint-Cergues, Vétraz-Monthoux, Ville-la-Grand). Son règlement de novembre 2024 cite expressément les « sites marchands » parmi les dépenses éligibles. L'aide couvre 25 % des dépenses, plafonnées à 20 000 € HT, soit 5 000 € au maximum, avec un minimum de 5 000 € HT de dépenses ; la Région peut s'y ajouter à partir de 10 000 € HT. Depuis juin 2025, une avance remboursable à taux zéro, « (Re)bond centre-ville », vise aussi les commerces du centre-ville d'Annemasse : vérifiez auprès de l'agglomération qu'elle est encore ouverte.",
+  },
+  {
+    q: "Un site à 790 € ou 1 290 € peut-il être subventionné ?",
+    a: "Pas seul : un site Kota Studio, à partir de 790 € pour une landing page et de 1 290 € pour un site sur-mesure, reste sous les montants minimum de dépenses (5 000 € HT pour Annemasse Agglo, 10 000 € HT pour la Région). Il peut entrer dans un dossier plus large, par exemple la rénovation de votre vitrine ou l'équipement de votre boutique, si le service instructeur accepte la dépense. Une boutique en ligne, chez nous sur devis, correspond plus directement aux « sites marchands » cités par Annemasse Agglo. Pour un indépendant sans point de vente, le site reste à financer sur fonds propres : c'est aussi pour cela que nos prix sont publiés.",
+  },
+  {
+    q: "Qui est exclu de ces aides ?",
+    a: "Les deux dispositifs ne financent que des entreprises avec un point de vente qui accueille la clientèle. Le règlement d'Annemasse Agglo exclut notamment les professions libérales, les agences immobilières, les auto-écoles, la restauration rapide, les commerçants non sédentaires et l'artisanat de production sans point de vente. Les dépenses payées en location, crédit-bail ou leasing ne sont jamais éligibles : un site loué par abonnement ne peut donc pas être subventionné.",
+  },
+  {
+    q: "Faut-il demander l'aide avant de signer le devis du site ?",
+    a: "Oui, c'est la règle qui fait perdre le plus de dossiers. La Région refuse toute dépense engagée avant le dépôt de la demande : un devis signé, un bon de commande ou une prestation commencée rend la dépense inéligible. À Annemasse Agglo, c'est la réception de la lettre d'intention qui ouvre l'éligibilité. Demandez donc des devis, déposez le dossier, attendez l'accusé de réception, puis seulement signez.",
+  },
+  {
+    q: "Et à Saint-Julien-en-Genevois, Annecy ou Thonon ?",
+    a: "L'aide régionale exige qu'une commune ou une intercommunalité finance au moins 10 % des dépenses : tout dépend donc de votre territoire. Au 9 décembre 2026, nous n'avons pas trouvé de règlement d'aide publié par la Communauté de communes du Genevois, dont dépend Saint-Julien. Avant de lancer le projet, appelez le service développement économique de votre intercommunalité (Communauté de communes du Genevois, Grand Annecy, Thonon Agglomération…) : c'est lui qui sait si le cofinancement existe chez vous.",
+  },
+];
+
+/* Les 5 étapes affichées sous la Q6, reprises mot pour mot dans le HowTo. */
+export const websiteAidSteps = [
+  { name: "Vérifier son éligibilité", text: "Appelez le service économique de votre intercommunalité : point de vente, effectif, chiffre d'affaires, commune, nature des dépenses." },
+  { name: "Demander des devis sans les signer", text: "Faites établir les devis du site et des autres investissements, sans les signer : ils serviront au dossier." },
+  { name: "Déposer la demande", text: "Lettre d'intention à l'agglomération et dossier sur le Portail des aides de la Région, avec les devis, les bilans et le Kbis." },
+  { name: "Attendre l'accusé de réception", text: "C'est sa date qui ouvre l'éligibilité des dépenses, mais il ne garantit pas encore l'aide." },
+  { name: "Réaliser puis envoyer les factures acquittées", text: "La subvention est versée après les travaux, sur présentation des factures payées et conformes aux devis." },
+];
+
+export function buildWebsiteAidJsonLd() {
+  const pageUrl = `${SITE_URL}${WEBSITE_AID_PATH}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildArticleNode(WEBSITE_AID_PATH, "Aide et subvention pour créer son site internet en 2026"),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Aide et subvention pour créer son site", item: pageUrl },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: websiteAidFaqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+      {
+        "@type": "HowTo",
+        name: "Demander une aide pour financer son site internet en Auvergne-Rhône-Alpes",
+        step: websiteAidSteps.map((s, i) => ({
+          "@type": "HowToStep",
+          position: i + 1,
+          name: s.name,
+          text: s.text,
+        })),
+      },
+    ],
+  };
+}
+
 /* ============================================================================
    Dates des pages de fond (ajout 2026-11-26). `updated` est la SEULE source de
    la date « Dernière mise à jour » affichée sur chaque guide (les pages
@@ -1006,6 +1110,7 @@ export const GUIDE_DATES = {
   [GOOGLE_DELAY_PATH]: { published: "2026-11-28", updated: "28 novembre 2026" },
   [RENT_OR_BUY_PATH]: { published: "2026-12-02", updated: "2 décembre 2026" },
   [LEGAL_NOTICE_PATH]: { published: "2026-12-04", updated: "4 décembre 2026" },
+  [WEBSITE_AID_PATH]: { published: "2026-12-09", updated: "9 décembre 2026" },
 };
 
 /* Première mise en ligne des pages villes/zones (SEO-JOURNAL.md). La date de

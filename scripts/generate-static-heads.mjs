@@ -53,6 +53,7 @@ import {
   buildGoogleDelayJsonLd,
   buildRentOrBuyJsonLd,
   buildLegalNoticeJsonLd,
+  buildWebsiteAidJsonLd,
   buildAiVisibilityJsonLd,
   buildProjectJsonLd,
   PAGE_SCHEMA_ATTR,
@@ -264,6 +265,14 @@ writeRoute("/mentions-legales-obligatoires-site-internet", {
     "Mentions légales obligatoires d'un site professionnel en 2026 : entrepreneur individuel, société, hébergeur, cookies, CGV, sanctions. Textes vérifiés sur Légifrance, à jour de la loi SREN.",
   schemaId: "legal-notice",
   jsonLd: buildLegalNoticeJsonLd(),
+});
+
+writeRoute("/aide-subvention-creation-site-internet", {
+  title: "Aide et subvention pour créer son site internet en 2026 | Kota Studio",
+  description:
+    "Existe-t-il une aide pour créer son site internet en 2026 ? Aide de la Région Auvergne-Rhône-Alpes, règlement d'Annemasse Agglo, montants minimum, exclusions, démarches : vérifié aux sources officielles.",
+  schemaId: "website-aid",
+  jsonLd: buildWebsiteAidJsonLd(),
 });
 
 writeRoute("/yanis", {
