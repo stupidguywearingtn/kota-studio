@@ -30,7 +30,6 @@ export default function FinalCta() {
     <section id="contact" className="k-paper relative">
       <div className="mx-auto grid max-w-7xl items-start gap-14 px-5 py-20 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:py-28">
         <div className="reveal">
-          <p className="k-eyebrow">{finalCta.badge}</p>
           <h2 className="k-h2">
             Un projet ? <span className="k-hl">On s'en occupe.</span>
           </h2>

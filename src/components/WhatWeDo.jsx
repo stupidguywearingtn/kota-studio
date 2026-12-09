@@ -1,98 +1,84 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { whatWeDo } from "../data/content";
 import Button from "./Button";
+import { ReelVideo, BrowserFrame, PhoneFrame, useReelIndex } from "./Reel";
 
-/* Vidéo d'illustration 3D (rendue en amont, boucle parfaite) : ne se charge
-   et ne joue que lorsqu'elle est à l'écran. */
-function LoopVideo({ base, label }) {
+/* SECTION — CE QU'ON FAIT (« 2 formules, 0 template »)
+   Refonte v2 : chaque formule montre un VRAI site client qui défile.
+   - Landing page : imperiumhortis.com sur téléphone, de haut en bas.
+   - Site sur-mesure : 4 pages de markusimmobilier.fr ; l'adresse et
+     l'onglet actif suivent la vidéo. */
+
+function SiteVisual({ card }) {
   const ref = useRef(null);
-  useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          if (v.preload !== "auto") {
-            v.preload = "auto";
-            v.load();
-          }
-          v.play().catch(() => {});
-        } else v.pause();
-      },
-      { rootMargin: "200px" }
-    );
-    io.observe(v);
-    return () => io.disconnect();
-  }, []);
+  const { pages, seg, base } = card.reel;
+  const i = useReelIndex(ref, { seg, count: pages.length, lead: 0.2 });
   return (
-    <video
-      ref={ref}
-      muted
-      loop
-      playsInline
-      preload="none"
-      poster={`${base}-poster.webp`}
-      aria-label={label}
-    >
-      <source src={`${base}.webm`} type="video/webm" />
-      <source src={`${base}.mp4`} type="video/mp4" />
-    </video>
+    <div className="kf__visual kf__visual--mat">
+      <BrowserFrame url={pages[i].url} className="kf__browser">
+        <ReelVideo base={base} videoRef={ref} width="1600" height="900" label="Vidéo : quatre pages du site Markus Immobilier" />
+      </BrowserFrame>
+      <ol className="kf__tabs" aria-label="Pages montrées">
+        {pages.map((p, n) => (
+          <li key={p.tab} className={n === i ? "is-on" : ""}>
+            {p.tab}
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
-/* SECTION — CE QU'ON FAIT
-   Deux formules clairement différentes, chacune avec son illustration 3D :
-   - Landing page : UNE page, un bouton, une demande qui tombe.
-   - Site sur-mesure : un vrai site de plusieurs pages (Markus Immobilier). */
+function LandingVisual({ card }) {
+  return (
+    <div className="kf__visual kf__visual--paper">
+      <PhoneFrame className="kf__phone kb-phone--onpaper">
+        <ReelVideo base={card.reel.base} width="720" height="1280" label="Vidéo : la page d'accueil d'Imperium Hortis sur téléphone, de haut en bas" />
+      </PhoneFrame>
+      <span className="kf__note hand" aria-hidden="true">
+        {card.note}
+        <svg viewBox="0 0 60 40" width="60" height="40" aria-hidden="true">
+          <path d="M4 6c18 2 34 10 44 26m0 0l-2-10m2 10l-9-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
+    </div>
+  );
+}
+
 export default function WhatWeDo() {
   return (
-    <section id="ce-quon-fait" className="relative mx-auto max-w-7xl px-5 py-20 sm:px-6 lg:py-28">
+    <section id="ce-quon-fait" className="relative mx-auto max-w-[1360px] px-5 py-20 sm:px-8 lg:py-28">
       <header className="reveal max-w-5xl">
-        <p className="k-eyebrow">{whatWeDo.tag}</p>
         <h2 className="k-h2">
           {whatWeDo.title} <span className="k-hl">{whatWeDo.highlight}</span>
         </h2>
         <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-taupe">{whatWeDo.subtitle}</p>
       </header>
 
-      <div className="reveal-stagger mt-12 grid grid-cols-1 gap-8 lg:mt-16 lg:grid-cols-2 lg:gap-10">
+      <div className="kf mt-12 lg:mt-16">
         {whatWeDo.cards.map((c) => {
           const dark = c.theme === "mat";
           return (
-            <article key={c.key} className={`k-offer ${dark ? "matc" : "paper"}`}>
-              <div className="ill" style={{ background: c.bg }}>
-                <LoopVideo
-                  base={c.video}
-                  label={dark ? "Illustration 3D : les pages d'un site sur-mesure" : "Illustration 3D : une landing page et son bouton d'action"}
-                />
-              </div>
+            <article key={c.key} className={`kf__card reveal ${dark ? "kf__card--mat" : "kf__card--paper"}`}>
+              {dark ? <SiteVisual card={c} /> : <LandingVisual card={c} />}
 
-              <div className="flex flex-1 flex-col px-3 pb-3 pt-6 sm:px-5 sm:pb-5">
-                <div className="flex items-center justify-between gap-3">
-                  <p className={`k-eyebrow ${dark ? "text-hi" : "text-hot"}`}>
-                    Formule {c.num}<span className="hidden sm:inline"> · {c.label}</span>
-                  </p>
-                  <span className="price">{c.price}</span>
+              <div className="kf__body">
+                <div className="kf__head">
+                  <h3 className="kf__title">{c.title}</h3>
+                  <span className="kf__price">{c.price}</span>
                 </div>
-                <h3 className="mt-3 font-display font-extrabold uppercase leading-none tracking-[-.04em]">
-                  {c.title}
-                </h3>
-
-                <p className={`mt-4 text-[16px] leading-relaxed ${dark ? "text-onmat2" : "text-taupe"}`}>{c.text}</p>
-
-                <ul className="mt-5">
+                <p className="kf__text">{c.text}</p>
+                <ul className="kf__points">
                   {c.points.map((p) => (
                     <li key={p}>{p}</li>
                   ))}
                 </ul>
-
-                <div className="mt-7 pt-1 lg:mt-auto lg:pt-8">
+                <div className="kf__cta">
                   <Button href={c.cta.href} variant={dark ? "primary" : "secondary"}>
                     {c.cta.label}
                   </Button>
                 </div>
+                <p className="kf__caption">{c.caption}</p>
               </div>
             </article>
           );

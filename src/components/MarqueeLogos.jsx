@@ -39,7 +39,7 @@ export default function MarqueeLogos() {
 
       {/* PART B — logos clients (section claire) */}
       <section className="relative mx-auto max-w-7xl px-6 py-16">
-        <p className="k-eyebrow reveal mb-8 text-center text-taupe">
+        <p className="reveal mb-8 text-center text-[16px] font-medium text-taupe">
           {logos.label}
         </p>
 

@@ -76,7 +76,7 @@ function SceneMockup() {
         </div>
         <div className="p-4">
           <div className="relative overflow-hidden rounded-md ring-2 ring-[#0D99FF]">
-            <img src="/realisations/site-6.webp" alt="" loading="lazy" className="block aspect-[16/9] w-full object-cover object-top" />
+            <img src="/work/mk-hero-800.webp" alt="" loading="lazy" className="block aspect-[16/9] w-full object-cover object-top" />
             <span className="absolute left-0 top-0 -translate-y-full bg-[#0D99FF] px-1.5 font-mono text-[10px] text-white">Desktop · 1440</span>
           </div>
           <div className="mt-3 flex items-center gap-2">
@@ -111,7 +111,7 @@ function SceneCode() {
         <span className="k-caret" />
       </pre>
       <div className="relative mx-auto w-full max-w-[150px] rounded-[22px] bg-[#0b0c0b] p-[5px] shadow-[0_16px_28px_-10px_#0008]">
-        <img src="/realisations/mobile-tc.webp" alt="" loading="lazy" className="block aspect-[390/844] w-full rounded-[18px] object-cover object-top" />
+        <img src="/work/tc-m-600.webp" alt="" loading="lazy" className="block aspect-[390/844] w-full rounded-[18px] object-cover object-top" />
       </div>
       <span className="absolute -top-4 right-2 rotate-[4deg] rounded-full border-[1.5px] border-encre bg-white px-3 py-1 font-mono text-[11.5px] shadow-[2px_2px_0_#141714]">
         retour n°3 → corrigé ✓
@@ -128,7 +128,7 @@ function SceneLive() {
           <i className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" /><i className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" /><i className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
           <span className="mx-auto rounded-md bg-white px-3 py-0.5 font-mono text-[11px] text-taupe">🔒 telandcash.fr</span>
         </div>
-        <img src="/realisations/site-6.webp" alt="" loading="lazy" className="block aspect-[16/9] w-full object-cover object-top" />
+        <img src="/work/mk-hero-800.webp" alt="" loading="lazy" className="block aspect-[16/9] w-full object-cover object-top" />
       </div>
       <ul className="absolute -bottom-8 -right-2 grid gap-1.5 rounded-xl border-[1.5px] border-encre bg-hi p-3 font-mono text-[12px] shadow-[4px_4px_0_#141714] sm:-right-8">
         <li>✓ nom de domaine branché</li>
@@ -172,7 +172,6 @@ export default function Process() {
     <section id="process" ref={ref} className="mat relative overflow-hidden">
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-6 lg:py-28">
         <header className="reveal max-w-5xl">
-          <p className="k-eyebrow">{process.tag}</p>
           <h2 className="k-h2">
             {process.title} <span className="k-hl">{process.highlight}</span>
           </h2>
@@ -188,7 +187,7 @@ export default function Process() {
             {process.steps.map((s, i) => (
               <li key={s.title} className={i === cur ? "on" : ""}>
                 <button type="button" onClick={() => setCur(i)} aria-current={i === cur ? "step" : undefined}>
-                  <em className={i === cur ? "" : "k-outline"}>{i + 1}</em>
+                  <em className={i === cur ? "" : "k-num-dim"}>{i + 1}</em>
                   <div>
                     <small>{s.day}</small>
                     <b>{s.title}</b>

@@ -12,7 +12,7 @@
 - Process en 5 étapes sur 14 jours : 1) appel découverte de 15 min, gratuit ; 2) devis à prix fixe + acompte ; 3) maquette validée avant le code ; 4) développement et ajustements sans limite de révisions ; 5) mise en ligne (domaine, Google, visibilité IA, prise en main de l'admin).
 - Ce qui n'est pas promis : aucune première place Google garantie.
 - Zone : Saint-Julien-en-Genevois, Genève, Annemasse, Annecy, Thonon-les-Bains et le Chablais, Cluses et la vallée de l'Arve, le Pays de Gex (Ain), Haute-Savoie, Chambéry et Aix-les-Bains (Savoie), La Roche-sur-Foron et le Pays Rochois, Lyon, et à distance partout en France, en Suisse et en Belgique.
-- Réalisations en ligne : Tel & Cash (https://www.telandcash.fr), Markus Immobilier (https://www.markusimmobilier.fr), HCE BTP (https://www.hcetp.com), Margaux CDR.
+- Réalisations en ligne : Tel & Cash (https://www.telandcash.fr), Markus Immobilier (https://www.markusimmobilier.fr), HCE BTP (https://www.hcetp.com), Imperium Hortis (https://imperiumhortis.com).
 
 ## Pages
 
@@ -52,10 +52,8 @@ Chaque réalisation a une page d'étude de cas (le client, ce qui a été fait, 
 - [Markus Immobilier](/projets/markus-immobilier): Site sur-mesure + outil d'estimation — agence immobilière, Villeurbanne. En ligne : https://www.markusimmobilier.fr
 - [HCE BTP](/projets/hce-btp): Site sur-mesure — enrobé et travaux publics, Jura & Ain. En ligne : https://www.hcetp.com
 - [Imperium Hortis](/projets/imperium-hortis): Refonte — paysagiste haut de gamme, Côte d'Azur. En ligne : https://imperiumhortis.com
-- [Margaux CDR](/projets/margaux-cdr): Site sur-mesure — soins du corps et bien-être, Marne. En ligne : https://margauxcdr.com
+- [Margaux CDR](/projets/margaux-cdr): Site sur-mesure — soins du corps et bien-être, Marne.
 - [Magnum Sécurité](/projets/magnum-securite): Refonte en cours — sécurité événementielle, Côte d'Azur.
-- [Phone Lab](/projets/phone-lab): Refonte en cours — réparation de smartphones, Genève.
-- [Sensoria](/projets/sensoria): Site sur-mesure — escape game premium, Belgique (pas de lien public).
 
 ## Contact
 

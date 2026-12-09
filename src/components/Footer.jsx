@@ -34,7 +34,7 @@ export default function Footer() {
           <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 lg:grid-cols-5">
             {footer.columns.map((column) => (
               <div key={column.title}>
-                <h3 className="k-eyebrow text-hi">{column.title}</h3>
+                <h3 className="text-[15px] font-semibold text-hi">{column.title}</h3>
                 <ul className="mt-5 space-y-2.5">
                   {column.links.map((link) => {
                     // Ancre de section -> route home + ancre (fonctionne depuis
@@ -69,18 +69,12 @@ export default function Footer() {
         </div>
 
         {/* Grand mot détouré, façon Wow Sites Club */}
-        <div className="k-bigw k-outline mt-16 select-none" aria-hidden="true">KOTA</div>
+        <div className="k-bigw mt-16 select-none" aria-hidden="true">KOTA</div>
 
         {/* Bottom row */}
         <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
           <div>
             <p className="text-sm text-onmat2">{footer.copyright}</p>
-            <p className="mt-1 text-[12px] text-onmat2/70">
-              Modèles 3D : « macbook pro M3 16 inch 2024 » par{" "}
-              <a className="underline" href="https://sketchfab.com/jackbaeten" target="_blank" rel="noopener">jackbaeten</a>, « Apple iPhone 15 Pro Max Black » par{" "}
-              <a className="underline" href="https://sketchfab.com/Polyman_3D" target="_blank" rel="noopener">polyman</a> —{" "}
-              <a className="underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
-            </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {footer.legal.map((item) => {

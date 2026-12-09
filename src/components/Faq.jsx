@@ -48,7 +48,9 @@ export default function Faq() {
   return (
     <section id="faq" className="k-paper relative">
       <div className="k-faq mx-auto max-w-7xl px-5 pb-24 pt-4 sm:px-6">
-        <p className="k-eyebrow mb-4">Questions</p>
+        <h2 className="k-h2 reveal mb-10">
+          Vos <span className="k-hl">questions.</span>
+        </h2>
         {homeFaqs.map((f, i) => (
           <details key={f.q} open={i === 0}>
             <summary>{f.q}</summary>

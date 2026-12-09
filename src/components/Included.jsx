@@ -5,7 +5,6 @@ export default function Included() {
     <section id="inclus" className="k-paper relative">
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-6 lg:py-28">
         <header className="reveal max-w-5xl">
-          <p className="k-eyebrow">Dans chaque site</p>
           <h2 className="k-h2">
             Tout est inclus. <span className="k-hl">Rien à gérer.</span>
           </h2>
@@ -51,10 +50,10 @@ export default function Included() {
             <b>Pensé d'abord pour le téléphone</b>
             <p>C'est là que vos clients vous découvrent. Chaque écran est testé sur mobile.</p>
             <div className="phones">
-              <img src="/realisations/mobile-tc.webp" alt="Tel & Cash sur mobile" loading="lazy" />
-              <img src="/realisations/mobile-mk.webp" alt="Markus Immobilier sur mobile" loading="lazy" />
-              <img src="/realisations/mobile-mg.webp" alt="Margaux CDR sur mobile" loading="lazy" />
-              <img src="/realisations/mobile-hce.webp" alt="HCE BTP sur mobile" loading="lazy" />
+              <img src="/work/tc-m-600.webp" alt="Tel & Cash sur téléphone" loading="lazy" />
+              <img src="/work/mk-m-600.webp" alt="Markus Immobilier sur téléphone" loading="lazy" />
+              <img src="/work/ih-m-600.webp" alt="Imperium Hortis sur téléphone" loading="lazy" />
+              <img src="/work/hce-m-600.webp" alt="HCE BTP sur téléphone" loading="lazy" />
             </div>
           </div>
 

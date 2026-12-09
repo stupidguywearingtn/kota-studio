@@ -5,7 +5,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { setupReveals } from "../lib/reveal";
 import { buildProjectJsonLd, PAGE_SCHEMA_ATTR } from "../lib/jsonld";
 import { projects, projectPage, isProjectPlaceholder, STATUS_LABEL } from "../data/content";
-import { DeviceShot } from "../components/Work";
+import { DeviceShot, FeaturedReel, Metrics, domainOf } from "../components/Work";
+import { BrowserFrame } from "../components/Reel";
 import VideoSlot from "../components/VideoSlot";
 import Logo from "../components/Logo";
 import Button from "../components/Button";
@@ -108,8 +109,10 @@ export default function ProjectPage() {
 
   const isLive = project.status === "live" && project.liveUrl;
   const domain = isLive ? project.liveUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") : "";
-  const idx = projects.findIndex((p) => p.slug === project.slug);
-  const next = projects[(idx + 1) % projects.length];
+  // « Projet suivant » : uniquement parmi les projets montrés sur l'accueil.
+  const shown = projects.filter((p) => p.home);
+  const idx = shown.findIndex((p) => p.slug === project.slug);
+  const next = shown[(idx + 1) % shown.length];
   const st = project.story || {};
   const steps = [
     { key: "client", n: "01", title: t.steps.client, text: st.client },
@@ -139,7 +142,7 @@ export default function ProjectPage() {
         <section className="mat relative overflow-hidden">
           <div className="reveal mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-10 sm:px-6 lg:grid-cols-[.9fr_1.1fr] lg:gap-14 lg:pb-24 lg:pt-16">
             <div>
-              <nav aria-label="Fil d'Ariane" className="mb-6 flex flex-wrap items-center gap-2 font-mono text-[12px] uppercase tracking-[.1em] text-onmat2">
+              <nav aria-label="Fil d'Ariane" className="k-proj-crumb mb-6 flex flex-wrap items-center gap-2 text-onmat2">
                 <Link to="/" className="hover:text-hi">Accueil</Link>
                 <span aria-hidden="true">/</span>
                 <Link to="/#realisations" className="hover:text-hi">Réalisations</Link>
@@ -165,22 +168,53 @@ export default function ProjectPage() {
                 {isLive && <span className="self-start font-mono text-[13px] text-onmat2 sm:self-center">{domain} ↗</span>}
               </div>
             </div>
-            <DeviceShot project={project} size="lg" eager />
+            {project.reel ? <FeaturedReel project={project} /> : <DeviceShot project={project} size="lg" eager />}
           </div>
         </section>
+
+        {/* ---- Résultats chiffrés (sources indiquées) ---- */}
+        {project.metrics && (
+          <section className="k-paper">
+            <div className="kc-results mx-auto max-w-7xl px-5 pt-16 sm:px-6 lg:pt-24">
+              <h2 className="k-h2 reveal">
+                Le résultat, <span className="k-hl">en chiffres.</span>
+              </h2>
+              <div className="reveal mt-10">
+                <Metrics metrics={project.metrics} tone="paper" />
+              </div>
+              <p className="reveal kc-context">{project.metrics.context}</p>
+
+              {/* Captures du back-office : affichées seulement quand elles existent */}
+              {project.proofs && project.proofs.length > 0 && (
+                <div className="kc-proofs reveal">
+                  {project.proofs.map((pr) => (
+                    <figure key={pr.src}>
+                      <BrowserFrame url="back-office" tone="paper" className="kb-browser--onpaper">
+                        <img src={pr.src} alt={pr.alt} loading="lazy" decoding="async" />
+                      </BrowserFrame>
+                      {pr.caption && <figcaption>{pr.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        )}
 
         {/* ---- Étude de cas en 4 temps + carte sticky ---- */}
         <section className="k-paper">
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 py-16 sm:px-6 lg:grid-cols-3 lg:gap-14 lg:py-24">
             <div className="lg:col-span-2">
-              <p className="k-eyebrow">Étude de cas</p>
-              <ol className="k-story mt-6">
+              <h2 className="k-h2 reveal">
+                L'étude <span className="k-hl">de cas.</span>
+              </h2>
+              <ol className="k-story mt-10">
                 {steps.map((s) =>
                   s.text ? (
                     <li key={s.key} className="reveal">
                       <span className="k-story__n" aria-hidden="true">{s.n}</span>
                       <div>
-                        <h2 className="k-story__t">{s.title}</h2>
+                        <h3 className="k-story__t">{s.title}</h3>
                         <p className="k-story__p">{s.text}</p>
                       </div>
                     </li>
@@ -190,7 +224,7 @@ export default function ProjectPage() {
                   <li className="reveal">
                     <span className="k-story__n" aria-hidden="true">04</span>
                     <div>
-                      <h2 className="k-story__t">{t.steps.quote}</h2>
+                      <h3 className="k-story__t">{t.steps.quote}</h3>
                       <blockquote className="k-quote">« {st.quote} »</blockquote>
                     </div>
                   </li>
@@ -210,23 +244,21 @@ export default function ProjectPage() {
                 </div>
               )}
 
-              {/* Vue supplémentaire (capture réelle d'une autre section du site) */}
-              {project.extra && (
-                <figure className="reveal mt-12">
-                  <div className="k-shot__browser">
-                    <div className="k-shot__bar" aria-hidden="true"><i /><i /><i /><span>{domain || "aperçu"}</span></div>
-                    <img src={project.extra} alt={`Une autre section du site ${project.name}`} loading="lazy" decoding="async" width="800" height="500" />
-                  </div>
-                  <figcaption className="mt-3 font-mono text-[12px] uppercase tracking-[.1em] text-taupe">Capture du site, plus bas dans la page</figcaption>
+              {/* Captures réelles d'autres pages / sections du site */}
+              {(project.gallery || (project.extra ? [{ src: project.extra, alt: `Une autre section du site ${project.name}`, caption: "Capture du site, plus bas dans la page" }] : [])).map((g) => (
+                <figure key={g.src} className="reveal kc-fig">
+                  <BrowserFrame url={domain || domainOf(project.liveUrl) || "aperçu"} className="kb-browser--onpaper">
+                    <img src={g.src} alt={g.alt} loading="lazy" decoding="async" width="1600" height="900" />
+                  </BrowserFrame>
+                  {g.caption && <figcaption>{g.caption}</figcaption>}
                 </figure>
-              )}
+              ))}
             </div>
 
             {/* Carte sticky */}
             <aside className="lg:col-span-1">
               <div className="k-sticky reveal lg:sticky lg:top-24">
-                <p className="k-eyebrow">Kota Studio</p>
-                <h3 className="mt-3 font-display text-[24px] font-extrabold uppercase leading-none tracking-[-.04em]">{t.sticky.title}</h3>
+                <h3 className="font-display text-[24px] font-extrabold uppercase leading-none tracking-[-.04em]">{t.sticky.title}</h3>
                 <p className="mt-3 text-taupe">{t.sticky.text}</p>
                 <div className="mt-6 flex flex-col gap-3">
                   <Button href={t.sticky.primary.href} variant="primary" className="w-full">
@@ -246,7 +278,7 @@ export default function ProjectPage() {
           <section className="mat">
             <Link to={`/projets/${next.slug}`} className="group mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-12 sm:px-6 lg:py-16">
               <div>
-                <p className="k-eyebrow">{t.next}</p>
+                <p className="text-[15px] font-medium text-onmat2">{t.next}</p>
                 <p className="mt-2 font-display text-[clamp(28px,5vw,56px)] font-black uppercase leading-none tracking-[-.05em] text-onmat transition-colors group-hover:text-hi">
                   {next.name}
                 </p>
