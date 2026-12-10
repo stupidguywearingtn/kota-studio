@@ -19,8 +19,10 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
   formules Landing / Sur-mesure avec vidéos 3D, promesses courtes, réalisations avec liens vers
   les vrais sites, process en 5 étapes, « Tout est inclus », tarifs, contact (formulaire →
   WhatsApp), FAQ (JSON-LD FAQPage dans src/components/Faq.jsx), footer. AUCUN témoignage.
-- NAP officiel (identique partout, fiche Google comprise) : Kota Studio, 13 rue du Docteur
-  Paluel, 74160 Saint-Julien-en-Genevois — 06 15 80 26 19 (+33 6 15 80 26 19), WhatsApp
+- NAP officiel (identique partout, fiche Google comprise) : Kota Studio, **13 avenue du Docteur
+  Palluel**, 74160 Saint-Julien-en-Genevois (orthographe officielle validée par Yanis le 09/12/2026,
+  commit `1561c11` : « avenue » et « Palluel » avec deux L — l'ancienne graphie « rue du Docteur
+  Paluel » ne doit plus être écrite ni recherchée dans les contrôles) — 06 15 80 26 19 (+33 6 15 80 26 19), WhatsApp
   wa.me/33615802619. L'ancien 06 68 82 33 96 ne doit plus apparaître nulle part.
 - HCE BTP a changé de domaine : https://www.hcetp.com (hcebtp.com redirige).
 - Vocabulaire : Yanis refuse « site vitrine » dans ses textes (« site sur-mesure »), sauf comme
@@ -36,6 +38,12 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 ## État des lieux
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
+
+**Au 2026-12-10 (jeudi — pas de recherche du lundi, étape 5 non applicable) :**
+
+- Prod : `main` distant = `1561c11` avant run (piège habituel : la ref locale `origin/main` était périmée à `7ab768f` ; un `git fetch origin main claude/...` échoue en bloc si la branche claude n'existe pas à distance → fetcher `main` seul). Commit de Yanis du 09/12 après le run : adresse passée à « 13 avenue du Docteur Palluel » dans `content.js`, `index.html` (JSON-LD), `llms.txt` ; `grep` dans `src/ public/ index.html` : plus aucune autre graphie → NAP cohérent. `/`, `/aide-subvention-creation-site-internet` (FAQPage servi : **item 34a OK**), `/agence-web-annemasse`, artisan, location/achat, sitemap.xml, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619, « Docteur Palluel » ; ancien numéro absent. Rien de cassé.
+- Positions (WebSearch, jamais la marque) : **kotastudio.fr absent** sur "freelance création site internet Genève" (Malt ×11, Codeur ×3, Infomaniak partenaires ×2 dont igeneve, lucasfonseque Genève ×2) et "création site internet Saint-Julien-en-Genevois" (Aladom, Infomaniak partenaire Genevois Informatique ×6, 118712 ×3, PagesJaunes, edana.ch, haute-savoie-tourisme, lucasfonseque Genève, Annecy Web). `site:kotastudio.fr` : 0 page du domaine (Contra AUREA seule). Inchangé depuis le 07/09 (14 semaines) : le blocage reste l'indexation (Search Console + Bing Webmaster Tools côté Yanis).
+- Chantier : item 34(b), maillage vers le guide aides (1 seul lien contextuel). Voir "Chantiers faits".
 
 **Au 2026-12-09 (mercredi — pas de recherche du lundi, étape 5 non applicable) :**
 
@@ -824,6 +832,17 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-10 (jeudi) — Maillage interne : guide « aide et subvention » (1 → 4 liens contextuels)
+
+- Pourquoi : item 34(b), angle « maillage » suggéré par le run du 09/12 (contenu 09/12, mise à jour 08/12, ville 07/12). Le guide publié la veille ne recevait qu'un lien contextuel (bloc « Pour aller plus loin » de la page prix). Les 3 pages choisies sont celles où la question « une aide peut-elle payer mon site ? » se pose juste après la réponse prix : la page Annemasse (le guide lit le règlement d'Annemasse Agglo, cible "agence web Annemasse" toujours absente), la page artisan (l'aide vise les artisans avec point de vente) et le guide location/achat (la location/leasing est exclue des deux dispositifs).
+- Fait (aucun texte de Q/R modifié, aucun JSON-LD touché, classes de lien existantes réutilisées) :
+  - `src/data/cities.js` : nouveau champ optionnel `priceRelatedLinks` (tableau `{ to, label }`), renseigné **uniquement sur Annemasse** : « Une aide d'Annemasse Agglo peut-elle financer votre site ? Conditions et montants → ».
+  - `src/pages/CityPage.jsx` : sous la Q prix (i === 1), après la grille inclus/options, rendu de `city.priceRelatedLinks` s'il existe (même style que les liens sous la Q délai). Les 9 autres pages de zone ne changent pas (vérifié : 0 lien vers le guide sur Annecy).
+  - `src/pages/ArtisanSitePage.jsx` : sous la Q4 (prix), après le lien location/achat → « Artisan avec un point de vente : une aide publique peut-elle financer votre site ? → » (`WEBSITE_AID_PATH`).
+  - `src/pages/RentOrBuyPage.jsx` : sous la Q2 (location ou achat, lequel revient le moins cher) → « Vous comptez sur une aide publique ? Un site loué est exclu des aides de la Région et d'Annemasse Agglo → ». Premier libellé (« n'y est jamais éligible ») jugé trop absolu à la relecture : le guide ne vérifie que ces deux dispositifs (les deux excluent location/crédit-bail/leasing, cf. commentaire sources dans `jsonld.js`) → libellé restreint avant push.
+- Vérifs avant push : build OK (33 routes + 404) ; audit `dist/` hors footer/nav/header : guide **1 → 4** liens contextuels (prix, Annemasse, artisan, location/achat) ; 63 blocs JSON-LD dans `dist/`, 0 invalide. Playwright iPhone 13 (vite preview) sur Annemasse, artisan, location/achat, `/`, Annecy : scrollWidth 390 = viewport, 2 JSON-LD après hydratation, 0 erreur JS ; captures des 3 liens relues (2 lignes chacun, même style que les liens voisins).
+- NE PAS fait : aucune date « Dernière mise à jour » / dateModified / lastmod changés (ajout de liens ≠ mise à jour de contenu) ; pas d'IndexNow (texte des réponses inchangé, même règle que le 06/12) ; pas de lien depuis les pages Saint-Julien / Thonon / Annecy (le guide dit qu'aucun règlement local n'a été trouvé pour elles : lien qui ferait miroiter une aide inexistante) ; pas de lien depuis l'accueil (sections validées) ; pas de champ `relatedLink` générique dans le gabarit ville au-delà de la Q prix (pas de besoin aujourd'hui).
 
 ### 2026-12-09 (mercredi) — Guide « Aide et subvention pour créer son site internet en 2026 » (`/aide-subvention-creation-site-internet`)
 
@@ -2715,6 +2734,8 @@ Par ordre de priorité pour les prochains runs :
 
 34. **Après le run du 09/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/aide-subvention-creation-site-internet | grep -c FAQPage` ≥ 1 et 200 (IndexNow : voir historique du 09/12). (b) Maillage : le guide ne reçoit qu'1 lien contextuel (page prix) → pistes : sous la Q « prix » de la page Annemasse (champ optionnel `relatedLink` dans `cities.js`, rendu seulement si présent), depuis la page artisan (artisans avec point de vente) et le guide location/achat (Q leasing). (c) **Revalider chaque trimestre** les montants (Région : fiche officielle ; Annemasse : règlement 2024) — enveloppes annuelles, règlement modifiable par avenant ; si changement : texte + `GUIDE_DATES.updated` + lastmod. (d) Prochain angle suggéré : maillage (item b) ou données structurées/technique ; lundi 14/12 = recherche état de l'art + Business Hub + core update de décembre.
 
+35. **Après le run du 10/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/agence-web-annemasse | grep -c aide-subvention-creation-site-internet` ≥ 2 (contexte + footer) et idem ≥ 2 sur `/creation-site-internet-artisan` et `/site-internet-location-ou-achat`. (b) **Règle** : le champ `priceRelatedLinks` d'une ville ne se met que si le guide cible traite vraiment cette ville (ne pas lier le guide aides depuis une ville sans règlement local trouvé). (c) Prochain angle suggéré : contenu ou page ville (maillage 10/12, contenu 09/12, mise à jour 08/12). Pistes : Rumilly/Albanais seulement avec un angle propre sourcé à la source primaire ; question réelle non couverte (SERP + grep des `q:`). (d) Lundi 14/12 : recherche état de l'art + Business Hub + état du core update de décembre.
+
 ---
 
 ## Hypothèses à vérifier
@@ -3636,6 +3657,11 @@ Après déploiement (`a89407f`) : `/creation-refonte-site-internet-haute-savoie`
 
 Absent sur « agence web Annemasse création site internet » et « création site vitrine Haute-Savoie » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (14 semaines sans aucune page indexée).
 Après déploiement (`9517f53`) : `/aide-subvention-creation-site-internet` en 200 en prod (FAQPage + HowTo servis, « 9 décembre 2026 »), présente dans le sitemap et llms.txt servis, `/` en 200. IndexNow (nouvelle page + sitemap + llms.txt + page prix) : HTTP 200. Item 34(a) déjà fait.
+
+### 2026-12-10
+
+Absent sur « freelance création site internet Genève » et « création site internet Saint-Julien-en-Genevois » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (14 semaines sans aucune page indexée). NAP servi conforme à la nouvelle graphie « 13 avenue du Docteur Palluel ».
+
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
 
 0quindecies. **Guide aides (09/12)** : devis non signé possible pour un dossier d'aide ? prix indicatif d'une boutique en ligne ? clients commerçants dans l'agglo d'Annemasse ?

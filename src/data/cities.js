@@ -85,6 +85,14 @@ export const cities = [
     cityName: "Annemasse",
     badge: "Annemasse",
     crossLinkLabel: "Agence web à Annemasse",
+    /* Liens contextuels optionnels affichés sous la Q prix (CityPage).
+       Ici : le guide aides, qui lit le règlement d'Annemasse Agglo (Q3). */
+    priceRelatedLinks: [
+      {
+        to: "/aide-subvention-creation-site-internet",
+        label: "Une aide d'Annemasse Agglo peut-elle financer votre site ? Conditions et montants",
+      },
+    ],
     metaTitle: "Agence web à Annemasse | Kota Studio",
     metaDescription:
       "Agence web basée à Saint-Julien-en-Genevois, à environ 30 minutes d'Annemasse : sites vitrine et sites sur-mesure pour les entreprises du Genevois. Livrés en 14 jours.",

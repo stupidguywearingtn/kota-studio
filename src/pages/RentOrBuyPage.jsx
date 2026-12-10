@@ -11,6 +11,7 @@ import {
   DOMAIN_OWNERSHIP_PATH,
   AGENCY_GUIDE_PATH,
   PRICING_GUIDE_PATH,
+  WEBSITE_AID_PATH,
   PAGE_SCHEMA_ATTR,
 } from "../lib/jsonld";
 import { whatsapp } from "../data/content";
@@ -155,6 +156,15 @@ export default function RentOrBuyPage() {
             <div key={f.q} className="reveal">
               <h2 className="kota-title text-2xl lg:text-3xl">{f.q}</h2>
               <p className="mt-4 leading-relaxed text-taupe">{f.a}</p>
+
+              {/* Q2 : renvoi vers le guide aides (location/leasing jamais subventionnable) */}
+              {i === 1 && (
+                <p className="mt-4 text-sm">
+                  <Link to={WEBSITE_AID_PATH} className="font-semibold text-or hover:underline">
+                    Vous comptez sur une aide publique ? Un site loué est exclu des aides de la Région et d'Annemasse Agglo →
+                  </Link>
+                </p>
+              )}
 
               {/* Q3 : renvoi vers le guide propriété du site / nom de domaine */}
               {i === 2 && (

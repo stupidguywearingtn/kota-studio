@@ -212,6 +212,15 @@ export default function CityPage() {
                       ))}
                     </ul>
                   </div>
+                  {city.priceRelatedLinks?.map((link) => (
+                    <Link
+                      key={link.to}
+                      to={link.to}
+                      className="text-sm font-semibold text-or hover:underline sm:col-span-2"
+                    >
+                      {link.label} →
+                    </Link>
+                  ))}
                 </div>
               )}
 
