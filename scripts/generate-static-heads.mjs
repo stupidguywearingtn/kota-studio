@@ -155,8 +155,8 @@ for (const city of cities) {
 
 for (const project of projects) {
   writeRoute(`/projets/${project.slug}`, {
-    title: `${project.name} — ${project.sector} | Kota Studio`,
-    description: `${project.name} (${project.sector}) — réalisation Kota Studio, agence de création de sites web sur-mesure.`,
+    title: `${project.name} — ${project.type} | Réalisation Kota Studio`,
+    description: `${project.name} (${project.sector}) : ${project.pitch} Étude de cas Kota Studio.`.slice(0, 300),
     schemaId: `project:${project.slug}`,
     jsonLd: buildProjectJsonLd(project),
     noindex: isProjectPlaceholder(project),

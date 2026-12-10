@@ -25,6 +25,16 @@
       ],
       "destination": "https://kotastudio.fr/:path*",
       "permanent": true
+    },
+    {
+      "source": "/projets/phone-lab",
+      "destination": "/#realisations",
+      "permanent": true
+    },
+    {
+      "source": "/projets/sensoria",
+      "destination": "/#realisations",
+      "permanent": true
     }
   ]
 }

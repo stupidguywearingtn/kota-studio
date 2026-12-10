@@ -1,0 +1,81 @@
+{
+  "name": "hero-devices",
+  "width": 1446,
+  "height": 898,
+  "src": "/devices/hero-devices.webp",
+  "poster": "/devices/hero-devices-poster.webp",
+  "screens": {
+    "laptop": {
+      "quad": [
+        [
+          157.0,
+          48.0
+        ],
+        [
+          1136.0,
+          48.0
+        ],
+        [
+          1136.0,
+          630.0
+        ],
+        [
+          157.0,
+          630.0
+        ]
+      ],
+      "mask": "/devices/hero-devices-laptop-mask.png"
+    },
+    "phone": {
+      "quad": [
+        [
+          1136.0,
+          186.0
+        ],
+        [
+          1404.0,
+          186.0
+        ],
+        [
+          1404.0,
+          859.0
+        ],
+        [
+          1136.0,
+          859.0
+        ]
+      ],
+      "mask": "/devices/hero-devices-phone-mask.png"
+    }
+  },
+  "mobile": {
+    "src": "/devices/hero-devices-mobile.webp",
+    "poster": "/devices/hero-devices-mobile-poster.webp",
+    "width": 790,
+    "height": 1536,
+    "solo": true,
+    "screens": {
+      "phone": {
+        "quad": [
+          [
+            51.0,
+            39.0
+          ],
+          [
+            740.0,
+            39.0
+          ],
+          [
+            740.0,
+            1497.0
+          ],
+          [
+            51.0,
+            1497.0
+          ]
+        ],
+        "mask": "/devices/hero-devices-phone-mobile-mask.png"
+      }
+    }
+  }
+}

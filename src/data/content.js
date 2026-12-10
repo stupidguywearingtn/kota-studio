@@ -23,33 +23,80 @@ export const nav = {
   cta: { label: "Réserver un appel", href: "#contact" },
 };
 
-/* -- 1. HERO --------------------------------------------------------------- */
-export const hero = {
-  // true = titre en MAJUSCULES (plus de punch), false = minuscules.
-  uppercase: true,
-  badge: "Studio de création de sites web · Genève & Haute-Savoie",
-  // Le titre s'affiche : "Un site qui <MOT>" — <MOT> tourne en boucle.
-  titleBefore: "Un ",
-  outlineWord: "site",          // mot en effet texte-contour
-  titleMiddle: " qui ",
-  words: ["vend", "convertit", "attire", "fidélise", "performe"],
-  subtitle:
-    "On conçoit et on code des sites sur-mesure, pensés pour transformer vos visiteurs en clients. Basés à Saint-Julien-en-Genevois, on travaille partout en France et en Suisse.",
-  primaryCta: { label: "Réserver un appel", href: "#contact" },
-  secondaryCta: { label: "Voir nos offres", href: "#offre" },
-  // Mini-dashboard animé (colonne droite). 4 paliers mensuels : la barre
-  // monte, son % se compte, la courbe dorée se dessine. height = % de hauteur.
-  dashboard: {
-    label: "Performance",
-    metricLabel: "de conversions",
-    months: [
-      { label: "Mois 1", pct: 24, height: 26 },
-      { label: "Mois 2", pct: 76, height: 46 },
-      { label: "Mois 3", pct: 142, height: 68 },
-      { label: "Mois 4", pct: 218, height: 86 },
-    ],
-    note: "Score 99/100",
+/* -- Chiffres Tel & Cash (partagés : hero + réalisations + page projet) ----
+   Source : export des commandes du back-office du magasin, 09/12/2026,
+   montants TTC identiques aux totaux du back-office. Panier moyen = montant
+   ÷ commandes (arrondi). Marge et prix d'achat : JAMAIS publiés. */
+export const tcSales = {
+  source: "Source : back-office du magasin, 09/12/2026",
+  periods: [
+    { key: "30j", tab: "30 jours", amount: "8 270 €", orders: 19, basket: "435 €", label: "de ventes en ligne sur les 30 derniers jours", note: "+30 % par rapport aux 30 jours d'avant" },
+    { key: "90j", tab: "90 jours", amount: "24 778 €", orders: 49, basket: "506 €", label: "de ventes en ligne sur les 90 derniers jours", note: "7 000 à 8 700 € de ventes en ligne chaque mois depuis septembre" },
+    { key: "all", tab: "Depuis le lancement", amount: "33 471 €", orders: 66, basket: "507 €", label: "de ventes en ligne depuis la 1re vente, le 24/07/2026", note: "Avant le site : 0 vente en ligne" },
+  ],
+  months: [
+    { m: "Août", v: 5429 },
+    { m: "Sept.", v: 8673 },
+    { m: "Oct.", v: 8143 },
+    { m: "Nov.", v: 7395 },
+    { m: "Déc.", v: 2274, partial: true, note: "au 9" },
+  ],
+  summary: "7 000 à 8 700 € de ventes en ligne chaque mois depuis septembre",
+  /* Relevé réel sur google.fr le 07/12/2026. Ne PAS écrire « 1er sur
+     téléphone reconditionné Angers » : il y est 3e. */
+  google: {
+    title: "sur Google à Angers, sur 4 recherches clés",
+    queries: ["iphone reconditionné angers", "smartphone reconditionné angers", "iphone occasion angers", "samsung reconditionné angers"],
+    source: "Source : google.fr, 07/12/2026",
   },
+};
+
+/* -- 1. HERO --------------------------------------------------------------- */
+/* Refonte v2 (12/2026) : le titre, la vidéo et la preuve vont ensemble.
+   Chaque « slide » = un mot du titre + le site qui passe à l'écran + son
+   résultat réel. La vidéo (reel) enchaîne les sites dans le même ordre, une
+   tranche de `seg` secondes par site : le mot change au rythme de la vidéo.
+   RÈGLE : aucun chiffre sans source. */
+export const hero = {
+  uppercase: true,
+  badge: "Studio web à Genève et en Haute-Savoie",
+  titleBefore: "Un site qui",
+  subtitle:
+    "On conçoit et on code des sites sur-mesure, livrés en 14 jours. Basés près de Genève, on travaille partout en France et en Suisse.",
+  primaryCta: { label: "Réserver un appel gratuit", href: "#contact" },
+  secondaryCta: { label: "Voir les réalisations", href: "#realisations" },
+  facts: ["Dès 790 €", "En ligne en 14 jours", "Appel offert"],
+  reel: { desktop: "/work/video/hero-screen-d", mobile: "/work/video/hero-screen-m", phoneSolo: "/work/video/hero-solo-m", seg: 6 },
+  slides: [
+    {
+      word: "vend",
+      site: "telandcash.fr",
+      kind: "Boutique en ligne, Angers",
+      big: "8 270 €",
+      text: "vendus en ligne sur les 30 derniers jours, partis de zéro vente en ligne",
+      source: "Source : back-office du magasin, 09/12/2026",
+      sales: true,
+      href: "/projets/tel-and-cash",
+    },
+    {
+      word: "attire",
+      site: "markusimmobilier.fr",
+      kind: "Agence immobilière, Villeurbanne",
+      big: "3 à 5",
+      text: "personnes ont trouvé l'agence en posant leur question à ChatGPT",
+      source: "Source : l'agence, fin octobre 2026",
+      href: "/projets/markus-immobilier",
+    },
+    {
+      word: "convertit",
+      site: "hcetp.com",
+      kind: "Enrobé & travaux publics, Jura",
+      big: "2 jours",
+      text: "après la mise en ligne, la première demande de devis est arrivée",
+      source: "Source : l'entreprise",
+      href: "/projets/hce-btp",
+    },
+  ],
 };
 
 /* -- 2. MARQUEE services + logos clients ----------------------------------- */
@@ -67,7 +114,7 @@ export const marquee = {
 export const logos = {
   label: "Ils nous font confiance",
   // Vrais clients livrés (noms en texte, en attendant les logos vectoriels).
-  items: ["Tel & Cash", "Markus Immobilier", "Sensoria", "Margaux CDR", "HCE BTP", "Phone Lab", "Emir Wealth"],
+  items: ["Tel & Cash", "Markus Immobilier", "HCE BTP", "Imperium Hortis", "Magnum Sécurité", "Margaux CDR", "Emir Wealth"],
 };
 
 /* -- 3. CE QU'ON FAIT ------------------------------------------------------ */
@@ -76,29 +123,28 @@ export const whatWeDo = {
   title: "Deux formules.",
   highlight: "Zéro template.",
   subtitle: "Une page qui va droit au but, ou un site complet qui porte toute votre activité. Dans les deux cas : codé à la main, pensé pour le téléphone.",
+  /* Refonte v2 : chaque formule est illustrée par une vraie vidéo d'un site
+     client (captures pleine page, aucune image manquante). */
   cards: [
     {
       key: "landing",
       theme: "paper",
-      num: "01",
-      label: "Droit au but",
       title: "Landing page",
       price: "dès 790 €",
       text: "Une seule page, pensée pour une seule action : qu'on vous appelle, qu'on réserve, qu'on achète.",
       points: [
-        "1 page, 1 objectif, 1 bouton qui convertit",
+        "1 page, 1 objectif, 1 bouton",
         "Idéale pour une offre, un lancement, une pub",
         "Livrée en 14 jours",
       ],
-      video: "/illus/il-landing",
-      bg: "#E3E1D8",
+      reel: { base: "/work/video/f-landing", seg: 12, pages: [{ url: "imperiumhortis.com", tab: "Une seule page" }] },
+      caption: "Exemple réel : imperiumhortis.com, une page qui raconte tout et mène à « Consultation privée ».",
+      note: "1 page, 1 bouton",
       cta: { label: "Je veux une landing", href: "#contact" },
     },
     {
       key: "site",
       theme: "mat",
-      num: "02",
-      label: "Le grand jeu",
       title: "Site sur-mesure",
       price: "dès 1 290 €",
       text: "Plusieurs pages pour toute votre activité : services, réalisations, équipe, blog, contact. Pensé pour Google et pour durer.",
@@ -107,8 +153,17 @@ export const whatWeDo = {
         "Espace admin pour modifier vos textes et photos",
         "SEO local + visibilité dans les IA inclus",
       ],
-      video: "/illus/il-site",
-      bg: "#1D4537",
+      reel: {
+        base: "/work/video/f-site",
+        seg: 3.5,
+        pages: [
+          { url: "markusimmobilier.fr", tab: "Accueil" },
+          { url: "markusimmobilier.fr/annonces", tab: "Annonces" },
+          { url: "markusimmobilier.fr/annonces/t4-au-dernier-etage…", tab: "Fiche d'un bien" },
+          { url: "markusimmobilier.fr/estimation", tab: "Estimation" },
+        ],
+      },
+      caption: "Exemple réel : 4 pages de markusimmobilier.fr, dont son outil d'estimation en ligne.",
       cta: { label: "Je veux un site complet", href: "#contact" },
     },
   ],
@@ -150,130 +205,239 @@ export const promises = {
 /* -- 5. NOS RÉALISATIONS --------------------------------------------------- */
 export const work = {
   tag: "Nos réalisations",
-  titleBefore: "Nos projets",
-  titleHighlight: "préférés", // souligné doré
+  title: "De vrais sites,",
+  highlight: "en ligne.",
+  subtitle:
+    "Chaque projet a sa page : le client, ce qu'on a fait, le résultat. Les captures viennent des sites réellement en ligne.",
   cardCta: "Voir le projet",
+  moreTitle: "Aussi à l'atelier",
 };
 
-/* Les 4 projets du portfolio.
-   - cover : aperçu affiché sur la carte (fichier dans public/realisations/).
-   - liveUrl : lien du vrai site en ligne ("#" = pas encore de lien public).
-   - home: false = projet gardé en page, mais absent de la grille d'accueil.
-   - intro / defi / approche / resultat / recette / shots : contenu des pages
-     projet, en placeholder "Bientôt disponible" pour l'instant. */
+/* RÉALISATIONS — une entrée = une page /projets/<slug> + une carte sur l'accueil.
+   RÈGLE : rien d'inventé. Tout vient des fiches projet. Ce qui manque
+   (avis client, chiffres) reste vide et apparaît dans a-fournir.md.
+   - type    : Site sur-mesure / E-commerce / Refonte / Landing page
+   - status  : "live" (en ligne) · "en-cours" · "prive" (pas de lien public)
+   - featured: projet phare (grande carte en tête)
+   - home    : "main" (grande grille) · "more" (rangée compacte) · false
+   - story   : 4 temps. quote = phrase EXACTE du client, sinon null (rien n'est affiché).
+   - video   : emplacement vidéo (voir plan-refonte.md pour le format) — null = pas de bloc. */
 export const projects = [
   {
     slug: "tel-and-cash",
     name: "Tel & Cash",
-    sector: "E-commerce — smartphones reconditionnés",
-    badge: "E-commerce",
+    sector: "Smartphones reconditionnés — Angers",
+    metaLine: "Boutique en ligne de smartphones reconditionnés, à Angers",
+    type: "E-commerce",
+    status: "live",
+    featured: true,
+    home: "main",
     year: "2026",
-    cover: "/realisations/site-6.webp",
     liveUrl: "https://www.telandcash.fr",
-    intro: "Bientôt disponible",
-    defi: "Bientôt disponible",
-    approche: "Bientôt disponible",
-    resultat: "Bientôt disponible",
-    recette: ["Bientôt disponible", "Bientôt disponible", "Bientôt disponible"],
-    shots: ["/realisations/site-6.webp"],
+    cover: "/work/tc-hero-800.webp",
+    desktop: "/work/tc-hero-1600.webp",
+    mobile: "/work/tc-m-600.webp",
+    extra: "/work/tc-products-1600.webp",
+    pitch: "Une vraie boutique en ligne pour un magasin de centre-ville, au niveau des grandes enseignes du reconditionné.",
+    tags: ["Boutique sur-mesure", "Paiement en ligne", "Retrait en magasin", "SEO produit"],
+    /* Chiffres : voir tcSales plus haut (périodes, mois, Google). */
+    sales: true,
+    context: "Le magasin avait déjà une clientèle fidèle en boutique : le site lui a ouvert la vente en ligne, partout en France.",
+    /* Captures du back-office (à venir). Tant que la liste est vide, rien
+       ne s'affiche. Format : { src: "/work/tc-bo-1.webp", alt: "…", caption: "…" } */
+    proofs: [],
+    gallery: [
+      { src: "/work/tc-products-1600.webp", alt: "Tel & Cash : la grille « Les plus demandés » sur la page d'accueil", caption: "Accueil : les modèles les plus demandés" },
+      { src: "/work/tc-fiche-1600.webp", alt: "Tel & Cash : fiche produit iPhone 15 avec choix de l'état, de la couleur et du stockage", caption: "Fiche produit : état, couleur, stockage, retrait en magasin" },
+      { src: "/work/tc-boutique-1600.webp", alt: "Tel & Cash : section « Pas un entrepôt, une vraie boutique » avec la photo du magasin", caption: "Le magasin d'Angers, mis en avant" },
+    ],
+    reel: { desktop: "/work/video/cs-d", mobile: "/work/video/cs-m" },
+    story: {
+      client:
+        "PC Angers, un magasin de smartphones reconditionnés au 10 rue Saint-Étienne, en plein centre d'Angers. Une clientèle fidèle en boutique, mais aucune vente en ligne. Il lui fallait une boutique crédible face aux géants du reconditionné, sans perdre son atout : un vrai magasin où l'on peut venir chercher son téléphone.",
+      done:
+        "Une boutique codée sur-mesure : catalogue iPhone complet avec grades A, B et C, fiches produit façon grandes enseignes (photos fixes à gauche, infos qui défilent à droite), paiement sécurisé, livraison suivie et retrait gratuit en magasin avec un code sécurisé. Côté coulisses : back-office, suivi des visites et base SEO (données produit lisibles par Google, plan du site mis à jour automatiquement). Projet mené avec un développeur back-end partenaire.",
+      result:
+        "Le magasin est passé de zéro vente en ligne à 7 000 à 8 700 € de ventes en ligne chaque mois depuis septembre : 33 471 € et 66 commandes depuis la première vente, le 24 juillet 2026 (back-office, 09/12/2026). Sur Google, telandcash.fr est 1er à Angers sur « iphone reconditionné angers », « smartphone reconditionné angers », « iphone occasion angers » et « samsung reconditionné angers » (google.fr, 07/12/2026). Le site est suivi chaque mois (maintenance et référencement).",
+      quote: null,
+    },
+    video: null,
   },
   {
     slug: "markus-immobilier",
     name: "Markus Immobilier",
-    sector: "Agence immobilière premium",
-    badge: "Immobilier",
+    sector: "Agence immobilière — Villeurbanne",
+    type: "Site sur-mesure",
+    status: "live",
+    home: "main",
     year: "2026",
-    cover: "/realisations/site-5.webp",
     liveUrl: "https://www.markusimmobilier.fr",
-    intro: "Bientôt disponible",
-    defi: "Bientôt disponible",
-    approche: "Bientôt disponible",
-    resultat: "Bientôt disponible",
-    recette: ["Bientôt disponible", "Bientôt disponible", "Bientôt disponible"],
-    shots: ["/realisations/site-5.webp"],
+    cover: "/work/mk-bien-800.webp",
+    desktop: "/work/mk-hero-1600.webp",
+    mobile: "/work/mk-m-600.webp",
+    extra: "/work/mk-annonces-1600.webp",
+    gallery: [
+      { src: "/work/mk-annonces-1600.webp", alt: "Markus Immobilier : la page des annonces", caption: "Les annonces, avec photos et prix" },
+      { src: "/work/mk-bien-1600.webp", alt: "Markus Immobilier : fiche d'un appartement avec balcon", caption: "La fiche d'un bien" },
+    ],
+    win: "3 à 5 contacts venus de ChatGPT",
+    pitch: "Un site haut de gamme avec un outil d'estimation qui s'appuie sur les ventes réelles du quartier.",
+    tags: ["Outil d'estimation", "Blog + pages quartiers", "Espace admin", "SEO + IA"],
+    story: {
+      client:
+        "Une agence immobilière à Villeurbanne, aux portes de Lyon. Elle voulait un site haut de gamme qui fasse venir des propriétaires vendeurs, pas une simple vitrine d'annonces.",
+      done:
+        "Un site multi-pages aux couleurs de l'agence, avec une vidéo d'intérieur en ouverture (une version ordinateur, une version téléphone), des illustrations qui se dessinent au scroll, des pages par quartier et un blog. La pièce maîtresse : un outil d'estimation en 5 étapes qui compare le bien aux ventes réelles publiées par l'État et envoie un rapport PDF. L'agence modifie ses textes directement sur le site.",
+      result:
+        "D'après l'agence, le site lui a déjà apporté un client, et 3 à 5 personnes l'ont trouvée en posant leur question à ChatGPT et aux IA (point fait fin octobre 2026).",
+      quote: null,
+    },
+    video: null,
   },
   {
     slug: "hce-btp",
     name: "HCE BTP",
     sector: "Enrobé & travaux publics — Jura & Ain",
-    badge: "BTP",
+    type: "Site sur-mesure",
+    status: "live",
+    home: "main",
     year: "2026",
-    cover: "/realisations/site-hce.webp",
     liveUrl: "https://www.hcetp.com",
-    intro: "Bientôt disponible",
-    defi: "Bientôt disponible",
-    approche: "Bientôt disponible",
-    resultat: "Bientôt disponible",
-    recette: ["Bientôt disponible", "Bientôt disponible", "Bientôt disponible"],
-    shots: ["/realisations/site-hce.webp"],
+    cover: "/work/hce-cour-800.webp",
+    desktop: "/work/hce-hero-1600.webp",
+    mobile: "/work/hce-m-600.webp",
+    extra: "/work/hce-cour-1600.webp",
+    gallery: [{ src: "/work/hce-cour-1600.webp", alt: "HCE BTP : section « De la cour brute à l'enrobé d'exception »", caption: "Une cour transformée, en ouverture de section" }],
+    win: "1re demande de devis en 2 jours",
+    pitch: "Un site sobre et solide pour une entreprise de terrain, pensé pour recevoir des demandes de devis.",
+    tags: ["Simulateur de projet", "Avant / après", "WhatsApp", "Espace admin"],
+    story: {
+      client:
+        "Une entreprise d'enrobé à chaud, de cours, de parkings et de terrassement dans le Jura et l'Ain. Il lui fallait un site sérieux, à son image, pour recevoir des demandes de devis.",
+      done:
+        "Un site sombre et sobre (noir asphalte, cuivre, crème), des vidéos d'ouverture qui montrent une cour transformée, une page par métier, une galerie avant / après et un simulateur de projet qui estime la surface sans jamais afficher de prix. Bouton WhatsApp direct et espace admin pour changer textes et photos.",
+      result: "Une première demande de devis est arrivée deux jours après la mise en ligne du nom de domaine.",
+      quote: null,
+    },
+    video: null,
   },
   {
-    slug: "sensoria",
-    name: "Sensoria",
-    sector: "Expérience immersive — escape game",
-    badge: "Expérience",
+    slug: "imperium-hortis",
+    name: "Imperium Hortis",
+    sector: "Paysagiste haut de gamme — Côte d'Azur",
+    type: "Refonte",
+    status: "live",
+    home: "main",
     year: "2026",
-    cover: "/realisations/site-1.webp",
-    liveUrl: "#",
-    home: false, // pas encore de lien public : gardé en page projet, retiré de la grille d'accueil
-    intro: "Bientôt disponible",
-    defi: "Bientôt disponible",
-    approche: "Bientôt disponible",
-    resultat: "Bientôt disponible",
-    recette: ["Bientôt disponible", "Bientôt disponible", "Bientôt disponible"],
-    shots: ["/realisations/site-1.webp"],
+    liveUrl: "https://imperiumhortis.com",
+    cover: "/work/ih-hero-800.webp",
+    desktop: "/work/ih-hero-1600.webp",
+    mobile: "/work/ih-m-600.webp",
+    extra: null,
+    win: "Trois langues, même base",
+    pitch: "Un coup de frais sur un site existant : trois langues, un nouvel en-tête, un portfolio.",
+    tags: ["Refonte", "FR · EN · IT", "Portfolio", "Search Console"],
+    story: {
+      client:
+        "Un paysagiste haut de gamme sur la Côte d'Azur. Le client avait monté son site lui-même : il voulait un coup de frais, pas tout recommencer.",
+      done:
+        "Traduction en trois langues (français, anglais, italien), en-tête refait, formulaire de contact réparé, portfolio ajouté, icônes animées dessinées à la main, liens corrigés, nom de domaine et Google Search Console branchés.",
+      result: "Le site est en ligne, en trois langues, avec la même base qu'avant : rien à réapprendre pour le client.",
+      quote: null,
+    },
+    video: null,
   },
+  {
+    slug: "magnum-securite",
+    name: "Magnum Sécurité",
+    sector: "Sécurité événementielle — Côte d'Azur",
+    type: "Refonte",
+    status: "en-cours",
+    home: "more",
+    year: "2026",
+    liveUrl: null,
+    cover: null,
+    desktop: null,
+    mobile: null,
+    extra: null,
+    pitch: "Refonte complète en cours : nouvelle identité, photos d'événements, SEO local.",
+    tags: ["Refonte", "Nouvelle identité", "SEO local", "Espace admin"],
+    story: {
+      client:
+        "Une société de sécurité événementielle à Cagnes-sur-Mer. Son ancien site était daté, lent, et peu visible sur Google en dehors de sa ville.",
+      done:
+        "Refonte complète en cours : nouvelle direction artistique, visuels d'événements, une page par prestation, base SEO locale (Nice, Cannes, Côte d'Azur) et un espace admin pour que l'équipe modifie tout le site elle-même. On a aussi repris en main le nom de domaine et l'hébergement.",
+      result: null,
+      quote: null,
+    },
+    video: null,
+  },
+  /* Margaux CDR : retiré de l'accueil (12/2026). margauxcdr.com ne répond
+     plus (DNS en panne : délégation Cloudflare refusée), donc plus de lien.
+     La page projet reste accessible. */
   {
     slug: "margaux-cdr",
     name: "Margaux CDR",
-    sector: "Soins du corps — beauté",
-    badge: "Beauté",
+    sector: "Soins du corps & bien-être — Marne",
+    type: "Site sur-mesure",
+    status: "prive",
+    home: false,
     year: "2026",
+    liveUrl: null,
     cover: "/realisations/site-3.webp",
-    liveUrl: "https://margauxcdr.com",
-    intro: "Bientôt disponible",
-    defi: "Bientôt disponible",
-    approche: "Bientôt disponible",
-    resultat: "Bientôt disponible",
-    recette: ["Bientôt disponible", "Bientôt disponible", "Bientôt disponible"],
-    shots: ["/realisations/site-3.webp"],
+    desktop: "/realisations/site-3.webp",
+    mobile: null,
+    extra: null,
+    pitch: "Un site doux et féminin, une page par soin, et un espace admin pour tout modifier.",
+    tags: ["Une page par soin", "Vidéos", "Espace admin"],
+    story: {
+      client:
+        "Un institut de madérothérapie et de soins du corps dans la Marne. La cliente voulait un site qui explique clairement chaque soin et donne envie de réserver.",
+      done:
+        "Une identité crème rosé avec des touches néon rose, en écho à son logo, des illustrations dessinées à la main, une page par soin avec tarifs et durées, des vidéos des soins, et un espace admin pour modifier textes, photos et vidéos directement sur le site.",
+      result: "Le site a été livré à la cliente.",
+      quote: null,
+    },
+    video: null,
   },
 ];
 
-/* Libellés de la page projet (architecture en place, contenu à compléter). */
+export const STATUS_LABEL = { live: "En ligne", "en-cours": "En cours", prive: "Sans lien public" };
+
+/* Libellés de la page projet. */
 export const projectPage = {
-  back: "Revenir au portfolio",
+  back: "Toutes les réalisations",
   liveCta: "Voir le site en ligne",
   comingSoon: "Bientôt disponible",
-  sectionTitles: {
-    defi: "Le défi",
-    approche: "Notre approche",
-    resultat: "Le résultat",
-    recette: "La recette Kota",
+  steps: {
+    client: "Le client et son besoin",
+    done: "Ce qu'on a fait",
+    result: "Le résultat",
+    quote: "Le mot du client",
   },
+  noResult: {
+    "en-cours": "Projet en cours : le résultat sera ajouté après la mise en ligne.",
+    prive: "Pas encore de lien public. On vous le montre volontiers pendant l'appel.",
+    live: "",
+  },
+  next: "Projet suivant",
   sticky: {
-    title: "C'est à votre tour ?",
-    text: "On peut concevoir le même type de site pour votre marque. Parlons de votre projet.",
+    title: "C'est à votre tour\u00a0?",
+    text: "On peut concevoir le même type de site pour votre activité. Parlons-en 15 minutes, gratuitement.",
     primary: { label: "Réserver un appel", href: "/#contact" },
-    secondary: { label: "Découvrir Kota Studio", href: "/" },
+    secondary: { label: "Voir les tarifs", href: "/#offre" },
   },
 };
 
-/* SEO (2026-11-15) : une page projet n'est indexable que si son contenu a été
-   rempli. Tant que l'intro vaut le placeholder « Bientôt disponible », la
-   page ne contient aucun texte propre (contenu mince, quasi identique pour
-   les 5 projets) : elle reçoit <meta name="robots" content="noindex, follow">
-   (pré-rendu + client) et reste hors du sitemap. Dès que Yanis remplit
-   intro/défi/approche/résultat, elle redevient indexable automatiquement —
-   il faudra alors la remettre dans public/sitemap.xml. */
-export const isProjectPlaceholder = (project) =>
-  !project.intro || project.intro === projectPage.comingSoon;
+/* SEO : une page projet n'est indexable que si son étude de cas est rédigée
+   (story présente). Sinon : noindex, follow et hors sitemap. */
+export const isProjectPlaceholder = (project) => !project.story || !project.story.client;
 
 /* -- 6. NOTRE PROCESS (fond encre, signature) ------------------------------ */
 export const process = {
   tag: "Comment ça se passe",
-  title: "De l'appel à votre site en ligne,",
-  highlight: "en 5 étapes.",
+  title: "De l'idée au site.",
+  highlight: "En 14 jours.",
   subtitle: "Un déroulé clair en 5 étapes, de l'appel découverte à la mise en ligne en 14 jours.",
   steps: [
     {
@@ -343,20 +507,12 @@ export const offer = {
     },
   ],
   // Colonne droite haute : galerie 2 rangées (haut -> gauche, bas -> droite).
-  // Déposez vos captures dans public/realisations/ (un placeholder s'affiche
-  // tant qu'une image est absente).
+  // Captures réelles des sites clients (public/work/).
   gallery: {
-    top: [
-      "/realisations/site-1.webp",
-      "/realisations/site-2.webp",
-      "/realisations/site-3.webp",
-    ],
-    bottom: [
-      "/realisations/site-4.webp",
-      "/realisations/site-5.webp",
-      "/realisations/site-6.webp",
-    ],
+    top: ["/work/tc-hero-800.webp", "/work/mk-bien-800.webp", "/work/hce-cour-800.webp"],
+    bottom: ["/work/ih-hero-800.webp", "/work/tc-products-800.webp", "/work/mk-annonces-800.webp"],
   },
+
   // Colonne droite basse : prix + inclus + extras
   plans: [
     { name: "Landing page", price: "à partir de 790 €" },
