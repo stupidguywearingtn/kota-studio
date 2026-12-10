@@ -23,32 +23,17 @@ export const nav = {
   cta: { label: "Réserver un appel", href: "#contact" },
 };
 
-/* -- Chiffres Tel & Cash (partagés : hero + réalisations + page projet) ----
-   Source : export des commandes du back-office du magasin, 09/12/2026,
-   montants TTC identiques aux totaux du back-office. Panier moyen = montant
-   ÷ commandes (arrondi). Marge et prix d'achat : JAMAIS publiés. */
-export const tcSales = {
-  source: "Source : back-office du magasin, 09/12/2026",
-  periods: [
-    { key: "30j", tab: "30 jours", amount: "8 270 €", orders: 19, basket: "435 €", label: "de ventes en ligne sur les 30 derniers jours", note: "+30 % par rapport aux 30 jours d'avant" },
-    { key: "90j", tab: "90 jours", amount: "24 778 €", orders: 49, basket: "506 €", label: "de ventes en ligne sur les 90 derniers jours", note: "7 000 à 8 700 € de ventes en ligne chaque mois depuis septembre" },
-    { key: "all", tab: "Depuis le lancement", amount: "33 471 €", orders: 66, basket: "507 €", label: "de ventes en ligne depuis la 1re vente, le 24/07/2026", note: "Avant le site : 0 vente en ligne" },
-  ],
-  months: [
-    { m: "Août", v: 5429 },
-    { m: "Sept.", v: 8673 },
-    { m: "Oct.", v: 8143 },
-    { m: "Nov.", v: 7395 },
-    { m: "Déc.", v: 2274, partial: true, note: "au 9" },
-  ],
-  summary: "7 000 à 8 700 € de ventes en ligne chaque mois depuis septembre",
-  /* Relevé réel sur google.fr le 07/12/2026. Ne PAS écrire « 1er sur
-     téléphone reconditionné Angers » : il y est 3e. */
-  google: {
-    title: "sur Google à Angers, sur 4 recherches clés",
-    queries: ["iphone reconditionné angers", "smartphone reconditionné angers", "iphone occasion angers", "samsung reconditionné angers"],
-    source: "Source : google.fr, 07/12/2026",
-  },
+/* -- Résultat Tel & Cash (partagé : hero + réalisations + page projet) ----
+   RÈGLE (Yanis, 10/12/2026) : AUCUN chiffre d'affaires, montant de ventes,
+   nombre de commandes ou panier moyen d'un client sur le site. Seuls des
+   résultats non financiers et sourcés.
+   Relevé réel sur google.fr le 07/12/2026. Ne PAS écrire « 1er sur
+   téléphone reconditionné Angers » : il y est 3e. */
+export const tcResult = {
+  big: "1er",
+  label: "sur Google à Angers, sur 4 recherches clés",
+  queries: ["iphone reconditionné angers", "smartphone reconditionné angers", "iphone occasion angers", "samsung reconditionné angers"],
+  source: "Source : google.fr, 07/12/2026",
 };
 
 /* -- 1. HERO --------------------------------------------------------------- */
@@ -72,10 +57,9 @@ export const hero = {
       word: "vend",
       site: "telandcash.fr",
       kind: "Boutique en ligne, Angers",
-      big: "8 270 €",
-      text: "vendus en ligne sur les 30 derniers jours, partis de zéro vente en ligne",
-      source: "Source : back-office du magasin, 09/12/2026",
-      sales: true,
+      big: "1er",
+      text: "sur Google à Angers, sur 4 recherches clés comme « iphone reconditionné angers »",
+      source: "Source : google.fr, 07/12/2026",
       href: "/projets/tel-and-cash",
     },
     {
@@ -240,12 +224,9 @@ export const projects = [
     extra: "/work/tc-products-1600.webp",
     pitch: "Une vraie boutique en ligne pour un magasin de centre-ville, au niveau des grandes enseignes du reconditionné.",
     tags: ["Boutique sur-mesure", "Paiement en ligne", "Retrait en magasin", "SEO produit"],
-    /* Chiffres : voir tcSales plus haut (périodes, mois, Google). */
-    sales: true,
+    /* Résultat : voir tcResult plus haut (Google, non financier). */
+    googleResult: true,
     context: "Le magasin avait déjà une clientèle fidèle en boutique : le site lui a ouvert la vente en ligne, partout en France.",
-    /* Captures du back-office (à venir). Tant que la liste est vide, rien
-       ne s'affiche. Format : { src: "/work/tc-bo-1.webp", alt: "…", caption: "…" } */
-    proofs: [],
     gallery: [
       { src: "/work/tc-products-1600.webp", alt: "Tel & Cash : la grille « Les plus demandés » sur la page d'accueil", caption: "Accueil : les modèles les plus demandés" },
       { src: "/work/tc-fiche-1600.webp", alt: "Tel & Cash : fiche produit iPhone 15 avec choix de l'état, de la couleur et du stockage", caption: "Fiche produit : état, couleur, stockage, retrait en magasin" },
@@ -254,11 +235,11 @@ export const projects = [
     reel: { desktop: "/work/video/cs-d", mobile: "/work/video/cs-m" },
     story: {
       client:
-        "PC Angers, un magasin de smartphones reconditionnés au 10 rue Saint-Étienne, en plein centre d'Angers. Une clientèle fidèle en boutique, mais aucune vente en ligne. Il lui fallait une boutique crédible face aux géants du reconditionné, sans perdre son atout : un vrai magasin où l'on peut venir chercher son téléphone.",
+        "PC Angers, un magasin de smartphones reconditionnés au 10 rue Saint-Étienne, en plein centre d'Angers. Une clientèle fidèle en boutique, mais pas encore de boutique en ligne. Il lui fallait une boutique crédible face aux géants du reconditionné, sans perdre son atout : un vrai magasin où l'on peut venir chercher son téléphone.",
       done:
         "Une boutique codée sur-mesure : catalogue iPhone complet avec grades A, B et C, fiches produit façon grandes enseignes (photos fixes à gauche, infos qui défilent à droite), paiement sécurisé, livraison suivie et retrait gratuit en magasin avec un code sécurisé. Côté coulisses : back-office, suivi des visites et base SEO (données produit lisibles par Google, plan du site mis à jour automatiquement). Projet mené avec un développeur back-end partenaire.",
       result:
-        "Le magasin est passé de zéro vente en ligne à 7 000 à 8 700 € de ventes en ligne chaque mois depuis septembre : 33 471 € et 66 commandes depuis la première vente, le 24 juillet 2026 (back-office, 09/12/2026). Sur Google, telandcash.fr est 1er à Angers sur « iphone reconditionné angers », « smartphone reconditionné angers », « iphone occasion angers » et « samsung reconditionné angers » (google.fr, 07/12/2026). Le site est suivi chaque mois (maintenance et référencement).",
+        "Le magasin vend désormais en ligne partout en France, avec retrait gratuit en boutique à Angers. Sur Google, telandcash.fr est 1er à Angers sur « iphone reconditionné angers », « smartphone reconditionné angers », « iphone occasion angers » et « samsung reconditionné angers » (google.fr, 07/12/2026). Le site est suivi chaque mois (maintenance et référencement).",
       quote: null,
     },
     video: null,

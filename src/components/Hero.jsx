@@ -4,7 +4,6 @@ import { hero } from "../data/content";
 import Button from "./Button";
 import { useReelIndex } from "./Reel";
 import DeviceStage from "./DeviceStage";
-import { HeroSales } from "./SalesStats";
 
 const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -148,14 +147,8 @@ export default function Hero() {
           {slides.map((x, i) => (
             <li key={x.site} className={`kh__proof ${i === idx ? "is-on" : ""}`}>
               <div className="kh__prooflink">
-                {x.sales ? (
-                  <HeroSales />
-                ) : (
-                  <>
-                    <span className="kh__big">{x.big}</span>
-                    <span className="kh__ptext">{x.text}</span>
-                  </>
-                )}
+                <span className="kh__big">{x.big}</span>
+                <span className="kh__ptext">{x.text}</span>
                 <span className="kh__psrc">{x.source}</span>
                 <Link to={x.href} className="kh__pmore">
                   {x.site} : voir le projet
