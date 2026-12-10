@@ -6,7 +6,7 @@ import { setupReveals } from "../lib/reveal";
 import { buildProjectJsonLd, PAGE_SCHEMA_ATTR } from "../lib/jsonld";
 import { projects, projectPage, isProjectPlaceholder, STATUS_LABEL } from "../data/content";
 import { DeviceShot, FeaturedReel, domainOf } from "../components/Work";
-import { SalesPanel } from "../components/SalesStats";
+import GoogleResult from "../components/GoogleResult";
 import { BrowserFrame } from "../components/Reel";
 import VideoSlot from "../components/VideoSlot";
 import Logo from "../components/Logo";
@@ -173,31 +173,17 @@ export default function ProjectPage() {
           </div>
         </section>
 
-        {/* ---- Résultats chiffrés (sources indiquées) ---- */}
-        {project.sales && (
+        {/* ---- Résultat non financier (source indiquée) ---- */}
+        {project.googleResult && (
           <section className="k-paper">
             <div className="kc-results mx-auto max-w-7xl px-5 pt-16 sm:px-6 lg:pt-24">
               <h2 className="k-h2 reveal">
-                Le résultat, <span className="k-hl">en chiffres.</span>
+                Le résultat, <span className="k-hl">sur Google.</span>
               </h2>
               <div className="kc-sales reveal mt-6">
-                <SalesPanel tone="paper" showMonths />
+                <GoogleResult tone="paper" />
               </div>
               <p className="reveal kc-context">{project.context}</p>
-
-              {/* Captures du back-office : affichées seulement quand elles existent */}
-              {project.proofs && project.proofs.length > 0 && (
-                <div className="kc-proofs reveal">
-                  {project.proofs.map((pr) => (
-                    <figure key={pr.src}>
-                      <BrowserFrame url="back-office" tone="paper" className="kb-browser--onpaper">
-                        <img src={pr.src} alt={pr.alt} loading="lazy" decoding="async" />
-                      </BrowserFrame>
-                      {pr.caption && <figcaption>{pr.caption}</figcaption>}
-                    </figure>
-                  ))}
-                </div>
-              )}
             </div>
           </section>
         )}
