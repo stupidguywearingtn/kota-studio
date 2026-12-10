@@ -3661,6 +3661,7 @@ Après déploiement (`9517f53`) : `/aide-subvention-creation-site-internet` en 2
 ### 2026-12-10
 
 Absent sur « freelance création site internet Genève » et « création site internet Saint-Julien-en-Genevois » ; `site:kotastudio.fr` = 0 résultat du domaine. Inchangé (14 semaines sans aucune page indexée). NAP servi conforme à la nouvelle graphie « 13 avenue du Docteur Palluel ».
+Après déploiement (`2d6414c`) : `/agence-web-annemasse`, `/creation-site-internet-artisan`, `/site-internet-location-ou-achat` servent chacune 2 liens vers le guide aides (contexte + footer) ; `/` en 200. Pas d'IndexNow (ajout de liens, aucun texte de réponse modifié). Item 35(a) déjà fait.
 
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
 
