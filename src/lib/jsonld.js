@@ -156,7 +156,7 @@ export const agencyGuideFaqs = [
   },
   {
     q: "Faut-il absolument choisir une agence proche de chez soi ?",
-    a: "Non : la proximité géographique compte moins que la clarté des échanges pendant le projet. Kota Studio accompagne par exemple des clients à Annecy, Annemasse ou Lyon sans y avoir de bureau, en visio pour l'essentiel du projet avec un rendez-vous en présentiel possible selon la distance. Ce qui détermine la qualité du résultat, c'est le travail livré, pas l'adresse du studio.",
+    a: "Non : la proximité géographique compte moins que la clarté des échanges pendant le projet. Kota Studio, basé à Saint-Julien-en-Genevois, a par exemple livré en 2026 le site d'une agence immobilière de Villeurbanne, la boutique en ligne d'un magasin d'Angers et le site d'une entreprise de travaux publics du Jura et de l'Ain, sans bureau dans aucune de ces villes : les échanges se font en visio pour l'essentiel du projet, avec un rendez-vous en présentiel possible selon la distance. Ce qui détermine la qualité du résultat, c'est le travail livré, pas l'adresse du studio.",
   },
   {
     q: "Quels signaux doivent alerter avant de signer avec une agence web ?",
@@ -1099,7 +1099,7 @@ export function buildWebsiteAidJsonLd() {
    ============================================================================ */
 export const GUIDE_DATES = {
   [PRICING_GUIDE_PATH]: { published: "2026-09-10", updated: "10 septembre 2026" },
-  [AGENCY_GUIDE_PATH]: { published: "2026-09-24", updated: "24 septembre 2026" },
+  [AGENCY_GUIDE_PATH]: { published: "2026-09-24", updated: "11 décembre 2026" },
   [REFONTE_SIGNS_PATH]: { published: "2026-09-27", updated: "27 septembre 2026" },
   [CUSTOM_VS_CMS_PATH]: { published: "2026-09-29", updated: "29 septembre 2026" },
   [SITE_PAGES_PATH]: { published: "2026-09-30", updated: "30 septembre 2026" },

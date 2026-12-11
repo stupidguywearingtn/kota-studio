@@ -176,6 +176,16 @@ export default function CityPage() {
                 </div>
               )}
 
+              {/* Q1 -> liens optionnels (cities.js > firstAnswerLinks), ex. étude de cas locale */}
+              {i === 0 &&
+                city.firstAnswerLinks?.map((link) => (
+                  <p key={link.to} className="mt-4 text-sm">
+                    <Link to={link.to} className="font-semibold text-or hover:underline">
+                      {link.label} →
+                    </Link>
+                  </p>
+                ))}
+
               {/* Question prix -> détail inclus / extras (source : content.js > offer) */}
               {i === 1 && (
                 <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">

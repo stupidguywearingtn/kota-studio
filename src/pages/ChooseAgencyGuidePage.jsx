@@ -175,8 +175,29 @@ export default function ChooseAgencyGuidePage() {
               {/* Q3 (proximité géographique) -> maillage vers les pages villes */}
               {i === 2 && (
                 <div className="mt-6 rounded-2xl border border-encre/10 bg-sable/40 px-6 py-6">
+                  {/* Études de cas réelles citées dans la réponse (content.js > projects) */}
                   <h3 className="text-sm font-bold uppercase tracking-widest text-encre">
-                    Villes où Kota Studio accompagne déjà des clients
+                    Les 3 projets cités, en détail
+                  </h3>
+                  <ul className="mt-3 space-y-2 text-sm">
+                    <li>
+                      <Link to="/projets/markus-immobilier" className="font-semibold text-or hover:underline">
+                        Markus Immobilier, agence immobilière à Villeurbanne : l'étude de cas →
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/projets/tel-and-cash" className="font-semibold text-or hover:underline">
+                        Tel &amp; Cash, magasin de smartphones reconditionnés à Angers : l'étude de cas →
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/projets/hce-btp" className="font-semibold text-or hover:underline">
+                        HCE BTP, enrobé et travaux publics dans le Jura et l'Ain : l'étude de cas →
+                      </Link>
+                    </li>
+                  </ul>
+                  <h3 className="mt-6 text-sm font-bold uppercase tracking-widest text-encre">
+                    Nos pages par ville et par zone
                   </h3>
                   <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
                     {cities.map((city) => (

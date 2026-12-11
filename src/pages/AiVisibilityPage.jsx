@@ -155,6 +155,13 @@ export default function AiVisibilityPage() {
                   <span className="ml-2 text-taupe/70">(consultée le 23 novembre 2026)</span>
                 </p>
               )}
+              {i === 5 && (
+                <p className="mt-4 text-sm">
+                  <Link to="/projets/markus-immobilier" className="font-semibold text-or hover:underline">
+                    Cas réel : d'après Markus Immobilier (Villeurbanne), 3 à 5 personnes l'ont trouvée en posant leur question à ChatGPT et aux IA (point fait fin octobre 2026) → l'étude de cas
+                  </Link>
+                </p>
+              )}
               {i === 3 && (
                 <p className="mt-4 text-sm">
                   <a

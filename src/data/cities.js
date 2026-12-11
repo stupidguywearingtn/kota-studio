@@ -128,6 +128,14 @@ export const cities = [
     cityName: "Lyon",
     badge: "Lyon",
     crossLinkLabel: "Agence web à Lyon",
+    /* Liens optionnels affichés sous la Q1 (CityPage) : étude de cas réelle
+       dans l'agglomération (content.js > projects : markus-immobilier). */
+    firstAnswerLinks: [
+      {
+        to: "/projets/markus-immobilier",
+        label: "Un site livré aux portes de Lyon : Markus Immobilier, agence immobilière à Villeurbanne (étude de cas)",
+      },
+    ],
     metaTitle: "Agence web à Lyon | Kota Studio",
     metaDescription:
       "Sites vitrine et sites sur-mesure pour les entreprises de Lyon, conçus par une agence basée en Haute-Savoie : prix fixes, livraison en 14 jours, révisions illimitées.",

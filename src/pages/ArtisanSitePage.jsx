@@ -180,6 +180,12 @@ export default function ArtisanSitePage() {
                     >
                       Voir le site en ligne : hcetp.com →
                     </a>
+                    <Link
+                      to="/projets/hce-btp"
+                      className="mt-2 block text-sm font-semibold text-or hover:underline"
+                    >
+                      L'étude de cas : ce qui a été fait, et la 1re demande de devis arrivée 2 jours après la mise en ligne du domaine →
+                    </Link>
                   </div>
                 </div>
               )}

@@ -39,6 +39,13 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-11 (vendredi — pas de recherche du lundi, étape 5 non applicable) :**
+
+- Prod : `main` distant = `42d6858` avant run (= HEAD local après `git fetch origin main`). **Deux merges de Yanis depuis le run du 10/12** : PR #3 « Refonte v2 » (hero « la preuve d'abord » avec photos d'appareils, formules et réalisations en vraies vidéos, **6 pages d'étude de cas `/projets/<slug>` rédigées** depuis `content.js > projects`, ajoutées au sitemap et à llms.txt) et PR #4 « Retrait de tout chiffre d'affaires client ». Vérifié en prod : `/`, les 6 `/projets/*`, Annemasse, artisan, location/achat, sitemap, llms.txt, robots.txt en 200 ; URL inconnue 404 noindex ; `www` → 308 apex. Pages projet : 1 H1, canonical propre, pas de noindex, BreadcrumbList + CreativeWork (description = pitch visible). JSON-LD de l'accueil (`index.html`) toujours aligné sur `content.js` (descriptions des 2 Service, « À partir de 790 € ») ; FAQ accueil = FAQPage. NAP accueil : +33615802619 ×3, « Palluel » ; ancien numéro absent. Aucune image référencée manquante après la suppression des anciennes `/realisations/*` (seules `site-3.webp` et `site-hce.webp` sont encore utilisées, et présentes). **Item 35a OK** (2 liens `href` vers le guide aides sur Annemasse, artisan, location/achat). Rien de cassé.
+- Positions (WebSearch, jamais la marque) : **kotastudio.fr absent** sur "agence web Lyon création site internet" (La Fabrique du Net ×n, digitiz ×2, Clutch YMHB, PagesJaunes, Codeur blog, lucasfonseque Lyon, tool-advisor) et "création site internet Annecy" (La Fabrique du Net ×2, 118712 ×2, lucasfonseque, Infomaniak partenaires, Aladom, Codeur, IUT Annecy, avis-verifies Local.fr ×5, Mappy, Sortlist Webies). `site:kotastudio.fr` : 0 page du domaine (Contra AUREA seule). Inchangé depuis le 07/09 (14 semaines) : le blocage reste l'indexation (Search Console + Bing Webmaster Tools côté Yanis).
+- Audit des liens contextuels reçus par les 6 études de cas (`dist/`, hors header/nav/footer) : **aucune page de fond ni page ville ne liait une étude de cas** (seuls l'accueil et la chaîne « projet suivant ») ; `margaux-cdr` = 0 lien (retirée de l'accueil volontairement par Yanis, site client hors ligne). Et le guide « choisir une agence » affirmait « Kota Studio accompagne par exemple des clients à Annecy, Annemasse ou Lyon » + un titre « Villes où Kota Studio accompagne déjà des clients » au-dessus des 10 pages villes, **sans aucun client réel connu dans ces villes** (les études de cas : Angers, Villeurbanne, Jura/Ain, Côte d'Azur, Marne). Chantier : voir "Chantiers faits".
+
+
 **Au 2026-12-10 (jeudi — pas de recherche du lundi, étape 5 non applicable) :**
 
 - Prod : `main` distant = `1561c11` avant run (piège habituel : la ref locale `origin/main` était périmée à `7ab768f` ; un `git fetch origin main claude/...` échoue en bloc si la branche claude n'existe pas à distance → fetcher `main` seul). Commit de Yanis du 09/12 après le run : adresse passée à « 13 avenue du Docteur Palluel » dans `content.js`, `index.html` (JSON-LD), `llms.txt` ; `grep` dans `src/ public/ index.html` : plus aucune autre graphie → NAP cohérent. `/`, `/aide-subvention-creation-site-internet` (FAQPage servi : **item 34a OK**), `/agence-web-annemasse`, artisan, location/achat, sitemap.xml, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619, « Docteur Palluel » ; ancien numéro absent. Rien de cassé.
@@ -832,6 +839,20 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-11 (vendredi) — Preuves réelles : les études de cas reliées aux guides et à Lyon + correction d'une affirmation non étayée
+
+- Pourquoi : la refonte v2 (PR #3, 10/12) a publié 6 études de cas avec des faits vérifiables et datés, propres au studio — exactement ce que les IA citent et ce qu'aucun concurrent ne publie — mais aucune page qui cible une requête (guides, villes) n'y menait. Angle « maillage + correction de contenu » (contenu 09/12, maillage 10/12 mais vers un guide ; ici vers les preuves). En même temps, une phrase du guide « choisir une agence » (rédigée le 24/09) laissait croire à des clients à Annecy/Annemasse/Lyon : violation de la règle « n'invente jamais », dans un passage extractible par une IA.
+- Fait (toutes les formulations reprennent mot pour mot ou résument fidèlement `content.js > projects`) :
+  - `src/lib/jsonld.js` : réponse Q3 de `agencyGuideFaqs` réécrite → « Kota Studio, basé à Saint-Julien-en-Genevois, a par exemple livré en 2026 le site d'une agence immobilière de Villeurbanne, la boutique en ligne d'un magasin d'Angers et le site d'une entreprise de travaux publics du Jura et de l'Ain, sans bureau dans aucune de ces villes : les échanges se font en visio… ». FAQPage généré depuis le même tableau → visible = JSON-LD. `GUIDE_DATES[AGENCY_GUIDE_PATH].updated` → « 11 décembre 2026 » (date visible + dateModified) ; `sitemap.xml` lastmod → 2026-12-11.
+  - `src/pages/ChooseAgencyGuidePage.jsx` (Q3) : nouveau bloc « Les 3 projets cités, en détail » (liens vers `/projets/markus-immobilier`, `/projets/tel-and-cash`, `/projets/hce-btp`) ; titre « Villes où Kota Studio accompagne déjà des clients » remplacé par « Nos pages par ville et par zone » (même liste de liens).
+  - `src/pages/AiVisibilityPage.jsx` : sous la Q6 (« Que fait Kota Studio… garantir d'être cité ») → « Cas réel : d'après Markus Immobilier (Villeurbanne), 3 à 5 personnes l'ont trouvée en posant leur question à ChatGPT et aux IA (point fait fin octobre 2026) → l'étude de cas ». Texte de Q/R inchangé.
+  - `src/pages/ArtisanSitePage.jsx` : dans l'encart « Exemple réel » HCE BTP (Q3) → lien vers `/projets/hce-btp` (« 1re demande de devis arrivée 2 jours après la mise en ligne du domaine »).
+  - `src/pages/RefonteSignsPage.jsx` : sous la Q3 (mise à jour ou refonte) → « Cas réel : Imperium Hortis, un site existant rafraîchi sans tout recommencer (3 langues, portfolio, même base) ».
+  - `src/data/cities.js` + `src/pages/CityPage.jsx` : nouveau champ optionnel `firstAnswerLinks` (rendu sous la Q1 seulement s'il existe), renseigné **uniquement sur Lyon** → « Un site livré aux portes de Lyon : Markus Immobilier, agence immobilière à Villeurbanne (étude de cas) ». Les 9 autres pages de zone ne changent pas.
+- Résultat de l'audit `dist/` : liens contextuels reçus — markus-immobilier 2 → 5, hce-btp 2 → 4, tel-and-cash 3 → 4, imperium-hortis 2 → 3 ; 65 blocs JSON-LD, 0 invalide ; guide agence : 5/5 Q et R du FAQPage présentes mot pour mot dans le texte visible, dateModified 2026-12-11, plus aucune occurrence de « Annecy, Annemasse ou Lyon » ni « accompagne déjà ». Playwright iPhone 13 (vite preview) sur les 5 pages modifiées + `/` : scrollWidth 390 = viewport, 2 JSON-LD après hydratation, 0 erreur JS ; captures relues (agence, artisan, Lyon, refonte : liens au style des liens voisins, 2-3 lignes).
+- NE PAS fait : aucun lien vers `magnum-securite` (projet « en cours », sans résultat) ni `margaux-cdr` (retirée de l'accueil par Yanis, site client hors ligne) depuis les guides ; pas de lien Tel & Cash depuis le guide « délais Google » (la date de mise en ligne de telandcash.fr n'est pas dans le dépôt : impossible d'en tirer un délai sans inventer) ; aucune date changée sur IA / artisan / refonte / Lyon (ajout de liens ≠ mise à jour de contenu) ; pas de modification des pages projet elles-mêmes ni de l'accueil (refonte de Yanis de la veille, validée) ; pas d'IndexNow (voir historique : à faire seulement si la clé est en place et le texte a changé — ici une seule réponse modifiée).
+
 
 ### 2026-12-10 (jeudi) — Maillage interne : guide « aide et subvention » (1 → 4 liens contextuels)
 
@@ -2736,9 +2757,13 @@ Par ordre de priorité pour les prochains runs :
 
 35. **Après le run du 10/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/agence-web-annemasse | grep -c aide-subvention-creation-site-internet` ≥ 2 (contexte + footer) et idem ≥ 2 sur `/creation-site-internet-artisan` et `/site-internet-location-ou-achat`. (b) **Règle** : le champ `priceRelatedLinks` d'une ville ne se met que si le guide cible traite vraiment cette ville (ne pas lier le guide aides depuis une ville sans règlement local trouvé). (c) Prochain angle suggéré : contenu ou page ville (maillage 10/12, contenu 09/12, mise à jour 08/12). Pistes : Rumilly/Albanais seulement avec un angle propre sourcé à la source primaire ; question réelle non couverte (SERP + grep des `q:`). (d) Lundi 14/12 : recherche état de l'art + Business Hub + état du core update de décembre.
 
+36. **Après le run du 11/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/comment-choisir-une-agence-web | grep -o 'href="/projets/[^"]*"' | sort -u` = 3 slugs, et « 11 décembre 2026 » servi ; `curl -s https://kotastudio.fr/agence-web-lyon | grep -c markus-immobilier` ≥ 1. (b) **Règle** : toute affirmation sur « nos clients » doit renvoyer à une entrée de `content.js > projects` ; quand Yanis ajoute une étude de cas, chercher la page de fond/ville où elle sert de preuve (champ `firstAnswerLinks` pour les villes). (c) Pistes de preuve à relier plus tard, seulement quand le fait existe : Magnum Sécurité (dès qu'un résultat est publié), Tel & Cash → guide délais Google (si Yanis donne la date de mise en ligne de telandcash.fr). (d) Prochain angle suggéré : page ville ou contenu (correction/maillage 11/12, maillage 10/12, contenu 09/12) ; lundi 14/12 = recherche état de l'art + Business Hub + core update de décembre.
+
 ---
 
 ## Hypothèses à vérifier
+
+- **2026-12-11 — Études de cas** : (1) Date de mise en ligne de telandcash.fr (permettrait de citer un délai réel « mise en ligne → 1er sur Google à Angers » dans le guide délais). (2) Les échanges avec Markus Immobilier, Tel & Cash et HCE BTP se sont-ils faits entièrement à distance ? Si oui, la Q3 du guide « choisir une agence » pourra le dire explicitement (aujourd'hui elle décrit seulement la méthode générale). (3) Kota a-t-il des clients réels à Annecy, Annemasse, Thonon, Chambéry… ? Si oui, une étude de cas locale serait le meilleur contenu possible pour les pages villes (aujourd'hui seule Lyon a une preuve proche : Villeurbanne). (4) Résultat de Magnum Sécurité dès la mise en ligne.
 
 - **Guide aides (2026-12-09)** : (1) Kota Studio peut-il fournir un devis détaillé non signé pour un dossier d'aide, et accepte-t-il d'attendre l'accusé de réception avant l'acompte ? Si oui, la Q6 pourra le dire (« Chez Kota Studio… »). (2) Prix indicatif d'une boutique en ligne (aujourd'hui « sur devis ») : permettrait de dire si elle atteint seule le plancher de 5 000 € HT d'Annemasse Agglo. (3) Yanis a-t-il des clients commerçants à Annemasse/Gaillard/Ville-la-Grand ? Un exemple réel renforcerait la Q3.
 
@@ -2837,6 +2862,8 @@ _Ce que Yanis doit fournir — rien n'a été inventé pour combler ces trous :_
 ---
 
 ## Erreurs commises et corrigées
+
+- **2026-12-11** : le guide « choisir une agence » (rédigé le 24/09) disait « Kota Studio accompagne par exemple des clients à Annecy, Annemasse ou Lyon » et titrait « Villes où Kota Studio accompagne déjà des clients » au-dessus des 10 pages villes, alors que le journal du 24/09 justifiait seulement « pas de bureau dans ces villes ». Affirmation non étayée → remplacée par les 3 clients réels des études de cas (Villeurbanne, Angers, Jura/Ain) et un titre neutre. Leçon : relire chaque phrase « nos clients… » contre `content.js > projects`.
 
 - **2026-11-26** — Décision du 12/11 « pas de `dateModified` dans le JSON-LD (gain marginal) » revue : les pages affichaient une date que les moteurs ne pouvaient lire qu'en parsant le texte. Corrigé (voir "Chantiers faits"). Leçon : quand l'objection est un risque d'écart entre deux sources, supprimer la double source plutôt que renoncer au balisage.
 
@@ -3145,6 +3172,11 @@ ChatGPT / Perplexity)_
   pour toute future page avec schema structuré sur ce site.
 
 ## Historique des positions mesurées
+
+### 2026-12-11
+- "agence web Lyon création site internet" : absent (La Fabrique du Net ×n, digitiz ×2, Clutch, PagesJaunes, Codeur blog, lucasfonseque, tool-advisor).
+- "création site internet Annecy" : absent (La Fabrique du Net ×2, 118712 ×2, lucasfonseque, Infomaniak partenaires, Aladom, Codeur, avis-verifies Local.fr ×5, Mappy, Sortlist).
+- `site:kotastudio.fr` : 0 page du domaine.
 
 _(recherche Google, sans connexion, requêtes commerciales pures — jamais le
 nom de marque. Position = rang observé dans les résultats organiques,

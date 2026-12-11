@@ -189,6 +189,13 @@ export default function RefonteSignsPage() {
                       <p className="mt-2 text-sm text-taupe">{card.text}</p>
                     </div>
                   ))}
+                  {/* Cas réel (content.js > projects : imperium-hortis) */}
+                  <Link
+                    to="/projets/imperium-hortis"
+                    className="text-sm font-semibold text-or hover:underline sm:col-span-2"
+                  >
+                    Cas réel : Imperium Hortis, un site existant rafraîchi sans tout recommencer (3 langues, portfolio, même base) →
+                  </Link>
                 </div>
               )}
 
