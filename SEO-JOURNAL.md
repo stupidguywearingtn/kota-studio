@@ -3200,6 +3200,7 @@ ChatGPT / Perplexity)_
 - "refonte site internet Haute-Savoie" : absent (TED/BOAMP ×4, Ametys, 118712, Malt ×2, lucasfonseque ×2, Infomaniak partenaires ×4, Syane, Wikipédia).
 - "création site internet Rumilly Haute-Savoie" : absent (Mappy, lucasfonseque ×3, 118712 ×3, haute-savoie-tourisme, Infomaniak partenaires ×2, Sortlist Webies, La Fabrique du Net Annecy ×3) — page créée ce jour.
 - `site:kotastudio.fr` : 0 page du domaine.
+Après déploiement (`64126b4`) : `/creation-site-internet-rumilly` en 200 en prod (FAQPage servi), présente dans le sitemap et llms.txt servis ; `/creation-refonte-site-internet-haute-savoie` sert « Sept secteurs », « 12 décembre 2026 » et 3 liens vers Rumilly ; `/` en 200. IndexNow (nouvelle page + Haute-Savoie + sitemap + llms.txt) : HTTP 200. Item 37(a) déjà fait (contrôle de routine seulement au prochain run).
 
 ### 2026-12-11
 - "agence web Lyon création site internet" : absent (La Fabrique du Net ×n, digitiz ×2, Clutch, PagesJaunes, Codeur blog, lucasfonseque, tool-advisor).
