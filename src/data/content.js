@@ -621,6 +621,7 @@ export const footer = {
         { label: "Site internet à Cluses · vallée de l'Arve", href: "/creation-site-internet-cluses" },
         { label: "Site internet à Chambéry · Aix-les-Bains", href: "/creation-site-internet-chambery" },
         { label: "Site internet à La Roche-sur-Foron", href: "/creation-site-internet-la-roche-sur-foron" },
+        { label: "Site internet à Rumilly · Albanais", href: "/creation-site-internet-rumilly" },
         { label: "Création & refonte de site en Haute-Savoie", href: "/creation-refonte-site-internet-haute-savoie" },
       ],
     },

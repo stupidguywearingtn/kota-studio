@@ -342,6 +342,56 @@ export const cities = [
     ],
   },
   {
+    /* Q4 sourcée le 2026-12-12 à la source primaire : règlement « Aide au
+       développement des entreprises du commerce, de l'artisanat et des
+       services avec point de vente » de la Ville de Rumilly (dernière
+       modification par délibération du 12/12/2024), PDF publié sur
+       mairie-rumilly74.fr (fichier « …prolongation-jusquau-31-12-26-vf.pdf ») :
+       art. 3 (0-49 salariés, CA ≤ 1 M€, point de vente < 400 m²), art. 4
+       (exclusions : professions libérales, agences immobilières, artisans du
+       BTP…), art. 5 (« création de sites internet marchands » éligible ;
+       étude préalable, mise à jour/maintenance et leasing exclus), art. 6
+       (5 000 à 50 000 € HT, 30 % secteur prioritaire 1 / 10 % prioritaire 2,
+       Région 20 % en cofinancement), art. 7 (l'accusé de réception de la
+       lettre d'intention ouvre l'éligibilité). Enveloppes prévues jusqu'en
+       2026 : à revérifier en janvier 2027 (reconduction annuelle depuis 2021).
+       Distance OSRM 13 av. du Docteur Palluel → mairie de Rumilly : 54,2 km,
+       46 min. Communes : liste officielle rumilly-terredesavoie.fr (17). */
+    slug: "creation-site-internet-rumilly",
+    cityName: "Rumilly",
+    badge: "Rumilly · Albanais",
+    crossLinkLabel: "Création de site internet à Rumilly et dans l'Albanais",
+    metaTitle: "Création de site internet à Rumilly (Albanais) | Kota Studio",
+    metaDescription:
+      "Sites sur-mesure pour les commerces, artisans et indépendants de Rumilly et de l'Albanais : prix fixe dès 790 €, livraison en 14 jours, et l'aide de la Ville pour les sites marchands expliquée.",
+    h1: "Création de site internet à Rumilly",
+    intro:
+      "Kota Studio conçoit des sites internet sur-mesure pour les commerces, artisans, entreprises et indépendants de Rumilly et des 17 communes de Rumilly Terre de Savoie (Marcellaz-Albanais, Massingy, Boussy, Étercy, Bloye…). L'agence est basée à Saint-Julien-en-Genevois, à environ 55 km de Rumilly, soit trois quarts d'heure de route : le projet se suit en visio, avec un rendez-vous en présentiel possible si besoin.",
+    updatedAt: "12 décembre 2026",
+    faqs: [
+      {
+        q: "Kota Studio a-t-il un bureau à Rumilly ?",
+        a: "Non : Kota Studio est basé à Saint-Julien-en-Genevois, à environ 55 km de Rumilly, soit trois quarts d'heure de route. Les entreprises de Rumilly et de l'Albanais sont suivies en visio du premier appel à la mise en ligne, avec un rendez-vous en présentiel possible si votre activité le demande. Vous avez un seul interlocuteur sur tout le projet.",
+      },
+      {
+        q: "Combien coûte un site internet à Rumilly ?",
+        a: "Une landing page démarre à 790 € et un site sur-mesure complet à partir de 1 290 €, tout compris, que vous soyez à Rumilly, à Marcellaz-Albanais ou ailleurs dans l'Albanais. Le montant exact dépend du nombre de pages et des options choisies : un devis à prix fixe est donné après un appel de 15 minutes, sans engagement.",
+      },
+      {
+        q: "Combien de temps faut-il pour créer un site internet à Rumilly ?",
+        a: "14 jours du premier échange à la mise en ligne, avec un processus cadré en 5 étapes détaillé ci-dessous. La distance ne rallonge pas ce délai : brief, maquettes, retours et validations se font à distance, et c'est la rapidité de vos retours (textes, photos, validations) qui fait tenir le planning.",
+      },
+      {
+        q: "Je suis commerçant à Rumilly : une aide de la Ville peut-elle financer mon site internet ?",
+        a: "Oui, en partie, si vous avez un point de vente dans les secteurs prioritaires de la Ville et que vous vendez en ligne. Le règlement d'aide au commerce de la Ville de Rumilly (dernière modification votée le 12 décembre 2024) cite la « création de sites internet marchands » parmi les dépenses éligibles, avec une aide de 30 % des dépenses dans le secteur « prioritaire 1 » et de 10 % dans le secteur « prioritaire 2 », pour un projet compris entre 5 000 et 50 000 € HT. Un site seul atteint rarement ce plancher : il se finance avec les autres investissements du point de vente (vitrine, enseigne, aménagement, équipement), et l'aide de la Région (20 %) peut s'y ajouter si vous y êtes éligible. Le règlement vise les entreprises de moins de 50 salariés, au chiffre d'affaires d'un million d'euros au plus, avec un point de vente de moins de 400 m² ; il exclut notamment les professions libérales, les agences immobilières et les artisans du BTP, ainsi que l'étude préalable, la maintenance du site et les dépenses en leasing. C'est l'accusé de réception de votre lettre d'intention par la mairie qui ouvre l'éligibilité des dépenses : envoyez-la avant de signer le devis. Le règlement prévoit des enveloppes jusqu'en 2026 : à partir de 2027, vérifiez auprès de la mairie qu'il a été reconduit.",
+      },
+      {
+        q: "Qu'est-ce qui est inclus dans un projet Kota Studio ?",
+        a: "Un site 100% codé sur-mesure (aucun template), un design responsive pensé mobile en premier, un espace admin pour modifier le contenu vous-même, l'optimisation des performances et des révisions illimitées jusqu'à validation.",
+      },
+    ],
+  },
+  {
     slug: "creation-refonte-site-internet-haute-savoie",
     cityName: "Haute-Savoie",
     badge: "Haute-Savoie",
@@ -353,12 +403,12 @@ export const cities = [
     h1: "Création et refonte de site internet en Haute-Savoie",
     intro:
       "Kota Studio conçoit et refond des sites internet sur-mesure pour les entreprises, artisans et indépendants de toute la Haute-Savoie. L'agence est basée à Saint-Julien-en-Genevois : les rendez-vous se font en visio pour l'essentiel du projet, avec un présentiel possible selon votre localisation dans le département.",
-    updatedAt: "8 décembre 2026",
+    updatedAt: "12 décembre 2026",
     /* Liens contextuels affichés sous la Q1 (CityPage) : les pages dédiées,
        groupées par secteur. À tenir à jour avec le texte de la Q1. */
     localPages: [
       { area: "Genevois", slugs: ["creation-site-internet-saint-julien-en-genevois", "agence-web-annemasse"] },
-      { area: "Bassin annécien", slugs: ["creation-site-internet-annecy"] },
+      { area: "Bassin annécien et Albanais", slugs: ["creation-site-internet-annecy", "creation-site-internet-rumilly"] },
       { area: "Chablais", slugs: ["creation-site-internet-thonon-les-bains"] },
       { area: "Faucigny", slugs: ["creation-site-internet-cluses", "creation-site-internet-la-roche-sur-foron"] },
       { area: "Hors Haute-Savoie", slugs: ["creation-site-internet-pays-de-gex", "creation-site-internet-chambery", "agence-web-lyon"] },
@@ -366,7 +416,7 @@ export const cities = [
     faqs: [
       {
         q: "Kota Studio intervient-il dans toute la Haute-Savoie ?",
-        a: "Oui. Basée à Saint-Julien-en-Genevois, Kota Studio crée et refond des sites internet pour les entreprises, artisans et indépendants de toute la Haute-Savoie, au même prix et dans le même délai quelle que soit la commune. Six secteurs du département ont une page dédiée : Saint-Julien-en-Genevois et Annemasse (Genevois), Annecy (bassin annécien), Thonon-les-Bains (Chablais), Cluses et la vallée de l'Arve, La Roche-sur-Foron et le Pays Rochois. Pour les autres communes (Sallanches, Rumilly, Évian-les-Bains…), cette page centralise les informations valables dans tout le département. Hors Haute-Savoie, l'agence couvre aussi le Pays de Gex (Ain), Chambéry et Aix-les-Bains (Savoie) et Lyon.",
+        a: "Oui. Basée à Saint-Julien-en-Genevois, Kota Studio crée et refond des sites internet pour les entreprises, artisans et indépendants de toute la Haute-Savoie, au même prix et dans le même délai quelle que soit la commune. Sept secteurs du département ont une page dédiée : Saint-Julien-en-Genevois et Annemasse (Genevois), Annecy (bassin annécien), Rumilly et l'Albanais, Thonon-les-Bains (Chablais), Cluses et la vallée de l'Arve, La Roche-sur-Foron et le Pays Rochois. Pour les autres communes (Sallanches, Évian-les-Bains, Megève…), cette page centralise les informations valables dans tout le département. Hors Haute-Savoie, l'agence couvre aussi le Pays de Gex (Ain), Chambéry et Aix-les-Bains (Savoie) et Lyon.",
       },
       {
         q: "Combien coûte un site internet en Haute-Savoie ?",

@@ -39,6 +39,13 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-12 (samedi — pas de recherche du lundi, étape 5 non applicable) :**
+
+- Prod : `main` distant = `b4f565e` avant run (= HEAD local après `git fetch origin main`). `/`, `/comment-choisir-une-agence-web`, `/agence-web-lyon`, sitemap.xml, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619, « Palluel » ; ancien numéro absent. **Item 36a OK** : le guide agence sert les 3 liens `/projets/{hce-btp,markus-immobilier,tel-and-cash}` et « 11 décembre 2026 » ; `/agence-web-lyon` sert `markus-immobilier`. Rien de cassé.
+- Positions (WebSearch, jamais la marque) : **kotastudio.fr absent** sur "refonte site internet Haute-Savoie" (TED/BOAMP ×4, Ametys, 118712, Malt ×2, lucasfonseque ×2, Infomaniak partenaires ×4, Syane, Wikipédia, archives) et "création site internet Rumilly Haute-Savoie" (Mappy A.Gaveau, lucasfonseque ×3, 118712 ×3, haute-savoie-tourisme, Infomaniak partenaires ×2, Sortlist Webies, La Fabrique du Net Annecy ×3, france-voyage, francenum, Indy) → **aucune page d'agence avec prix + délai pour Rumilly**. `site:kotastudio.fr` : 0 page du domaine (Contra AUREA seule). Inchangé depuis le 07/09 (14 semaines) : le blocage reste l'indexation (Search Console + Bing Webmaster Tools côté Yanis).
+- Angle propre trouvé pour Rumilly **à la source primaire** : règlement « Aide au développement des entreprises du commerce, de l'artisanat et des services avec point de vente » de la Ville de Rumilly (PDF mairie-rumilly74.fr, dernière délibération 12/12/2024), qui cite la « création de sites internet marchands » parmi les dépenses éligibles. `grep -ri rumilly src/` : seule mention = liste « autres communes » de la Q1 Haute-Savoie → pas de cannibalisation. Chantier : **nouvelle page ville `/creation-site-internet-rumilly`**. Voir "Chantiers faits".
+
+
 **Au 2026-12-11 (vendredi — pas de recherche du lundi, étape 5 non applicable) :**
 
 - Prod : `main` distant = `42d6858` avant run (= HEAD local après `git fetch origin main`). **Deux merges de Yanis depuis le run du 10/12** : PR #3 « Refonte v2 » (hero « la preuve d'abord » avec photos d'appareils, formules et réalisations en vraies vidéos, **6 pages d'étude de cas `/projets/<slug>` rédigées** depuis `content.js > projects`, ajoutées au sitemap et à llms.txt) et PR #4 « Retrait de tout chiffre d'affaires client ». Vérifié en prod : `/`, les 6 `/projets/*`, Annemasse, artisan, location/achat, sitemap, llms.txt, robots.txt en 200 ; URL inconnue 404 noindex ; `www` → 308 apex. Pages projet : 1 H1, canonical propre, pas de noindex, BreadcrumbList + CreativeWork (description = pitch visible). JSON-LD de l'accueil (`index.html`) toujours aligné sur `content.js` (descriptions des 2 Service, « À partir de 790 € ») ; FAQ accueil = FAQPage. NAP accueil : +33615802619 ×3, « Palluel » ; ancien numéro absent. Aucune image référencée manquante après la suppression des anciennes `/realisations/*` (seules `site-3.webp` et `site-hce.webp` sont encore utilisées, et présentes). **Item 35a OK** (2 liens `href` vers le guide aides sur Annemasse, artisan, location/achat). Rien de cassé.
@@ -839,6 +846,17 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-12 (samedi) — Nouvelle page ville « Création de site internet à Rumilly » (`/creation-site-internet-rumilly`)
+
+- Pourquoi : angle « page ville » suggéré par le run du 11/12 (correction/maillage 11/12, maillage 10/12, contenu 09/12) ; les pages « création site internet + ville » sont le levier principal. Rumilly/Albanais était la piste ville notée depuis le 07/12, conditionnée à un angle propre sourcé à la source primaire. SERP du jour = annuaires et plateformes seuls. Angle trouvé : le règlement d'aide au commerce de la Ville de Rumilly (lu en entier le 12/12), qui finance la « création de sites internet marchands » — information qu'aucune page d'agence ne donne, utile au prospect le plus probable (commerçant de centre-ville), et que les IA peuvent citer telle quelle (chiffres, date, conditions).
+- Fait :
+  - `src/data/cities.js` : nouvelle entrée Rumilly (5 Q/R à réponse directe, même gabarit que La Roche-sur-Foron ; Q2/Q3/Q5 au format commun, Q1 et Q4 propres) + commentaire de sources (articles 3 à 7 du règlement, OSRM, liste des communes). Q4 « Je suis commerçant à Rumilly : une aide de la Ville peut-elle financer mon site internet ? » : 30 % (secteur prioritaire 1) / 10 % (prioritaire 2), projet de 5 000 à 50 000 € HT, Région 20 % en cofinancement si éligible, conditions (< 50 salariés, CA ≤ 1 M€, point de vente < 400 m²), exclusions (professions libérales, agences immobilières, artisans du BTP ; étude préalable, maintenance, leasing), lettre d'intention avant de signer le devis, enveloppes prévues jusqu'en 2026 → vérifier la reconduction en 2027. Dit honnêtement qu'un site seul atteint rarement le plancher de 5 000 € HT. Communes citées = liste officielle rumilly-terredesavoie.fr/communes (17 communes ; Marcellaz-Albanais, Massingy, Boussy, Étercy, Bloye). Distance **OSRM** 13 av. du Docteur Palluel → mairie de Rumilly : 54,2 km, 46 min → « environ 55 km, trois quarts d'heure ».
+  - Règle 33b appliquée : page Haute-Savoie, Q1 « Six » → « Sept secteurs », ajout « Rumilly et l'Albanais », Rumilly retiré des « autres communes » (remplacé par Megève) ; `localPages` « Bassin annécien » → « Bassin annécien et Albanais » + slug Rumilly ; `updatedAt` → « 12 décembre 2026 » ; lastmod sitemap → 2026-12-12.
+  - `src/lib/jsonld.js` > `CITY_PUBLISHED` (2026-12-12) ; `index.html` > `areaServed` + City « Rumilly » ; footer « Près de chez vous » (`content.js`) ; `public/sitemap.xml` (nouvelle URL, lastmod 2026-12-12) ; `public/llms.txt` (zone + entrée de page + « 7 pages dédiées » sur l'entrée Haute-Savoie).
+- Vérifs avant push : build OK (35 routes + 404) ; HTML pré-rendu Rumilly : title/canonical propres, 1 H1, pas de noindex, 2 blocs JSON-LD (WebPage datePublished/dateModified 2026-12-12, BreadcrumbList, Service areaServed City Rumilly, FAQPage) ; **5/5 Q et 5/5 R du FAQPage présentes mot pour mot dans le texte visible** ; Haute-Savoie : FAQPage Q1 contient « Sept secteurs », dateModified 2026-12-12, 3 liens vers Rumilly ; 67 blocs JSON-LD dans `dist/`, 0 invalide (attention : le bloc de page porte un attribut `data-page-schema`, une regex sur `<script type="application/ld+json">` exact ne le voit pas). Playwright iPhone 13 (vite preview) sur Rumilly, Haute-Savoie, `/`, La Roche : scrollWidth 390 = viewport, 2 JSON-LD après hydratation, 0 erreur JS ; captures haut de page + Q4 relues (même rendu que les autres villes).
+- NE PAS fait : pas de lien depuis le guide aides vers Rumilly ni de mise à jour de ce guide (ce serait une mise à jour de contenu d'une autre page — à faire un autre jour, voir item 37) ; pas de `priceRelatedLinks` vers le guide aides sur Rumilly (règle 35b : le guide ne traite pas Rumilly aujourd'hui ; la Q4 de la page porte elle-même l'information) ; carte des secteurs prioritaires (annexe 1 du règlement) non décrite rue par rue (annexe en image, non lisible de façon fiable → renvoi à la mairie implicite via « secteurs prioritaires de la Ville ») ; aucune affirmation de client réel dans l'Albanais ni de présentiel garanti ; Tefal/industrie de Rumilly non utilisés (rien de vérifié qui serve un prospect) ; pas de montant de l'aide régionale répété au-delà des 20 % (déjà détaillé dans le guide aides).
+
 
 ### 2026-12-11 (vendredi) — Preuves réelles : les études de cas reliées aux guides et à Lyon + correction d'une affirmation non étayée
 
@@ -2759,9 +2777,14 @@ Par ordre de priorité pour les prochains runs :
 
 36. **Après le run du 11/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/comment-choisir-une-agence-web | grep -o 'href="/projets/[^"]*"' | sort -u` = 3 slugs, et « 11 décembre 2026 » servi ; `curl -s https://kotastudio.fr/agence-web-lyon | grep -c markus-immobilier` ≥ 1. (b) **Règle** : toute affirmation sur « nos clients » doit renvoyer à une entrée de `content.js > projects` ; quand Yanis ajoute une étude de cas, chercher la page de fond/ville où elle sert de preuve (champ `firstAnswerLinks` pour les villes). (c) Pistes de preuve à relier plus tard, seulement quand le fait existe : Magnum Sécurité (dès qu'un résultat est publié), Tel & Cash → guide délais Google (si Yanis donne la date de mise en ligne de telandcash.fr). (d) Prochain angle suggéré : page ville ou contenu (correction/maillage 11/12, maillage 10/12, contenu 09/12) ; lundi 14/12 = recherche état de l'art + Business Hub + core update de décembre.
 
+37. **Après le run du 12/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/creation-site-internet-rumilly | grep -c FAQPage` ≥ 1 et 200 ; `curl -s https://kotastudio.fr/creation-refonte-site-internet-haute-savoie | grep -c creation-site-internet-rumilly` ≥ 3. (b) **Janvier 2027 (date butoir)** : revérifier sur mairie-rumilly74.fr que le règlement d'aide au commerce a été reconduit pour 2027 (nouvelle délibération de décembre 2026 ?) ; si oui, mettre à jour la dernière phrase de la Q4 Rumilly (texte + `updatedAt` + lastmod) ; si non, réécrire la Q4 (l'aide n'existe plus) — ne pas laisser une information périmée. (c) Guide aides : ajouter Rumilly (2e règlement local trouvé citant les sites marchands) dans la Q « autres territoires » + lien vers la page Rumilly, avec `GUIDE_DATES.updated` + lastmod — mise à jour de contenu, un run à part. (d) Prochain angle suggéré : maillage/mise à jour (item c) ou données structurées/technique (ville 12/12, correction 11/12). (e) Lundi 14/12 : recherche état de l'art + Business Hub + core update de décembre.
+
+
 ---
 
 ## Hypothèses à vérifier
+
+- **2026-12-12 — Rumilly** : (1) Kota a-t-il des clients (ou des contacts) commerçants à Rumilly ou dans l'Albanais ? Un exemple réel renforcerait la page. (2) Un rendez-vous en présentiel à Rumilly (~45 min) est-il réellement possible ? (formule « possible si besoin » identique aux autres villes). (3) Prix indicatif d'une boutique en ligne / site marchand (aujourd'hui « sur devis ») : permettrait de dire si un site marchand Kota atteint seul le plancher de 5 000 € HT de l'aide de Rumilly. (4) Kota peut-il fournir un devis non signé pour un dossier d'aide (même question que pour Annemasse, 09/12).
 
 - **2026-12-11 — Études de cas** : (1) Date de mise en ligne de telandcash.fr (permettrait de citer un délai réel « mise en ligne → 1er sur Google à Angers » dans le guide délais). (2) Les échanges avec Markus Immobilier, Tel & Cash et HCE BTP se sont-ils faits entièrement à distance ? Si oui, la Q3 du guide « choisir une agence » pourra le dire explicitement (aujourd'hui elle décrit seulement la méthode générale). (3) Kota a-t-il des clients réels à Annecy, Annemasse, Thonon, Chambéry… ? Si oui, une étude de cas locale serait le meilleur contenu possible pour les pages villes (aujourd'hui seule Lyon a une preuve proche : Villeurbanne). (4) Résultat de Magnum Sécurité dès la mise en ligne.
 
@@ -3172,6 +3195,11 @@ ChatGPT / Perplexity)_
   pour toute future page avec schema structuré sur ce site.
 
 ## Historique des positions mesurées
+
+### 2026-12-12
+- "refonte site internet Haute-Savoie" : absent (TED/BOAMP ×4, Ametys, 118712, Malt ×2, lucasfonseque ×2, Infomaniak partenaires ×4, Syane, Wikipédia).
+- "création site internet Rumilly Haute-Savoie" : absent (Mappy, lucasfonseque ×3, 118712 ×3, haute-savoie-tourisme, Infomaniak partenaires ×2, Sortlist Webies, La Fabrique du Net Annecy ×3) — page créée ce jour.
+- `site:kotastudio.fr` : 0 page du domaine.
 
 ### 2026-12-11
 - "agence web Lyon création site internet" : absent (La Fabrique du Net ×n, digitiz ×2, Clutch, PagesJaunes, Codeur blog, lucasfonseque, tool-advisor).
@@ -3696,6 +3724,9 @@ Absent sur « freelance création site internet Genève » et « création site 
 Après déploiement (`2d6414c`) : `/agence-web-annemasse`, `/creation-site-internet-artisan`, `/site-internet-location-ou-achat` servent chacune 2 liens vers le guide aides (contexte + footer) ; `/` en 200. Pas d'IndexNow (ajout de liens, aucun texte de réponse modifié). Item 35(a) déjà fait.
 
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
+
+0sedecies. **Rumilly (12/12)** : clients ou contacts commerçants dans l'Albanais ? présentiel possible ? prix indicatif d'un site marchand / boutique en ligne ?
+
 
 0quindecies. **Guide aides (09/12)** : devis non signé possible pour un dossier d'aide ? prix indicatif d'une boutique en ligne ? clients commerçants dans l'agglo d'Annemasse ?
 
