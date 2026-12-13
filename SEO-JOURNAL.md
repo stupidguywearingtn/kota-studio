@@ -3223,6 +3223,7 @@ ChatGPT / Perplexity)_
 - "agence web Annemasse" : absent (La Fabrique du Net, Gralon ×2, 118712 ×2, Infomaniak partenaires ×2, Sortlist ClickAlpe/Michel Cheval, Codeur ×2, Malt, Incremys, Aladom, Contra).
 - "création site vitrine Haute-Savoie" : absent (lucasfonseque ×3, Malt ×3, 118712 ×6, Codeur, La Fabrique du Net ×2, Sortlist Webies).
 - `site:kotastudio.fr` : 0 page du domaine.
+Après déploiement (`40c9afc`) : le guide aides sert « 13 décembre 2026 » et le lien vers Rumilly ; Rumilly sert 2 liens vers le guide ; sitemap servi avec lastmod 2026-12-13. IndexNow (guide, Rumilly, sitemap, llms.txt) : HTTP 200. Item 38(a) déjà fait (contrôle de routine seulement au prochain run).
 
 ### 2026-12-12
 - "refonte site internet Haute-Savoie" : absent (TED/BOAMP ×4, Ametys, 118712, Malt ×2, lucasfonseque ×2, Infomaniak partenaires ×4, Syane, Wikipédia).
