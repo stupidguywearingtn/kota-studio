@@ -986,7 +986,7 @@ export function buildLegalNoticeJsonLd() {
 
 export const WEBSITE_AID_PATH = "/aide-subvention-creation-site-internet";
 
-/* Les 7 questions/réponses affichées sur WebsiteAidPage.jsx, reprises mot pour
+/* Les 8 questions/réponses affichées sur WebsiteAidPage.jsx, reprises mot pour
    mot dans le JSON-LD FAQPage. Page ajoutée le 2026-12-09 (question réelle
    « aide / subvention création site internet » : SERP occupée par des blogs
    d'agences qui se contredisent, aucune page qui lit les règlements locaux).
@@ -1010,6 +1010,19 @@ export const WEBSITE_AID_PATH = "/aide-subvention-creation-site-internet";
      élargi d'Annemasse, 25 000 € / 10 000 € max, communication possible).
    - Chèque France Num 500 € (décret n° 2021-69 du 27 janvier 2021) : dépôt
      clos le 31 juillet 2021.
+   Ajout du 2026-12-13 (Q4), relu à la source primaire le jour même : Ville de
+   Rumilly, règlement « Aide au développement des entreprises du commerce, de
+   l'artisanat et des services avec point de vente » (dernière modification
+   par délibération du 12/12/2024, PDF « …prolongation-jusquau-31-12-26-vf »
+   lié depuis mairie-rumilly74.fr/demarche/aide-au-developpement-des-commerces-
+   et-artisans-du-centre-ville/) : 0 à 49 salariés, CA ≤ 1 M€, point de vente
+   < 400 m² ; « création de sites internet marchands » éligible ; plancher
+   5 000 € HT, plafond 50 000 € HT ; 30 % secteur « prioritaire 1 », 10 %
+   « prioritaire 2 » ; cofinancement de l'aide régionale (20 %) ; exclus :
+   professions libérales, agences immobilières, artisans du BTP « y compris
+   avec un point de vente/showroom » ; maintenance et leasing exclus ; la
+   réception de la lettre d'intention ouvre l'éligibilité ; montants fixés
+   pour les années 2020 à 2026 (reconduction 2027 à vérifier en janvier).
    Le site Kota (dès 790 € / 1 290 €) est sous les deux planchers : la page le
    dit au lieu de laisser croire à une aide. Aucune pratique propre au studio
    affirmée au-delà des prix publiés. */
@@ -1027,16 +1040,20 @@ export const websiteAidFaqs = [
     a: "Annemasse Agglo complète l'aide régionale pour les commerces et artisans avec point de vente installés dans l'une de ses 12 communes (Ambilly, Annemasse, Bonne, Cranves-Sales, Étrembières, Gaillard, Juvigny, Lucinges, Machilly, Saint-Cergues, Vétraz-Monthoux, Ville-la-Grand). Son règlement de novembre 2024 cite expressément les « sites marchands » parmi les dépenses éligibles. L'aide couvre 25 % des dépenses, plafonnées à 20 000 € HT, soit 5 000 € au maximum, avec un minimum de 5 000 € HT de dépenses ; la Région peut s'y ajouter à partir de 10 000 € HT. Depuis juin 2025, une avance remboursable à taux zéro, « (Re)bond centre-ville », vise aussi les commerces du centre-ville d'Annemasse : vérifiez auprès de l'agglomération qu'elle est encore ouverte.",
   },
   {
+    q: "Quelle aide existe à Rumilly pour un site internet marchand ?",
+    a: "La Ville de Rumilly a sa propre aide pour les commerces, artisans et services avec point de vente, et son règlement (dernière modification votée le 12 décembre 2024) cite la « création de sites internet marchands » parmi les dépenses éligibles. Elle couvre 30 % des dépenses dans le secteur « prioritaire 1 » de la Ville et 10 % dans le secteur « prioritaire 2 », pour un projet compris entre 5 000 et 50 000 € HT ; l'aide de la Région (20 %) peut s'y ajouter si vous y êtes éligible. Elle vise les entreprises de moins de 50 salariés, au chiffre d'affaires d'un million d'euros au plus, avec un point de vente de moins de 400 m². Le règlement fixe les montants jusqu'en 2026 : à partir de 2027, vérifiez auprès de la mairie qu'il a été reconduit.",
+  },
+  {
     q: "Un site à 790 € ou 1 290 € peut-il être subventionné ?",
-    a: "Pas seul : un site Kota Studio, à partir de 790 € pour une landing page et de 1 290 € pour un site sur-mesure, reste sous les montants minimum de dépenses (5 000 € HT pour Annemasse Agglo, 10 000 € HT pour la Région). Il peut entrer dans un dossier plus large, par exemple la rénovation de votre vitrine ou l'équipement de votre boutique, si le service instructeur accepte la dépense. Une boutique en ligne, chez nous sur devis, correspond plus directement aux « sites marchands » cités par Annemasse Agglo. Pour un indépendant sans point de vente, le site reste à financer sur fonds propres : c'est aussi pour cela que nos prix sont publiés.",
+    a: "Pas seul : un site Kota Studio, à partir de 790 € pour une landing page et de 1 290 € pour un site sur-mesure, reste sous les montants minimum de dépenses (5 000 € HT pour Annemasse Agglo et pour la Ville de Rumilly, 10 000 € HT pour la Région). Il peut entrer dans un dossier plus large, par exemple la rénovation de votre vitrine ou l'équipement de votre boutique, si le service instructeur accepte la dépense. Une boutique en ligne, chez nous sur devis, correspond plus directement aux « sites marchands » cités par Annemasse Agglo et par Rumilly. Pour un indépendant sans point de vente, le site reste à financer sur fonds propres : c'est aussi pour cela que nos prix sont publiés.",
   },
   {
     q: "Qui est exclu de ces aides ?",
-    a: "Les deux dispositifs ne financent que des entreprises avec un point de vente qui accueille la clientèle. Le règlement d'Annemasse Agglo exclut notamment les professions libérales, les agences immobilières, les auto-écoles, la restauration rapide, les commerçants non sédentaires et l'artisanat de production sans point de vente. Les dépenses payées en location, crédit-bail ou leasing ne sont jamais éligibles : un site loué par abonnement ne peut donc pas être subventionné.",
+    a: "Ces dispositifs ne financent que des entreprises avec un point de vente qui accueille la clientèle. Le règlement d'Annemasse Agglo exclut notamment les professions libérales, les agences immobilières, les auto-écoles, la restauration rapide, les commerçants non sédentaires et l'artisanat de production sans point de vente. Celui de Rumilly exclut aussi les professions libérales et les agences immobilières, ainsi que les artisans du BTP, même avec un showroom. Les dépenses payées en location, crédit-bail ou leasing ne sont jamais éligibles : un site loué par abonnement ne peut donc pas être subventionné.",
   },
   {
     q: "Faut-il demander l'aide avant de signer le devis du site ?",
-    a: "Oui, c'est la règle qui fait perdre le plus de dossiers. La Région refuse toute dépense engagée avant le dépôt de la demande : un devis signé, un bon de commande ou une prestation commencée rend la dépense inéligible. À Annemasse Agglo, c'est la réception de la lettre d'intention qui ouvre l'éligibilité. Demandez donc des devis, déposez le dossier, attendez l'accusé de réception, puis seulement signez.",
+    a: "Oui, c'est la règle qui fait perdre le plus de dossiers. La Région refuse toute dépense engagée avant le dépôt de la demande : un devis signé, un bon de commande ou une prestation commencée rend la dépense inéligible. À Annemasse Agglo comme à Rumilly, c'est la réception de la lettre d'intention qui ouvre l'éligibilité. Demandez donc des devis, déposez le dossier, attendez l'accusé de réception, puis seulement signez.",
   },
   {
     q: "Et à Saint-Julien-en-Genevois, Annecy ou Thonon ?",
@@ -1044,7 +1061,8 @@ export const websiteAidFaqs = [
   },
 ];
 
-/* Les 5 étapes affichées sous la Q6, reprises mot pour mot dans le HowTo. */
+/* Les 5 étapes affichées sous la Q7 (« Faut-il demander l'aide avant de signer
+   le devis ? »), reprises mot pour mot dans le HowTo. */
 export const websiteAidSteps = [
   { name: "Vérifier son éligibilité", text: "Appelez le service économique de votre intercommunalité : point de vente, effectif, chiffre d'affaires, commune, nature des dépenses." },
   { name: "Demander des devis sans les signer", text: "Faites établir les devis du site et des autres investissements, sans les signer : ils serviront au dossier." },
@@ -1111,7 +1129,7 @@ export const GUIDE_DATES = {
   [GOOGLE_DELAY_PATH]: { published: "2026-11-28", updated: "28 novembre 2026" },
   [RENT_OR_BUY_PATH]: { published: "2026-12-02", updated: "2 décembre 2026" },
   [LEGAL_NOTICE_PATH]: { published: "2026-12-04", updated: "4 décembre 2026" },
-  [WEBSITE_AID_PATH]: { published: "2026-12-09", updated: "9 décembre 2026" },
+  [WEBSITE_AID_PATH]: { published: "2026-12-09", updated: "13 décembre 2026" },
 };
 
 /* Première mise en ligne des pages villes/zones (SEO-JOURNAL.md). La date de

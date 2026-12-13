@@ -39,6 +39,13 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-13 (dimanche — pas de recherche du lundi, étape 5 non applicable) :**
+
+- Prod : `main` distant = `c81adc0` avant run (= HEAD local après `git fetch origin main` seul ; le fetch combiné avec la branche claude échoue toujours en bloc). `/`, `/creation-site-internet-rumilly`, `/creation-refonte-site-internet-haute-savoie`, `/aide-subvention-creation-site-internet`, sitemap.xml, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619, « Palluel » ; ancien numéro absent. **Item 37a OK** (Rumilly : FAQPage servi ; Haute-Savoie : 3 liens vers Rumilly). Rien de cassé.
+- Positions (WebSearch, jamais la marque) : **kotastudio.fr absent** sur "agence web Annemasse" (La Fabrique du Net, Gralon ×2, 118712 ×2, Infomaniak partenaires ×2, Sortlist ClickAlpe/Michel Cheval, Codeur Annecy ×2, Malt, Incremys, Aladom, Contra, offres France Travail) et "création site vitrine Haute-Savoie" (lucasfonseque ×3, Malt ×3, 118712 ×6, Codeur, La Fabrique du Net Annecy/Chambéry, Sortlist Webies). `site:kotastudio.fr` : 0 page du domaine. Inchangé depuis le 07/09 (14 semaines) : le blocage reste l'indexation (Search Console + Bing Webmaster Tools côté Yanis).
+- Chantier : item 37(c), mise à jour du guide aides avec le règlement de Rumilly, relu à la source primaire aujourd'hui. Voir "Chantiers faits".
+
+
 **Au 2026-12-12 (samedi — pas de recherche du lundi, étape 5 non applicable) :**
 
 - Prod : `main` distant = `b4f565e` avant run (= HEAD local après `git fetch origin main`). `/`, `/comment-choisir-une-agence-web`, `/agence-web-lyon`, sitemap.xml, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www.kotastudio.fr/` → 308 apex. NAP servi sur l'accueil : +33615802619, « Palluel » ; ancien numéro absent. **Item 36a OK** : le guide agence sert les 3 liens `/projets/{hce-btp,markus-immobilier,tel-and-cash}` et « 11 décembre 2026 » ; `/agence-web-lyon` sert `markus-immobilier`. Rien de cassé.
@@ -846,6 +853,18 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-13 (dimanche) — Guide « aide et subvention » : règlement de la Ville de Rumilly ajouté (7 → 8 Q/R) + lien croisé avec la page Rumilly
+
+- Pourquoi : item 37(c), angle « mise à jour de contenu + maillage » suggéré par le run du 12/12 (ville 12/12, correction 11/12). Le guide aides est la page qui répond à « existe-t-il une aide pour créer mon site ? », question posée telle quelle aux IA ; il ne citait qu'un règlement local (Annemasse Agglo) alors qu'un 2e règlement citant expressément les « sites internet marchands » a été trouvé le 12/12. Un passage chiffré, daté et sourcé par territoire est exactement ce qu'une IA extrait. Et la page Rumilly (publiée la veille) ne recevait aucun lien depuis une page de fond.
+- Source primaire **relue aujourd'hui** (pdftotext) : règlement Rumilly, PDF `https://www.mairie-rumilly74.fr/wp-content/uploads/2020/02/reglement-aides-directes-au-commerce-de-centre-ville-rumilly-prolongation-jusquau-31-12-26-vf.pdf` (lié depuis la démarche « Aide aux commerces de centre-ville », dateModified 18/09/2025). Confirmés : 0 à 49 salariés, CA ≤ 1 M€, point de vente < 400 m², « création de sites internet marchands », plancher 5 000 € / plafond 50 000 € HT, 30 % / 10 %, Région 20 % en cofinancement, exclusions (professions libérales, agences immobilières, artisans du BTP « y compris avec un point de vente/showroom »), lettre d'intention qui ouvre l'éligibilité, montants fixés « pour les années 2020 à 2026 ». URL exacte du PDF désormais notée (elle manquait au journal du 12/12 ; retrouvée via l'API WordPress du site de la mairie `wp-json/wp/v2/search`).
+- Fait :
+  - `src/lib/jsonld.js` > `websiteAidFaqs` : nouvelle Q4 « Quelle aide existe à Rumilly pour un site internet marchand ? » (réponse directe autonome, chiffres + date + reconduction 2027 à vérifier) ; Q5 (790/1 290 €) : planchers « 5 000 € HT pour Annemasse Agglo et pour la Ville de Rumilly » + « sites marchands cités par Annemasse Agglo et par Rumilly » ; Q6 (exclusions) : « Les deux dispositifs » → « Ces dispositifs » + phrase Rumilly (libérales, agences immo, BTP même avec showroom) ; Q7 (devis) : « À Annemasse Agglo comme à Rumilly, c'est la réception de la lettre d'intention… ». Commentaire de sources complété. `GUIDE_DATES.updated` → « 13 décembre 2026 » (date visible + dateModified).
+  - `src/pages/WebsiteAidPage.jsx` : indices des liens contextuels décalés (prix sous Q2/Q5, Annemasse Q3, **Rumilly Q4 → `/creation-site-internet-rumilly`**, location/achat Q6, étapes Q7, Saint-Julien Q8) ; intro + meta description « règlements d'Annemasse Agglo et de (la Ville de) Rumilly » ; source Rumilly ajoutée ; avertissement et titre des sources datés « 13 décembre 2026 pour Rumilly ».
+  - `scripts/generate-static-heads.mjs` : même meta description. `public/sitemap.xml` : lastmod 2026-12-13. `public/llms.txt` : entrée du guide complétée (Rumilly).
+  - `src/data/cities.js` (Rumilly) : `priceRelatedLinks` → guide aides (« Aides de la Ville de Rumilly et de la Région pour financer votre site : montants et conditions »). Règle 35b respectée : le guide traite désormais Rumilly. Texte de la page Rumilly inchangé → pas de changement de date.
+- Vérifs avant push : build OK (35 routes + 404) ; HTML pré-rendu du guide : 1 H1, 2 blocs JSON-LD, Article 2026-12-09 / **2026-12-13**, **8/8 Q et 8/8 R du FAQPage + 5/5 étapes du HowTo présentes mot pour mot dans le texte visible**, lien vers Rumilly servi ; Rumilly → guide : 2 liens (Q prix + footer) ; 67 blocs JSON-LD dans `dist/`, 0 invalide. Playwright iPhone 13 (vite preview) sur le guide, Rumilly, `/` : scrollWidth 390 = viewport, 2 JSON-LD après hydratation, 0 erreur JS ; captures Q4 du guide et lien sous la Q prix de Rumilly relues (même style que les liens voisins).
+- NE PAS fait : bonification de 20 % pour les commerces « alimentaires » non mentionnée (cas trop étroit pour un site, et dépend d'une appréciation du comité local) ; carte des secteurs prioritaires non décrite (annexe image) ; Q8 « Saint-Julien, Annecy, Thonon » non retouchée (aucune nouvelle vérification faite pour la CC du Genevois aujourd'hui, la date « au 9 décembre 2026 » y reste exacte) ; aucune nouvelle collectivité ajoutée sans règlement lu ; pas de lien depuis les autres pages villes vers le guide (règle 35b).
 
 ### 2026-12-12 (samedi) — Nouvelle page ville « Création de site internet à Rumilly » (`/creation-site-internet-rumilly`)
 
@@ -2780,9 +2799,13 @@ Par ordre de priorité pour les prochains runs :
 37. **Après le run du 12/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/creation-site-internet-rumilly | grep -c FAQPage` ≥ 1 et 200 ; `curl -s https://kotastudio.fr/creation-refonte-site-internet-haute-savoie | grep -c creation-site-internet-rumilly` ≥ 3. (b) **Janvier 2027 (date butoir)** : revérifier sur mairie-rumilly74.fr que le règlement d'aide au commerce a été reconduit pour 2027 (nouvelle délibération de décembre 2026 ?) ; si oui, mettre à jour la dernière phrase de la Q4 Rumilly (texte + `updatedAt` + lastmod) ; si non, réécrire la Q4 (l'aide n'existe plus) — ne pas laisser une information périmée. (c) Guide aides : ajouter Rumilly (2e règlement local trouvé citant les sites marchands) dans la Q « autres territoires » + lien vers la page Rumilly, avec `GUIDE_DATES.updated` + lastmod — mise à jour de contenu, un run à part. (d) Prochain angle suggéré : maillage/mise à jour (item c) ou données structurées/technique (ville 12/12, correction 11/12). (e) Lundi 14/12 : recherche état de l'art + Business Hub + core update de décembre.
 
 
+38. **Après le run du 13/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/aide-subvention-creation-site-internet | grep -c "13 décembre 2026"` ≥ 1 et `grep -c creation-site-internet-rumilly` ≥ 1 ; `curl -s https://kotastudio.fr/creation-site-internet-rumilly | grep -c aide-subvention-creation-site-internet` ≥ 2. (b) **Janvier 2027** : la reconduction du règlement de Rumilly concerne désormais DEUX pages (Q4 Rumilly + Q4 du guide aides) : mettre les deux à jour ensemble (texte + dates + lastmod). Même revalidation trimestrielle qu'Annemasse (item 34c). (c) Lundi 14/12 = recherche état de l'art (étape 5) + Business Hub + core update de décembre. (d) Prochain angle suggéré : données structurées/technique ou contenu (mise à jour 13/12, ville 12/12).
+
 ---
 
 ## Hypothèses à vérifier
+
+- **2026-12-13 — Guide aides / Rumilly** : rien de nouveau à fournir au-delà des points du 12/12 ; rappel le plus utile : (1) prix indicatif d'une boutique en ligne / site marchand (aujourd'hui « sur devis ») — c'est ce qui permettrait de dire au commerçant de Rumilly ou d'Annemasse si un site marchand Kota atteint seul le plancher de 5 000 € HT ; (2) Search Console (TXT DNS OVH) + Bing Webmaster Tools : 14 semaines sans aucune page indexée visible, c'est le blocage n° 1.
 
 - **2026-12-12 — Rumilly** : (1) Kota a-t-il des clients (ou des contacts) commerçants à Rumilly ou dans l'Albanais ? Un exemple réel renforcerait la page. (2) Un rendez-vous en présentiel à Rumilly (~45 min) est-il réellement possible ? (formule « possible si besoin » identique aux autres villes). (3) Prix indicatif d'une boutique en ligne / site marchand (aujourd'hui « sur devis ») : permettrait de dire si un site marchand Kota atteint seul le plancher de 5 000 € HT de l'aide de Rumilly. (4) Kota peut-il fournir un devis non signé pour un dossier d'aide (même question que pour Annemasse, 09/12).
 
@@ -3195,6 +3218,11 @@ ChatGPT / Perplexity)_
   pour toute future page avec schema structuré sur ce site.
 
 ## Historique des positions mesurées
+
+### 2026-12-13
+- "agence web Annemasse" : absent (La Fabrique du Net, Gralon ×2, 118712 ×2, Infomaniak partenaires ×2, Sortlist ClickAlpe/Michel Cheval, Codeur ×2, Malt, Incremys, Aladom, Contra).
+- "création site vitrine Haute-Savoie" : absent (lucasfonseque ×3, Malt ×3, 118712 ×6, Codeur, La Fabrique du Net ×2, Sortlist Webies).
+- `site:kotastudio.fr` : 0 page du domaine.
 
 ### 2026-12-12
 - "refonte site internet Haute-Savoie" : absent (TED/BOAMP ×4, Ametys, 118712, Malt ×2, lucasfonseque ×2, Infomaniak partenaires ×4, Syane, Wikipédia).

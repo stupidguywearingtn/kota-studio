@@ -270,7 +270,7 @@ writeRoute("/mentions-legales-obligatoires-site-internet", {
 writeRoute("/aide-subvention-creation-site-internet", {
   title: "Aide et subvention pour créer son site internet en 2026 | Kota Studio",
   description:
-    "Existe-t-il une aide pour créer son site internet en 2026 ? Aide de la Région Auvergne-Rhône-Alpes, règlement d'Annemasse Agglo, montants minimum, exclusions, démarches : vérifié aux sources officielles.",
+    "Existe-t-il une aide pour créer son site internet en 2026 ? Aide de la Région Auvergne-Rhône-Alpes, règlements d'Annemasse Agglo et de Rumilly, montants minimum, exclusions, démarches : vérifié aux sources officielles.",
   schemaId: "website-aid",
   jsonLd: buildWebsiteAidJsonLd(),
 });

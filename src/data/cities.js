@@ -361,6 +361,14 @@ export const cities = [
     cityName: "Rumilly",
     badge: "Rumilly · Albanais",
     crossLinkLabel: "Création de site internet à Rumilly et dans l'Albanais",
+    /* Lien sous la Q prix (CityPage) : le guide aides traite Rumilly (Q4)
+       depuis le 2026-12-13 — règle 35b respectée. */
+    priceRelatedLinks: [
+      {
+        to: "/aide-subvention-creation-site-internet",
+        label: "Aides de la Ville de Rumilly et de la Région pour financer votre site : montants et conditions",
+      },
+    ],
     metaTitle: "Création de site internet à Rumilly (Albanais) | Kota Studio",
     metaDescription:
       "Sites sur-mesure pour les commerces, artisans et indépendants de Rumilly et de l'Albanais : prix fixe dès 790 €, livraison en 14 jours, et l'aide de la Ville pour les sites marchands expliquée.",

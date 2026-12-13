@@ -23,19 +23,20 @@ const SITE_URL = "https://kotastudio.fr";
 const PAGE_PATH = WEBSITE_AID_PATH;
 const META_TITLE = "Aide et subvention pour créer son site internet en 2026 | Kota Studio";
 const META_DESCRIPTION =
-  "Existe-t-il une aide pour créer son site internet en 2026 ? Aide de la Région Auvergne-Rhône-Alpes, règlement d'Annemasse Agglo, montants minimum, exclusions, démarches : vérifié aux sources officielles.";
+  "Existe-t-il une aide pour créer son site internet en 2026 ? Aide de la Région Auvergne-Rhône-Alpes, règlements d'Annemasse Agglo et de Rumilly, montants minimum, exclusions, démarches : vérifié aux sources officielles.";
 const UPDATED_AT = GUIDE_DATES[PAGE_PATH].updated;
 
-/* Les 7 questions/réponses affichées ci-dessous + reprises mot pour mot dans
-   le JSON-LD FAQPage, et les 5 étapes (Q6) reprises dans le HowTo. Définies une
+/* Les 8 questions/réponses affichées ci-dessous + reprises mot pour mot dans
+   le JSON-LD FAQPage, et les 5 étapes (Q7) reprises dans le HowTo. Définies une
    seule fois dans lib/jsonld.js (source de vérité partagée avec le pré-rendu). */
 const faqs = websiteAidFaqs;
 
-/* Sources citées dans les réponses (consultées le 09/12/2026). */
+/* Sources citées dans les réponses (consultées le 09/12/2026, Rumilly le 13/12/2026). */
 const SOURCES = [
   { label: "Région Auvergne-Rhône-Alpes — [Région Commerce et Artisanat] Financer l'investissement de mon point de vente", href: "https://www.auvergnerhonealpes.fr/aides/region-commerce-et-artisanat-financer-linvestissement-de-mon-point-de-vente" },
   { label: "Annemasse Agglo — Règlement d'attribution « Aide aux entreprises de proximité avec point de vente » (délibération du 27 novembre 2024)", href: "https://www.annemasse-agglo.fr/sites/default/files/2024-12/AA_nouveau_r%C3%A8glement_2024.pdf" },
   { label: "Annemasse Agglo — Délibération CC_2025_0088 du 18 juin 2025 : avance remboursable « (Re)bond centre-ville »", href: "https://www.annemasse-agglo.fr/sites/default/files/actes-administratifs/CC_2025_0088.pdf" },
+  { label: "Ville de Rumilly — Règlement « Aide au développement des entreprises du commerce, de l'artisanat et des services avec point de vente » (dernière modification du 12 décembre 2024)", href: "https://www.mairie-rumilly74.fr/wp-content/uploads/2020/02/reglement-aides-directes-au-commerce-de-centre-ville-rumilly-prolongation-jusquau-31-12-26-vf.pdf" },
   { label: "Légifrance — Décret n° 2021-69 du 27 janvier 2021 relatif à l'aide exceptionnelle à la numérisation (chèque France Num de 500 €)", href: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000043059724" },
 ];
 
@@ -124,7 +125,7 @@ export default function WebsiteAidPage() {
             Aide et subvention pour créer son site internet : ce qui existe vraiment en 2026
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-taupe">
-            Aide nationale, aide de la Région Auvergne-Rhône-Alpes, règlement d'Annemasse Agglo : qui peut en bénéficier, à partir de quel montant, et l'erreur qui fait perdre l'aide. Lu dans les règlements officiels, pas dans des articles de blog.
+            Aide nationale, aide de la Région Auvergne-Rhône-Alpes, règlements d'Annemasse Agglo et de la Ville de Rumilly : qui peut en bénéficier, à partir de quel montant, et l'erreur qui fait perdre l'aide. Lu dans les règlements officiels, pas dans des articles de blog.
           </p>
           <p className="mt-3 text-sm text-taupe/70">Dernière mise à jour : {UPDATED_AT}</p>
 
@@ -145,8 +146,8 @@ export default function WebsiteAidPage() {
               <h2 className="kota-title text-2xl lg:text-3xl">{f.q}</h2>
               <p className="mt-4 leading-relaxed text-taupe">{f.a}</p>
 
-              {/* Q2 et Q4 : renvoi vers le guide prix */}
-              {(i === 1 || i === 3) && (
+              {/* Q2 et Q5 : renvoi vers le guide prix */}
+              {(i === 1 || i === 4) && (
                 <p className="mt-4 text-sm">
                   <Link to={PRICING_GUIDE_PATH} className="font-semibold text-or hover:underline">
                     Combien coûte un site internet ? Prix, délais, ce qui est inclus →
@@ -163,8 +164,17 @@ export default function WebsiteAidPage() {
                 </p>
               )}
 
-              {/* Q5 : renvoi vers le guide location ou achat (leasing exclu) */}
-              {i === 4 && (
+              {/* Q4 : renvoi vers la page Rumilly */}
+              {i === 3 && (
+                <p className="mt-4 text-sm">
+                  <Link to="/creation-site-internet-rumilly" className="font-semibold text-or hover:underline">
+                    Création de site internet à Rumilly et dans l'Albanais →
+                  </Link>
+                </p>
+              )}
+
+              {/* Q6 : renvoi vers le guide location ou achat (leasing exclu) */}
+              {i === 5 && (
                 <p className="mt-4 text-sm">
                   <Link to={RENT_OR_BUY_PATH} className="font-semibold text-or hover:underline">
                     Site internet en location ou acheté : que choisir ? →
@@ -172,8 +182,8 @@ export default function WebsiteAidPage() {
                 </p>
               )}
 
-              {/* Q6 : les 5 étapes, dans l'ordre (reprises dans le HowTo) */}
-              {i === 5 && (
+              {/* Q7 : les 5 étapes, dans l'ordre (reprises dans le HowTo) */}
+              {i === 6 && (
                 <ol className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {websiteAidSteps.map((step, n) => (
                     <li
@@ -189,8 +199,8 @@ export default function WebsiteAidPage() {
                 </ol>
               )}
 
-              {/* Q7 : renvoi vers la page Saint-Julien */}
-              {i === 6 && (
+              {/* Q8 : renvoi vers la page Saint-Julien */}
+              {i === 7 && (
                 <p className="mt-4 text-sm">
                   <Link to="/creation-site-internet-saint-julien-en-genevois" className="font-semibold text-or hover:underline">
                     Création de site internet à Saint-Julien-en-Genevois →
@@ -204,14 +214,14 @@ export default function WebsiteAidPage() {
         {/* ---- Avertissement : information générale, pas un conseil juridique ---- */}
         <section className="reveal mx-auto max-w-4xl px-6 pb-10">
           <p className="rounded-2xl border border-encre/10 bg-sable/40 px-6 py-5 text-sm text-taupe">
-            Ce guide résume les règlements officiels cités ci-dessous, tels qu'ils étaient publiés le 9 décembre 2026. Les aides locales dépendent d'enveloppes votées chaque année et peuvent changer : seul le service qui instruit le dossier peut confirmer votre éligibilité. Kota Studio n'instruit aucune demande d'aide.
+            Ce guide résume les règlements officiels cités ci-dessous, tels qu'ils étaient publiés le 9 décembre 2026 (le 13 décembre 2026 pour celui de Rumilly). Les aides locales dépendent d'enveloppes votées chaque année et peuvent changer : seul le service qui instruit le dossier peut confirmer votre éligibilité. Kota Studio n'instruit aucune demande d'aide.
           </p>
         </section>
 
         {/* ---- Sources officielles (datées) ---- */}
         <section className="reveal mx-auto max-w-4xl px-6 pb-10">
           <h3 className="text-sm font-bold uppercase tracking-widest text-encre">
-            Sources (consultées le 9 décembre 2026)
+            Sources (consultées le 9 décembre 2026, Rumilly le 13 décembre 2026)
           </h3>
           <ul className="mt-3 space-y-2 text-sm text-taupe">
             {SOURCES.map((src) => (
