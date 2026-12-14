@@ -45,6 +45,13 @@ export default function middleware(request) {
     }
     const i = decoded.indexOf(":");
     if (i > -1 && safeEqual(decoded.slice(0, i), user) & safeEqual(decoded.slice(i + 1), pass)) {
+      // « /prive » sans barre finale : on ajoute la barre pour que les chemins relatifs
+      // (./style.css, ./app.js, ./data.json, media/…) pointent bien dans /prive/.
+      const url = new URL(request.url);
+      if (url.pathname === "/prive") {
+        url.pathname = "/prive/";
+        return new Response(null, { status: 308, headers: { ...NOINDEX, Location: url.toString() } });
+      }
       return; // autorisé : Vercel sert le fichier demandé
     }
   }

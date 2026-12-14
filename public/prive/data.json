@@ -194,8 +194,14 @@
    "fit": "tres",
    "hasSource": true,
    "build": "npm install && npm run build && npm start",
-   "media": {},
-   "mediaNote": "Pas encore filmé (build en cours ou en échec).",
+   "media": {
+    "d": "media/travel-agency-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/travel-agency-d-poster.webp",
+    "m": "media/travel-agency-m.mp4",
+    "mPoster": "media/travel-agency-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
    "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
   },
   {
@@ -227,7 +233,7 @@
    "hasSource": true,
    "build": "npm install && npm run build && npx vite preview",
    "media": {},
-   "mediaNote": "Pas encore filmé (build en cours ou en échec).",
+   "mediaNote": "Pas filmable dans le serveur cloud : la scène 3D (176 Mo de modèles) reste noire sans carte graphique. À filmer depuis ton ordinateur avec scripts/labo/record.mjs.",
    "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
   },
   {
@@ -257,8 +263,14 @@
    "fit": "adapt",
    "hasSource": true,
    "build": "npm install && npm run build && npm start",
-   "media": {},
-   "mediaNote": "Pas encore filmé (build en cours ou en échec).",
+   "media": {
+    "d": "media/drift-ecommerce-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/drift-ecommerce-d-poster.webp",
+    "m": "media/drift-ecommerce-m.mp4",
+    "mPoster": "media/drift-ecommerce-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
    "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
   },
   {
@@ -288,8 +300,14 @@
    "fit": "tres",
    "hasSource": true,
    "build": "npm install && npm run build && npm start",
-   "media": {},
-   "mediaNote": "Pas encore filmé (build en cours ou en échec).",
+   "media": {
+    "d": "media/cafe-3d-scroll-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/cafe-3d-scroll-d-poster.webp",
+    "m": "media/cafe-3d-scroll-m.mp4",
+    "mPoster": "media/cafe-3d-scroll-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
    "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
   },
   {
@@ -317,8 +335,14 @@
    "fit": "tres",
    "hasSource": true,
    "build": "npm install && npm run build && npm start",
-   "media": {},
-   "mediaNote": "Pas encore filmé (build en cours ou en échec).",
+   "media": {
+    "d": "media/car-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/car-d-poster.webp",
+    "m": "media/car-m.mp4",
+    "mPoster": "media/car-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
    "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
   },
   {
@@ -348,8 +372,14 @@
    "fit": "tres",
    "hasSource": true,
    "build": "npm install && npm run build && npm start",
-   "media": {},
-   "mediaNote": "Pas encore filmé (build en cours ou en échec).",
+   "media": {
+    "d": "media/aeriongt-master-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/aeriongt-master-d-poster.webp",
+    "m": "media/aeriongt-master-m.mp4",
+    "mPoster": "media/aeriongt-master-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
    "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
   },
   {
@@ -379,8 +409,14 @@
    "fit": "adapt",
    "hasSource": true,
    "build": "npm install && npm run build && npx vite preview",
-   "media": {},
-   "mediaNote": "Pas encore filmé (build en cours ou en échec).",
+   "media": {
+    "d": "media/thar-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/thar-d-poster.webp",
+    "m": "media/thar-m.mp4",
+    "mPoster": "media/thar-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
    "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
   },
   {
@@ -450,8 +486,14 @@
    "fit": "tres",
    "hasSource": true,
    "build": "npm install && npm run build && npm start",
-   "media": {},
-   "mediaNote": "Pas encore filmé (build en cours ou en échec).",
+   "media": {
+    "d": "media/fanta-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/fanta-d-poster.webp",
+    "m": "media/fanta-m.mp4",
+    "mPoster": "media/fanta-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
    "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
   },
   {
@@ -517,8 +559,14 @@
    "fit": "adapt",
    "hasSource": true,
    "build": "npm install && npm run build && npm start",
-   "media": {},
-   "mediaNote": "Pas encore filmé (build en cours ou en échec).",
+   "media": {
+    "d": "media/avatar-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/avatar-d-poster.webp",
+    "m": "media/avatar-m.mp4",
+    "mPoster": "media/avatar-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
    "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
   },
   {
@@ -547,8 +595,14 @@
    "fit": "adapt",
    "hasSource": true,
    "build": "npm install && npm run build && npm start",
-   "media": {},
-   "mediaNote": "Pas encore filmé (build en cours ou en échec).",
+   "media": {
+    "d": "media/spiderman-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/spiderman-d-poster.webp",
+    "m": "media/spiderman-m.mp4",
+    "mPoster": "media/spiderman-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
    "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
   },
   {
@@ -612,10 +666,13 @@
    "hasSource": true,
    "build": "npm install && npm run build && npm start",
    "media": {
+    "d": "media/dinosaur-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/dinosaur-d-poster.webp",
     "m": "media/dinosaur-m.mp4",
     "mPoster": "media/dinosaur-m-poster.webp"
    },
-   "mediaNote": "Pas encore filmé (build en cours ou en échec). Site piloté à la molette (pas de barre de défilement) : défilement simulé.",
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés). Site piloté à la molette (pas de barre de défilement) : défilement simulé.",
    "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
   },
   {
@@ -1047,6 +1104,42 @@
    },
    "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
    "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+  },
+  {
+   "id": "prospect-pr-hass",
+   "origin": "prospect",
+   "name": "Middlemen Solutions : « Vol de nuit »",
+   "category": "Démo prospect",
+   "sector": "Conciergerie privée, sécurité, services aux entreprises (Québec)",
+   "tech": [
+    "Three.js r170",
+    "GLTFLoader + meshopt",
+    "Shaders ciel et mer",
+    "Lenis",
+    "Page statique"
+   ],
+   "effects": [
+    "jet privé 3D de nuit",
+    "passage d'un yacht en mer",
+    "défilement cinéma"
+   ],
+   "demo": "/prive/demos/pr-hass/index.html",
+   "demoLabel": "Ouvrir la démo (protégée)",
+   "repo": null,
+   "reel": null,
+   "license": "Démo non officielle Kota : logo et textes de Middlemen (droits non établis). Modèles 3D CC BY 4.0, crédits en pied de page.",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": true,
+   "build": "Page statique : servir le dossier (npx serve .) puis ouvrir index.html",
+   "media": {
+    "d": "media/pr-hass-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/pr-hass-d-poster.webp"
+   },
+   "mediaNote": "Vidéo de défilement 1280×800 faite par le fil prospection (ordinateur seulement).",
+   "status": "Brouillon, non envoyée à PR.HASS",
+   "why": "Démo préparée pour démarcher PR.HASS (Middlemen Solutions). Elle doit rester derrière la protection de /prive, jamais en public."
   },
   {
    "name": "Apple iPhone 15 Pro clone (JS Mastery)",
