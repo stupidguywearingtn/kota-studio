@@ -492,7 +492,14 @@ export const AI_VISIBILITY_PATH = "/apparaitre-dans-chatgpt-et-ia-site-local";
    pour mot dans le JSON-LD FAQPage. Page ajoutée le 2026-10-01 (GEO), Q4
    (Business Hub de ChatGPT) ajoutée le 2026-11-23 d'après l'aide OpenAI
    « Setting up your business on ChatGPT » (help.openai.com, article 20001635,
-   consultée le 2026-11-23 ; bêta ouverte le 10/11/2026). Seules
+   consultée le 2026-11-23 ; bêta ouverte le 10/11/2026). Q4 réécrite le
+   2026-12-14 après relecture du même article (« Updated: yesterday ») :
+   « Outside the U.S., some listings can be claimed using the business phone
+   number or website domain », « Eligible businesses with a website,
+   including those outside the U.S., can also set up an agent », méthodes
+   SMS/WhatsApp/appel, e-mail, DNS TXT / meta / fichier HTML, Shopify,
+   Persona « may » être demandé, « Claiming a profile … doesn't change its
+   visibility in ChatGPT ». Seules
    affirmations externes = documentation officielle Google (« Top ways to
    ensure your content performs well in Google's AI experiences », màj
    10 déc. 2025) et OpenAI (« Overview of OpenAI Crawlers »), consultées le
@@ -514,7 +521,7 @@ export const aiVisibilityFaqs = [
   },
   {
     q: "Peut-on créer une fiche pour son entreprise dans ChatGPT, comme sur Google ?",
-    a: "En partie, et depuis peu : le 10 novembre 2026, OpenAI a ouvert en bêta « Business Hub », accessible depuis la barre latérale de ChatGPT, pour revendiquer la fiche de son entreprise, y renseigner son site, sa description, sa catégorie et son logo, et consulter des statistiques. La vérification passe par le téléphone, l'e-mail professionnel, un enregistrement DNS sur le nom de domaine ou une boutique Shopify, puis par une vérification d'identité. D'après l'aide d'OpenAI consultée le 23 novembre 2026, les commerces et restaurants locaux ne peuvent pour l'instant revendiquer qu'une fiche existante aux États-Unis, et revendiquer sa fiche ne garantit aucune visibilité supplémentaire dans les réponses. Pour une entreprise locale en France, la fiche Google Business Profile et un site indexable restent la base.",
+    a: "Oui, dans certains cas : OpenAI a ouvert en bêta le 10 novembre 2026 « Business Hub », accessible depuis la barre latérale de ChatGPT, pour revendiquer la fiche de son entreprise, tenir ses informations à jour et consulter des statistiques (mentions, clics vers le site). D'après l'aide d'OpenAI consultée le 14 décembre 2026, un commerce local situé hors des États-Unis peut désormais revendiquer certaines fiches existantes avec le téléphone de l'entreprise ou le nom de domaine de son site, selon le pays et le type d'activité ; une entreprise qui a un site peut aussi créer un « agent » qui répond aux questions des clients. La vérification passe par le téléphone (SMS, WhatsApp ou appel), l'e-mail professionnel, le nom de domaine (enregistrement DNS, balise ou fichier sur le site) ou Shopify, parfois complétée par une vérification d'identité. Revendiquer sa fiche ne change pas sa visibilité dans les réponses de ChatGPT : pour une entreprise locale en France, la fiche Google Business Profile et un site indexable restent la base.",
   },
   {
     q: "Qu'est-ce qui rend une page facile à citer pour une IA ?",
@@ -1121,7 +1128,7 @@ export const GUIDE_DATES = {
   [REFONTE_SIGNS_PATH]: { published: "2026-09-27", updated: "27 septembre 2026" },
   [CUSTOM_VS_CMS_PATH]: { published: "2026-09-29", updated: "29 septembre 2026" },
   [SITE_PAGES_PATH]: { published: "2026-09-30", updated: "30 septembre 2026" },
-  [AI_VISIBILITY_PATH]: { published: "2026-10-01", updated: "23 novembre 2026" },
+  [AI_VISIBILITY_PATH]: { published: "2026-10-01", updated: "14 décembre 2026" },
   [DOMAIN_OWNERSHIP_PATH]: { published: "2026-10-02", updated: "2 octobre 2026" },
   [SOCIAL_VS_SITE_PATH]: { published: "2026-10-05", updated: "5 octobre 2026" },
   [ARTISAN_SITE_PATH]: { published: "2026-11-17", updated: "17 novembre 2026" },

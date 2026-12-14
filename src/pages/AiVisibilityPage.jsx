@@ -172,7 +172,7 @@ export default function AiVisibilityPage() {
                   >
                     Source : aide OpenAI sur les entreprises dans ChatGPT →
                   </a>
-                  <span className="ml-2 text-taupe/70">(consultée le 23 novembre 2026)</span>
+                  <span className="ml-2 text-taupe/70">(consultée le 14 décembre 2026)</span>
                 </p>
               )}
 
