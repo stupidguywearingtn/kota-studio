@@ -3244,6 +3244,7 @@ ChatGPT / Perplexity)_
 - "agence web Lyon création site internet" : absent (La Fabrique du Net ×n, Clutch YMHB, digitiz ×2, lucasfonseque, PagesJaunes, tool-advisor ×2, Codeur blog, 118712).
 - "freelance création site internet Genève" : absent (Malt ×11, Infomaniak partenaires ×2, lucasfonseque ×2, Codeur ×3).
 - `site:kotastudio.fr` : 0 page du domaine.
+Après déploiement (`f868e15`) : la page IA sert « Oui, dans certains cas » et « 14 décembre 2026 » ; sitemap servi avec lastmod 2026-12-14 ; `/` en 200. IndexNow (page IA, sitemap, llms.txt) : HTTP 200. Item 39(a) déjà fait (contrôle de routine seulement au prochain run).
 
 ### 2026-12-13
 - "agence web Annemasse" : absent (La Fabrique du Net, Gralon ×2, 118712 ×2, Infomaniak partenaires ×2, Sortlist ClickAlpe/Michel Cheval, Codeur ×2, Malt, Incremys, Aladom, Contra).
