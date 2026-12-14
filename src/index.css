@@ -1046,3 +1046,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .kh__devices--m{width:min(70vw,290px)}
 .kd--mobile::before{left:12%;right:12%;bottom:-2.5%;height:6%;filter:blur(8px)}
 .kd--mobile > picture > img,.kd--mobile .kd__devices{filter:drop-shadow(0 22px 26px rgba(4,14,10,.45))}
+
+/* ---- LE LABO (sites d'autres devs, crédités) ---- */
+.kl{margin-top:72px;padding-top:44px;border-top:2px dashed var(--ink)}
+.kl__head{max-width:62ch}
+.kl__title{font-family:"Unbounded",sans-serif;font-weight:800;font-size:clamp(26px,4.2vw,42px);line-height:1.05;letter-spacing:-.03em;color:var(--ink)}
+.kl__sub{margin-top:14px;font-size:16px;line-height:1.55;color:var(--ink2)}
+.kl__grid{margin-top:34px;display:grid;gap:56px}
+.kl__card{display:grid;gap:26px}
+.kl__badge{display:inline-flex;align-items:center;gap:8px;font:500 12px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;border:1.5px dashed var(--ink);border-radius:7px;padding:6px 9px;background:#FBFAF5;color:var(--ink)}
+.kl__badge::before{content:"";width:7px;height:7px;border-radius:99px;background:var(--hi);box-shadow:0 0 0 1.5px var(--ink)}
+.kl__name{margin-top:14px;font-family:"Unbounded",sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(34px,8vw,56px);line-height:.95;letter-spacing:-.05em;color:var(--ink)}
+.kl__pitch{margin-top:12px;font-size:16px;line-height:1.5;color:var(--ink2);max-width:44ch}
+.kl__credit{display:inline-block;margin-top:16px;font:500 14px "JetBrains Mono",monospace;color:var(--ink);text-decoration:underline;text-decoration-color:var(--hi);text-decoration-thickness:2px;text-underline-offset:4px;padding:6px 0}
+@media (min-width:1024px){
+  .kl__card{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center;gap:56px}
+  .kl__card:nth-child(even) .kl__media{order:2}
+}

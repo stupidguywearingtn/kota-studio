@@ -197,6 +197,34 @@ export const work = {
   moreTitle: "Aussi à l'atelier",
 };
 
+/* LE LABO — sites d'autres développeurs, montrés en vidéo avec l'accord
+   de leur auteur. Usage NON commercial : pas d'étude de cas, pas de lien
+   « en ligne », crédit visible sur chaque carte. Ce n'est PAS le travail
+   de Kota Studio et ce n'est jamais présenté comme tel. */
+export const labo = {
+  title: "Le labo :",
+  highlight: "ce qui nous inspire.",
+  subtitle:
+    "Des sites concept d'autres développeurs qu'on étudie de près. Présentés avec l'accord de leur auteur, à titre d'inspiration : ils n'ont pas été réalisés par Kota Studio et ne sont pas à vendre.",
+  author: { name: "Alagappan", handle: "@genz.webdeveloper", url: "https://www.instagram.com/genz.webdeveloper/" },
+  items: [
+    {
+      slug: "navis",
+      name: "NAVIS",
+      pitch: "Croisières de luxe : le navire sort des nuages au fil du défilement.",
+      url: "navis — site concept",
+      reel: { desktop: "/work/video/genz-navis-d", mobile: "/work/video/genz-navis-m" },
+    },
+    {
+      slug: "movade",
+      name: "Movade",
+      pitch: "Agence de voyage : on plonge dans la jungle en faisant défiler la page.",
+      url: "movade — site concept",
+      reel: { desktop: "/work/video/genz-movade-d", mobile: "/work/video/genz-movade-m" },
+    },
+  ],
+};
+
 /* RÉALISATIONS — une entrée = une page /projets/<slug> + une carte sur l'accueil.
    RÈGLE : rien d'inventé. Tout vient des fiches projet. Ce qui manque
    (avis client, chiffres) reste vide et apparaît dans a-fournir.md.

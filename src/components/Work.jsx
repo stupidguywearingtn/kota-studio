@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { work, projects, STATUS_LABEL } from "../data/content";
+import { work, projects, labo, STATUS_LABEL } from "../data/content";
 import { ReelVideo, BrowserFrame, PhoneFrame } from "./Reel";
 import GoogleResult from "./GoogleResult";
 
@@ -91,6 +91,49 @@ export function Metrics({ metrics, tone = "mat" }) {
   );
 }
 
+
+/* LE LABO — sites d'autres devs, en vidéo scroll (ordi + téléphone), crédités.
+   Pas de lien vers une étude de cas : ce ne sont pas nos projets. */
+function Labo() {
+  const isDesk = useIsDesk();
+  if (!labo || !labo.items.length) return null;
+  const a = labo.author;
+  return (
+    <div className="kl reveal" id="labo">
+      <header className="kl__head">
+        <h3 className="kl__title">
+          {labo.title} <span className="k-hl">{labo.highlight}</span>
+        </h3>
+        <p className="kl__sub">{labo.subtitle}</p>
+      </header>
+      <div className="kl__grid">
+        {labo.items.map((it) => (
+          <article key={it.slug} className="kl__card">
+            <div className="kl__media">
+              <div className="kw-reel">
+                <BrowserFrame url={it.url} className="kw-reel__browser">
+                  <ReelVideo base={it.reel.desktop} active={isDesk} width="1600" height="900" label={`Vidéo : le site concept ${it.name} de ${a.handle}, version ordinateur`} />
+                </BrowserFrame>
+                <PhoneFrame className="kw-reel__phone">
+                  <ReelVideo base={it.reel.mobile} width="720" height="1280" label={`Vidéo : le site concept ${it.name} de ${a.handle}, sur téléphone`} />
+                </PhoneFrame>
+              </div>
+            </div>
+            <div className="kl__txt">
+              <p className="kl__badge">Projet de {a.handle} · pas réalisé par Kota</p>
+              <h4 className="kl__name">{it.name}</h4>
+              <p className="kl__pitch">{it.pitch}</p>
+              <a className="kl__credit" href={a.url} target="_blank" rel="noopener noreferrer">
+                Conçu par {a.name} ({a.handle}) ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Work() {
   const featured = projects.find((p) => p.featured);
   const main = projects.filter((p) => p.home === "main" && !p.featured);
@@ -155,6 +198,8 @@ export default function Work() {
           <iconify-icon icon="solar:arrow-right-linear" class="arrow-advance ml-auto shrink-0 text-xl" aria-hidden="true"></iconify-icon>
         </Link>
       ))}
+
+      <Labo />
     </section>
   );
 }
