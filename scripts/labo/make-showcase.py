@@ -18,9 +18,10 @@ FAVORIS = [
     "genz-restaurant-premium", "genz-lipstick-3d-site-notes", "genz-matchday-arena-showcase",
     "genz-vikram-nila-wedding-showcase", "genz-vinara-website-build-story", "genz-aeriongt-master",
 ]
-# Marques déposées (Marvel, Disney, HBO, Toho…) et démos prospects : jamais en vitrine publique.
-CACHES = {"kota-montage", "genz-spiderman", "genz-moana", "genz-avatar", "genz-game-of-thrones", "genz-godzilla"}
-SHOW_BRANDS = os.environ.get("SHOW_BRANDS") == "1"
+# Fan-sites de marques (Marvel, Disney, HBO, Toho…) : affichés (choix de Yanis, 15/12/2026) avec la mention « fan-site non officiel ».
+# Démos prospects : jamais en vitrine publique (filtrées plus bas).
+CACHES = {"kota-montage"}
+MARQUES = {"genz-spiderman", "genz-moana", "genz-avatar", "genz-game-of-thrones", "genz-godzilla"}
 # Wow Sites Club : seulement les meilleurs, proches de nos sites (liste à la main).
 WSC_GARDES = [s for s in os.environ.get("WSC_GARDES", "").split(",") if s]
 try:
@@ -46,6 +47,7 @@ def credit(it):
         return {
             "label": "Gen Z Web Developer",
             "text": ("Design de Gen Z Web Developer, reconstruit par Kota Studio" if rebuilt
+                     else "Fan-site non officiel, projet de Gen Z Web Developer" if it["id"] in MARQUES
                      else "Projet de Gen Z Web Developer"),
             "url": GENZ_IG,
         }
@@ -59,7 +61,7 @@ for it in d["items"]:
     md = it.get("media") or {}
     if not md.get("d") or it["origin"] in ("ref", "prospect"):
         continue
-    if it["id"] in CACHES and not SHOW_BRANDS:
+    if it["id"] in CACHES:
         continue
     if it["origin"] == "wsc" and it["id"] not in WSC_GARDES:
         continue

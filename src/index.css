@@ -1081,3 +1081,4 @@ html.kl-lock{overflow:hidden}
 .kl-modal__fx{list-style:disc;padding-left:18px;color:var(--ink2);font-size:15px}
 .kl-modal__credit{font-size:14px;color:var(--ink2)}
 .kl-modal__credit a,.kl-modal__live{text-decoration:underline;text-underline-offset:3px;font-weight:600;color:var(--ink)}
+.kl-card__credit{font-size:13px;color:var(--ink2);opacity:.85}

@@ -346,6 +346,118 @@
    "featured": false
   },
   {
+   "id": "genz-game-of-thrones",
+   "name": "Game of Thrones",
+   "sector": "Fan-site série",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Fan-site non officiel, projet de Gen Z Web Developer",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Next.js",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "séquence de 870 images au scroll"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/game-of-thrones-d.mp4",
+    "dPoster": "/labo-media/game-of-thrones-d-poster.webp",
+    "m": "/labo-media/game-of-thrones-m.mp4",
+    "mPoster": "/labo-media/game-of-thrones-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "genz-avatar",
+   "name": "Pandora",
+   "sector": "Fan-site film",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Fan-site non officiel, projet de Gen Z Web Developer",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Next.js",
+    "Three.js",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "séquence de 1000+ images"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/avatar-d.mp4",
+    "dPoster": "/labo-media/avatar-d-poster.webp",
+    "m": "/labo-media/avatar-m.mp4",
+    "mPoster": "/labo-media/avatar-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "genz-spiderman",
+   "name": "Spider-Man",
+   "sector": "Fan-site film",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Fan-site non officiel, projet de Gen Z Web Developer",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Next.js",
+    "Framer Motion",
+    "GSAP"
+   ],
+   "effects": [
+    "séquence d'images au scroll"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/spiderman-d.mp4",
+    "dPoster": "/labo-media/spiderman-d-poster.webp",
+    "m": "/labo-media/spiderman-m.mp4",
+    "mPoster": "/labo-media/spiderman-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "genz-godzilla",
+   "name": "Godzilla",
+   "sector": "Fan-site film",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Fan-site non officiel, projet de Gen Z Web Developer",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Next.js",
+    "GSAP"
+   ],
+   "effects": [
+    "séquence d'images pilotée à la molette"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/godzilla-d.mp4",
+    "dPoster": "/labo-media/godzilla-d-poster.webp",
+    "m": "/labo-media/godzilla-m.mp4",
+    "mPoster": "/labo-media/godzilla-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
    "id": "genz-dinosaur",
    "name": "Dinosaur",
    "sector": "Fan-site",
@@ -368,6 +480,33 @@
     "dPoster": "/labo-media/dinosaur-d-poster.webp",
     "m": "/labo-media/dinosaur-m.mp4",
     "mPoster": "/labo-media/dinosaur-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "genz-moana",
+   "name": "Moana",
+   "sector": "Fan-site film",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Fan-site non officiel, projet de Gen Z Web Developer",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Next.js",
+    "GSAP"
+   ],
+   "effects": [
+    "héros vidéo plein écran (une seule section)"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/moana-d.mp4",
+    "dPoster": "/labo-media/moana-d-poster.webp",
+    "m": "/labo-media/moana-m.mp4",
+    "mPoster": "/labo-media/moana-m-poster.webp",
     "ratio": "1280/800"
    },
    "featured": false

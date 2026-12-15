@@ -59,6 +59,7 @@ export function LaboCard({ item, onOpen }) {
         <Badge item={item} />
         <span className="kl-card__name">{item.name}</span>
         <span className="kl-card__sector">{item.sector}</span>
+        <span className="kl-card__credit">{item.credit.text}</span>
       </span>
     </button>
   );
@@ -128,7 +129,8 @@ export function LaboGrid({ items }) {
 }
 
 export default function Labo() {
-  const top = laboItems.filter((p) => p.featured);
+  const [all, setAll] = useState(false);
+  const top = all ? laboItems : laboItems.filter((p) => p.featured);
   return (
     <section id="sites-3d" className="relative mx-auto max-w-[1360px] px-5 py-20 sm:px-8 lg:py-28">
       <header className="reveal mb-10 max-w-5xl lg:mb-14">
@@ -141,10 +143,14 @@ export default function Labo() {
       </header>
       <LaboGrid items={top} />
       <div className="mt-12 flex justify-center">
-        <Link to="/projets-3d" className="btn-3d group inline-flex items-center justify-center gap-2.5 rounded-xl bg-hi px-6 py-3.5 text-[15px] font-semibold text-encre">
-          Voir tous les projets ({laboItems.length})
-          <iconify-icon icon="solar:arrow-right-linear" class="arrow-advance text-xl" aria-hidden="true"></iconify-icon>
-        </Link>
+        {all ? (
+          <Link to="/projets-3d" className="kl-back">Voir la page avec les filtres par origine →</Link>
+        ) : (
+          <button type="button" onClick={() => setAll(true)} className="btn-3d group inline-flex items-center justify-center gap-2.5 rounded-xl bg-hi px-6 py-3.5 text-[15px] font-semibold text-encre">
+            Voir tous les projets ({laboItems.length})
+            <iconify-icon icon="solar:alt-arrow-down-linear" class="text-xl" aria-hidden="true"></iconify-icon>
+          </button>
+        )}
       </div>
     </section>
   );
