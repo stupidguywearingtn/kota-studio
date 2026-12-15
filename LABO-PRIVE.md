@@ -6,7 +6,8 @@ Espace interne de Kota Studio : nos réalisations, les projets de Gen Z Web Deve
 
 - `middleware.js` (Routing Middleware Vercel) s'exécute **avant** que le moindre fichier de `/prive` ne soit servi (page, `data.json`, vidéos).
 - Authentification HTTP Basic vérifiée côté serveur. Identifiant : `KOTA_PRIVE_USER` (par défaut `kota`). Mot de passe : `KOTA_PRIVE_PASSWORD` (12 caractères minimum).
-- **Si `KOTA_PRIVE_PASSWORD` n'est pas défini, l'espace est fermé à tout le monde** (réponse 503). À définir dans Vercel › Project › Settings › Environment Variables, pour Production et Preview.
+- **Mode ouvert (choix du 15/12/2026) : si `KOTA_PRIVE_PASSWORD` n'est pas défini, la galerie est accessible sans mot de passe** (toujours en noindex). Pour la protéger : définir la variable dans Vercel › Project › Settings › Environment Variables (Production et Preview), puis redéployer.
+- La démo prospect Middlemen (non officielle, logo et textes de Middlemen) n'est PAS dans la version ouverte. Pour la remettre une fois le mot de passe réglé : `WITH_PROSPECTS = True` dans le script de données et recopier la démo dans `public/prive/demos/pr-hass/`.
 - En-têtes `X-Robots-Tag: noindex` et `Cache-Control: private, no-store` sur `/prive/*` (vercel.json). Aucun lien depuis le site public, absent du sitemap.
 - Rien du labo n'est dans le bundle JS du site public : ce sont des fichiers statiques à part (`public/prive/`).
 - En local (`npm run dev`), la page est servie sans mot de passe : ouvrir `http://localhost:5173/prive/index.html`.

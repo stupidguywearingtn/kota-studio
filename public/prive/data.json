@@ -1106,42 +1106,6 @@
    "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
   },
   {
-   "id": "prospect-pr-hass",
-   "origin": "prospect",
-   "name": "Middlemen Solutions : « Vol de nuit »",
-   "category": "Démo prospect",
-   "sector": "Conciergerie privée, sécurité, services aux entreprises (Québec)",
-   "tech": [
-    "Three.js r170",
-    "GLTFLoader + meshopt",
-    "Shaders ciel et mer",
-    "Lenis",
-    "Page statique"
-   ],
-   "effects": [
-    "jet privé 3D de nuit",
-    "passage d'un yacht en mer",
-    "défilement cinéma"
-   ],
-   "demo": "/prive/demos/pr-hass/index.html",
-   "demoLabel": "Ouvrir la démo (protégée)",
-   "repo": null,
-   "reel": null,
-   "license": "Démo non officielle Kota : logo et textes de Middlemen (droits non établis). Modèles 3D CC BY 4.0, crédits en pied de page.",
-   "reuse": "reference",
-   "fit": "tres",
-   "hasSource": true,
-   "build": "Page statique : servir le dossier (npx serve .) puis ouvrir index.html",
-   "media": {
-    "d": "media/pr-hass-d.mp4",
-    "ratio": "1280/800",
-    "dPoster": "media/pr-hass-d-poster.webp"
-   },
-   "mediaNote": "Vidéo de défilement 1280×800 faite par le fil prospection (ordinateur seulement).",
-   "status": "Brouillon, non envoyée à PR.HASS",
-   "why": "Démo préparée pour démarcher PR.HASS (Middlemen Solutions). Elle doit rester derrière la protection de /prive, jamais en public."
-  },
-  {
    "name": "Apple iPhone 15 Pro clone (JS Mastery)",
    "category": "Produit 3D",
    "repo": "adrianhajdin/iphone",
