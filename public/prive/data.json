@@ -129,114 +129,6 @@
    "why": "Réalisation Kota Studio, vidéo existante du site public (30 i/s, montée à partir de captures pleine page)."
   },
   {
-   "id": "genz-meridian-dev",
-   "origin": "genz",
-   "name": "Meridian Development",
-   "category": "Immobilier",
-   "sector": "Promoteur, front de mer",
-   "tech": [
-    "Next.js",
-    "GSAP",
-    "Framer Motion",
-    "Lenis"
-   ],
-   "effects": [
-    "séquence d'images au scroll",
-    "résidences et villas"
-   ],
-   "repo": "alagappan567/meridian-dev",
-   "demo": null,
-   "demoLabel": "meridian-dev.local",
-   "demoNote": "Pas de démo publique : lancer le repo en local",
-   "reel": "https://www.instagram.com/reel/DbdeknJvKyG/",
-   "confidence": "probable",
-   "confidenceWhy": "reel « Realestate 3D scroll website » ; le repo est un site de promoteur (villas, résidences)",
-   "license": "aucune (tous droits réservés)",
-   "reuse": "reference",
-   "fit": "tres",
-   "hasSource": true,
-   "build": "npm install && npm run build && npm start",
-   "media": {
-    "d": "media/meridian-dev-d.mp4",
-    "ratio": "1280/800",
-    "dPoster": "media/meridian-dev-d-poster.webp",
-    "m": "media/meridian-dev-m.mp4",
-    "mPoster": "media/meridian-dev-m-poster.webp"
-   },
-   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
-   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
-  },
-  {
-   "id": "genz-travel-agency",
-   "origin": "genz",
-   "name": "Movade (agence de voyage)",
-   "category": "Tourisme",
-   "sector": "Agence de voyage",
-   "tech": [
-    "Next.js",
-    "React Three Fiber",
-    "GSAP",
-    "Lenis"
-   ],
-   "effects": [
-    "voyage en 3D",
-    "séquence d'images"
-   ],
-   "repo": "alagappan567/travel-agency",
-   "demo": null,
-   "demoLabel": "travel-agency.local",
-   "demoNote": "Pas de démo publique : lancer le repo en local",
-   "reel": "https://www.instagram.com/reel/Db8L080vFBv/",
-   "confidence": "probable",
-   "confidenceWhy": "reel « Travel 3D scroll website » ; repo travel-agency, titre Movade",
-   "license": "aucune (tous droits réservés)",
-   "reuse": "reference",
-   "fit": "tres",
-   "hasSource": true,
-   "build": "npm install && npm run build && npm start",
-   "media": {
-    "d": "media/travel-agency-d.mp4",
-    "ratio": "1280/800",
-    "dPoster": "media/travel-agency-d-poster.webp",
-    "m": "media/travel-agency-m.mp4",
-    "mPoster": "media/travel-agency-m-poster.webp"
-   },
-   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
-   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
-  },
-  {
-   "id": "genz-surge",
-   "origin": "genz",
-   "name": "Surge (vélos)",
-   "category": "Produit 3D",
-   "sector": "Vélos",
-   "tech": [
-    "React",
-    "Vite",
-    "React Three Fiber",
-    "GSAP"
-   ],
-   "effects": [
-    "vélo 3D (3 modèles glb)",
-    "configurateur"
-   ],
-   "repo": "alagappan567/surge",
-   "demo": null,
-   "demoLabel": "surge.local",
-   "demoNote": "Pas de démo publique : lancer le repo en local",
-   "reel": "https://www.instagram.com/reel/Db8SIRovBkf/",
-   "confidence": "probable",
-   "confidenceWhy": "reel « Cycle 3D scroll website » ; le repo contient bike.glb, bike-vortex.glb, bike-spectra.glb",
-   "license": "aucune (tous droits réservés)",
-   "reuse": "reference",
-   "fit": "tres",
-   "hasSource": true,
-   "build": "npm install && npm run build && npx vite preview",
-   "media": {},
-   "mediaNote": "Pas filmable dans le serveur cloud : la scène 3D (176 Mo de modèles) reste noire sans carte graphique. À filmer depuis ton ordinateur avec scripts/labo/record.mjs.",
-   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
-  },
-  {
    "id": "genz-drift-ecommerce",
    "origin": "genz",
    "name": "DRIFY (streetwear)",
@@ -383,43 +275,6 @@
    "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
   },
   {
-   "id": "genz-thar",
-   "origin": "genz",
-   "name": "THAR « Born for Battle »",
-   "category": "Auto / moto",
-   "sector": "4x4 (fan-site Mahindra)",
-   "tech": [
-    "React",
-    "Vite",
-    "Framer Motion",
-    "GSAP"
-   ],
-   "effects": [
-    "sections produit animées"
-   ],
-   "repo": "alagappan567/THAR",
-   "demo": null,
-   "demoLabel": "THAR.local",
-   "demoNote": "Pas de démo publique : lancer le repo en local",
-   "reel": null,
-   "confidence": "nv",
-   "confidenceWhy": "aucun reel retrouvé ; marque déposée",
-   "license": "aucune (tous droits réservés)",
-   "reuse": "reference",
-   "fit": "adapt",
-   "hasSource": true,
-   "build": "npm install && npm run build && npx vite preview",
-   "media": {
-    "d": "media/thar-d.mp4",
-    "ratio": "1280/800",
-    "dPoster": "media/thar-d-poster.webp",
-    "m": "media/thar-m.mp4",
-    "mPoster": "media/thar-m-poster.webp"
-   },
-   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
-   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
-  },
-  {
    "id": "genz-perfume",
    "origin": "genz",
    "name": "The Romantic (parfum)",
@@ -448,52 +303,8 @@
    "fit": "adapt",
    "hasSource": true,
    "build": "npm install && npm run build && npx vite preview",
-   "media": {
-    "d": "media/perfume-d.mp4",
-    "ratio": "1280/800",
-    "dPoster": "media/perfume-d-poster.webp",
-    "m": "media/perfume-m.mp4",
-    "mPoster": "media/perfume-m-poster.webp"
-   },
-   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
-   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
-  },
-  {
-   "id": "genz-fanta",
-   "origin": "genz",
-   "name": "Amazonian Guaraná",
-   "category": "Produit 3D",
-   "sector": "Boisson (fan-site Fanta)",
-   "tech": [
-    "Next.js",
-    "React Three Fiber",
-    "GSAP",
-    "Lenis"
-   ],
-   "effects": [
-    "canette 3D",
-    "séquence d'images"
-   ],
-   "repo": "alagappan567/fanta",
-   "demo": null,
-   "demoLabel": "fanta.local",
-   "demoNote": "Pas de démo publique : lancer le repo en local",
-   "reel": null,
-   "confidence": "nv",
-   "confidenceWhy": "aucun reel retrouvé ; marque déposée",
-   "license": "aucune (tous droits réservés)",
-   "reuse": "reference",
-   "fit": "tres",
-   "hasSource": true,
-   "build": "npm install && npm run build && npm start",
-   "media": {
-    "d": "media/fanta-d.mp4",
-    "ratio": "1280/800",
-    "dPoster": "media/fanta-d-poster.webp",
-    "m": "media/fanta-m.mp4",
-    "mPoster": "media/fanta-m-poster.webp"
-   },
-   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
+   "media": {},
+   "mediaNote": "Pas encore filmé (build en cours ou en échec).",
    "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
   },
   {
@@ -713,7 +524,7 @@
   {
    "id": "genz-ktm-bikeville-showcase",
    "origin": "genz",
-   "name": "KTM Bikeville",
+   "name": "Bikeville Moto (d'après KTM Bikeville)",
    "category": "Auto / moto",
    "sector": "Showroom moto (fan-site KTM)",
    "tech": [
@@ -727,21 +538,18 @@
    ],
    "repo": "alagappan567/ktm-bikeville-showcase",
    "demo": null,
-   "demoLabel": "KTM Bikeville",
+   "demoLabel": "Bikeville Moto (d'après KTM Bikeville)",
    "reel": "https://www.instagram.com/reel/Dg4GOmsOH5D/",
    "confidence": "confirmee",
    "confidenceWhy": "reel Dg4GOmsOH5D regardé image par image : mêmes écrans « Choose your KTM », « Enduro », configurateur 1390 Super Duke R que les captures du repo (autres reels : Danle3qs14E)",
-   "license": "aucune (repo « making-of » sans code)",
+   "license": "aucune pour son design (repo « making-of » sans code) ; reconstruction Kota pour usage interne",
    "reuse": "reference",
    "fit": "tres",
    "hasSource": false,
-   "media": {
-    "d": "media/ktm-bikeville-showcase-d.mp4",
-    "ratio": "1280/578",
-    "dPoster": "media/ktm-bikeville-showcase-d-poster.webp"
-   },
-   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
-   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+   "build": "Reconstruction Kota : rebuilds/bikeville (npm run build && npm start)",
+   "media": {},
+   "mediaNote": "Reconstruit par Kota, vidéo pas encore filmée.",
+   "why": "Son repo ne contient que des captures, des prompts et du pseudocode. Kota a reconstruit le site à partir de ces prompts pour le voir vivre au scroll ; c'est aussi la preuve que sa méthode (construire avec un agent IA) est reproductible."
   },
   {
    "id": "genz-noolam-saree-showcase",
@@ -764,17 +572,20 @@
    "reel": "https://www.instagram.com/reel/DgwJ3NqSr18/",
    "confidence": "confirmee",
    "confidenceWhy": "reel DgwJ3NqSr18 regardé : « Woven for the Divine », « Pick a Silk » = captures 01 et 04 du repo (autres reels : DdtucLfT7K9, DfcHcbDOyJm)",
-   "license": "aucune (repo « making-of » sans code)",
+   "license": "aucune pour son design (repo « making-of » sans code) ; reconstruction Kota pour usage interne",
    "reuse": "reference",
    "fit": "tres",
    "hasSource": false,
+   "build": "Reconstruction Kota : rebuilds/noolam (npm run build && npm start)",
    "media": {
-    "d": "media/noolam-saree-showcase-d.mp4",
-    "ratio": "1280/578",
-    "dPoster": "media/noolam-saree-showcase-d-poster.webp"
+    "d": "media/noolam-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/noolam-d-poster.webp",
+    "m": "media/noolam-m.mp4",
+    "mPoster": "media/noolam-m-poster.webp"
    },
-   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
-   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+   "mediaNote": "Son repo n'a pas de code : site reconstruit par Kota d'après ses prompts et son pseudocode, puis filmé en vrai défilement à la molette (60 i/s).",
+   "why": "Son repo ne contient que des captures, des prompts et du pseudocode. Kota a reconstruit le site à partir de ces prompts pour le voir vivre au scroll ; c'est aussi la preuve que sa méthode (construire avec un agent IA) est reproductible."
   },
   {
    "id": "genz-restaurant-premium",
@@ -797,17 +608,20 @@
    "reel": "https://www.instagram.com/reel/DgqFvxBSE9o/",
    "confidence": "probable",
    "confidenceWhy": "vignettes des reels identiques aux captures (assiette, « Set your own table », « Every night has a mood ») (autres reels : DgWiJs9vihw)",
-   "license": "aucune (repo « making-of » sans code)",
+   "license": "aucune pour son design (repo « making-of » sans code) ; reconstruction Kota pour usage interne",
    "reuse": "reference",
    "fit": "tres",
    "hasSource": false,
+   "build": "Reconstruction Kota : rebuilds/the-wok (npm run build && npm start)",
    "media": {
-    "d": "media/restaurant-premium-d.mp4",
-    "ratio": "1280/578",
-    "dPoster": "media/restaurant-premium-d-poster.webp"
+    "d": "media/the-wok-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/the-wok-d-poster.webp",
+    "m": "media/the-wok-m.mp4",
+    "mPoster": "media/the-wok-m-poster.webp"
    },
-   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
-   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+   "mediaNote": "Son repo n'a pas de code : site reconstruit par Kota d'après ses prompts et son pseudocode, puis filmé en vrai défilement à la molette (60 i/s).",
+   "why": "Son repo ne contient que des captures, des prompts et du pseudocode. Kota a reconstruit le site à partir de ces prompts pour le voir vivre au scroll ; c'est aussi la preuve que sa méthode (construire avec un agent IA) est reproductible."
   },
   {
    "id": "genz-3d-table-booking",
@@ -829,17 +643,14 @@
    "reel": "https://www.instagram.com/reel/DgSvXOHOBcR/",
    "confidence": "probable",
    "confidenceWhy": "vignette du reel = restaurant de plage 3D des captures",
-   "license": "aucune (repo « making-of » sans code)",
+   "license": "aucune pour son design (repo « making-of » sans code) ; reconstruction Kota pour usage interne",
    "reuse": "reference",
    "fit": "tres",
    "hasSource": false,
-   "media": {
-    "d": "media/3d-table-booking-d.mp4",
-    "ratio": "1280/582",
-    "dPoster": "media/3d-table-booking-d-poster.webp"
-   },
-   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
-   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+   "build": "Reconstruction Kota : rebuilds/wok-booking (npm run build && npm start)",
+   "media": {},
+   "mediaNote": "Reconstruit par Kota, vidéo pas encore filmée.",
+   "why": "Son repo ne contient que des captures, des prompts et du pseudocode. Kota a reconstruit le site à partir de ces prompts pour le voir vivre au scroll ; c'est aussi la preuve que sa méthode (construire avec un agent IA) est reproductible."
   },
   {
    "id": "genz-kilnhouse-tin-can-playbook",
@@ -863,22 +674,25 @@
    "reel": "https://www.instagram.com/reel/DgrPij1BWLZ/",
    "confidence": "probable",
    "confidenceWhy": "vignette « HAZE » = capture 05-hero-haze du repo",
-   "license": "aucune (repo « making-of » sans code)",
+   "license": "aucune pour son design (repo « making-of » sans code) ; reconstruction Kota pour usage interne",
    "reuse": "reference",
    "fit": "tres",
    "hasSource": false,
+   "build": "Reconstruction Kota : rebuilds/kilnhouse (npm run build && npm start)",
    "media": {
-    "d": "media/kilnhouse-tin-can-playbook-d.mp4",
-    "ratio": "1280/590",
-    "dPoster": "media/kilnhouse-tin-can-playbook-d-poster.webp"
+    "d": "media/kilnhouse-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/kilnhouse-d-poster.webp",
+    "m": "media/kilnhouse-m.mp4",
+    "mPoster": "media/kilnhouse-m-poster.webp"
    },
-   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
-   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+   "mediaNote": "Son repo n'a pas de code : site reconstruit par Kota d'après ses prompts et son pseudocode, puis filmé en vrai défilement à la molette (60 i/s).",
+   "why": "Son repo ne contient que des captures, des prompts et du pseudocode. Kota a reconstruit le site à partir de ces prompts pour le voir vivre au scroll ; c'est aussi la preuve que sa méthode (construire avec un agent IA) est reproductible."
   },
   {
    "id": "genz-lays-crunch-experience",
    "origin": "genz",
-   "name": "Lay's Crunch Experience",
+   "name": "Crunch Lab (d'après Lay's Crunch Experience)",
    "category": "Produit 3D",
    "sector": "Chips (fan-site Lay's)",
    "tech": [
@@ -893,21 +707,24 @@
    ],
    "repo": "alagappan567/lays-crunch-experience",
    "demo": null,
-   "demoLabel": "Lay's Crunch Experience",
+   "demoLabel": "Crunch Lab (d'après Lay's Crunch Experience)",
    "reel": "https://www.instagram.com/reel/DgsHDUGhTYl/",
    "confidence": "probable",
    "confidenceWhy": "vignettes « Flamin' Hot », « Build your 6-pack » identiques aux captures (autres reels : DfQ4ZTpvK-o, DfPxObGPC3L)",
-   "license": "aucune (repo « making-of » sans code)",
+   "license": "aucune pour son design (repo « making-of » sans code) ; reconstruction Kota pour usage interne",
    "reuse": "reference",
    "fit": "tres",
    "hasSource": false,
+   "build": "Reconstruction Kota : rebuilds/lays (npm run build && npm start)",
    "media": {
-    "d": "media/lays-crunch-experience-d.mp4",
-    "ratio": "1280/578",
-    "dPoster": "media/lays-crunch-experience-d-poster.webp"
+    "d": "media/lays-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/lays-d-poster.webp",
+    "m": "media/lays-m.mp4",
+    "mPoster": "media/lays-m-poster.webp"
    },
-   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
-   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+   "mediaNote": "Son repo n'a pas de code : site reconstruit par Kota d'après ses prompts et son pseudocode, puis filmé en vrai défilement à la molette (60 i/s).",
+   "why": "Son repo ne contient que des captures, des prompts et du pseudocode. Kota a reconstruit le site à partir de ces prompts pour le voir vivre au scroll ; c'est aussi la preuve que sa méthode (construire avec un agent IA) est reproductible."
   },
   {
    "id": "genz-perfume-ecorce-showcase",
@@ -930,17 +747,20 @@
    "reel": "https://www.instagram.com/reel/DfNCM8DPIw5/",
    "confidence": "probable",
    "confidenceWhy": "vignette « Cuir Brûlé » + « Worn & wanted » = captures du repo ; le reel « Oud Floral » est possible (autres reels : Dg1730Pv74c)",
-   "license": "aucune (repo « making-of » sans code)",
+   "license": "aucune pour son design (repo « making-of » sans code) ; reconstruction Kota pour usage interne",
    "reuse": "reference",
    "fit": "tres",
    "hasSource": false,
+   "build": "Reconstruction Kota : rebuilds/ecorce (npm run build && npm start)",
    "media": {
-    "d": "media/perfume-ecorce-showcase-d.mp4",
-    "ratio": "1280/578",
-    "dPoster": "media/perfume-ecorce-showcase-d-poster.webp"
+    "d": "media/ecorce-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/ecorce-d-poster.webp",
+    "m": "media/ecorce-m.mp4",
+    "mPoster": "media/ecorce-m-poster.webp"
    },
-   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
-   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+   "mediaNote": "Son repo n'a pas de code : site reconstruit par Kota d'après ses prompts et son pseudocode, puis filmé en vrai défilement à la molette (60 i/s).",
+   "why": "Son repo ne contient que des captures, des prompts et du pseudocode. Kota a reconstruit le site à partir de ces prompts pour le voir vivre au scroll ; c'est aussi la preuve que sa méthode (construire avec un agent IA) est reproductible."
   },
   {
    "id": "genz-lipstick-3d-site-notes",
@@ -963,17 +783,20 @@
    "reel": "https://www.instagram.com/reel/DfggVSEPStI/",
    "confidence": "probable",
    "confidenceWhy": "vignette « Ruby Rouge » cohérente avec les captures",
-   "license": "aucune (repo « making-of » sans code)",
+   "license": "aucune pour son design (repo « making-of » sans code) ; reconstruction Kota pour usage interne",
    "reuse": "reference",
    "fit": "tres",
    "hasSource": false,
+   "build": "Reconstruction Kota : rebuilds/roselle (npm run build && npm start)",
    "media": {
-    "d": "media/lipstick-3d-site-notes-d.mp4",
-    "ratio": "1280/584",
-    "dPoster": "media/lipstick-3d-site-notes-d-poster.webp"
+    "d": "media/roselle-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/roselle-d-poster.webp",
+    "m": "media/roselle-m.mp4",
+    "mPoster": "media/roselle-m-poster.webp"
    },
-   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
-   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+   "mediaNote": "Son repo n'a pas de code : site reconstruit par Kota d'après ses prompts et son pseudocode, puis filmé en vrai défilement à la molette (60 i/s).",
+   "why": "Son repo ne contient que des captures, des prompts et du pseudocode. Kota a reconstruit le site à partir de ces prompts pour le voir vivre au scroll ; c'est aussi la preuve que sa méthode (construire avec un agent IA) est reproductible."
   },
   {
    "id": "genz-vikram-nila-wedding-showcase",
@@ -996,17 +819,20 @@
    "reel": "https://www.instagram.com/reel/DgzagXyBxSt/",
    "confidence": "probable",
    "confidenceWhy": "vignettes « Vikram & Nila » et temple identiques aux captures (autres reels : DgeqSEptC75)",
-   "license": "aucune (repo « making-of » sans code)",
+   "license": "aucune pour son design (repo « making-of » sans code) ; reconstruction Kota pour usage interne",
    "reuse": "reference",
    "fit": "tres",
    "hasSource": false,
+   "build": "Reconstruction Kota : rebuilds/vikram-nila (npm run build && npm start)",
    "media": {
-    "d": "media/vikram-nila-wedding-showcase-d.mp4",
-    "ratio": "1280/586",
-    "dPoster": "media/vikram-nila-wedding-showcase-d-poster.webp"
+    "d": "media/vikram-nila-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/vikram-nila-d-poster.webp",
+    "m": "media/vikram-nila-m.mp4",
+    "mPoster": "media/vikram-nila-m-poster.webp"
    },
-   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
-   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+   "mediaNote": "Son repo n'a pas de code : site reconstruit par Kota d'après ses prompts et son pseudocode, puis filmé en vrai défilement à la molette (60 i/s).",
+   "why": "Son repo ne contient que des captures, des prompts et du pseudocode. Kota a reconstruit le site à partir de ces prompts pour le voir vivre au scroll ; c'est aussi la preuve que sa méthode (construire avec un agent IA) est reproductible."
   },
   {
    "id": "genz-matchday-arena-showcase",
@@ -1027,51 +853,20 @@
    "reel": "https://www.instagram.com/reel/Df6B_OEOf6m/",
    "confidence": "probable",
    "confidenceWhy": "vignette du stade 3D = captures du repo",
-   "license": "aucune (repo « making-of » sans code)",
+   "license": "aucune pour son design (repo « making-of » sans code) ; reconstruction Kota pour usage interne",
    "reuse": "reference",
    "fit": "tres",
    "hasSource": false,
+   "build": "Reconstruction Kota : rebuilds/matchday (npm run build && npm start)",
    "media": {
-    "d": "media/matchday-arena-showcase-d.mp4",
+    "d": "media/matchday-d.mp4",
     "ratio": "1280/800",
-    "dPoster": "media/matchday-arena-showcase-d-poster.webp",
-    "m": "media/matchday-arena-showcase-m.mp4",
-    "mPoster": "media/matchday-arena-showcase-m-poster.webp"
+    "dPoster": "media/matchday-d-poster.webp",
+    "m": "media/matchday-m.mp4",
+    "mPoster": "media/matchday-m-poster.webp"
    },
-   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
-   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
-  },
-  {
-   "id": "genz-cineverse-showcase",
-   "origin": "genz",
-   "name": "Cineverse (billetterie cinéma)",
-   "category": "Billetterie",
-   "sector": "Cinéma",
-   "tech": [
-    "Three.js"
-   ],
-   "effects": [
-    "anneau d'écrans 3D",
-    "choix du siège en 3D"
-   ],
-   "repo": "alagappan567/cineverse-showcase",
-   "demo": null,
-   "demoLabel": "Cineverse (billetterie cinéma)",
-   "reel": "https://www.instagram.com/reel/DfFQ2bRu6E5/",
-   "confidence": "probable",
-   "confidenceWhy": "vignette épinglée = écrans de cinéma des captures",
-   "license": "aucune (repo « making-of » sans code)",
-   "reuse": "reference",
-   "fit": "tres",
-   "hasSource": false,
-   "media": {
-    "d": "media/cineverse-showcase-d.mp4",
-    "ratio": "1280/800",
-    "dPoster": "media/cineverse-showcase-d-poster.webp",
-    "mPoster": "media/cineverse-m.webp"
-   },
-   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
-   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+   "mediaNote": "Son repo n'a pas de code : site reconstruit par Kota d'après ses prompts et son pseudocode, puis filmé en vrai défilement à la molette (60 i/s).",
+   "why": "Son repo ne contient que des captures, des prompts et du pseudocode. Kota a reconstruit le site à partir de ces prompts pour le voir vivre au scroll ; c'est aussi la preuve que sa méthode (construire avec un agent IA) est reproductible."
   },
   {
    "id": "genz-vinara-website-build-story",
@@ -1093,17 +888,20 @@
    "reel": null,
    "confidence": "nv",
    "confidenceWhy": "aucun reel retrouvé",
-   "license": "aucune (repo « making-of » sans code)",
+   "license": "aucune pour son design (repo « making-of » sans code) ; reconstruction Kota pour usage interne",
    "reuse": "reference",
    "fit": "tres",
    "hasSource": false,
+   "build": "Reconstruction Kota : rebuilds/vinara (npm run build && npm start)",
    "media": {
-    "d": "media/vinara-website-build-story-d.mp4",
-    "ratio": "1280/582",
-    "dPoster": "media/vinara-website-build-story-d-poster.webp"
+    "d": "media/vinara-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/vinara-d-poster.webp",
+    "m": "media/vinara-m.mp4",
+    "mPoster": "media/vinara-m-poster.webp"
    },
-   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
-   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+   "mediaNote": "Son repo n'a pas de code : site reconstruit par Kota d'après ses prompts et son pseudocode, puis filmé en vrai défilement à la molette (60 i/s).",
+   "why": "Son repo ne contient que des captures, des prompts et du pseudocode. Kota a reconstruit le site à partir de ces prompts pour le voir vivre au scroll ; c'est aussi la preuve que sa méthode (construire avec un agent IA) est reproductible."
   },
   {
    "name": "Apple iPhone 15 Pro clone (JS Mastery)",
@@ -1753,7 +1551,8 @@
    "title": "Comment s'en servir pour Kota",
    "items": [
     "Bouton « Format 9:16 » du lecteur : la scène reprend ce gabarit avec tes sites ; il suffit d'enregistrer l'écran pour faire un reel.",
-    "Les vidéos des sites de Gen Z sont filmées depuis son code, en local, à 60 images/s : ordinateur et téléphone tournent ensemble.",
+    "Les vidéos sont filmées en local, image par image à 60 i/s, avec une horloge figée (les animations gardent leur vitesse réelle) et un défilement par coups de molette avec une pause sur chaque section, comme dans ses reels. Ordinateur et téléphone suivent la même chronologie.",
+    "Ses 11 projets sans code ont été reconstruits par Kota d'après ses prompts et son pseudocode, pour pouvoir les filmer en vrai. Cineverse n'est pas repris : sa licence interdit toute réutilisation.",
     "Licences : aucun de ses repos n'a de licence. On s'inspire de la méthode, on ne reprend pas le code ni les images.",
     "Pour les références externes, la colonne « Licence » dit ce qui est réutilisable (MIT) et ce qui reste une référence."
    ]
