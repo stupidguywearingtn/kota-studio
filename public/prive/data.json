@@ -275,6 +275,42 @@
    "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
   },
   {
+   "id": "genz-surge",
+   "origin": "genz",
+   "name": "Surge (vélos)",
+   "category": "Produit 3D",
+   "sector": "Vélos",
+   "tech": [
+    "React",
+    "Vite",
+    "React Three Fiber",
+    "GSAP"
+   ],
+   "effects": [
+    "vélo 3D (3 modèles glb)",
+    "configurateur"
+   ],
+   "repo": "alagappan567/surge",
+   "demo": null,
+   "demoLabel": "surge.local",
+   "demoNote": "Pas de démo publique : lancer le repo en local",
+   "reel": "https://www.instagram.com/reel/Db8SIRovBkf/",
+   "confidence": "probable",
+   "confidenceWhy": "reel « Cycle 3D scroll website » ; le repo contient bike.glb, bike-vortex.glb, bike-spectra.glb",
+   "license": "aucune (tous droits réservés)",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": true,
+   "build": "npm ci && vite build ; Environment preset=\"studio\" remplacé par files=\"/studio.exr\" (copie de @pmndrs/assets) pour le tournage",
+   "media": {
+    "d": "/labo-media/h-surge-d.mp4",
+    "dPoster": "/labo-media/h-surge-d-poster.webp",
+    "ratio": "1280/720"
+   },
+   "mediaNote": "Filmé dans le conteneur cloud (rendu logiciel, horloge virtuelle) à la souris, 1920×1080 60 i/s ramené à 1280 pour le web. L'éclairage studio de drei est servi en local (le serveur d'origine est bloqué ici).",
+   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
+  },
+  {
    "id": "genz-perfume",
    "origin": "genz",
    "name": "The Romantic (parfum)",

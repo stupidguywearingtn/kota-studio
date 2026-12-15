@@ -346,6 +346,34 @@
    "featured": false
   },
   {
+   "id": "genz-surge",
+   "name": "Surge",
+   "sector": "Vélos",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Projet de Gen Z Web Developer",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "React",
+    "Vite",
+    "React Three Fiber",
+    "GSAP"
+   ],
+   "effects": [
+    "vélo 3D (3 modèles glb)",
+    "configurateur"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/h-surge-d.mp4",
+    "dPoster": "/labo-media/h-surge-d-poster.webp",
+    "ratio": "1280/720"
+   },
+   "featured": false
+  },
+  {
    "id": "genz-game-of-thrones",
    "name": "Game of Thrones",
    "sector": "Fan-site série",
