@@ -618,6 +618,363 @@
     "mPoster": "/work/ih-m-600.webp"
    },
    "featured": false
+  },
+  {
+   "id": "wsc-luxury-real-estate-dubai",
+   "name": "Desert Vision",
+   "sector": "Promoteur immobilier de luxe",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-luxury-real-estate-dubai-d.mp4",
+    "dPoster": "/labo-media/wsc-luxury-real-estate-dubai-d-poster.webp",
+    "m": "/labo-media/wsc-luxury-real-estate-dubai-m.mp4",
+    "mPoster": "/labo-media/wsc-luxury-real-estate-dubai-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-luxury-real-estate-39",
+   "name": "Elyse",
+   "sector": "Résidences de luxe",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-luxury-real-estate-39-d.mp4",
+    "dPoster": "/labo-media/wsc-luxury-real-estate-39-d-poster.webp",
+    "m": "/labo-media/wsc-luxury-real-estate-39-m.mp4",
+    "mPoster": "/labo-media/wsc-luxury-real-estate-39-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-ferva-kombucha-74",
+   "name": "Ferva",
+   "sector": "Kombucha artisanal",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-ferva-kombucha-74-d.mp4",
+    "dPoster": "/labo-media/wsc-ferva-kombucha-74-d-poster.webp",
+    "m": "/labo-media/wsc-ferva-kombucha-74-m.mp4",
+    "mPoster": "/labo-media/wsc-ferva-kombucha-74-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-luxury-fashion-28",
+   "name": "Aura",
+   "sector": "Mode, collection capsule",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-luxury-fashion-28-d.mp4",
+    "dPoster": "/labo-media/wsc-luxury-fashion-28-d-poster.webp",
+    "m": "/labo-media/wsc-luxury-fashion-28-m.mp4",
+    "mPoster": "/labo-media/wsc-luxury-fashion-28-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-luxury-hotel-14",
+   "name": "Beyond Expectation",
+   "sector": "Hôtel de luxe",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-luxury-hotel-14-d.mp4",
+    "dPoster": "/labo-media/wsc-luxury-hotel-14-d-poster.webp",
+    "m": "/labo-media/wsc-luxury-hotel-14-m.mp4",
+    "mPoster": "/labo-media/wsc-luxury-hotel-14-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-luxury-car-rental-89",
+   "name": "Luxury Lifestyle Rentals",
+   "sector": "Location de voitures de luxe",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-luxury-car-rental-89-d.mp4",
+    "dPoster": "/labo-media/wsc-luxury-car-rental-89-d-poster.webp",
+    "m": "/labo-media/wsc-luxury-car-rental-89-m.mp4",
+    "mPoster": "/labo-media/wsc-luxury-car-rental-89-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-interior-design-33",
+   "name": "Transforming Houses",
+   "sector": "Architecture et rénovation",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-interior-design-33-d.mp4",
+    "dPoster": "/labo-media/wsc-interior-design-33-d-poster.webp",
+    "m": "/labo-media/wsc-interior-design-33-m.mp4",
+    "mPoster": "/labo-media/wsc-interior-design-33-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-aetheria-wellness-79",
+   "name": "Aetheria",
+   "sector": "Yoga et bien-être",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-aetheria-wellness-79-d.mp4",
+    "dPoster": "/labo-media/wsc-aetheria-wellness-79-d-poster.webp",
+    "m": "/labo-media/wsc-aetheria-wellness-79-m.mp4",
+    "mPoster": "/labo-media/wsc-aetheria-wellness-79-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-asmara-wellness",
+   "name": "Asmara",
+   "sector": "Spa à Bali",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-asmara-wellness-d.mp4",
+    "dPoster": "/labo-media/wsc-asmara-wellness-d-poster.webp",
+    "m": "/labo-media/wsc-asmara-wellness-m.mp4",
+    "mPoster": "/labo-media/wsc-asmara-wellness-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-aure-skincare",
+   "name": "Auré",
+   "sector": "Soins de la peau",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-aure-skincare-d.mp4",
+    "dPoster": "/labo-media/wsc-aure-skincare-d-poster.webp",
+    "m": "/labo-media/wsc-aure-skincare-m.mp4",
+    "mPoster": "/labo-media/wsc-aure-skincare-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-bali-real-estate-78",
+   "name": "Bali Villas",
+   "sector": "Immobilier à Bali",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-bali-real-estate-78-d.mp4",
+    "dPoster": "/labo-media/wsc-bali-real-estate-78-d-poster.webp",
+    "m": "/labo-media/wsc-bali-real-estate-78-m.mp4",
+    "mPoster": "/labo-media/wsc-bali-real-estate-78-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-kavaandcocoffee",
+   "name": "Kava & Co.",
+   "sector": "Café",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-kavaandcocoffee-d.mp4",
+    "dPoster": "/labo-media/wsc-kavaandcocoffee-d-poster.webp",
+    "m": "/labo-media/wsc-kavaandcocoffee-m.mp4",
+    "mPoster": "/labo-media/wsc-kavaandcocoffee-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-restaurant-template",
+   "name": "Dinevo",
+   "sector": "Restaurant",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-restaurant-template-d.mp4",
+    "dPoster": "/labo-media/wsc-restaurant-template-d-poster.webp",
+    "m": "/labo-media/wsc-restaurant-template-m.mp4",
+    "mPoster": "/labo-media/wsc-restaurant-template-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-estetico-caf-88",
+   "name": "Estetico",
+   "sector": "Café-restaurant",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-estetico-caf-88-d.mp4",
+    "dPoster": "/labo-media/wsc-estetico-caf-88-d-poster.webp",
+    "m": "/labo-media/wsc-estetico-caf-88-m.mp4",
+    "mPoster": "/labo-media/wsc-estetico-caf-88-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-fj-tech-constructi-69",
+   "name": "FJ Tech",
+   "sector": "Construction et architecture",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-fj-tech-constructi-69-d.mp4",
+    "dPoster": "/labo-media/wsc-fj-tech-constructi-69-d-poster.webp",
+    "m": "/labo-media/wsc-fj-tech-constructi-69-m.mp4",
+    "mPoster": "/labo-media/wsc-fj-tech-constructi-69-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-the-rare-barber",
+   "name": "The Rare Barber",
+   "sector": "Barbier",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-the-rare-barber-d.mp4",
+    "dPoster": "/labo-media/wsc-the-rare-barber-d-poster.webp",
+    "m": "/labo-media/wsc-the-rare-barber-m.mp4",
+    "mPoster": "/labo-media/wsc-the-rare-barber-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-luxury-jewellery-74",
+   "name": "Aurum",
+   "sector": "Bijouterie sur mesure",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-luxury-jewellery-74-d.mp4",
+    "dPoster": "/labo-media/wsc-luxury-jewellery-74-d-poster.webp",
+    "m": "/labo-media/wsc-luxury-jewellery-74-m.mp4",
+    "mPoster": "/labo-media/wsc-luxury-jewellery-74-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
   }
  ]
 }

@@ -75,6 +75,18 @@ for it in d["items"]:
         "media": {k: md[k] for k in ("d", "dPoster", "m", "mPoster", "ratio") if md.get(k)},
     })
 
+# Wow Sites Club filmés à part (dossier projet labo/wow-sites-club, sélection du
+# 15/12/2026, classée du plus fort au moins fort) : médias wsc-<slug>-*.
+WSC_VITRINE = json.load(open(f"{os.path.dirname(__file__)}/wsc-vitrine.json"))
+for slug, name, sector in WSC_VITRINE:
+    b = f"/labo-media/wsc-{slug}"
+    pool.append({
+        "id": f"wsc-{slug}", "name": name, "sector": sector, "origin": "wsc", "credit": credit({"origin": "wsc"}),
+        "tech": [], "effects": [], "live": None,
+        "media": {"d": f"{b}-d.mp4", "dPoster": f"{b}-d-poster.webp", "m": f"{b}-m.mp4", "mPoster": f"{b}-m-poster.webp", "ratio": "1280/800"},
+    })
+    WSC_GARDES.append(f"wsc-{slug}")
+
 rank = {k: i for i, k in enumerate(FAVORIS)}
 wrank = {k: i for i, k in enumerate(WSC_GARDES)}
 ORIG = {"genz": 1, "kota": 2, "wsc": 3}
