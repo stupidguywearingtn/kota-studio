@@ -54,6 +54,7 @@ main{max-width:1480px;margin:0 auto;padding:40px 24px 80px}
 .b--kota{background:var(--mat);color:var(--hi);border-color:var(--mat)}
 .b--genz{background:var(--ink);color:#fff}
 .b--ref{background:#fff}
+.b--wsc{background:#1D4537;color:#F1F0EA;border-color:#1D4537}
 .b--prospect{background:var(--hot);color:#fff;border-color:var(--hot)}
 .card__body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card__name{font:800 19px/1.1 "Unbounded",sans-serif;letter-spacing:-.03em;margin:0}

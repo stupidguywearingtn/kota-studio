@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Génère src/data/showcase.json (vitrine publique : accueil + /projets-3d)
+à partir de public/prive/data.json. Ne garde que les champs publics
+(pas de notes internes, licences ni commandes de build) et que les projets filmés.
+
+Réglages : FAVORIS (ordre en tête), CACHES (jamais en public), WSC_GARDES
+(meilleurs sites Wow Sites Club, choisis à la main)."""
+import json, os, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SRC = f"{ROOT}/public/prive/data.json"
+OUT = f"{ROOT}/src/data/showcase.json"
+
+GENZ_IG = "https://www.instagram.com/genz.webdeveloper/"
+
+FAVORIS = [
+    "genz-kilnhouse-tin-can-playbook", "genz-perfume-ecorce-showcase", "genz-lays-crunch-experience",
+    "genz-restaurant-premium", "genz-lipstick-3d-site-notes", "genz-matchday-arena-showcase",
+    "genz-vikram-nila-wedding-showcase", "genz-vinara-website-build-story", "genz-aeriongt-master",
+]
+# Marques déposées (Marvel, Disney, HBO, Toho…) et démos prospects : jamais en vitrine publique.
+CACHES = {"kota-montage", "genz-spiderman", "genz-moana", "genz-avatar", "genz-game-of-thrones", "genz-godzilla"}
+SHOW_BRANDS = os.environ.get("SHOW_BRANDS") == "1"
+# Wow Sites Club : seulement les meilleurs, proches de nos sites (liste à la main).
+WSC_GARDES = [s for s in os.environ.get("WSC_GARDES", "").split(",") if s]
+try:
+    WSC_GARDES = WSC_GARDES or json.load(open(f"{os.path.dirname(__file__)}/wsc-gardes.json"))
+except FileNotFoundError:
+    pass
+
+PUBLIC_NAME = {
+    "genz-lays-crunch-experience": "Crunch Lab (chips)",
+    "genz-ktm-bikeville-showcase": "Bikeville Moto",
+}
+
+def clean_name(it):
+    n = PUBLIC_NAME.get(it["id"], it["name"])
+    return re.sub(r"\s*\(.*\)$", "", n).strip()
+
+def credit(it):
+    o = it["origin"]
+    if o == "kota":
+        return {"label": "Kota Studio", "text": "Site réalisé par Kota Studio"}
+    if o == "genz":
+        rebuilt = not it.get("hasSource")
+        return {
+            "label": "Gen Z Web Developer",
+            "text": ("Design de Gen Z Web Developer, reconstruit par Kota Studio" if rebuilt
+                     else "Projet de Gen Z Web Developer"),
+            "url": GENZ_IG,
+        }
+    if o == "wsc":
+        return {"label": "Wow Sites Club", "text": "Démo Wow Sites Club, par Kota Studio"}
+    return None
+
+d = json.load(open(SRC))
+pool = []
+for it in d["items"]:
+    md = it.get("media") or {}
+    if not md.get("d") or it["origin"] in ("ref", "prospect"):
+        continue
+    if it["id"] in CACHES and not SHOW_BRANDS:
+        continue
+    if it["origin"] == "wsc" and it["id"] not in WSC_GARDES:
+        continue
+    cr = credit(it)
+    if not cr:
+        continue
+    pool.append({
+        "id": it["id"], "name": clean_name(it), "sector": re.sub(r"\s*\(fan-site[^)]*\)", "", it.get("sector") or ""),
+        "origin": it["origin"], "credit": cr, "tech": (it.get("tech") or [])[:4], "effects": (it.get("effects") or [])[:3],
+        "live": it.get("demo") if it["origin"] == "kota" and str(it.get("demo") or "").startswith("http") else None,
+        "media": {k: md[k] for k in ("d", "dPoster", "m", "mPoster", "ratio") if md.get(k)},
+    })
+
+rank = {k: i for i, k in enumerate(FAVORIS)}
+wrank = {k: i for i, k in enumerate(WSC_GARDES)}
+ORIG = {"genz": 1, "kota": 2, "wsc": 3}
+pool.sort(key=lambda p: (0, rank[p["id"]]) if p["id"] in rank else (ORIG[p["origin"]], wrank.get(p["id"], 0)))
+for p in pool:
+    p["featured"] = p["id"] in rank
+json.dump({"items": pool}, open(OUT, "w"), ensure_ascii=False, indent=1)
+print(f"{len(pool)} projets publics -> {OUT}")

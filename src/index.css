@@ -1046,3 +1046,38 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .kh__devices--m{width:min(70vw,290px)}
 .kd--mobile::before{left:12%;right:12%;bottom:-2.5%;height:6%;filter:blur(8px)}
 .kd--mobile > picture > img,.kd--mobile .kd__devices{filter:drop-shadow(0 22px 26px rgba(4,14,10,.45))}
+
+/* ===== Sites 3D (accueil + /projets-3d) ===== */
+.kl-grid{display:grid;gap:34px 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}
+.kl-card{display:block;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit}
+.kl-card .kb-browser{box-shadow:6px 6px 0 var(--ink);transition:transform .2s,box-shadow .2s}
+.kl-card:hover .kb-browser,.kl-card:focus-visible .kb-browser{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.kl-card video,.kl-modal video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#0b1a14}
+.kl-card__txt{display:flex;flex-direction:column;gap:4px;margin-top:16px}
+.kl-card__name{font-family:"Unbounded",sans-serif;font-weight:600;font-size:19px;letter-spacing:-.02em}
+.kl-card__sector{color:var(--ink2);font-size:15px}
+.kl-badge{align-self:flex-start;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  border:1.5px solid var(--ink);border-radius:6px;padding:3px 8px;background:#FBFAF5}
+.kl-badge--kota{background:var(--hi)}
+.kl-badge--genz{background:#E3E1D8}
+.kl-badge--wsc{background:#1D4537;color:#F1F0EA;border-color:#1D4537}
+.kl-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 36px}
+.kl-tab{font-size:14px;font-weight:600;border:1.5px solid var(--ink);border-radius:10px;padding:8px 14px;background:#FBFAF5;box-shadow:3px 3px 0 var(--ink);display:inline-flex;gap:8px;align-items:center}
+.kl-tab span{font-family:"JetBrains Mono",monospace;font-size:12px;opacity:.6}
+.kl-tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.kl-back{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+html.kl-lock{overflow:hidden}
+.kl-modal{position:fixed;inset:0;z-index:90;background:#0b1a14cc;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.kl-modal__box{position:relative;background:var(--paper);border:2px solid var(--ink);border-radius:18px;box-shadow:10px 10px 0 #0b1a14;
+  width:min(1200px,100%);max-height:calc(100vh - 40px);overflow:auto;display:grid;gap:26px;padding:26px;grid-template-columns:1fr}
+@media (min-width:1024px){.kl-modal__box{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);padding:34px}}
+.kl-modal__close{position:absolute;top:10px;right:14px;font-size:30px;line-height:1;background:none;border:0;cursor:pointer;z-index:2}
+.kl-modal__media{position:relative;padding-right:18%}
+.kl-modal__phone{position:absolute;right:0;bottom:-10px;width:24%}
+.kl-modal__phone video{aspect-ratio:390/844;object-fit:cover}
+.kl-modal__txt{display:flex;flex-direction:column;gap:10px}
+.kl-modal__name{font-family:"Unbounded",sans-serif;font-weight:600;font-size:26px;letter-spacing:-.02em}
+.kl-modal__sector{color:var(--ink2)}
+.kl-modal__fx{list-style:disc;padding-left:18px;color:var(--ink2);font-size:15px}
+.kl-modal__credit{font-size:14px;color:var(--ink2)}
+.kl-modal__credit a,.kl-modal__live{text-decoration:underline;text-underline-offset:3px;font-weight:600;color:var(--ink)}

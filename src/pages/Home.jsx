@@ -9,6 +9,7 @@ import MarqueeLogos from "../components/MarqueeLogos";
 import WhatWeDo from "../components/WhatWeDo";
 import Promises from "../components/Promises";
 import Work from "../components/Work";
+import Labo from "../components/Labo";
 import Process from "../components/Process";
 import Offer from "../components/Offer";
 import FinalCta from "../components/FinalCta";
@@ -57,6 +58,7 @@ export default function Home() {
         <WhatWeDo />
         <Promises />
         <Work />
+        <Labo />
         <Process />
         <Included />
         <Offer />

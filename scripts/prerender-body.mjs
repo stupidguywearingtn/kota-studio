@@ -54,6 +54,7 @@ const routes = [
     filePath: path.join(distDir, "projets", p.slug, "index.html"),
   })),
   { routePath: "/yanis", filePath: path.join(distDir, "yanis", "index.html") },
+  { routePath: "/projets-3d", filePath: path.join(distDir, "projets-3d", "index.html") },
   {
     routePath: "/combien-coute-un-site-internet",
     filePath: path.join(distDir, "combien-coute-un-site-internet", "index.html"),
