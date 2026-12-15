@@ -1,0 +1,1762 @@
+{
+ "updated": "2026-12-14",
+ "items": [
+  {
+   "id": "kota-tel-and-cash",
+   "name": "Tel & Cash",
+   "sector": "Smartphones reconditionnés, Angers",
+   "category": "E-commerce",
+   "demo": "https://www.telandcash.fr",
+   "media": {
+    "d": "/work/video/cs-d.mp4",
+    "dPoster": "/work/video/cs-d-poster.webp",
+    "m": "/work/video/cs-m.mp4",
+    "mPoster": "/work/video/cs-m-poster.webp"
+   },
+   "tech": [
+    "React",
+    "Vite",
+    "Tailwind"
+   ],
+   "effects": [
+    "fiches produit façon grandes enseignes",
+    "retrait en magasin",
+    "SEO produit"
+   ],
+   "origin": "kota",
+   "fit": "tres",
+   "reuse": "autorise",
+   "license": "Kota Studio",
+   "why": "Réalisation Kota Studio, vidéo existante du site public (30 i/s, montée à partir de captures pleine page)."
+  },
+  {
+   "id": "kota-markus",
+   "name": "Markus Immobilier",
+   "sector": "Agence immobilière, Villeurbanne",
+   "category": "Immobilier",
+   "demo": "https://www.markusimmobilier.fr",
+   "media": {
+    "d": "/work/video/f-site.mp4",
+    "dPoster": "/work/video/f-site-poster.webp",
+    "mPoster": "/work/mk-m-600.webp"
+   },
+   "tech": [
+    "Next.js",
+    "Supabase"
+   ],
+   "effects": [
+    "vidéo d'intérieur en ouverture",
+    "outil d'estimation",
+    "illustrations dessinées au scroll"
+   ],
+   "origin": "kota",
+   "fit": "tres",
+   "reuse": "autorise",
+   "license": "Kota Studio",
+   "why": "Réalisation Kota Studio, vidéo existante du site public (30 i/s, montée à partir de captures pleine page)."
+  },
+  {
+   "id": "kota-imperium",
+   "name": "Imperium Hortis",
+   "sector": "Paysagiste haut de gamme, Côte d'Azur",
+   "category": "Paysagisme",
+   "demo": "https://imperiumhortis.com",
+   "media": {
+    "d": "/work/video/f-landing.mp4",
+    "dPoster": "/work/video/f-landing-poster.webp",
+    "mPoster": "/work/ih-m-600.webp"
+   },
+   "tech": [
+    "Refonte",
+    "FR · EN · IT"
+   ],
+   "effects": [
+    "portfolio",
+    "icônes animées dessinées à la main"
+   ],
+   "origin": "kota",
+   "fit": "tres",
+   "reuse": "autorise",
+   "license": "Kota Studio",
+   "why": "Réalisation Kota Studio, vidéo existante du site public (30 i/s, montée à partir de captures pleine page)."
+  },
+  {
+   "id": "kota-hce",
+   "name": "HCE BTP",
+   "sector": "Enrobé et travaux publics, Jura et Ain",
+   "category": "BTP",
+   "demo": "https://www.hcetp.com",
+   "media": {
+    "poster": "/work/hce-hero-1600.webp",
+    "mPoster": "/work/hce-m-600.webp"
+   },
+   "mediaNote": "Capture fixe : à filmer en défilement depuis ton ordinateur (le serveur cloud ne peut pas ouvrir le site en ligne).",
+   "tech": [
+    "Site sur-mesure"
+   ],
+   "effects": [
+    "vidéos avant / après",
+    "simulateur de projet"
+   ],
+   "origin": "kota",
+   "fit": "tres",
+   "reuse": "autorise",
+   "license": "Kota Studio",
+   "why": "Réalisation Kota Studio, vidéo existante du site public (30 i/s, montée à partir de captures pleine page)."
+  },
+  {
+   "id": "kota-montage",
+   "name": "Montage des réalisations Kota",
+   "sector": "Vidéo d'accueil de kotastudio.fr",
+   "category": "Montage",
+   "demo": "https://kotastudio.fr",
+   "media": {
+    "d": "/work/video/hero-screen-d.mp4",
+    "dPoster": "/work/video/hero-screen-d-poster.webp",
+    "m": "/work/video/hero-screen-m.mp4",
+    "mPoster": "/work/video/hero-screen-m-poster.webp"
+   },
+   "tech": [
+    "Vidéo 30 i/s"
+   ],
+   "effects": [
+    "enchaînement de plusieurs sites"
+   ],
+   "origin": "kota",
+   "fit": "tres",
+   "reuse": "autorise",
+   "license": "Kota Studio",
+   "why": "Réalisation Kota Studio, vidéo existante du site public (30 i/s, montée à partir de captures pleine page)."
+  },
+  {
+   "id": "genz-meridian-dev",
+   "origin": "genz",
+   "name": "Meridian Development",
+   "category": "Immobilier",
+   "sector": "Promoteur, front de mer",
+   "tech": [
+    "Next.js",
+    "GSAP",
+    "Framer Motion",
+    "Lenis"
+   ],
+   "effects": [
+    "séquence d'images au scroll",
+    "résidences et villas"
+   ],
+   "repo": "alagappan567/meridian-dev",
+   "demo": null,
+   "demoLabel": "meridian-dev.local",
+   "demoNote": "Pas de démo publique : lancer le repo en local",
+   "reel": "https://www.instagram.com/reel/DbdeknJvKyG/",
+   "confidence": "probable",
+   "confidenceWhy": "reel « Realestate 3D scroll website » ; le repo est un site de promoteur (villas, résidences)",
+   "license": "aucune (tous droits réservés)",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": true,
+   "build": "npm install && npm run build && npm start",
+   "media": {
+    "d": "media/meridian-dev-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/meridian-dev-d-poster.webp",
+    "m": "media/meridian-dev-m.mp4",
+    "mPoster": "media/meridian-dev-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
+   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
+  },
+  {
+   "id": "genz-travel-agency",
+   "origin": "genz",
+   "name": "Movade (agence de voyage)",
+   "category": "Tourisme",
+   "sector": "Agence de voyage",
+   "tech": [
+    "Next.js",
+    "React Three Fiber",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "voyage en 3D",
+    "séquence d'images"
+   ],
+   "repo": "alagappan567/travel-agency",
+   "demo": null,
+   "demoLabel": "travel-agency.local",
+   "demoNote": "Pas de démo publique : lancer le repo en local",
+   "reel": "https://www.instagram.com/reel/Db8L080vFBv/",
+   "confidence": "probable",
+   "confidenceWhy": "reel « Travel 3D scroll website » ; repo travel-agency, titre Movade",
+   "license": "aucune (tous droits réservés)",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": true,
+   "build": "npm install && npm run build && npm start",
+   "media": {
+    "d": "media/travel-agency-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/travel-agency-d-poster.webp",
+    "m": "media/travel-agency-m.mp4",
+    "mPoster": "media/travel-agency-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
+   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
+  },
+  {
+   "id": "genz-surge",
+   "origin": "genz",
+   "name": "Surge (vélos)",
+   "category": "Produit 3D",
+   "sector": "Vélos",
+   "tech": [
+    "React",
+    "Vite",
+    "React Three Fiber",
+    "GSAP"
+   ],
+   "effects": [
+    "vélo 3D (3 modèles glb)",
+    "configurateur"
+   ],
+   "repo": "alagappan567/surge",
+   "demo": null,
+   "demoLabel": "surge.local",
+   "demoNote": "Pas de démo publique : lancer le repo en local",
+   "reel": "https://www.instagram.com/reel/Db8SIRovBkf/",
+   "confidence": "probable",
+   "confidenceWhy": "reel « Cycle 3D scroll website » ; le repo contient bike.glb, bike-vortex.glb, bike-spectra.glb",
+   "license": "aucune (tous droits réservés)",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": true,
+   "build": "npm install && npm run build && npx vite preview",
+   "media": {},
+   "mediaNote": "Pas filmable dans le serveur cloud : la scène 3D (176 Mo de modèles) reste noire sans carte graphique. À filmer depuis ton ordinateur avec scripts/labo/record.mjs.",
+   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
+  },
+  {
+   "id": "genz-drift-ecommerce",
+   "origin": "genz",
+   "name": "DRIFY (streetwear)",
+   "category": "Mode",
+   "sector": "Boutique de vêtements",
+   "tech": [
+    "Next.js",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "vidéos de looks",
+    "boutique"
+   ],
+   "repo": "alagappan567/Drift-ecommerce",
+   "demo": null,
+   "demoLabel": "Drift-ecommerce.local",
+   "demoNote": "Pas de démo publique : lancer le repo en local",
+   "reel": "https://www.instagram.com/reel/Da43skIvHz_/",
+   "confidence": "possible",
+   "confidenceWhy": "reel « Dress shop 3D scroll website » ; le repo est une boutique streetwear, rien de plus précis",
+   "license": "aucune (tous droits réservés)",
+   "reuse": "reference",
+   "fit": "adapt",
+   "hasSource": true,
+   "build": "npm install && npm run build && npm start",
+   "media": {
+    "d": "media/drift-ecommerce-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/drift-ecommerce-d-poster.webp",
+    "m": "media/drift-ecommerce-m.mp4",
+    "mPoster": "media/drift-ecommerce-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
+   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
+  },
+  {
+   "id": "genz-cafe-3d-scroll",
+   "origin": "genz",
+   "name": "Mise en Place (café)",
+   "category": "Restauration",
+   "sector": "Café",
+   "tech": [
+    "Next.js",
+    "React Three Fiber",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "séquence de 900+ images au scroll"
+   ],
+   "repo": "alagappan567/cafe-3d-scroll",
+   "demo": null,
+   "demoLabel": "cafe-3d-scroll.local",
+   "demoNote": "Pas de démo publique : lancer le repo en local",
+   "reel": null,
+   "confidence": "nv",
+   "confidenceWhy": "aucun reel retrouvé dans les 24 visibles",
+   "license": "aucune (tous droits réservés)",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": true,
+   "build": "npm install && npm run build && npm start",
+   "media": {
+    "d": "media/cafe-3d-scroll-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/cafe-3d-scroll-d-poster.webp",
+    "m": "media/cafe-3d-scroll-m.mp4",
+    "mPoster": "media/cafe-3d-scroll-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
+   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
+  },
+  {
+   "id": "genz-car",
+   "origin": "genz",
+   "name": "VELOX GT-X",
+   "category": "Auto / moto",
+   "sector": "Voiture de sport",
+   "tech": [
+    "Next.js",
+    "GSAP"
+   ],
+   "effects": [
+    "séquence de 720 images au scroll"
+   ],
+   "repo": "alagappan567/car",
+   "demo": null,
+   "demoLabel": "car.local",
+   "demoNote": "Pas de démo publique : lancer le repo en local",
+   "reel": null,
+   "confidence": "nv",
+   "confidenceWhy": "aucun reel retrouvé",
+   "license": "aucune (tous droits réservés)",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": true,
+   "build": "npm install && npm run build && npm start",
+   "media": {
+    "d": "media/car-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/car-d-poster.webp",
+    "m": "media/car-m.mp4",
+    "mPoster": "media/car-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
+   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
+  },
+  {
+   "id": "genz-aeriongt-master",
+   "origin": "genz",
+   "name": "Aerion GT",
+   "category": "Auto / moto",
+   "sector": "Location de voitures de luxe",
+   "tech": [
+    "Next.js",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "fiche technique animée",
+    "carrousel de voitures"
+   ],
+   "repo": "alagappan567/aerionGt-master",
+   "demo": null,
+   "demoLabel": "aerionGt-master.local",
+   "demoNote": "Pas de démo publique : lancer le repo en local",
+   "reel": null,
+   "confidence": "nv",
+   "confidenceWhy": "aucun reel retrouvé",
+   "license": "aucune (tous droits réservés)",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": true,
+   "build": "npm install && npm run build && npm start",
+   "media": {
+    "d": "media/aeriongt-master-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/aeriongt-master-d-poster.webp",
+    "m": "media/aeriongt-master-m.mp4",
+    "mPoster": "media/aeriongt-master-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
+   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
+  },
+  {
+   "id": "genz-thar",
+   "origin": "genz",
+   "name": "THAR « Born for Battle »",
+   "category": "Auto / moto",
+   "sector": "4x4 (fan-site Mahindra)",
+   "tech": [
+    "React",
+    "Vite",
+    "Framer Motion",
+    "GSAP"
+   ],
+   "effects": [
+    "sections produit animées"
+   ],
+   "repo": "alagappan567/THAR",
+   "demo": null,
+   "demoLabel": "THAR.local",
+   "demoNote": "Pas de démo publique : lancer le repo en local",
+   "reel": null,
+   "confidence": "nv",
+   "confidenceWhy": "aucun reel retrouvé ; marque déposée",
+   "license": "aucune (tous droits réservés)",
+   "reuse": "reference",
+   "fit": "adapt",
+   "hasSource": true,
+   "build": "npm install && npm run build && npx vite preview",
+   "media": {
+    "d": "media/thar-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/thar-d-poster.webp",
+    "m": "media/thar-m.mp4",
+    "mPoster": "media/thar-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
+   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
+  },
+  {
+   "id": "genz-perfume",
+   "origin": "genz",
+   "name": "The Romantic (parfum)",
+   "category": "Produit 3D",
+   "sector": "Parfum",
+   "tech": [
+    "React",
+    "Vite",
+    "Framer Motion",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "flacons",
+    "révélations au scroll"
+   ],
+   "repo": "alagappan567/perfume",
+   "demo": null,
+   "demoLabel": "perfume.local",
+   "demoNote": "Pas de démo publique : lancer le repo en local",
+   "reel": null,
+   "confidence": "nv",
+   "confidenceWhy": "aucun reel retrouvé",
+   "license": "aucune (tous droits réservés)",
+   "reuse": "reference",
+   "fit": "adapt",
+   "hasSource": true,
+   "build": "npm install && npm run build && npx vite preview",
+   "media": {
+    "d": "media/perfume-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/perfume-d-poster.webp",
+    "m": "media/perfume-m.mp4",
+    "mPoster": "media/perfume-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
+   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
+  },
+  {
+   "id": "genz-fanta",
+   "origin": "genz",
+   "name": "Amazonian Guaraná",
+   "category": "Produit 3D",
+   "sector": "Boisson (fan-site Fanta)",
+   "tech": [
+    "Next.js",
+    "React Three Fiber",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "canette 3D",
+    "séquence d'images"
+   ],
+   "repo": "alagappan567/fanta",
+   "demo": null,
+   "demoLabel": "fanta.local",
+   "demoNote": "Pas de démo publique : lancer le repo en local",
+   "reel": null,
+   "confidence": "nv",
+   "confidenceWhy": "aucun reel retrouvé ; marque déposée",
+   "license": "aucune (tous droits réservés)",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": true,
+   "build": "npm install && npm run build && npm start",
+   "media": {
+    "d": "media/fanta-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/fanta-d-poster.webp",
+    "m": "media/fanta-m.mp4",
+    "mPoster": "media/fanta-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
+   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
+  },
+  {
+   "id": "genz-game-of-thrones",
+   "origin": "genz",
+   "name": "Game of Thrones",
+   "category": "Expérience de marque",
+   "sector": "Fan-site série",
+   "tech": [
+    "Next.js",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "séquence de 870 images au scroll"
+   ],
+   "repo": "alagappan567/Game-of-Thrones",
+   "demo": null,
+   "demoLabel": "Game-of-Thrones.local",
+   "demoNote": "Pas de démo publique : lancer le repo en local",
+   "reel": null,
+   "confidence": "nv",
+   "confidenceWhy": "aucun reel retrouvé ; univers sous droits",
+   "license": "aucune (tous droits réservés)",
+   "reuse": "reference",
+   "fit": "adapt",
+   "hasSource": true,
+   "build": "npm install && npm run build && npm start",
+   "media": {
+    "d": "media/game-of-thrones-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/game-of-thrones-d-poster.webp",
+    "m": "media/game-of-thrones-m.mp4",
+    "mPoster": "media/game-of-thrones-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés). Site piloté à la molette (pas de barre de défilement) : défilement simulé.",
+   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
+  },
+  {
+   "id": "genz-avatar",
+   "origin": "genz",
+   "name": "Pandora (Avatar)",
+   "category": "Expérience de marque",
+   "sector": "Fan-site film",
+   "tech": [
+    "Next.js",
+    "Three.js",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "séquence de 1000+ images"
+   ],
+   "repo": "alagappan567/avatar",
+   "demo": null,
+   "demoLabel": "avatar.local",
+   "demoNote": "Pas de démo publique : lancer le repo en local",
+   "reel": null,
+   "confidence": "nv",
+   "confidenceWhy": "aucun reel retrouvé ; univers sous droits",
+   "license": "aucune (tous droits réservés)",
+   "reuse": "reference",
+   "fit": "adapt",
+   "hasSource": true,
+   "build": "npm install && npm run build && npm start",
+   "media": {
+    "d": "media/avatar-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/avatar-d-poster.webp",
+    "m": "media/avatar-m.mp4",
+    "mPoster": "media/avatar-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
+   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
+  },
+  {
+   "id": "genz-spiderman",
+   "origin": "genz",
+   "name": "Spider-Man",
+   "category": "Expérience de marque",
+   "sector": "Fan-site film",
+   "tech": [
+    "Next.js",
+    "Framer Motion",
+    "GSAP"
+   ],
+   "effects": [
+    "séquence d'images au scroll"
+   ],
+   "repo": "alagappan567/spiderman",
+   "demo": null,
+   "demoLabel": "spiderman.local",
+   "demoNote": "Pas de démo publique : lancer le repo en local",
+   "reel": null,
+   "confidence": "nv",
+   "confidenceWhy": "aucun reel retrouvé ; univers sous droits",
+   "license": "aucune (tous droits réservés)",
+   "reuse": "reference",
+   "fit": "adapt",
+   "hasSource": true,
+   "build": "npm install && npm run build && npm start",
+   "media": {
+    "d": "media/spiderman-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/spiderman-d-poster.webp",
+    "m": "media/spiderman-m.mp4",
+    "mPoster": "media/spiderman-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés).",
+   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
+  },
+  {
+   "id": "genz-godzilla",
+   "origin": "genz",
+   "name": "Godzilla",
+   "category": "Expérience de marque",
+   "sector": "Fan-site film",
+   "tech": [
+    "Next.js",
+    "GSAP"
+   ],
+   "effects": [
+    "séquence d'images pilotée à la molette"
+   ],
+   "repo": "alagappan567/godzilla",
+   "demo": null,
+   "demoLabel": "godzilla.local",
+   "demoNote": "Pas de démo publique : lancer le repo en local",
+   "reel": null,
+   "confidence": "nv",
+   "confidenceWhy": "aucun reel retrouvé ; univers sous droits",
+   "license": "aucune (tous droits réservés)",
+   "reuse": "reference",
+   "fit": "explorer",
+   "hasSource": true,
+   "build": "npm install && npm run build && npm start",
+   "media": {
+    "d": "media/godzilla-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/godzilla-d-poster.webp",
+    "m": "media/godzilla-m.mp4",
+    "mPoster": "media/godzilla-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés). Site piloté à la molette (pas de barre de défilement) : défilement simulé.",
+   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
+  },
+  {
+   "id": "genz-dinosaur",
+   "origin": "genz",
+   "name": "Dinosaur",
+   "category": "Expérience de marque",
+   "sector": "Fan-site",
+   "tech": [
+    "Next.js",
+    "GSAP"
+   ],
+   "effects": [
+    "séquence d'images pilotée à la molette"
+   ],
+   "repo": "alagappan567/dinosaur",
+   "demo": null,
+   "demoLabel": "dinosaur.local",
+   "demoNote": "Pas de démo publique : lancer le repo en local",
+   "reel": null,
+   "confidence": "nv",
+   "confidenceWhy": "aucun reel retrouvé",
+   "license": "aucune (tous droits réservés)",
+   "reuse": "reference",
+   "fit": "explorer",
+   "hasSource": true,
+   "build": "npm install && npm run build && npm start",
+   "media": {
+    "d": "media/dinosaur-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/dinosaur-d-poster.webp",
+    "m": "media/dinosaur-m.mp4",
+    "mPoster": "media/dinosaur-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés). Site piloté à la molette (pas de barre de défilement) : défilement simulé.",
+   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
+  },
+  {
+   "id": "genz-moana",
+   "origin": "genz",
+   "name": "Moana",
+   "category": "Expérience de marque",
+   "sector": "Fan-site film",
+   "tech": [
+    "Next.js",
+    "GSAP"
+   ],
+   "effects": [
+    "héros vidéo plein écran (une seule section)"
+   ],
+   "repo": "alagappan567/moana",
+   "demo": null,
+   "demoLabel": "moana.local",
+   "demoNote": "Pas de démo publique : lancer le repo en local",
+   "reel": null,
+   "confidence": "nv",
+   "confidenceWhy": "aucun reel retrouvé ; univers sous droits",
+   "license": "aucune (tous droits réservés)",
+   "reuse": "reference",
+   "fit": "explorer",
+   "hasSource": true,
+   "build": "npm install && npm run build && npm start",
+   "media": {
+    "d": "media/moana-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/moana-d-poster.webp",
+    "m": "media/moana-m.mp4",
+    "mPoster": "media/moana-m-poster.webp"
+   },
+   "mediaNote": "Filmé en local à 60 i/s depuis le code du repo (ordinateur 1440×900 + téléphone 390×844, synchronisés). Site piloté à la molette (pas de barre de défilement) : défilement simulé.",
+   "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
+  },
+  {
+   "id": "genz-ktm-bikeville-showcase",
+   "origin": "genz",
+   "name": "KTM Bikeville",
+   "category": "Auto / moto",
+   "sector": "Showroom moto (fan-site KTM)",
+   "tech": [
+    "Three.js",
+    "GSAP"
+   ],
+   "effects": [
+    "showroom 3D",
+    "configurateur de moto",
+    "galerie de riders"
+   ],
+   "repo": "alagappan567/ktm-bikeville-showcase",
+   "demo": null,
+   "demoLabel": "KTM Bikeville",
+   "reel": "https://www.instagram.com/reel/Dg4GOmsOH5D/",
+   "confidence": "confirmee",
+   "confidenceWhy": "reel Dg4GOmsOH5D regardé image par image : mêmes écrans « Choose your KTM », « Enduro », configurateur 1390 Super Duke R que les captures du repo (autres reels : Danle3qs14E)",
+   "license": "aucune (repo « making-of » sans code)",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": false,
+   "media": {
+    "d": "media/ktm-bikeville-showcase-d.mp4",
+    "ratio": "1280/578",
+    "dPoster": "media/ktm-bikeville-showcase-d-poster.webp"
+   },
+   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
+   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+  },
+  {
+   "id": "genz-noolam-saree-showcase",
+   "origin": "genz",
+   "name": "NOOLAM (saris en soie)",
+   "category": "Mode",
+   "sector": "Saris de Kanchipuram",
+   "tech": [
+    "Three.js",
+    "GSAP"
+   ],
+   "effects": [
+    "essayage",
+    "« Pick a Silk »",
+    "rack 3D"
+   ],
+   "repo": "alagappan567/noolam-saree-showcase",
+   "demo": null,
+   "demoLabel": "NOOLAM (saris en soie)",
+   "reel": "https://www.instagram.com/reel/DgwJ3NqSr18/",
+   "confidence": "confirmee",
+   "confidenceWhy": "reel DgwJ3NqSr18 regardé : « Woven for the Divine », « Pick a Silk » = captures 01 et 04 du repo (autres reels : DdtucLfT7K9, DfcHcbDOyJm)",
+   "license": "aucune (repo « making-of » sans code)",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": false,
+   "media": {
+    "d": "media/noolam-saree-showcase-d.mp4",
+    "ratio": "1280/578",
+    "dPoster": "media/noolam-saree-showcase-d-poster.webp"
+   },
+   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
+   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+  },
+  {
+   "id": "genz-restaurant-premium",
+   "origin": "genz",
+   "name": "The Wok (restaurant et bar)",
+   "category": "Restauration",
+   "sector": "Restaurant chinois en bord de mer",
+   "tech": [
+    "Three.js",
+    "GSAP"
+   ],
+   "effects": [
+    "table qui tourne",
+    "carte qui se feuillette au scroll",
+    "réservation"
+   ],
+   "repo": "alagappan567/restaurant-premium",
+   "demo": null,
+   "demoLabel": "The Wok (restaurant et bar)",
+   "reel": "https://www.instagram.com/reel/DgqFvxBSE9o/",
+   "confidence": "probable",
+   "confidenceWhy": "vignettes des reels identiques aux captures (assiette, « Set your own table », « Every night has a mood ») (autres reels : DgWiJs9vihw)",
+   "license": "aucune (repo « making-of » sans code)",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": false,
+   "media": {
+    "d": "media/restaurant-premium-d.mp4",
+    "ratio": "1280/578",
+    "dPoster": "media/restaurant-premium-d-poster.webp"
+   },
+   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
+   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+  },
+  {
+   "id": "genz-3d-table-booking",
+   "origin": "genz",
+   "name": "The Wok : réservation en 3D",
+   "category": "Restauration",
+   "sector": "Restaurant de plage",
+   "tech": [
+    "Three.js"
+   ],
+   "effects": [
+    "restaurant 3D où l'on marche",
+    "jour / coucher / nuit",
+    "choix de la table"
+   ],
+   "repo": "alagappan567/3d-table-booking",
+   "demo": null,
+   "demoLabel": "The Wok : réservation en 3D",
+   "reel": "https://www.instagram.com/reel/DgSvXOHOBcR/",
+   "confidence": "probable",
+   "confidenceWhy": "vignette du reel = restaurant de plage 3D des captures",
+   "license": "aucune (repo « making-of » sans code)",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": false,
+   "media": {
+    "d": "media/3d-table-booking-d.mp4",
+    "ratio": "1280/582",
+    "dPoster": "media/3d-table-booking-d-poster.webp"
+   },
+   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
+   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+  },
+  {
+   "id": "genz-kilnhouse-tin-can-playbook",
+   "origin": "genz",
+   "name": "Kilnhouse (bière en canette)",
+   "category": "Produit 3D",
+   "sector": "Brasserie artisanale",
+   "tech": [
+    "Three.js",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "canette qui traverse la page",
+    "versement au scroll",
+    "pack de 6 à composer"
+   ],
+   "repo": "alagappan567/kilnhouse-tin-can-playbook",
+   "demo": null,
+   "demoLabel": "Kilnhouse (bière en canette)",
+   "reel": "https://www.instagram.com/reel/DgrPij1BWLZ/",
+   "confidence": "probable",
+   "confidenceWhy": "vignette « HAZE » = capture 05-hero-haze du repo",
+   "license": "aucune (repo « making-of » sans code)",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": false,
+   "media": {
+    "d": "media/kilnhouse-tin-can-playbook-d.mp4",
+    "ratio": "1280/590",
+    "dPoster": "media/kilnhouse-tin-can-playbook-d-poster.webp"
+   },
+   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
+   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+  },
+  {
+   "id": "genz-lays-crunch-experience",
+   "origin": "genz",
+   "name": "Lay's Crunch Experience",
+   "category": "Produit 3D",
+   "sector": "Chips (fan-site Lay's)",
+   "tech": [
+    "Three.js",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "paquets 3D",
+    "mur des saveurs",
+    "box à composer"
+   ],
+   "repo": "alagappan567/lays-crunch-experience",
+   "demo": null,
+   "demoLabel": "Lay's Crunch Experience",
+   "reel": "https://www.instagram.com/reel/DgsHDUGhTYl/",
+   "confidence": "probable",
+   "confidenceWhy": "vignettes « Flamin' Hot », « Build your 6-pack » identiques aux captures (autres reels : DfQ4ZTpvK-o, DfPxObGPC3L)",
+   "license": "aucune (repo « making-of » sans code)",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": false,
+   "media": {
+    "d": "media/lays-crunch-experience-d.mp4",
+    "ratio": "1280/578",
+    "dPoster": "media/lays-crunch-experience-d-poster.webp"
+   },
+   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
+   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+  },
+  {
+   "id": "genz-perfume-ecorce-showcase",
+   "origin": "genz",
+   "name": "ÉCORCE (maison de parfum)",
+   "category": "Produit 3D",
+   "sector": "Parfum",
+   "tech": [
+    "Three.js",
+    "GSAP"
+   ],
+   "effects": [
+    "carrousel de flacons",
+    "tunnel",
+    "composition olfactive"
+   ],
+   "repo": "alagappan567/perfume-ecorce-showcase",
+   "demo": null,
+   "demoLabel": "ÉCORCE (maison de parfum)",
+   "reel": "https://www.instagram.com/reel/DfNCM8DPIw5/",
+   "confidence": "probable",
+   "confidenceWhy": "vignette « Cuir Brûlé » + « Worn & wanted » = captures du repo ; le reel « Oud Floral » est possible (autres reels : Dg1730Pv74c)",
+   "license": "aucune (repo « making-of » sans code)",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": false,
+   "media": {
+    "d": "media/perfume-ecorce-showcase-d.mp4",
+    "ratio": "1280/578",
+    "dPoster": "media/perfume-ecorce-showcase-d-poster.webp"
+   },
+   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
+   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+  },
+  {
+   "id": "genz-lipstick-3d-site-notes",
+   "origin": "genz",
+   "name": "Roselle Lip Lab (rouge à lèvres)",
+   "category": "Produit 3D",
+   "sector": "Cosmétique",
+   "tech": [
+    "Three.js",
+    "GSAP"
+   ],
+   "effects": [
+    "étui qui s'ouvre",
+    "ruban",
+    "nuancier"
+   ],
+   "repo": "alagappan567/lipstick-3d-site-notes",
+   "demo": null,
+   "demoLabel": "Roselle Lip Lab (rouge à lèvres)",
+   "reel": "https://www.instagram.com/reel/DfggVSEPStI/",
+   "confidence": "probable",
+   "confidenceWhy": "vignette « Ruby Rouge » cohérente avec les captures",
+   "license": "aucune (repo « making-of » sans code)",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": false,
+   "media": {
+    "d": "media/lipstick-3d-site-notes-d.mp4",
+    "ratio": "1280/584",
+    "dPoster": "media/lipstick-3d-site-notes-d-poster.webp"
+   },
+   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
+   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+  },
+  {
+   "id": "genz-vikram-nila-wedding-showcase",
+   "origin": "genz",
+   "name": "Vikram & Nila (faire-part de mariage)",
+   "category": "Événementiel",
+   "sector": "Mariage tamoul",
+   "tech": [
+    "Three.js",
+    "GSAP"
+   ],
+   "effects": [
+    "visite d'un temple en 3D",
+    "lanternes",
+    "RSVP"
+   ],
+   "repo": "alagappan567/vikram-nila-wedding-showcase",
+   "demo": null,
+   "demoLabel": "Vikram & Nila (faire-part de mariage)",
+   "reel": "https://www.instagram.com/reel/DgzagXyBxSt/",
+   "confidence": "probable",
+   "confidenceWhy": "vignettes « Vikram & Nila » et temple identiques aux captures (autres reels : DgeqSEptC75)",
+   "license": "aucune (repo « making-of » sans code)",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": false,
+   "media": {
+    "d": "media/vikram-nila-wedding-showcase-d.mp4",
+    "ratio": "1280/586",
+    "dPoster": "media/vikram-nila-wedding-showcase-d-poster.webp"
+   },
+   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
+   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+  },
+  {
+   "id": "genz-matchday-arena-showcase",
+   "origin": "genz",
+   "name": "Matchday Arena (billetterie stade)",
+   "category": "Billetterie",
+   "sector": "Stade de football",
+   "tech": [
+    "Three.js"
+   ],
+   "effects": [
+    "vol jusqu'au siège",
+    "vue depuis la place"
+   ],
+   "repo": "alagappan567/matchday-arena-showcase",
+   "demo": null,
+   "demoLabel": "Matchday Arena (billetterie stade)",
+   "reel": "https://www.instagram.com/reel/Df6B_OEOf6m/",
+   "confidence": "probable",
+   "confidenceWhy": "vignette du stade 3D = captures du repo",
+   "license": "aucune (repo « making-of » sans code)",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": false,
+   "media": {
+    "d": "media/matchday-arena-showcase-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/matchday-arena-showcase-d-poster.webp",
+    "m": "media/matchday-arena-showcase-m.mp4",
+    "mPoster": "media/matchday-arena-showcase-m-poster.webp"
+   },
+   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
+   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+  },
+  {
+   "id": "genz-cineverse-showcase",
+   "origin": "genz",
+   "name": "Cineverse (billetterie cinéma)",
+   "category": "Billetterie",
+   "sector": "Cinéma",
+   "tech": [
+    "Three.js"
+   ],
+   "effects": [
+    "anneau d'écrans 3D",
+    "choix du siège en 3D"
+   ],
+   "repo": "alagappan567/cineverse-showcase",
+   "demo": null,
+   "demoLabel": "Cineverse (billetterie cinéma)",
+   "reel": "https://www.instagram.com/reel/DfFQ2bRu6E5/",
+   "confidence": "probable",
+   "confidenceWhy": "vignette épinglée = écrans de cinéma des captures",
+   "license": "aucune (repo « making-of » sans code)",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": false,
+   "media": {
+    "d": "media/cineverse-showcase-d.mp4",
+    "ratio": "1280/800",
+    "dPoster": "media/cineverse-showcase-d-poster.webp",
+    "mPoster": "media/cineverse-m.webp"
+   },
+   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
+   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+  },
+  {
+   "id": "genz-vinara-website-build-story",
+   "origin": "genz",
+   "name": "Vinara Infra (BTP / promoteur)",
+   "category": "Immobilier",
+   "sector": "Infrastructure, Inde",
+   "tech": [
+    "Three.js",
+    "GSAP"
+   ],
+   "effects": [
+    "plan de site en 3D",
+    "arc de services"
+   ],
+   "repo": "alagappan567/vinara-website-build-story",
+   "demo": null,
+   "demoLabel": "Vinara Infra (BTP / promoteur)",
+   "reel": null,
+   "confidence": "nv",
+   "confidenceWhy": "aucun reel retrouvé",
+   "license": "aucune (repo « making-of » sans code)",
+   "reuse": "reference",
+   "fit": "tres",
+   "hasSource": false,
+   "media": {
+    "d": "media/vinara-website-build-story-d.mp4",
+    "ratio": "1280/582",
+    "dPoster": "media/vinara-website-build-story-d-poster.webp"
+   },
+   "mediaNote": "Vidéo montée à partir de ses captures section par section (pause sur chaque section, glissement adouci). Pas de code : prompts et pseudocode dans le repo.",
+   "why": "Making-of sans code : captures, prompts section par section et pseudocode. Très utile pour comprendre sa méthode (il construit avec un agent IA)."
+  },
+  {
+   "name": "Apple iPhone 15 Pro clone (JS Mastery)",
+   "category": "Produit 3D",
+   "repo": "adrianhajdin/iphone",
+   "demo": "https://iphone-doc.vercel.app/",
+   "license": "aucune",
+   "reuse": "reference",
+   "tech": [
+    "React",
+    "Vite",
+    "Three.js",
+    "React Three Fiber",
+    "GSAP"
+   ],
+   "effects": [
+    "iPhone 3D rotatif",
+    "changement de couleur",
+    "vidéos synchronisées au scroll"
+   ],
+   "build": "npm run build (vite)",
+   "fit": "tres",
+   "why": "La référence la plus connue pour une mise en scène produit à la Apple, transposable à n'importe quel objet.",
+   "id": "ref-adrianhajdin-iphone",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "iPhone Showcase Landing (version MIT)",
+   "category": "Produit 3D",
+   "repo": "arnobt78/iPhone-Showcase-Landing-Page--React-Frontend",
+   "demo": "https://iphone-marketing.vercel.app/",
+   "license": "MIT",
+   "reuse": "autorise",
+   "tech": [
+    "React",
+    "Vite",
+    "Three.js",
+    "React Three Fiber",
+    "GSAP"
+   ],
+   "effects": [
+    "téléphone 3D",
+    "sélecteur de coloris",
+    "animations au scroll"
+   ],
+   "build": "npm run build (vite)",
+   "fit": "tres",
+   "why": "Même expérience que le clone iPhone, mais sous licence MIT : base de démo réutilisable (remplacer les modèles Apple).",
+   "id": "ref-arnobt78-iphone-showcase-landing-page-react-frontend",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "MacBook landing Apple-style (JS Mastery)",
+   "category": "Produit 3D",
+   "repo": "adrianhajdin/gsap_macbook_landing",
+   "demo": null,
+   "license": "aucune",
+   "reuse": "reference",
+   "tech": [
+    "React",
+    "Vite",
+    "Three.js",
+    "React Three Fiber",
+    "GSAP"
+   ],
+   "effects": [
+    "ordinateur 3D",
+    "sections épinglées",
+    "transitions de texte"
+   ],
+   "build": "npm run build (vite)",
+   "fit": "adapt",
+   "why": "Bonne structure de page produit premium, sans licence ni démo publique dédiée.",
+   "id": "ref-adrianhajdin-gsap-macbook-landing",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "Can : canette pilotée par le scroll",
+   "category": "Produit 3D",
+   "repo": "f/can",
+   "demo": "https://f.github.io/can/",
+   "license": "aucune",
+   "reuse": "reference",
+   "tech": [
+    "Three.js",
+    "Vite"
+   ],
+   "effects": [
+    "canette 3D qui tourne au scroll"
+   ],
+   "build": "npm run build (vite)",
+   "fit": "tres",
+   "why": "Démo légère en Three.js pur, idéale pour la boisson et l'alimentaire, très visuelle en vidéo. Modèle 3D en CC-BY 3.0.",
+   "id": "ref-f-can",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "Aurum Maison Noir (parfum de luxe)",
+   "category": "Produit 3D",
+   "repo": "toprmrproducer/aurum-maison-noir",
+   "demo": "https://aurum-maison-noir.netlify.app",
+   "license": "aucune",
+   "reuse": "reference",
+   "tech": [
+    "Three.js",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "flacon 3D au scroll",
+    "défilement fluide",
+    "ambiance luxe sombre"
+   ],
+   "build": null,
+   "fit": "tres",
+   "why": "Exactement la mise en scène parfum que Kota veut vendre, pile simple sans build.",
+   "id": "ref-toprmrproducer-aurum-maison-noir",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "Bottle Studio (bouteille de whisky)",
+   "category": "Produit 3D",
+   "repo": "amirmushichge/bottle-studio",
+   "demo": "https://amirmushichge.github.io/bottle-studio/",
+   "license": "MIT",
+   "reuse": "autorise",
+   "tech": [
+    "Three.js"
+   ],
+   "effects": [
+    "verre et liquide réalistes",
+    "éclairage studio"
+   ],
+   "build": null,
+   "fit": "tres",
+   "why": "Rendu verre + liquide en MIT dans un seul fichier : caviste, spiritueux, parfum.",
+   "id": "ref-amirmushichge-bottle-studio",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "3D Camera Landing Page",
+   "category": "Produit 3D",
+   "repo": "YildizDikme/3d-camera-landing-page",
+   "demo": null,
+   "license": "MIT",
+   "reuse": "autorise",
+   "tech": [
+    "Next.js",
+    "React Three Fiber",
+    "Three.js",
+    "GSAP"
+   ],
+   "effects": [
+    "appareil photo 3D au scroll"
+   ],
+   "build": "npm run build (next)",
+   "fit": "adapt",
+   "why": "Base MIT moderne pour une page produit, sans démo en ligne.",
+   "id": "ref-yildizdikme-3d-camera-landing-page",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "Drill WebGi (perceuse au scroll)",
+   "category": "Animation au scroll",
+   "repo": "ektogamat/drill-webgi-tutorial",
+   "demo": "https://drill-webgi-tutorial.vercel.app/",
+   "license": "aucune",
+   "reuse": "reference",
+   "tech": [
+    "WebGi",
+    "Three.js",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "produit photoréaliste",
+    "caméra pilotée au scroll"
+   ],
+   "build": "npm run build (parcel)",
+   "fit": "adapt",
+   "why": "Gabarit très photoréaliste, mais sans licence et moteur WebGi commercial.",
+   "id": "ref-ektogamat-drill-webgi-tutorial",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "WebGi Jewelry (bague 3D)",
+   "category": "Commerce premium",
+   "repo": "ektogamat/webgi-jewelry",
+   "demo": "https://webgi-jewelry.vercel.app/",
+   "license": "NOASSERTION",
+   "reuse": "a-verifier",
+   "tech": [
+    "WebGi",
+    "Three.js",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "diamants réfractifs",
+    "changement de matière"
+   ],
+   "build": "npm run build (parcel)",
+   "fit": "adapt",
+   "why": "Fort argument pour bijouteries et horlogers genevois ; licence floue, moteur commercial.",
+   "id": "ref-ektogamat-webgi-jewelry",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "3D Car Showcase (Porsche 911)",
+   "category": "Auto / moto",
+   "repo": "TotoroZuo/3d-car-showcase",
+   "demo": "https://totorozuo.github.io/3d-car-showcase",
+   "license": "MIT",
+   "reuse": "autorise",
+   "tech": [
+    "Vue",
+    "Vite",
+    "Three.js"
+   ],
+   "effects": [
+    "voiture 3D",
+    "changement de couleur"
+   ],
+   "build": "npm run build (vite)",
+   "fit": "tres",
+   "why": "Vitrine auto 3D en MIT, base directe pour un garage ou un concessionnaire (modèle Porsche à remplacer).",
+   "id": "ref-totorozuo-3d-car-showcase",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "AutoVerse (showroom auto)",
+   "category": "Auto / moto",
+   "repo": "Prajyot-Desai/AutoVerse",
+   "demo": "https://autoverse-lyart.vercel.app",
+   "license": "aucune",
+   "reuse": "reference",
+   "tech": [
+    "React",
+    "Vite",
+    "React Three Fiber"
+   ],
+   "effects": [
+    "showroom 3D multi-voitures",
+    "configurateur"
+   ],
+   "build": "npm run build (vite)",
+   "fit": "adapt",
+   "why": "Bonne idée de showroom, mais sans licence et modèles en partie CC-BY-NC.",
+   "id": "ref-prajyot-desai-autoverse",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "Automotive Configurator",
+   "category": "Auto / moto",
+   "repo": "rendercodeninja/automotive-configurator",
+   "demo": "https://rendercodeninja.github.io/automotive-configurator",
+   "license": "MIT",
+   "reuse": "autorise",
+   "tech": [
+    "Three.js"
+   ],
+   "effects": [
+    "carrosserie et jantes configurables",
+    "transitions de caméra"
+   ],
+   "build": "npm run build (webpack)",
+   "fit": "adapt",
+   "why": "Code MIT simple pour un configurateur, visuellement un peu daté.",
+   "id": "ref-rendercodeninja-automotive-configurator",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "Velvet Pour (cocktails)",
+   "category": "Restauration",
+   "repo": "adrianhajdin/gsap_cocktails",
+   "demo": "https://gsap-cocktails.vercel.app",
+   "license": "aucune",
+   "reuse": "reference",
+   "tech": [
+    "React",
+    "Vite",
+    "GSAP"
+   ],
+   "effects": [
+    "parallaxe",
+    "texte découpé animé",
+    "vidéo scrubbée"
+   ],
+   "build": "npm run build (vite)",
+   "fit": "tres",
+   "why": "Référence directe pour bar ou restaurant haut de gamme, sans 3D lourde.",
+   "id": "ref-adrianhajdin-gsap-cocktails",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "Casa Serra (plan qui devient maison)",
+   "category": "Immobilier",
+   "repo": "Sam1983Aing/casa-serra",
+   "demo": "https://sam1983aing.github.io/casa-serra/",
+   "license": "aucune",
+   "reuse": "reference",
+   "tech": [
+    "Three.js",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "plan 2D extrudé en maison 3D au scroll"
+   ],
+   "build": null,
+   "fit": "tres",
+   "why": "Effet idéal pour promoteurs et agences immobilières, très viral en vidéo.",
+   "id": "ref-sam1983aing-casa-serra",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "Flat to 3D (7 variantes)",
+   "category": "Immobilier",
+   "repo": "Sam1983Aing/flat-to-3d",
+   "demo": "https://sam1983aing.github.io/flat-to-3d/",
+   "license": "MIT",
+   "reuse": "autorise",
+   "tech": [
+    "Three.js"
+   ],
+   "effects": [
+    "plan vers volume au scroll"
+   ],
+   "build": null,
+   "fit": "tres",
+   "why": "Version MIT et pédagogique de l'effet Casa Serra, réutilisable pour une offre immobilier.",
+   "id": "ref-sam1983aing-flat-to-3d",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "GTA VI landing (scroll cinématique)",
+   "category": "Expérience de marque",
+   "repo": "adrianhajdin/jsm_gta_vi_landing",
+   "demo": "https://jsm-gta-vi-landing.vercel.app",
+   "license": "aucune",
+   "reuse": "reference",
+   "tech": [
+    "React",
+    "Vite",
+    "GSAP"
+   ],
+   "effects": [
+    "zoom à travers un logo",
+    "vidéo scrubbée au scroll"
+   ],
+   "build": "npm run build (vite)",
+   "fit": "adapt",
+   "why": "Zoom en masque et vidéo scrubbée transposables à un teaser d'hôtel ou de moto.",
+   "id": "ref-adrianhajdin-jsm-gta-vi-landing",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "Award-winning website (clone Zentry)",
+   "category": "Expérience de marque",
+   "repo": "adrianhajdin/award-winning-website",
+   "demo": null,
+   "license": "aucune",
+   "reuse": "reference",
+   "tech": [
+    "React",
+    "Vite",
+    "GSAP"
+   ],
+   "effects": [
+    "transition vidéo au clic",
+    "clip-path au scroll",
+    "cartes en tilt 3D"
+   ],
+   "build": "npm run build (vite)",
+   "fit": "adapt",
+   "why": "Catalogue d'effets « Awwwards » faciles à reproduire, sans licence.",
+   "id": "ref-adrianhajdin-award-winning-website",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "Codrops On-Scroll Typography",
+   "category": "Animation au scroll",
+   "repo": "codrops/OnScrollTypographyAnimations",
+   "demo": "http://tympanus.net/Development/OnScrollTypographyAnimations/",
+   "license": "MIT",
+   "reuse": "autorise",
+   "tech": [
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "typographie animée au scroll"
+   ],
+   "build": "npm run build (parcel)",
+   "fit": "tres",
+   "why": "Effets de texte MIT prêts à coller sur n'importe quel site client.",
+   "id": "ref-codrops-onscrolltypographyanimations",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "Codrops Scroll-Based Layout",
+   "category": "Animation au scroll",
+   "repo": "codrops/ScrollBasedLayoutAnimations",
+   "demo": "https://tympanus.net/Development/ScrollBasedLayoutAnimations/",
+   "license": "MIT",
+   "reuse": "autorise",
+   "tech": [
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "grille d'images qui se réorganise au scroll"
+   ],
+   "build": null,
+   "fit": "tres",
+   "why": "Parfait pour des galeries restaurant, hôtel ou immobilier qui bougent sans 3D.",
+   "id": "ref-codrops-scrollbasedlayoutanimations",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "Interlude (transitions de pages)",
+   "category": "Animation au scroll",
+   "repo": "codrops/interlude",
+   "demo": "https://interlude.crnacura.workers.dev/",
+   "license": "MIT",
+   "reuse": "autorise",
+   "tech": [
+    "Astro",
+    "GSAP",
+    "Lenis",
+    "Three.js"
+   ],
+   "effects": [
+    "transitions de pages",
+    "smooth scroll"
+   ],
+   "build": "npm run build (astro)",
+   "fit": "tres",
+   "why": "Starter MIT récent pour des transitions fluides sur un site vitrine multi-pages.",
+   "id": "ref-codrops-interlude",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "Lenis (smooth scroll)",
+   "category": "Brique technique",
+   "repo": "darkroomengineering/lenis",
+   "demo": "https://lenis.dev",
+   "license": "MIT",
+   "reuse": "autorise",
+   "tech": [
+    "Lenis"
+   ],
+   "effects": [
+    "défilement inertiel fluide"
+   ],
+   "build": null,
+   "fit": "tres",
+   "why": "Brique standard déjà utilisée sur kotastudio.fr ; une librairie, pas un site.",
+   "id": "ref-darkroomengineering-lenis",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "r3f-scroll-rig (14islands)",
+   "category": "Brique technique",
+   "repo": "14islands/r3f-scroll-rig",
+   "demo": null,
+   "license": "MIT",
+   "reuse": "autorise",
+   "tech": [
+    "React Three Fiber",
+    "Three.js",
+    "Lenis"
+   ],
+   "effects": [
+    "3D synchronisée avec le HTML"
+   ],
+   "build": null,
+   "fit": "adapt",
+   "why": "Mêle 3D et contenu HTML classique, plus technique à prendre en main.",
+   "id": "ref-14islands-r3f-scroll-rig",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "Liquid Glass Carousel",
+   "category": "Interface pour Reels",
+   "repo": "Yousuf-developer/liquid-glass-carousel",
+   "demo": "https://yousuf-portfolio-carousel.vercel.app",
+   "license": "MIT",
+   "reuse": "autorise",
+   "tech": [
+    "Next.js",
+    "Three.js",
+    "GSAP",
+    "Shaders"
+   ],
+   "effects": [
+    "carrousel infini",
+    "lentille liquid-glass"
+   ],
+   "build": "npm run build (next)",
+   "fit": "tres",
+   "why": "Effet tendance et très filmable, en MIT, pour plats, chambres ou produits.",
+   "id": "ref-yousuf-developer-liquid-glass-carousel",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "Bruno Simon folio 2025",
+   "category": "Expérience de marque",
+   "repo": "brunosimon/folio-2025",
+   "demo": "https://bruno-simon.com",
+   "license": "MIT",
+   "reuse": "autorise",
+   "tech": [
+    "Three.js",
+    "Vite",
+    "GSAP"
+   ],
+   "effects": [
+    "monde 3D explorable en véhicule",
+    "physique"
+   ],
+   "build": "npm run build (vite)",
+   "fit": "adapt",
+   "why": "Référence mondiale, géniale en vidéo, mais trop lourde pour la plupart des PME.",
+   "id": "ref-brunosimon-folio-2025",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "Codrops Cinema Seat Preview",
+   "category": "Interface pour Reels",
+   "repo": "codrops/CinemaSeatPreview",
+   "demo": "https://tympanus.net/Demos/CinemaSeatPreview/",
+   "license": "MIT",
+   "reuse": "autorise",
+   "tech": [
+    "Three.js",
+    "WebGPU",
+    "GSAP"
+   ],
+   "effects": [
+    "salle 3D",
+    "vol de caméra jusqu'au siège"
+   ],
+   "build": null,
+   "fit": "explorer",
+   "why": "Transposable à une réservation de table ou de chambre ; demande WebGPU.",
+   "id": "ref-codrops-cinemaseatpreview",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "name": "Racing game (pmndrs)",
+   "category": "Auto / moto",
+   "repo": "pmndrs/racing-game",
+   "demo": "https://racing.pmnd.rs/",
+   "license": "MIT",
+   "reuse": "autorise",
+   "tech": [
+    "React Three Fiber",
+    "Vite"
+   ],
+   "effects": [
+    "jeu de course 3D"
+   ],
+   "build": "npm run build (vite)",
+   "fit": "non",
+   "why": "Non retenu : c'est un jeu, pas une vitrine, et il n'est plus maintenu depuis 2023.",
+   "id": "ref-pmndrs-racing-game",
+   "origin": "ref",
+   "media": {},
+   "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  }
+ ],
+ "notes": [
+  {
+   "title": "Ses vidéos : ce que j'ai vu",
+   "items": [
+    "Format vertical 9:16, fond « studio » gris clair très doux, ombres portées légères.",
+    "En haut : pastilles des technos (Next.js, Three.js 3D, UI/UX, Responsive) et son pseudo en pastille noire.",
+    "Une pastille blanche « ● DESKTOP + MOBILE BUILD » sert de titre.",
+    "Ordinateur en grand en haut, téléphone en dessous, sur la même section au même moment : le défilement est synchronisé.",
+    "Défilement continu et assez rapide (3 sections en 2 s sur le reel KTM), sans à-coups ; ralentit sur les moments forts (configurateur, carrousel).",
+    "Étiquettes sur les côtés (« Pixel-perfect UI », « Interactive 3D + bike configurator ») et autocollant « commente repo pour les fichiers ».",
+    "Durée observée : 65 s (KTM) et 73 s (saris)."
+   ],
+   "src": "Observé image par image sur les reels Dg4GOmsOH5D (KTM) et DgwJ3NqSr18 (saris), le 14/12/2026."
+  },
+  {
+   "title": "Ce que j'en déduis (non vérifié)",
+   "items": [
+    "Les sites sont filmés en capture d'écran puis montés dans un gabarit fixe (même mise en page sur tous les reels récents).",
+    "Ses repos récents ne contiennent plus de code : il garde la source privée et publie prompts + pseudocode, le « commente repo » sert à générer de l'engagement.",
+    "Il construit avec un agent IA (dit dans ses README) : c'est la même méthode que Kota peut appliquer.",
+    "Beaucoup de projets sont des fan-sites de marques (KTM, Lay's, Fanta, Disney) : bons pour la visibilité, à ne pas reproduire pour un client."
+   ]
+  },
+  {
+   "title": "Comment s'en servir pour Kota",
+   "items": [
+    "Bouton « Format 9:16 » du lecteur : la scène reprend ce gabarit avec tes sites ; il suffit d'enregistrer l'écran pour faire un reel.",
+    "Les vidéos des sites de Gen Z sont filmées depuis son code, en local, à 60 images/s : ordinateur et téléphone tournent ensemble.",
+    "Licences : aucun de ses repos n'a de licence. On s'inspire de la méthode, on ne reprend pas le code ni les images.",
+    "Pour les références externes, la colonne « Licence » dit ce qui est réutilisable (MIT) et ce qui reste une référence."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "kota-labo-tools",
+  "private": true,
+  "type": "module",
+  "description": "Outils du labo privé : filmer un site qui défile (ordinateur + téléphone synchronisés).",
+  "dependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Labo Kota · espace privé</title>
+  <link rel="icon" href="/favicon-32.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="top__in">
+      <a class="brand" href="./"><span class="brand__k">KOTA</span><span class="brand__lab">labo privé</span></a>
+      <nav class="tabs" id="tabs" aria-label="Origine"></nav>
+      <span class="pill pill--lock" title="Protégé par mot de passe côté serveur">● accès protégé</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Références · créations · démos prospects</p>
+      <h1 class="h1">Le labo des sites <span class="hl">qui font waouh</span></h1>
+      <p class="lead">Chaque projet défile tout seul, ordinateur et téléphone synchronisés, comme dans un reel. Clique pour l'ouvrir en grand, ou passe en format 9:16 pour le filmer.</p>
+      <div class="filters" id="filters"></div>
+      <p class="count" id="count"></p>
+    </section>
+
+    <section class="grid" id="grid" aria-live="polite"></section>
+
+    <section class="notes" id="notes"></section>
+  </main>
+
+  <!-- Lecteur plein écran -->
+  <div class="cine" id="cine" hidden>
+    <div class="cine__bar">
+      <button class="btn" id="cineFormat" type="button">Format 9:16</button>
+      <button class="btn" id="cineMode" type="button">Ordinateur + téléphone</button>
+      <button class="btn btn--ghost" id="cineClose" type="button" aria-label="Fermer">Fermer ✕</button>
+    </div>
+    <div class="cine__body">
+      <div class="stage" id="stage"></div>
+      <aside class="info" id="info"></aside>
+    </div>
+  </div>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>
