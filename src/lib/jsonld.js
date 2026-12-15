@@ -993,7 +993,7 @@ export function buildLegalNoticeJsonLd() {
 
 export const WEBSITE_AID_PATH = "/aide-subvention-creation-site-internet";
 
-/* Les 8 questions/réponses affichées sur WebsiteAidPage.jsx, reprises mot pour
+/* Les 9 questions/réponses affichées sur WebsiteAidPage.jsx, reprises mot pour
    mot dans le JSON-LD FAQPage. Page ajoutée le 2026-12-09 (question réelle
    « aide / subvention création site internet » : SERP occupée par des blogs
    d'agences qui se contredisent, aucune page qui lit les règlements locaux).
@@ -1030,6 +1030,32 @@ export const WEBSITE_AID_PATH = "/aide-subvention-creation-site-internet";
    avec un point de vente/showroom » ; maintenance et leasing exclus ; la
    réception de la lettre d'intention ouvre l'éligibilité ; montants fixés
    pour les années 2020 à 2026 (reconduction 2027 à vérifier en janvier).
+   Ajout du 2026-12-15 (Q5), relu à la source primaire le jour même :
+   - Communauté de communes Pays du Mont-Blanc (CCPMB), « Solution Région —
+     Aide au développement des entreprises du commerce, de l'artisanat et des
+     services avec point de vente », règlement présenté au conseil
+     communautaire du 26/11/2025 (DEL2025_114, reçu en préfecture le
+     28/11/2025, ccpmb.fr/uploads/2025/12/REGLEMENT_ATTRIBUTION.pdf) :
+     dispositif « prévu jusqu'au 31 décembre 2026 » ; centres-villes et
+     bourgs-centres des 10 communes (Combloux, Les Contamines-Montjoie,
+     Cordon, Demi-Quartier, Domancy, Megève, Passy, Praz-sur-Arly,
+     Saint-Gervais, Sallanches) ; 0 à 10 salariés inclus, CA ≤ 2 M€ HT,
+     point de vente < 150 m² ; « investissements liés au numérique :
+     équipements informatiques/numériques et sites marchands » éligibles ;
+     exclus : « l'étude préalable à la réalisation d'un site internet, ainsi
+     que sa mise à jour/maintenance/évolution », leasing, professions
+     libérales, agences immobilières, artisans du BTP « y compris avec un
+     point de vente/showroom » ; plancher 10 000 € HT, plafond 50 000 € HT ;
+     CCPMB 10 % + Région 20 % = 30 % max ; part CCPMB maintenue si la Région
+     refuse ; lettre d'intention + dossier Région, la date d'accusé de
+     réception de la Région vaut début des travaux.
+   - Communauté de communes de la Vallée de Chamonix-Mont-Blanc (CCVCMB),
+     règlement ECOPROX 2024-2026 (modifié par délibération n° 2026.00013 du
+     05/02/2026) : Chamonix, Les Houches, Servoz, Vallorcine ; « prendra fin
+     au 31/12/2026 » ; « équipements informatiques et numériques » éligibles
+     mais « Les sites internet marchands » dans la liste des dépenses NON
+     éligibles ; seuil 1 000 € HT, 15 % (+5 % bonus), aide plafonnée à
+     10 000 €.
    Le site Kota (dès 790 € / 1 290 €) est sous les deux planchers : la page le
    dit au lieu de laisser croire à une aide. Aucune pratique propre au studio
    affirmée au-delà des prix publiés. */
@@ -1051,16 +1077,20 @@ export const websiteAidFaqs = [
     a: "La Ville de Rumilly a sa propre aide pour les commerces, artisans et services avec point de vente, et son règlement (dernière modification votée le 12 décembre 2024) cite la « création de sites internet marchands » parmi les dépenses éligibles. Elle couvre 30 % des dépenses dans le secteur « prioritaire 1 » de la Ville et 10 % dans le secteur « prioritaire 2 », pour un projet compris entre 5 000 et 50 000 € HT ; l'aide de la Région (20 %) peut s'y ajouter si vous y êtes éligible. Elle vise les entreprises de moins de 50 salariés, au chiffre d'affaires d'un million d'euros au plus, avec un point de vente de moins de 400 m². Le règlement fixe les montants jusqu'en 2026 : à partir de 2027, vérifiez auprès de la mairie qu'il a été reconduit.",
   },
   {
+    q: "Quelle aide existe à Sallanches, Megève ou Chamonix pour un site internet ?",
+    a: "Tout dépend de l'intercommunalité, et les deux voisines font l'inverse. La Communauté de communes Pays du Mont-Blanc (Combloux, Les Contamines-Montjoie, Cordon, Demi-Quartier, Domancy, Megève, Passy, Praz-sur-Arly, Saint-Gervais, Sallanches) cite les « sites marchands » parmi les dépenses éligibles de son aide aux commerces avec point de vente en centre-ville ou centre-bourg : 10 % des dépenses, auxquels la Région peut ajouter 20 %, pour un projet compris entre 10 000 et 50 000 € HT, dans une entreprise de 10 salariés au plus avec un point de vente de moins de 150 m². L'étude préalable et la maintenance du site sont exclues. Dans la vallée de Chamonix (Chamonix, Les Houches, Servoz, Vallorcine), l'aide ECOPROX finance l'équipement informatique du point de vente mais exclut expressément les sites internet marchands. Les deux règlements prennent fin le 31 décembre 2026 : à partir de 2027, vérifiez auprès de l'intercommunalité qu'ils ont été reconduits.",
+  },
+  {
     q: "Un site à 790 € ou 1 290 € peut-il être subventionné ?",
-    a: "Pas seul : un site Kota Studio, à partir de 790 € pour une landing page et de 1 290 € pour un site sur-mesure, reste sous les montants minimum de dépenses (5 000 € HT pour Annemasse Agglo et pour la Ville de Rumilly, 10 000 € HT pour la Région). Il peut entrer dans un dossier plus large, par exemple la rénovation de votre vitrine ou l'équipement de votre boutique, si le service instructeur accepte la dépense. Une boutique en ligne, chez nous sur devis, correspond plus directement aux « sites marchands » cités par Annemasse Agglo et par Rumilly. Pour un indépendant sans point de vente, le site reste à financer sur fonds propres : c'est aussi pour cela que nos prix sont publiés.",
+    a: "Pas seul : un site Kota Studio, à partir de 790 € pour une landing page et de 1 290 € pour un site sur-mesure, reste sous les montants minimum de dépenses (5 000 € HT pour Annemasse Agglo et pour la Ville de Rumilly, 10 000 € HT pour la Région et pour le Pays du Mont-Blanc). Il peut entrer dans un dossier plus large, par exemple la rénovation de votre vitrine ou l'équipement de votre boutique, si le service instructeur accepte la dépense. Une boutique en ligne, chez nous sur devis, correspond plus directement aux « sites marchands » cités par Annemasse Agglo, par Rumilly et par le Pays du Mont-Blanc. Pour un indépendant sans point de vente, le site reste à financer sur fonds propres : c'est aussi pour cela que nos prix sont publiés.",
   },
   {
     q: "Qui est exclu de ces aides ?",
-    a: "Ces dispositifs ne financent que des entreprises avec un point de vente qui accueille la clientèle. Le règlement d'Annemasse Agglo exclut notamment les professions libérales, les agences immobilières, les auto-écoles, la restauration rapide, les commerçants non sédentaires et l'artisanat de production sans point de vente. Celui de Rumilly exclut aussi les professions libérales et les agences immobilières, ainsi que les artisans du BTP, même avec un showroom. Les dépenses payées en location, crédit-bail ou leasing ne sont jamais éligibles : un site loué par abonnement ne peut donc pas être subventionné.",
+    a: "Ces dispositifs ne financent que des entreprises avec un point de vente qui accueille la clientèle. Le règlement d'Annemasse Agglo exclut notamment les professions libérales, les agences immobilières, les auto-écoles, la restauration rapide, les commerçants non sédentaires et l'artisanat de production sans point de vente. Ceux de Rumilly et du Pays du Mont-Blanc excluent aussi les professions libérales et les agences immobilières, ainsi que les artisans du BTP, même avec un showroom ; dans la vallée de Chamonix, l'aide ECOPROX exclut même les sites internet marchands. Les dépenses payées en location, crédit-bail ou leasing ne sont jamais éligibles : un site loué par abonnement ne peut donc pas être subventionné.",
   },
   {
     q: "Faut-il demander l'aide avant de signer le devis du site ?",
-    a: "Oui, c'est la règle qui fait perdre le plus de dossiers. La Région refuse toute dépense engagée avant le dépôt de la demande : un devis signé, un bon de commande ou une prestation commencée rend la dépense inéligible. À Annemasse Agglo comme à Rumilly, c'est la réception de la lettre d'intention qui ouvre l'éligibilité. Demandez donc des devis, déposez le dossier, attendez l'accusé de réception, puis seulement signez.",
+    a: "Oui, c'est la règle qui fait perdre le plus de dossiers. La Région refuse toute dépense engagée avant le dépôt de la demande : un devis signé, un bon de commande ou une prestation commencée rend la dépense inéligible. À Annemasse Agglo comme à Rumilly, c'est la réception de la lettre d'intention qui ouvre l'éligibilité ; dans le Pays du Mont-Blanc, c'est la date de l'accusé de réception de la Région. Demandez donc des devis, déposez le dossier, attendez l'accusé de réception, puis seulement signez.",
   },
   {
     q: "Et à Saint-Julien-en-Genevois, Annecy ou Thonon ?",
@@ -1068,7 +1098,7 @@ export const websiteAidFaqs = [
   },
 ];
 
-/* Les 5 étapes affichées sous la Q7 (« Faut-il demander l'aide avant de signer
+/* Les 5 étapes affichées sous la Q8 (« Faut-il demander l'aide avant de signer
    le devis ? »), reprises mot pour mot dans le HowTo. */
 export const websiteAidSteps = [
   { name: "Vérifier son éligibilité", text: "Appelez le service économique de votre intercommunalité : point de vente, effectif, chiffre d'affaires, commune, nature des dépenses." },
@@ -1136,7 +1166,7 @@ export const GUIDE_DATES = {
   [GOOGLE_DELAY_PATH]: { published: "2026-11-28", updated: "28 novembre 2026" },
   [RENT_OR_BUY_PATH]: { published: "2026-12-02", updated: "2 décembre 2026" },
   [LEGAL_NOTICE_PATH]: { published: "2026-12-04", updated: "4 décembre 2026" },
-  [WEBSITE_AID_PATH]: { published: "2026-12-09", updated: "13 décembre 2026" },
+  [WEBSITE_AID_PATH]: { published: "2026-12-09", updated: "15 décembre 2026" },
 };
 
 /* Première mise en ligne des pages villes/zones (SEO-JOURNAL.md). La date de
