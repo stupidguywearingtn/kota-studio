@@ -3267,6 +3267,7 @@ ChatGPT / Perplexity)_
 - "création site internet Saint-Julien-en-Genevois" : absent (Aladom, Infomaniak partenaire Genevois Informatique ×6, 118712 ×2, haute-savoie-tourisme, PagesJaunes, edana.ch, lucasfonseque Genève, Annecy Web).
 - "refonte site internet Haute-Savoie" : absent (TED/BOAMP ×4, Ametys, 118712, Malt ×2, lucasfonseque ×2, Infomaniak partenaires ×4, Wikipédia, Syane).
 - `site:kotastudio.fr` : 0 page du domaine.
+Après déploiement (`1b70502`) : le guide aides sert la Q5 « Sallanches, Megève ou Chamonix » et « 15 décembre 2026 » ×3, lien vers `/creation-site-internet-cluses` servi ; sitemap servi avec lastmod 2026-12-15 ; `/` en 200. IndexNow (guide, sitemap, llms.txt) : HTTP 200. Item 40(a) déjà fait (contrôle de routine seulement au prochain run).
 
 ### 2026-12-14
 - "agence web Lyon création site internet" : absent (La Fabrique du Net ×n, Clutch YMHB, digitiz ×2, lucasfonseque, PagesJaunes, tool-advisor ×2, Codeur blog, 118712).
