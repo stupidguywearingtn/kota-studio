@@ -1315,3 +1315,9 @@ html.kl-lock{overflow:hidden}
 @keyframes ki-pulse{to{stroke-dashoffset:-260}}
 .ki-ops__live{position:absolute;left:14px;bottom:13px;font:600 11px/1 "JetBrains Mono",monospace;color:#5fd39a;animation:kcaret-blink 1.6s steps(1) infinite}
 @media (prefers-reduced-motion:reduce){#inclus .ki *{animation:none !important;opacity:1 !important}}
+
+/* Critique 15/12 : bloc de code sans vide en bas, carte vedette 3D plus grande */
+@media (min-width:1024px){
+  .k-bx--code .k-code-fill{font-size:14.5px;line-height:1.85;padding:22px}
+  .ks3-feat{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) !important}
+}

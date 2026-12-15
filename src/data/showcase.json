@@ -975,6 +975,27 @@
     "ratio": "1280/800"
    },
    "featured": false
+  },
+  {
+   "id": "wsc-luxury-grooming-50",
+   "name": "Aethel",
+   "sector": "Barbier haut de gamme",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-luxury-grooming-50-d.mp4",
+    "dPoster": "/labo-media/wsc-luxury-grooming-50-d-poster.webp",
+    "m": "/labo-media/wsc-luxury-grooming-50-m.mp4",
+    "mPoster": "/labo-media/wsc-luxury-grooming-50-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
   }
  ]
 }

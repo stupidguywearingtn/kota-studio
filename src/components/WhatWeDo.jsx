@@ -1,7 +1,5 @@
-import { useRef } from "react";
 import { whatWeDo } from "../data/content";
 import Button from "./Button";
-import { ReelVideo, BrowserFrame, useReelIndex } from "./Reel";
 import DeviceDuo from "./DeviceDuo";
 
 /* SECTION — CE QU'ON FAIT (« 2 formules, 0 template »)
@@ -11,19 +9,13 @@ import DeviceDuo from "./DeviceDuo";
      l'onglet actif suivent la vidéo. */
 
 function SiteVisual({ card }) {
-  const ref = useRef(null);
-  const { pages, seg, base } = card.reel;
-  const i = useReelIndex(ref, { seg, count: pages.length, lead: 0.2 });
+  const { pages, base } = card.reel;
   return (
     <div className="kf__visual kf__visual--mat">
-      <BrowserFrame url={pages[i].url} className="kf__browser">
-        <ReelVideo base={base} videoRef={ref} width="1600" height="900" label="Vidéo : quatre pages du site Markus Immobilier" />
-      </BrowserFrame>
+      <DeviceDuo name="Markus Immobilier" media={{ d: `${base}.mp4`, dPoster: `${base}-poster.webp`, mPoster: "/work/mk-m-600.webp" }} />
       <ol className="kf__tabs" aria-label="Pages montrées">
-        {pages.map((p, n) => (
-          <li key={p.tab} className={n === i ? "is-on" : ""}>
-            {p.tab}
-          </li>
+        {pages.map((p) => (
+          <li key={p.tab}>{p.tab}</li>
         ))}
       </ol>
     </div>
