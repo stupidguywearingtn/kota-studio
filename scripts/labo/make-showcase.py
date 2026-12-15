@@ -87,6 +87,22 @@ for slug, name, sector in WSC_VITRINE:
     })
     WSC_GARDES.append(f"wsc-{slug}")
 
+# Vidéos ordinateur « tournées comme un humain » (souris, 1920x1080 ramené à
+# 1280, 30 i/s ; sources : dossier projet labo/videos-humain) : remplacent la
+# version ordinateur des 10 favoris. Le téléphone garde l'ancienne vidéo.
+HUMAIN = {
+    "genz-kilnhouse-tin-can-playbook": "kilnhouse", "genz-perfume-ecorce-showcase": "ecorce",
+    "genz-lays-crunch-experience": "crunch-lab", "genz-restaurant-premium": "the-wok",
+    "genz-lipstick-3d-site-notes": "roselle", "genz-matchday-arena-showcase": "matchday",
+    "genz-vikram-nila-wedding-showcase": "vikram-nila", "genz-vinara-website-build-story": "vinara",
+    "genz-aeriongt-master": "aerion-gt", "genz-drift-ecommerce": "drify",
+}
+for p_ in pool:
+    h = HUMAIN.get(p_["id"])
+    if h:
+        p_["media"]["d"] = f"/labo-media/h-{h}-d.mp4"
+        p_["media"]["dPoster"] = f"/labo-media/h-{h}-d-poster.webp"
+
 rank = {k: i for i, k in enumerate(FAVORIS)}
 wrank = {k: i for i, k in enumerate(WSC_GARDES)}
 ORIG = {"genz": 1, "kota": 2, "wsc": 3}
