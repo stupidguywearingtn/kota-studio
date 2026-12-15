@@ -14,8 +14,8 @@ export const brand = {
 
 export const nav = {
   links: [
-    { label: "Ce qu'on fait", href: "#ce-quon-fait" },
-    { label: "Réalisations", href: "#realisations" },
+    { label: "Sites 3D", href: "#sites-3d" },
+    { label: "Résultats clients", href: "#realisations" },
     { label: "Process", href: "#process" },
     { label: "Offres", href: "#offre" },
     { label: "FAQ", href: "#faq" },
@@ -51,7 +51,17 @@ export const hero = {
   primaryCta: { label: "Réserver un appel gratuit", href: "#contact" },
   secondaryCta: { label: "Voir les réalisations", href: "#realisations" },
   facts: ["Dès 790 €", "En ligne en 14 jours", "Appel offert"],
-  reel: { desktop: "/work/video/hero-screen-d", mobile: "/work/video/hero-screen-m", phoneSolo: "/work/video/hero-solo-m", seg: 6 },
+  /* Vidéo des écrans : 4 sites 3D de la vitrine (5 s chacun), voir
+     src/data/showcase.json. Le mot du titre tourne à son propre rythme
+     (wordEvery, en secondes), indépendamment de la vidéo. */
+  reel: { desktop: "/work/video/hero3d-d", mobile: "/work/video/hero3d-m", phoneSolo: "/work/video/hero3d-solo-m", seg: 5 },
+  wordEvery: 2.2,
+  sites: [
+    { name: "Kilnhouse", kind: "Brasserie · canette 3D au scroll" },
+    { name: "Écorce", kind: "Parfum · carrousel de flacons 3D" },
+    { name: "Roselle", kind: "Cosmétique · rouge à lèvres 3D" },
+    { name: "Matchday Arena", kind: "Stade · visite 3D des places" },
+  ],
   slides: [
     {
       word: "vend",
@@ -188,9 +198,9 @@ export const promises = {
 
 /* -- 5. NOS RÉALISATIONS --------------------------------------------------- */
 export const work = {
-  tag: "Nos réalisations",
-  title: "De vrais sites,",
-  highlight: "en ligne.",
+  tag: "Résultats clients",
+  title: "Résultats",
+  highlight: "clients.",
   subtitle:
     "Chaque projet a sa page : le client, ce qu'on a fait, le résultat. Les captures viennent des sites réellement en ligne.",
   cardCta: "Voir le projet",
@@ -232,7 +242,7 @@ export const projects = [
       { src: "/work/tc-fiche-1600.webp", alt: "Tel & Cash : fiche produit iPhone 15 avec choix de l'état, de la couleur et du stockage", caption: "Fiche produit : état, couleur, stockage, retrait en magasin" },
       { src: "/work/tc-boutique-1600.webp", alt: "Tel & Cash : section « Pas un entrepôt, une vraie boutique » avec la photo du magasin", caption: "Le magasin d'Angers, mis en avant" },
     ],
-    reel: { desktop: "/work/video/cs-d", mobile: "/work/video/cs-m" },
+    reel: { desktop: "/work/video/cs-d", mobile: "/work/video/cs-m", duoMobile: "/work/video/tc-duo-m" },
     story: {
       client:
         "PC Angers, un magasin de smartphones reconditionnés au 10 rue Saint-Étienne, en plein centre d'Angers. Une clientèle fidèle en boutique, mais pas encore de boutique en ligne. Il lui fallait une boutique crédible face aux géants du reconditionné, sans perdre son atout : un vrai magasin où l'on peut venir chercher son téléphone.",

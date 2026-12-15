@@ -816,11 +816,14 @@ h1 .text-or, h2 .text-or, h3 .text-or{
 .kh__rotor{display:block;margin-top:.1em}
 .kh__card{--kh-padx:.2em;position:relative;display:inline-block;vertical-align:top;height:1.14em;padding:0 var(--kh-padx);overflow:hidden;
   background:var(--hi);color:var(--ink);border-radius:.13em;box-shadow:.075em .075em 0 #0b1a14;transform:rotate(-1.6deg);
-  transition:width .6s cubic-bezier(.75,0,.2,1)}
-.kh__word{position:absolute;left:var(--kh-padx);top:0;line-height:1.14em;white-space:nowrap;transform:translateY(112%)}
+  transition:width .42s cubic-bezier(.6,0,.2,1) .14s}
+/* Mot qui tourne : l'ancien monte et s'évapore (flou + fondu, fini avant
+   l'arrivée du suivant), le nouveau monte depuis le bas. Jamais deux mots
+   lisibles en même temps. */
+.kh__word{position:absolute;left:var(--kh-padx);top:0;line-height:1.14em;white-space:nowrap;opacity:0;transform:translateY(55%);filter:blur(6px)}
 .kh__card:not([style]) .kh__word.is-on{position:relative;left:0}
-.kh__word.is-on{transform:none;transition:transform .6s cubic-bezier(.75,0,.2,1)}
-.kh__word.is-out{transform:translateY(-112%);transition:transform .6s cubic-bezier(.75,0,.2,1)}
+.kh__word.is-on{opacity:1;transform:none;filter:none;transition:transform .5s cubic-bezier(.2,.9,.25,1) .2s,opacity .3s ease .2s,filter .4s ease .2s}
+.kh__word.is-out{opacity:0;transform:translateY(-60%);filter:blur(8px);transition:transform .36s cubic-bezier(.5,0,.9,.6),opacity .18s ease,filter .26s ease}
 .kh__sub{margin-top:16px;max-width:38ch;font-size:17px;line-height:1.5;color:var(--onmat)}
 .kh__ctas{margin-top:20px;display:flex;flex-direction:column;gap:12px}
 .kh__ctas .btn-3d{width:100%}
@@ -1082,3 +1085,25 @@ html.kl-lock{overflow:hidden}
 .kl-modal__credit{font-size:14px;color:var(--ink2)}
 .kl-modal__credit a,.kl-modal__live{text-decoration:underline;text-underline-offset:3px;font-weight:600;color:var(--ink)}
 .kl-card__credit{font-size:13px;color:var(--ink2);opacity:.85}
+
+/* ===== Vitrine 3D : vrais appareils (DeviceDuo) ===== */
+.kd-duo > .kd__devices{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2}
+.kd-duo > .kd__screen{z-index:1}
+.kd-duo .kd__screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.kd-duo{filter:drop-shadow(0 18px 22px rgba(4,14,10,.28))}
+.ks3-card{text-align:left;cursor:pointer;color:inherit;font:inherit;padding:0}
+.ks3-card__media{display:block;padding:26px 22px 18px;background:var(--paper2) url(/hand/paper.jpg) 0 0/512px;border-bottom:2px solid var(--ink)}
+.ks3-card .kw-card__name{display:block}
+.ks3-card .kl-badge{margin-bottom:2px}
+.ks3-card .kl-card__credit{display:block;margin-top:6px}
+.ks3-feat .kd-duo{filter:drop-shadow(0 26px 30px rgba(0,0,0,.45))}
+.ks3-fx{margin-top:18px}
+.ks3-fx li{color:var(--onmat)}
+.kl-badge--mat{background:transparent;color:var(--onmat);border-color:var(--onmat2)}
+.kl-modal__box.mat{color:var(--onmat)}
+.kl-modal__box.mat .kl-modal__sector,.kl-modal__box.mat .kl-modal__credit{color:var(--onmat2)}
+.kl-modal__box.mat .kl-modal__credit a,.kl-modal__box.mat .kl-modal__live,.kl-modal__box.mat .kl-modal__close{color:var(--onmat)}
+.kl-modal__media{padding-right:0}
+.kw-shot--duo{padding:22px 18px 16px !important}
+.kw-reel--duo{width:100%}
+.kf__phone--real{width:min(56%,250px);margin:0 auto}

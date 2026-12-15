@@ -3,7 +3,7 @@
   "width": 1446,
   "height": 898,
   "src": "/devices/hero-devices.webp",
-  "poster": "/devices/hero-devices-poster.webp",
+  "poster": "/devices/hero3d-poster.webp",
   "screens": {
     "laptop": {
       "quad": [
@@ -50,7 +50,7 @@
   },
   "mobile": {
     "src": "/devices/hero-devices-mobile.webp",
-    "poster": "/devices/hero-devices-mobile-poster.webp",
+    "poster": "/devices/hero3d-mobile-poster.webp",
     "width": 790,
     "height": 1536,
     "solo": true,

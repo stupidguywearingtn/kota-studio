@@ -55,12 +55,14 @@ export default function Home() {
       <main>
         <Hero />
         <MarqueeLogos />
-        <WhatWeDo />
+        {/* Les sites 3D remplacent « 2 formules, 0 template » à cette place (15/12/2026) */}
+        <Labo />
         <Promises />
         <Work />
-        <Labo />
         <Process />
         <Included />
+        {/* « 2 formules, 0 template » : place provisoire, Yanis choisira où la mettre */}
+        <WhatWeDo />
         <Offer />
         <FinalCta />
         <Faq />

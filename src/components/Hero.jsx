@@ -8,9 +8,8 @@ import DeviceStage from "./DeviceStage";
 const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /* HERO v2 — « la preuve d'abord ».
-   Le mot surligné du titre, l'adresse affichée dans le navigateur et le
-   résultat mis en avant changent ENSEMBLE, au rythme de la vidéo des
-   vrais sites clients (voir content.js > hero.slides).
+   Le mot surligné du titre et le résultat mis en avant changent ensemble,
+   vite (hero.wordEvery). Les écrans montrent les sites 3D de la vitrine.
    Mobile : titre, phrase, bouton, puis le téléphone qui joue la vidéo
    verticale, au-dessus de la ligne de flottaison. */
 export default function Hero() {
@@ -20,8 +19,16 @@ export default function Hero() {
   const phoneRef = useRef(null); // téléphone de la scène ordinateur
   const phoneMRef = useRef(null); // téléphone seul (mobile)
   const master = isDesk ? laptopRef : phoneMRef;
-  const idx = useReelIndex(master, { seg: reel.seg, count: slides.length });
-  const s = slides[idx];
+  const siteIdx = useReelIndex(master, { seg: reel.seg, count: hero.sites.length });
+  const site = hero.sites[siteIdx];
+
+  /* Le mot du titre tourne vite (hero.wordEvery s), à son propre rythme. */
+  const [idx, setIdx] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setIdx((i) => (i + 1) % slides.length), hero.wordEvery * 1000);
+    return () => clearInterval(id);
+  }, [slides.length]);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
@@ -131,12 +138,12 @@ export default function Hero() {
           <DeviceStage variant="mobile" reel={hero.reel} phoneRef={phoneMRef} active={!isDesk} className="kh__devices kh__devices--m" />
 
           <p className="kh__ticket" aria-live="polite">
-            <span className="kh__ticket-url">{s.site}</span>
-            <span className="kh__ticket-kind">{s.kind}</span>
+            <span className="kh__ticket-url">{site.name}</span>
+            <span className="kh__ticket-kind">{site.kind}</span>
           </p>
 
           <span className="kh__note hand" aria-hidden="true">
-            vrais sites clients, en ligne
+            sites 3D, filmés en vrai
           </span>
         </div>
       </div>
@@ -154,7 +161,7 @@ export default function Hero() {
                   {x.site} : voir le projet
                   <span aria-hidden="true"> →</span>
                 </Link>
-                {i === idx && <i key={`bar-${idx}`} className="kh__pbar" style={{ animationDuration: `${reel.seg}s` }} aria-hidden="true" />}
+                {i === idx && <i key={`bar-${idx}`} className="kh__pbar" style={{ animationDuration: `${hero.wordEvery}s` }} aria-hidden="true" />}
               </div>
             </li>
           ))}
