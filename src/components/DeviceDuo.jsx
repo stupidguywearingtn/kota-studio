@@ -35,7 +35,7 @@ function useLazyVideos(rootRef, enabled) {
   }, [rootRef, enabled]);
 }
 
-function Screen({ s, W, H, src, poster, label }) {
+function Screen({ s, W, H, src, poster, label, children }) {
   const [tl, , br] = s.quad;
   const m = `url(${s.mask})`;
   return (
@@ -52,7 +52,9 @@ function Screen({ s, W, H, src, poster, label }) {
         maskSize: "100% 100%",
       }}
     >
-      {src ? (
+      {children ? (
+        <div className="kd__ui">{children}</div>
+      ) : src ? (
         <video data-src={src} poster={poster} muted loop playsInline preload="none" aria-label={label} />
       ) : (
         poster && <img src={poster} alt="" loading="lazy" decoding="async" />
@@ -62,7 +64,7 @@ function Screen({ s, W, H, src, poster, label }) {
   );
 }
 
-export default function DeviceDuo({ media, name, variant = "duo", className = "", live = true }) {
+export default function DeviceDuo({ media = {}, name = "", variant = "duo", className = "", live = true, laptop, phone }) {
   const ref = useRef(null);
   useLazyVideos(ref, live);
   const solo = variant === "phone";
@@ -72,11 +74,15 @@ export default function DeviceDuo({ media, name, variant = "duo", className = ""
   const stem = v.src.replace(/\.webp$/, "");
   return (
     <div ref={ref} className={`kd kd-duo kd-duo--${variant} ${className}`} style={{ aspectRatio: `${W} / ${H}` }}>
-      {!solo && (media.d || media.dPoster) && (
-        <Screen s={v.screens.laptop} W={W} H={H} src={live ? media.d : null} poster={media.dPoster} label={`Vidéo : le site ${name} sur ordinateur`} />
+      {!solo && (laptop || media.d || media.dPoster) && (
+        <Screen s={v.screens.laptop} W={W} H={H} src={live ? media.d : null} poster={media.dPoster} label={`Vidéo : le site ${name} sur ordinateur`}>
+          {laptop}
+        </Screen>
       )}
-      {(media.m || media.mPoster) && (
-        <Screen s={v.screens.phone} W={W} H={H} src={live ? media.m : null} poster={media.mPoster} label={`Vidéo : le site ${name} sur téléphone`} />
+      {(phone || media.m || media.mPoster) && (
+        <Screen s={v.screens.phone} W={W} H={H} src={live ? media.m : null} poster={media.mPoster} label={`Vidéo : le site ${name} sur téléphone`}>
+          {phone}
+        </Screen>
       )}
       <img
         src={`${stem}.webp`}
