@@ -43,3 +43,17 @@ Options : `--speed` (px/s), `--maxdur` (durée max du défilement, 36 s), `--wai
 Sites sans barre de défilement (pilotés à la molette ou à la souris) : le script le détecte et simule molette + balayage de souris.
 
 `shots2video.py` transforme une série de captures (une par section) en vidéo qui défile de section en section.
+
+## Filmer « comme un humain » (`scripts/labo/human.mjs`)
+
+Pour les vidéos de démonstration : écran 1920×1080 à 60 i/s, curseur visible, intro gardée en entier, défilement continu à la molette avec un arrêt très court à chaque section, clics sur les flèches « suivant » et jusqu'à 3 ajouts au panier.
+L'horloge du site est virtuelle (`vtime.js`) : chaque image vaut exactement 1/60 s de la vie du site, donc les animations gardent leur vraie vitesse même sur une machine lente (plus de héros qui « tourne à toute vitesse »).
+
+```bash
+cd scripts/labo && npm install
+node human.mjs crunch-lab http://localhost:4173/ ./videos            # 1920×1080, 60 i/s
+# options : --speed (px/s), --intro (s max), --maxdur (s), --crf, --cursor 0, --plan plan.json
+# Windows avec carte graphique : set CHROME_GPU=1 (calcul plus rapide)
+```
+
+`plan.json` (facultatif) : `{ "speed": 1500, "intro": 6, "maxClicks": 4, "clicksPerStop": 3, "noInteract": false, "escapeAfterBuy": false }`.
