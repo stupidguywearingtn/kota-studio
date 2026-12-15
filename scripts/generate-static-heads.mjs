@@ -283,6 +283,11 @@ writeRoute("/yanis", {
   noindex: true,
 });
 
+writeRoute("/projets-3d", {
+  title: "Sites 3D et effets waouh : tous les projets | Kota Studio",
+  description: "Sites 3D, vidéo et animations au scroll, filmés en vrai défilement : projets Kota Studio, Gen Z Web Developer et Wow Sites Club.",
+});
+
 writeRoute("/mentions-legales", {
   title: "Mentions légales | Kota Studio",
   description:

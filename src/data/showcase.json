@@ -1,0 +1,980 @@
+{
+ "items": [
+  {
+   "id": "genz-kilnhouse-tin-can-playbook",
+   "name": "Kilnhouse",
+   "sector": "Brasserie artisanale",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Design de Gen Z Web Developer, reconstruit par Kota Studio",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Three.js",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "canette qui traverse la page",
+    "versement au scroll",
+    "pack de 6 à composer"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/h-kilnhouse-d.mp4",
+    "dPoster": "/labo-media/h-kilnhouse-d-poster.webp",
+    "m": "/labo-media/kilnhouse-m.mp4",
+    "mPoster": "/labo-media/kilnhouse-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": true
+  },
+  {
+   "id": "genz-perfume-ecorce-showcase",
+   "name": "ÉCORCE",
+   "sector": "Parfum",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Design de Gen Z Web Developer, reconstruit par Kota Studio",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Three.js",
+    "GSAP"
+   ],
+   "effects": [
+    "carrousel de flacons",
+    "tunnel",
+    "composition olfactive"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/h-ecorce-d.mp4",
+    "dPoster": "/labo-media/h-ecorce-d-poster.webp",
+    "m": "/labo-media/ecorce-m.mp4",
+    "mPoster": "/labo-media/ecorce-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": true
+  },
+  {
+   "id": "genz-lays-crunch-experience",
+   "name": "Crunch Lab",
+   "sector": "Chips",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Design de Gen Z Web Developer, reconstruit par Kota Studio",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Three.js",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "paquets 3D",
+    "mur des saveurs",
+    "box à composer"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/h-crunch-lab-d.mp4",
+    "dPoster": "/labo-media/h-crunch-lab-d-poster.webp",
+    "m": "/labo-media/lays-m.mp4",
+    "mPoster": "/labo-media/lays-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": true
+  },
+  {
+   "id": "genz-restaurant-premium",
+   "name": "The Wok",
+   "sector": "Restaurant chinois en bord de mer",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Design de Gen Z Web Developer, reconstruit par Kota Studio",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Three.js",
+    "GSAP"
+   ],
+   "effects": [
+    "table qui tourne",
+    "carte qui se feuillette au scroll",
+    "réservation"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/h-the-wok-d.mp4",
+    "dPoster": "/labo-media/h-the-wok-d-poster.webp",
+    "m": "/labo-media/the-wok-m.mp4",
+    "mPoster": "/labo-media/the-wok-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": true
+  },
+  {
+   "id": "genz-lipstick-3d-site-notes",
+   "name": "Roselle Lip Lab",
+   "sector": "Cosmétique",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Design de Gen Z Web Developer, reconstruit par Kota Studio",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Three.js",
+    "GSAP"
+   ],
+   "effects": [
+    "étui qui s'ouvre",
+    "ruban",
+    "nuancier"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/h-roselle-d.mp4",
+    "dPoster": "/labo-media/h-roselle-d-poster.webp",
+    "m": "/labo-media/roselle-m.mp4",
+    "mPoster": "/labo-media/roselle-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": true
+  },
+  {
+   "id": "genz-matchday-arena-showcase",
+   "name": "Matchday Arena",
+   "sector": "Stade de football",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Design de Gen Z Web Developer, reconstruit par Kota Studio",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Three.js"
+   ],
+   "effects": [
+    "vol jusqu'au siège",
+    "vue depuis la place"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/h-matchday-d.mp4",
+    "dPoster": "/labo-media/h-matchday-d-poster.webp",
+    "m": "/labo-media/matchday-m.mp4",
+    "mPoster": "/labo-media/matchday-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": true
+  },
+  {
+   "id": "genz-vikram-nila-wedding-showcase",
+   "name": "Vikram & Nila",
+   "sector": "Mariage tamoul",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Design de Gen Z Web Developer, reconstruit par Kota Studio",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Three.js",
+    "GSAP"
+   ],
+   "effects": [
+    "visite d'un temple en 3D",
+    "lanternes",
+    "RSVP"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/h-vikram-nila-d.mp4",
+    "dPoster": "/labo-media/h-vikram-nila-d-poster.webp",
+    "m": "/labo-media/vikram-nila-m.mp4",
+    "mPoster": "/labo-media/vikram-nila-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": true
+  },
+  {
+   "id": "genz-vinara-website-build-story",
+   "name": "Vinara Infra",
+   "sector": "Infrastructure, Inde",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Design de Gen Z Web Developer, reconstruit par Kota Studio",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Three.js",
+    "GSAP"
+   ],
+   "effects": [
+    "plan de site en 3D",
+    "arc de services"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/h-vinara-d.mp4",
+    "dPoster": "/labo-media/h-vinara-d-poster.webp",
+    "m": "/labo-media/vinara-m.mp4",
+    "mPoster": "/labo-media/vinara-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": true
+  },
+  {
+   "id": "genz-aeriongt-master",
+   "name": "Aerion GT",
+   "sector": "Location de voitures de luxe",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Projet de Gen Z Web Developer",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Next.js",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "fiche technique animée",
+    "carrousel de voitures"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/h-aerion-gt-d.mp4",
+    "dPoster": "/labo-media/h-aerion-gt-d-poster.webp",
+    "m": "/labo-media/aeriongt-master-m.mp4",
+    "mPoster": "/labo-media/aeriongt-master-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": true
+  },
+  {
+   "id": "genz-drift-ecommerce",
+   "name": "DRIFY",
+   "sector": "Boutique de vêtements",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Projet de Gen Z Web Developer",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Next.js",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "vidéos de looks",
+    "boutique"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/h-drify-d.mp4",
+    "dPoster": "/labo-media/h-drify-d-poster.webp",
+    "m": "/labo-media/drift-ecommerce-m.mp4",
+    "mPoster": "/labo-media/drift-ecommerce-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "genz-cafe-3d-scroll",
+   "name": "Mise en Place",
+   "sector": "Café",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Projet de Gen Z Web Developer",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Next.js",
+    "React Three Fiber",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "séquence de 900+ images au scroll"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/cafe-3d-scroll-d.mp4",
+    "dPoster": "/labo-media/cafe-3d-scroll-d-poster.webp",
+    "m": "/labo-media/cafe-3d-scroll-m.mp4",
+    "mPoster": "/labo-media/cafe-3d-scroll-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "genz-car",
+   "name": "VELOX GT-X",
+   "sector": "Voiture de sport",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Projet de Gen Z Web Developer",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Next.js",
+    "GSAP"
+   ],
+   "effects": [
+    "séquence de 720 images au scroll"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/car-d.mp4",
+    "dPoster": "/labo-media/car-d-poster.webp",
+    "m": "/labo-media/car-m.mp4",
+    "mPoster": "/labo-media/car-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "genz-game-of-thrones",
+   "name": "Game of Thrones",
+   "sector": "Fan-site série",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Fan-site non officiel, projet de Gen Z Web Developer",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Next.js",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "séquence de 870 images au scroll"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/game-of-thrones-d.mp4",
+    "dPoster": "/labo-media/game-of-thrones-d-poster.webp",
+    "m": "/labo-media/game-of-thrones-m.mp4",
+    "mPoster": "/labo-media/game-of-thrones-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "genz-avatar",
+   "name": "Pandora",
+   "sector": "Fan-site film",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Fan-site non officiel, projet de Gen Z Web Developer",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Next.js",
+    "Three.js",
+    "GSAP",
+    "Lenis"
+   ],
+   "effects": [
+    "séquence de 1000+ images"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/avatar-d.mp4",
+    "dPoster": "/labo-media/avatar-d-poster.webp",
+    "m": "/labo-media/avatar-m.mp4",
+    "mPoster": "/labo-media/avatar-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "genz-spiderman",
+   "name": "Spider-Man",
+   "sector": "Fan-site film",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Fan-site non officiel, projet de Gen Z Web Developer",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Next.js",
+    "Framer Motion",
+    "GSAP"
+   ],
+   "effects": [
+    "séquence d'images au scroll"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/spiderman-d.mp4",
+    "dPoster": "/labo-media/spiderman-d-poster.webp",
+    "m": "/labo-media/spiderman-m.mp4",
+    "mPoster": "/labo-media/spiderman-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "genz-godzilla",
+   "name": "Godzilla",
+   "sector": "Fan-site film",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Fan-site non officiel, projet de Gen Z Web Developer",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Next.js",
+    "GSAP"
+   ],
+   "effects": [
+    "séquence d'images pilotée à la molette"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/godzilla-d.mp4",
+    "dPoster": "/labo-media/godzilla-d-poster.webp",
+    "m": "/labo-media/godzilla-m.mp4",
+    "mPoster": "/labo-media/godzilla-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "genz-dinosaur",
+   "name": "Dinosaur",
+   "sector": "Fan-site",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Projet de Gen Z Web Developer",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Next.js",
+    "GSAP"
+   ],
+   "effects": [
+    "séquence d'images pilotée à la molette"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/dinosaur-d.mp4",
+    "dPoster": "/labo-media/dinosaur-d-poster.webp",
+    "m": "/labo-media/dinosaur-m.mp4",
+    "mPoster": "/labo-media/dinosaur-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "genz-moana",
+   "name": "Moana",
+   "sector": "Fan-site film",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Fan-site non officiel, projet de Gen Z Web Developer",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Next.js",
+    "GSAP"
+   ],
+   "effects": [
+    "héros vidéo plein écran (une seule section)"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/moana-d.mp4",
+    "dPoster": "/labo-media/moana-d-poster.webp",
+    "m": "/labo-media/moana-m.mp4",
+    "mPoster": "/labo-media/moana-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "genz-noolam-saree-showcase",
+   "name": "NOOLAM",
+   "sector": "Saris de Kanchipuram",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Design de Gen Z Web Developer, reconstruit par Kota Studio",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Three.js",
+    "GSAP"
+   ],
+   "effects": [
+    "essayage",
+    "« Pick a Silk »",
+    "rack 3D"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/noolam-d.mp4",
+    "dPoster": "/labo-media/noolam-d-poster.webp",
+    "m": "/labo-media/noolam-m.mp4",
+    "mPoster": "/labo-media/noolam-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "kota-tel-and-cash",
+   "name": "Tel & Cash",
+   "sector": "Smartphones reconditionnés, Angers",
+   "origin": "kota",
+   "credit": {
+    "label": "Kota Studio",
+    "text": "Site réalisé par Kota Studio"
+   },
+   "tech": [
+    "React",
+    "Vite",
+    "Tailwind"
+   ],
+   "effects": [
+    "fiches produit façon grandes enseignes",
+    "retrait en magasin",
+    "SEO produit"
+   ],
+   "live": "https://www.telandcash.fr",
+   "media": {
+    "d": "/work/video/cs-d.mp4",
+    "dPoster": "/work/video/cs-d-poster.webp",
+    "m": "/work/video/cs-m.mp4",
+    "mPoster": "/work/video/cs-m-poster.webp"
+   },
+   "featured": false
+  },
+  {
+   "id": "kota-markus",
+   "name": "Markus Immobilier",
+   "sector": "Agence immobilière, Villeurbanne",
+   "origin": "kota",
+   "credit": {
+    "label": "Kota Studio",
+    "text": "Site réalisé par Kota Studio"
+   },
+   "tech": [
+    "Next.js",
+    "Supabase"
+   ],
+   "effects": [
+    "vidéo d'intérieur en ouverture",
+    "outil d'estimation",
+    "illustrations dessinées au scroll"
+   ],
+   "live": "https://www.markusimmobilier.fr",
+   "media": {
+    "d": "/work/video/f-site.mp4",
+    "dPoster": "/work/video/f-site-poster.webp",
+    "mPoster": "/work/mk-m-600.webp"
+   },
+   "featured": false
+  },
+  {
+   "id": "kota-imperium",
+   "name": "Imperium Hortis",
+   "sector": "Paysagiste haut de gamme, Côte d'Azur",
+   "origin": "kota",
+   "credit": {
+    "label": "Kota Studio",
+    "text": "Site réalisé par Kota Studio"
+   },
+   "tech": [
+    "Refonte",
+    "FR · EN · IT"
+   ],
+   "effects": [
+    "portfolio",
+    "icônes animées dessinées à la main"
+   ],
+   "live": "https://imperiumhortis.com",
+   "media": {
+    "d": "/work/video/f-landing.mp4",
+    "dPoster": "/work/video/f-landing-poster.webp",
+    "mPoster": "/work/ih-m-600.webp"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-luxury-real-estate-dubai",
+   "name": "Desert Vision",
+   "sector": "Promoteur immobilier de luxe",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-luxury-real-estate-dubai-d.mp4",
+    "dPoster": "/labo-media/wsc-luxury-real-estate-dubai-d-poster.webp",
+    "m": "/labo-media/wsc-luxury-real-estate-dubai-m.mp4",
+    "mPoster": "/labo-media/wsc-luxury-real-estate-dubai-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-luxury-real-estate-39",
+   "name": "Elyse",
+   "sector": "Résidences de luxe",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-luxury-real-estate-39-d.mp4",
+    "dPoster": "/labo-media/wsc-luxury-real-estate-39-d-poster.webp",
+    "m": "/labo-media/wsc-luxury-real-estate-39-m.mp4",
+    "mPoster": "/labo-media/wsc-luxury-real-estate-39-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-ferva-kombucha-74",
+   "name": "Ferva",
+   "sector": "Kombucha artisanal",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-ferva-kombucha-74-d.mp4",
+    "dPoster": "/labo-media/wsc-ferva-kombucha-74-d-poster.webp",
+    "m": "/labo-media/wsc-ferva-kombucha-74-m.mp4",
+    "mPoster": "/labo-media/wsc-ferva-kombucha-74-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-luxury-fashion-28",
+   "name": "Aura",
+   "sector": "Mode, collection capsule",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-luxury-fashion-28-d.mp4",
+    "dPoster": "/labo-media/wsc-luxury-fashion-28-d-poster.webp",
+    "m": "/labo-media/wsc-luxury-fashion-28-m.mp4",
+    "mPoster": "/labo-media/wsc-luxury-fashion-28-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-luxury-hotel-14",
+   "name": "Beyond Expectation",
+   "sector": "Hôtel de luxe",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-luxury-hotel-14-d.mp4",
+    "dPoster": "/labo-media/wsc-luxury-hotel-14-d-poster.webp",
+    "m": "/labo-media/wsc-luxury-hotel-14-m.mp4",
+    "mPoster": "/labo-media/wsc-luxury-hotel-14-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-luxury-car-rental-89",
+   "name": "Luxury Lifestyle Rentals",
+   "sector": "Location de voitures de luxe",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-luxury-car-rental-89-d.mp4",
+    "dPoster": "/labo-media/wsc-luxury-car-rental-89-d-poster.webp",
+    "m": "/labo-media/wsc-luxury-car-rental-89-m.mp4",
+    "mPoster": "/labo-media/wsc-luxury-car-rental-89-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-interior-design-33",
+   "name": "Transforming Houses",
+   "sector": "Architecture et rénovation",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-interior-design-33-d.mp4",
+    "dPoster": "/labo-media/wsc-interior-design-33-d-poster.webp",
+    "m": "/labo-media/wsc-interior-design-33-m.mp4",
+    "mPoster": "/labo-media/wsc-interior-design-33-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-aetheria-wellness-79",
+   "name": "Aetheria",
+   "sector": "Yoga et bien-être",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-aetheria-wellness-79-d.mp4",
+    "dPoster": "/labo-media/wsc-aetheria-wellness-79-d-poster.webp",
+    "m": "/labo-media/wsc-aetheria-wellness-79-m.mp4",
+    "mPoster": "/labo-media/wsc-aetheria-wellness-79-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-asmara-wellness",
+   "name": "Asmara",
+   "sector": "Spa à Bali",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-asmara-wellness-d.mp4",
+    "dPoster": "/labo-media/wsc-asmara-wellness-d-poster.webp",
+    "m": "/labo-media/wsc-asmara-wellness-m.mp4",
+    "mPoster": "/labo-media/wsc-asmara-wellness-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-aure-skincare",
+   "name": "Auré",
+   "sector": "Soins de la peau",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-aure-skincare-d.mp4",
+    "dPoster": "/labo-media/wsc-aure-skincare-d-poster.webp",
+    "m": "/labo-media/wsc-aure-skincare-m.mp4",
+    "mPoster": "/labo-media/wsc-aure-skincare-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-bali-real-estate-78",
+   "name": "Bali Villas",
+   "sector": "Immobilier à Bali",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-bali-real-estate-78-d.mp4",
+    "dPoster": "/labo-media/wsc-bali-real-estate-78-d-poster.webp",
+    "m": "/labo-media/wsc-bali-real-estate-78-m.mp4",
+    "mPoster": "/labo-media/wsc-bali-real-estate-78-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-kavaandcocoffee",
+   "name": "Kava & Co.",
+   "sector": "Café",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-kavaandcocoffee-d.mp4",
+    "dPoster": "/labo-media/wsc-kavaandcocoffee-d-poster.webp",
+    "m": "/labo-media/wsc-kavaandcocoffee-m.mp4",
+    "mPoster": "/labo-media/wsc-kavaandcocoffee-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-restaurant-template",
+   "name": "Dinevo",
+   "sector": "Restaurant",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-restaurant-template-d.mp4",
+    "dPoster": "/labo-media/wsc-restaurant-template-d-poster.webp",
+    "m": "/labo-media/wsc-restaurant-template-m.mp4",
+    "mPoster": "/labo-media/wsc-restaurant-template-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-estetico-caf-88",
+   "name": "Estetico",
+   "sector": "Café-restaurant",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-estetico-caf-88-d.mp4",
+    "dPoster": "/labo-media/wsc-estetico-caf-88-d-poster.webp",
+    "m": "/labo-media/wsc-estetico-caf-88-m.mp4",
+    "mPoster": "/labo-media/wsc-estetico-caf-88-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-fj-tech-constructi-69",
+   "name": "FJ Tech",
+   "sector": "Construction et architecture",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-fj-tech-constructi-69-d.mp4",
+    "dPoster": "/labo-media/wsc-fj-tech-constructi-69-d-poster.webp",
+    "m": "/labo-media/wsc-fj-tech-constructi-69-m.mp4",
+    "mPoster": "/labo-media/wsc-fj-tech-constructi-69-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-the-rare-barber",
+   "name": "The Rare Barber",
+   "sector": "Barbier",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-the-rare-barber-d.mp4",
+    "dPoster": "/labo-media/wsc-the-rare-barber-d-poster.webp",
+    "m": "/labo-media/wsc-the-rare-barber-m.mp4",
+    "mPoster": "/labo-media/wsc-the-rare-barber-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "wsc-luxury-jewellery-74",
+   "name": "Aurum",
+   "sector": "Bijouterie sur mesure",
+   "origin": "wsc",
+   "credit": {
+    "label": "Wow Sites Club",
+    "text": "Démo Wow Sites Club, par Kota Studio"
+   },
+   "tech": [],
+   "effects": [],
+   "live": null,
+   "media": {
+    "d": "/labo-media/wsc-luxury-jewellery-74-d.mp4",
+    "dPoster": "/labo-media/wsc-luxury-jewellery-74-d-poster.webp",
+    "m": "/labo-media/wsc-luxury-jewellery-74-m.mp4",
+    "mPoster": "/labo-media/wsc-luxury-jewellery-74-m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "featured": false
+  }
+ ]
+}

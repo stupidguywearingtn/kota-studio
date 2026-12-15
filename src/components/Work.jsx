@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { work, projects, STATUS_LABEL } from "../data/content";
-import { ReelVideo, BrowserFrame, PhoneFrame } from "./Reel";
+import DeviceDuo from "./DeviceDuo";
 import GoogleResult from "./GoogleResult";
 
 /* SECTION — NOS RÉALISATIONS (id="realisations")
@@ -11,62 +10,28 @@ import GoogleResult from "./GoogleResult";
 
 export const domainOf = (url) => (url ? url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") : "");
 
-function useIsDesk() {
-  const [d, setD] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const on = () => setD(mq.matches);
-    on();
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
-  return d;
-}
-
-/* Capture desktop dans un navigateur + téléphone posé dessus (images fixes). */
-export function DeviceShot({ project, size = "md", eager = false, tone = "paper" }) {
-  const { desktop, cover, mobile, name, liveUrl } = project;
-  const src = size === "lg" ? desktop || cover : cover || desktop;
+/* Vrais appareils (MacBook Pro + iPhone 16 Pro) avec les captures du site. */
+export function DeviceShot({ project }) {
+  const { desktop, cover, mobile, name } = project;
+  const src = desktop || cover;
   if (!src) return null;
   return (
-    <div className={`kw-shot kw-shot--${size}`}>
-      <BrowserFrame url={domainOf(liveUrl) || "aperçu"} tone={tone}>
-        <img
-          src={src}
-          alt={`Le site ${name}, version ordinateur`}
-          loading={eager ? "eager" : "lazy"}
-          decoding="async"
-          width={size === "lg" ? 1600 : 800}
-          height={size === "lg" ? 900 : 450}
-        />
-      </BrowserFrame>
-      {mobile && (
-        <PhoneFrame className="kw-shot__phone">
-          <img src={mobile} alt={`Le site ${name} sur téléphone`} loading={eager ? "eager" : "lazy"} decoding="async" width="600" height="1300" />
-        </PhoneFrame>
-      )}
+    <div className="kw-shot kw-shot--duo">
+      <DeviceDuo live={false} name={name} media={{ d: null, dPoster: src, m: null, mPoster: mobile || src }} />
     </div>
   );
 }
 
-/* Tel & Cash en vidéo : ordinateur (accueil → catalogue → fiche → magasin)
-   + téléphone. Sur téléphone, seule la vidéo verticale se charge. */
+/* Vidéo réelle du site dans les vrais appareils. */
 export function FeaturedReel({ project }) {
-  const isDesk = useIsDesk();
+  const { desktop } = project.reel;
+  const mobile = project.reel.duoMobile || project.reel.mobile;
   return (
-    <div className="kw-reel">
-      <BrowserFrame url={domainOf(project.liveUrl)} className="kw-reel__browser">
-        <ReelVideo
-          base={project.reel.desktop}
-          active={isDesk}
-          width="1600"
-          height="900"
-          label={`Vidéo : accueil, catalogue, fiche produit et page magasin du site ${project.name}`}
-        />
-      </BrowserFrame>
-      <PhoneFrame className="kw-reel__phone">
-        <ReelVideo base={project.reel.mobile} width="720" height="1280" label={`Vidéo : le site ${project.name} sur téléphone`} />
-      </PhoneFrame>
+    <div className="kw-reel kw-reel--duo">
+      <DeviceDuo
+        name={project.name}
+        media={{ d: `${desktop}.mp4`, dPoster: `${desktop}-poster.webp`, m: `${mobile}.mp4`, mPoster: `${mobile}-poster.webp` }}
+      />
     </div>
   );
 }

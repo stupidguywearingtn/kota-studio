@@ -9,13 +9,14 @@ const ORIGINS = [
   ["all", "Tout"],
   ["kota", "Kota Studio"],
   ["genz", "Gen Z Web Developer"],
+  ["wsc", "Wow Sites Club"],
   ["ref", "Références"],
   ["prospect", "Démos prospects"],
 ];
 const FIT = { tres: "Très pertinent", adapt: "Pertinent avec adaptation", explorer: "À explorer", non: "Non retenu" };
 const REUSE = { autorise: "Réutilisation autorisée", "a-verifier": "Licence à vérifier", reference: "Référence uniquement" };
 const CONF = { confirmee: "Correspondance vidéo confirmée", probable: "Correspondance probable", possible: "Correspondance possible", nv: "Non vérifiable" };
-const ORIGIN_BADGE = { kota: ["b--kota", "Kota"], genz: ["b--genz", "Gen Z"], ref: ["b--ref", "Référence"], prospect: ["b--prospect", "Prospect"] };
+const ORIGIN_BADGE = { kota: ["b--kota", "Kota"], genz: ["b--genz", "Gen Z"], ref: ["b--ref", "Référence"], prospect: ["b--prospect", "Prospect"], wsc: ["b--wsc", "Wow Sites"] };
 
 const state = { origin: "all", category: null, tech: null, fit: null, reuse: null, q: "" };
 let DATA = { items: [], notes: [] };

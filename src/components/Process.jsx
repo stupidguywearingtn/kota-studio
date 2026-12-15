@@ -1,38 +1,51 @@
 import { useEffect, useRef, useState } from "react";
 import { process } from "../data/content";
+import DeviceDuo from "./DeviceDuo";
 
 const DUR = 5200; // durée d'affichage de chaque étape (ms)
 
 /* ---------- visuels des 5 étapes (HTML/CSS, aucun asset lourd) ---------- */
-function SceneCall() {
+/* Refonte 15/12/2026 : vrais appareils (photo MacBook + iPhone 16 Pro) et
+   mini-scènes animées au rythme « Thomas » (un événement toutes les ~0,3 s).
+   Les animations ne tournent que sur l'étape active (.k-scene.on). */
+function useTicker(active, every, max) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!active) return setN(0);
+    const id = setInterval(() => setN((x) => Math.min(x + 1, max)), every);
+    return () => clearInterval(id);
+  }, [active, every, max]);
+  return n;
+}
+
+function SceneCall({ active }) {
+  const sec = useTicker(active, 300, 15);
   return (
-    <div className="relative w-full max-w-[420px]">
-      <div className="rounded-2xl border-[1.5px] border-encre bg-white p-5 shadow-[6px_6px_0_#141714]">
-        <div className="flex items-center gap-3">
-          <span className="grid h-12 w-12 place-items-center rounded-full bg-encre font-display text-lg font-black text-hi">K.</span>
-          <div className="min-w-0">
-            <p className="font-semibold">Kota Studio</p>
-            <p className="font-mono text-[11px] uppercase tracking-[.12em] text-taupe">Appel découverte · 15 min</p>
+    <div className="pk pk-call">
+      <DeviceDuo
+        variant="phone"
+        className="pk-call__phone"
+        phone={
+          <div className="pk-callui">
+            <p className="pk-callui__top">Appel découverte</p>
+            <span className="pk-callui__av">
+              K.<i /><i />
+            </span>
+            <p className="pk-callui__name">Kota Studio</p>
+            <p className="pk-callui__time">00:{String(sec).padStart(2, "0")}</p>
+            <div className="pk-callui__wave" aria-hidden="true">
+              {Array.from({ length: 14 }).map((_, i) => <i key={i} style={{ animationDelay: `${(i % 5) * 0.09}s` }} />)}
+            </div>
+            <div className="pk-callui__btns" aria-hidden="true"><b /><b className="end" /></div>
           </div>
-          <span className="ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#1F6B50] px-2.5 py-1 font-mono text-[11px] text-white">
-            <i className="h-1.5 w-1.5 animate-pulse rounded-full bg-hi" /> en cours
-          </span>
-        </div>
-        <div className="k-wave mt-6 flex h-14 items-center justify-center gap-[5px]" aria-hidden="true">
-          {Array.from({ length: 28 }).map((_, i) => (
-            <i key={i} style={{ animationDelay: `${(i % 7) * 0.11}s` }} />
-          ))}
-        </div>
-        <div className="mt-5 flex justify-center gap-3" aria-hidden="true">
-          <span className="grid h-11 w-11 place-items-center rounded-full bg-sable text-lg">🎙</span>
-          <span className="grid h-11 w-11 place-items-center rounded-full bg-hot text-lg text-white">✕</span>
-        </div>
-      </div>
-      <div className="postit absolute -bottom-10 -right-1 w-[170px] rotate-[4deg] rounded-[3px] p-3.5 sm:-right-10 sm:w-[190px] sm:p-4">
-        <p className="font-hand text-[20px] leading-[1.05] sm:text-[22px]">
-          ✓ votre activité<br />✓ vos clients<br />✓ les sites que vous aimez
-        </p>
-      </div>
+        }
+      />
+      <ul className="pk-call__notes">
+        {["Votre activité", "Vos clients", "Les sites que vous aimez"].map((t, i) => (
+          <li key={t} style={{ "--d": `${0.5 + i * 0.4}s` }}><span className="pk-tick" />{t}</li>
+        ))}
+      </ul>
+      <span className="pk-call__hand hand">15 min, offert</span>
     </div>
   );
 }
@@ -66,78 +79,121 @@ function SceneQuote() {
   );
 }
 
-function SceneMockup() {
+function Wire() {
   return (
-    <div className="relative w-full max-w-[470px]">
-      <div className="overflow-hidden rounded-xl border-[1.5px] border-encre bg-[#2C2C2C] shadow-[6px_6px_0_#141714]">
-        <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2 font-mono text-[11px] text-white/70">
-          <span className="h-2.5 w-2.5 rounded-sm bg-[#A259FF]" /> Maquette · Accueil
-          <span className="ml-auto rounded bg-white/10 px-1.5">100 %</span>
-        </div>
-        <div className="p-4">
-          <div className="relative overflow-hidden rounded-md ring-2 ring-[#0D99FF]">
-            <img src="/work/mk-hero-800.webp" alt="" loading="lazy" className="block aspect-[16/9] w-full object-cover object-top" />
-            <span className="absolute left-0 top-0 -translate-y-full bg-[#0D99FF] px-1.5 font-mono text-[10px] text-white">Desktop · 1440</span>
-          </div>
-          <div className="mt-3 flex items-center gap-2">
-            {["#0F172A", "#2563EB", "#F8FAFC", "#F1E25A"].map((c) => (
-              <span key={c} className="h-6 w-6 rounded-full border border-white/30" style={{ background: c }} />
-            ))}
-            <span className="ml-2 font-display text-lg font-black text-white">Aa</span>
-          </div>
-        </div>
-      </div>
-      <div className="absolute -left-3 top-16 max-w-[190px] rounded-2xl rounded-bl-sm border-[1.5px] border-encre bg-white px-3 py-2 text-[13.5px] shadow-[3px_3px_0_#141714] sm:-left-10">
-        « On garde ce bleu, il colle à la marque »
-      </div>
-      <span className="absolute -bottom-4 right-4 rotate-[3deg] rounded-lg border-[1.5px] border-encre bg-hi px-3 py-1.5 font-display text-[15px] font-black shadow-[3px_3px_0_#141714]">
-        ✓ Style validé
-      </span>
+    <div className="pk-wire" aria-hidden="true">
+      <i className="w-nav" /><i className="w-h1" /><i className="w-h2" /><i className="w-btn" /><i className="w-img" />
     </div>
   );
 }
 
+function SceneMockup() {
+  return (
+    <div className="pk pk-duo pk-mock">
+      <DeviceDuo
+        laptop={
+          <div className="pk-figma">
+            <div className="pk-figma__bar"><i />Maquette · Accueil<span>100 %</span></div>
+            <div className="pk-figma__side" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+            <div className="pk-figma__canvas">
+              <div className="pk-figma__frame">
+                <Wire />
+                <img src="/labo-media/ecorce-d-poster.webp" alt="" className="pk-reveal" loading="lazy" />
+                <span className="pk-figma__tag">Desktop · 1440</span>
+              </div>
+              <span className="pk-cursor" aria-hidden="true" />
+            </div>
+          </div>
+        }
+        phone={
+          <div className="pk-mphone">
+            <Wire />
+            <img src="/labo-media/ecorce-m-poster.webp" alt="" className="pk-reveal pk-reveal--late" loading="lazy" />
+          </div>
+        }
+      />
+      <span className="pk-bubble">« On garde ce doré, il colle à la marque »</span>
+      <div className="pk-swatch" aria-hidden="true">
+        {["#3B1D14", "#B8892F", "#F3EDE2", "#7A2E1F"].map((c, i) => <i key={c} style={{ background: c, "--d": `${2.9 + i * 0.12}s` }} />)}
+      </div>
+      <span className="pk-stamp">✓ Style validé</span>
+    </div>
+  );
+}
+
+const CODE = [
+  ["c", "// fait main, sans template"],
+  ["t", '<section class="hero">'],
+  ["", '  <h1>Un rouge qui <em>reste</em></h1>'],
+  ["", '  <Lipstick3D scroll="rotate" />'],
+  ["", '  <a href="#shop">Découvrir</a>'],
+  ["t", "</section>"],
+  ["c", "// version mobile : testée ✓"],
+];
+
 function SceneCode() {
   return (
-    <div className="relative grid w-full max-w-[480px] grid-cols-[1.25fr_.75fr] items-end gap-4">
-      <pre className="m-0 overflow-hidden rounded-xl bg-[#0b0d0b] p-4 font-mono text-[11.5px] leading-[1.6] text-[#dfe6e1] shadow-[6px_6px_0_#141714]">
-        <span className="text-[#7C8A82]">{"// fait main, sans template"}</span>{"\n"}
-        <span className="text-hi">{"<section"}</span>{' class="hero">'}{"\n"}
-        {"  "}<span className="text-hi">{"<h1>"}</span>{"Un site qui "}<span className="text-hot">{"vend"}</span><span className="text-hi">{"</h1>"}</span>{"\n"}
-        {"  "}<span className="text-hi">{"<a"}</span>{' href="#appel">'}{"\n"}
-        {"    Réserver un appel"}{"\n"}
-        {"  "}<span className="text-hi">{"</a>"}</span>{"\n"}
-        <span className="text-hi">{"</section>"}</span>
-        <span className="k-caret" />
-      </pre>
-      <div className="relative mx-auto w-full max-w-[150px] rounded-[22px] bg-[#0b0c0b] p-[5px] shadow-[0_16px_28px_-10px_#0008]">
-        <img src="/work/tc-m-600.webp" alt="" loading="lazy" className="block aspect-[390/844] w-full rounded-[18px] object-cover object-top" />
-      </div>
-      <span className="absolute -top-4 right-2 rotate-[4deg] rounded-full border-[1.5px] border-encre bg-white px-3 py-1 font-mono text-[11.5px] shadow-[2px_2px_0_#141714]">
-        retour n°3 → corrigé ✓
-      </span>
+    <div className="pk pk-duo pk-code">
+      <DeviceDuo
+        media={{ m: "/labo-media/roselle-m.mp4", mPoster: "/labo-media/roselle-m-poster.webp" }}
+        name="Roselle"
+        laptop={
+          <div className="pk-ide">
+            <div className="pk-ide__tabs"><i />hero.jsx<i className="off" />styles.css</div>
+            <div className="pk-ide__body">
+              <ol className="pk-ide__code">
+                {CODE.map(([k, l], i) => (
+                  <li key={i} className={k} style={{ "--d": `${0.2 + i * 0.32}s`, "--n": l.length }}><span>{l}</span></li>
+                ))}
+              </ol>
+              <div className="pk-ide__preview">
+                <img src="/labo-media/roselle-d-poster.webp" alt="" loading="lazy" />
+                <span>aperçu en direct</span>
+              </div>
+            </div>
+          </div>
+        }
+      />
+      <span className="pk-chip pk-chip--1">retour n°3 → corrigé ✓</span>
+      <span className="pk-chip pk-chip--2">mobile ajusté ✓</span>
     </div>
   );
 }
 
 function SceneLive() {
+  const notes = [
+    ["Domaine", "votre-site.fr est branché"],
+    ["Google", "sitemap reçu"],
+    ["IA", "fiche d'identité publiée"],
+    ["Espace admin", "vos accès sont prêts"],
+  ];
   return (
-    <div className="relative w-full max-w-[470px]">
-      <div className="overflow-hidden rounded-xl border-[1.5px] border-encre bg-white shadow-[6px_6px_0_#141714]">
-        <div className="flex items-center gap-1.5 border-b border-encre/10 bg-[#F2F1EC] px-3 py-2">
-          <i className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" /><i className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" /><i className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-          <span className="mx-auto rounded-md bg-white px-3 py-0.5 font-mono text-[11px] text-taupe">🔒 telandcash.fr</span>
-        </div>
-        <img src="/work/mk-hero-800.webp" alt="" loading="lazy" className="block aspect-[16/9] w-full object-cover object-top" />
-      </div>
-      <ul className="absolute -bottom-8 -right-2 grid gap-1.5 rounded-xl border-[1.5px] border-encre bg-hi p-3 font-mono text-[12px] shadow-[4px_4px_0_#141714] sm:-right-8">
-        <li>✓ nom de domaine branché</li>
-        <li>✓ sitemap envoyé à Google</li>
-        <li>✓ espace admin en main</li>
-      </ul>
-      <span className="absolute -left-3 -top-4 rotate-[-4deg] rounded-full bg-[#1F6B50] px-3 py-1 font-mono text-[12px] text-white shadow-[3px_3px_0_#141714]">
-        ● en ligne
-      </span>
+    <div className="pk pk-duo pk-live">
+      <DeviceDuo
+        laptop={
+          <div className="pk-web">
+            <div className="pk-web__bar">
+              <i /><i /><i />
+              <span className="pk-web__url"><b className="pk-lock" /> <em>www.votre-site.fr</em></span>
+            </div>
+            <div className="pk-web__page">
+              <img src="/labo-media/the-wok-d-poster.webp" alt="" loading="lazy" />
+            </div>
+          </div>
+        }
+        phone={
+          <div className="pk-lockscreen">
+            <p className="pk-lockscreen__time">14:00</p>
+            <p className="pk-lockscreen__date">Jour 14</p>
+            <ul>
+              {notes.map(([a, b], i) => (
+                <li key={a} style={{ "--d": `${1.6 + i * 0.45}s` }}><b>{a}</b>{b}</li>
+              ))}
+            </ul>
+          </div>
+        }
+      />
+      <span className="pk-online">● en ligne</span>
     </div>
   );
 }
@@ -204,7 +260,7 @@ export default function Process() {
             <div className="relative h-[300px] sm:h-[440px]">
               {SCENES.map((Scene, i) => (
                 <div key={i} className={`k-scene ${i === cur ? "on" : ""}`} aria-hidden={i !== cur}>
-                  <Scene />
+                  <Scene key={i === cur ? "on" : "off"} active={i === cur && seen} />
                 </div>
               ))}
             </div>

@@ -1,7 +1,8 @@
 import { useRef } from "react";
 import { whatWeDo } from "../data/content";
 import Button from "./Button";
-import { ReelVideo, BrowserFrame, PhoneFrame, useReelIndex } from "./Reel";
+import { ReelVideo, BrowserFrame, useReelIndex } from "./Reel";
+import DeviceDuo from "./DeviceDuo";
 
 /* SECTION — CE QU'ON FAIT (« 2 formules, 0 template »)
    Refonte v2 : chaque formule montre un VRAI site client qui défile.
@@ -32,9 +33,9 @@ function SiteVisual({ card }) {
 function LandingVisual({ card }) {
   return (
     <div className="kf__visual kf__visual--paper">
-      <PhoneFrame className="kf__phone kb-phone--onpaper">
-        <ReelVideo base={card.reel.base} width="720" height="1280" label="Vidéo : la page d'accueil d'Imperium Hortis sur téléphone, de haut en bas" />
-      </PhoneFrame>
+      <div className="kf__phone kf__phone--real">
+        <DeviceDuo variant="phone" name="Imperium Hortis" media={{ m: `${card.reel.base}.mp4`, mPoster: `${card.reel.base}-poster.webp` }} />
+      </div>
       <span className="kf__note hand" aria-hidden="true">
         {card.note}
         <svg viewBox="0 0 60 40" width="60" height="40" aria-hidden="true">

@@ -24,6 +24,7 @@ import RentOrBuyPage from "./pages/RentOrBuyPage";
 import LegalNoticeGuidePage from "./pages/LegalNoticeGuidePage";
 import WebsiteAidPage from "./pages/WebsiteAidPage";
 import YanisPage from "./pages/YanisPage";
+import Projets3dPage from "./pages/Projets3dPage";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -146,6 +147,7 @@ export default function App() {
         {/* Pages villes SEO local (src/data/cities.js) — catch-all volontaire,
             gère aussi le 404 propre pour un slug inconnu (comme /projets/:slug). */}
         <Route path="/yanis" element={<YanisPage />} />
+        <Route path="/projets-3d" element={<Projets3dPage />} />
         <Route path="/:citySlug" element={<CityPage />} />
         {/* URL à plusieurs segments inconnue (ex. /a/b) : servie par dist/404.html
             en HTTP 404 ; CityPage sans slug connu affiche « Page introuvable ». */}

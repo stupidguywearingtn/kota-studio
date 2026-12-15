@@ -9,6 +9,7 @@ import MarqueeLogos from "../components/MarqueeLogos";
 import WhatWeDo from "../components/WhatWeDo";
 import Promises from "../components/Promises";
 import Work from "../components/Work";
+import Labo from "../components/Labo";
 import Process from "../components/Process";
 import Offer from "../components/Offer";
 import FinalCta from "../components/FinalCta";
@@ -54,11 +55,14 @@ export default function Home() {
       <main>
         <Hero />
         <MarqueeLogos />
-        <WhatWeDo />
+        {/* Les sites 3D remplacent « 2 formules, 0 template » à cette place (15/12/2026) */}
+        <Labo />
         <Promises />
         <Work />
         <Process />
         <Included />
+        {/* « 2 formules, 0 template » : place provisoire, Yanis choisira où la mettre */}
+        <WhatWeDo />
         <Offer />
         <FinalCta />
         <Faq />

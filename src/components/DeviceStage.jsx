@@ -125,12 +125,12 @@ export default function DeviceStage({ variant = "desktop", reel, laptopRef, phon
 
   return (
     <div className={`kd kd--${variant} ${className}`} style={{ aspectRatio: `${W} / ${H}` }}>
-      <Img base={v.poster} w={W} h={H} className="kd__poster" alt={variant === "mobile" ? "iPhone affichant le site Tel & Cash" : "MacBook et iPhone affichant le site Tel & Cash"} />
+      <Img base={v.poster} w={W} h={H} className="kd__poster" alt={variant === "mobile" ? "iPhone affichant le site 3D Kilnhouse" : "MacBook et iPhone affichant le site 3D Kilnhouse"} />
       {active && (
         <div className="kd__live">
           {laptop && (
             <Screen quad={laptop.quad} mask={laptop.mask} W={W} H={H}>
-              <ReelVideo base={reel.desktop} videoRef={laptopRef} eager width="1600" height="952" label="Vidéo : les sites Tel & Cash, Markus Immobilier et HCE BTP sur ordinateur" />
+              <ReelVideo base={reel.desktop} videoRef={laptopRef} eager width="1600" height="952" label="Vidéo : les sites 3D Kilnhouse, Écorce, Roselle et Matchday Arena sur ordinateur" />
             </Screen>
           )}
           {phone && (
@@ -141,7 +141,7 @@ export default function DeviceStage({ variant = "desktop", reel, laptopRef, phon
                 eager
                 width="720"
                 height={variant === "mobile" && v.solo ? "1524" : "1808"}
-                label="Vidéo : les sites Tel & Cash, Markus Immobilier et HCE BTP sur téléphone"
+                label="Vidéo : les sites 3D Kilnhouse, Écorce, Roselle et Matchday Arena sur téléphone"
               />
             </Screen>
           )}
