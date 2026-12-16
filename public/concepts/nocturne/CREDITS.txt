@@ -8,4 +8,4 @@ Modèles 3D (tous CC BY 4.0, https://creativecommons.org/licenses/by/4.0/) :
 - MINI Cooper S — cenobyte (Sketchfab b262744901a04cda823f17289d1a4847), via SceneView — allégé, version « après detailing » calculée.
 - 2020 Peugeot e-2008 — David_Holiday (Sketchfab 93efd164d3374295a8ac04c36e329429), via SceneView (teinte déjà modifiée par SceneView) — allégé.
 Les noms et logos des voitures appartiennent à leurs constructeurs.
-Police : Archivo (SIL Open Font License 1.1). Bibliothèques : three.js (MIT), GSAP (licence standard GSAP, gratuite), Lenis (MIT), cannon-es (MIT). Police 3D des lettres de fin : Helvetiker (three.js examples).
+Police : Archivo (SIL Open Font License 1.1). Bibliothèques : three.js (MIT), GSAP (licence standard GSAP, gratuite), Lenis (MIT), cannon-es (MIT). Police 3D des lettres de fin : Helvetiker (MgOpen, © 2004 MAGENTA Ltd., licence permissive, texte complet dans LICENSE-police-helvetiker-mgopen.txt).
