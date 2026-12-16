@@ -1,16 +1,176 @@
 {
-  "_doc": "Page /showroom (TACHE-006). Une entrée par concept Kota Studio. status: live (déployé, URL dans live) ou bientot (en préparation, pas de lien). media: vidéos courtes muettes dans public/showroom-media/<id>/ (d.mp4 1280x800 + d-poster.webp, m.mp4 390x844 + m-poster.webp). filter: clé de filtre métier (voir FILTERS dans src/pages/ShowroomPage.jsx). attributions: textes CC BY à afficher tels quels.",
-  "items": [
-    { "id": "concession-auto", "name": "Concept concession auto", "metier": "Concession automobile", "filter": "auto", "benefit": "Le client tourne autour de la voiture avant de venir l'essayer.", "status": "bientot", "live": null, "media": null, "source": { "repo": "nesdesignco/FormDrive", "license": "MIT" }, "attributions": [] },
-    { "id": "parfum-nocturne", "name": "Nocturne", "metier": "Parfumerie", "filter": "luxe", "benefit": "Le flacon se dévoile au scroll, comme en boutique.", "status": "bientot", "live": null, "media": null, "source": { "repo": "blendi-remade/dioramas", "license": "MIT" }, "attributions": [] },
-    { "id": "aurel-horlogerie", "name": "Aurel Horlogerie", "metier": "Horlogerie", "filter": "luxe", "benefit": "La montre se montre sous tous ses angles.", "status": "bientot", "live": null, "media": null, "source": { "repo": "blendi-remade/dioramas", "license": "MIT" }, "attributions": [] },
-    { "id": "immobilier-premium", "name": "Concept immobilier premium", "metier": "Agence immobilière", "filter": "immobilier", "benefit": "Le bien se visite avant le premier rendez-vous.", "status": "bientot", "live": null, "media": null, "source": { "repo": "JonathanClintonW/aurel-property-website", "license": "MIT" }, "attributions": [] },
-    { "id": "faitage-architectes", "name": "Faîtage, architectes", "metier": "Architecte", "filter": "architecte", "benefit": "Ton client entre dans son projet avant le premier coup de pelle.", "status": "bientot", "live": null, "media": null, "source": { "repo": "Sam1983Aing/flat-to-3d", "license": "MIT" }, "attributions": [] },
-    { "id": "boisson-juicy", "name": "Concept boisson", "metier": "Boissons", "filter": "restaurant", "benefit": "La bouteille donne soif dès l'écran d'accueil.", "status": "bientot", "live": null, "media": null, "source": { "repo": "aniq-ui-pro/nextjs-3d-landing-page", "license": "MIT" }, "attributions": [] },
-    { "id": "horloger-chronos", "name": "Concept horloger", "metier": "Horloger", "filter": "luxe", "benefit": "La montre se démonte pièce par pièce au scroll.", "status": "bientot", "live": null, "media": null, "source": { "repo": "escabora/chronos-3d-watch", "license": "MIT" }, "attributions": [] },
-    { "id": "hotel-nature", "name": "Concept hôtel nature", "metier": "Hôtel, location premium", "filter": "hotel", "benefit": "Le séjour se ressent avant la réservation.", "status": "bientot", "live": null, "media": null, "source": { "repo": "Sam1983Aing/ferrow-3d-landing", "license": "MIT" }, "attributions": [] },
-    { "id": "sneakers-orbit", "name": "Concept sneakers", "metier": "Boutique sneakers", "filter": "ecommerce", "benefit": "Le client compose sa paire en 3D avant d'acheter.", "status": "bientot", "live": null, "media": null, "source": { "repo": "xj16/orbitdeck", "license": "MIT" }, "attributions": [] },
-    { "id": "institut-prism", "name": "Concept institut", "metier": "Institut, spa, clinique esthétique", "filter": "beaute", "benefit": "L'effet verre liquide fait monter la gamme d'un cran.", "status": "bientot", "live": null, "media": null, "source": { "repo": "enabled404/prism-liquid-glass", "license": "MIT" }, "attributions": [] },
-    { "id": "cosmetique-flacon", "name": "Concept cosmétique", "metier": "Parfumerie, cosmétique", "filter": "beaute", "benefit": "Le flacon de verre réagit à la souris.", "status": "bientot", "live": null, "media": null, "source": { "repo": "amirmushichge/bottle-studio", "license": "MIT" }, "attributions": [] }
-  ]
+ "_doc": "Page /showroom (TACHE-006). Une entrée par concept Kota Studio. status: live (déployé, URL dans live) ou bientot (en préparation, pas de lien). media: vidéos courtes muettes dans public/showroom-media/<id>/ (d.mp4 1280x800 + d-poster.webp, m.mp4 390x844 + m-poster.webp). filter: clé de filtre métier (voir FILTERS dans src/pages/ShowroomPage.jsx). attributions: textes CC BY à afficher tels quels.",
+ "items": [
+  {
+   "id": "concession-auto",
+   "name": "Concept concession auto",
+   "metier": "Concession automobile",
+   "filter": "auto",
+   "benefit": "Le client tourne autour de la voiture avant de venir l'essayer.",
+   "status": "bientot",
+   "live": null,
+   "media": null,
+   "source": {
+    "repo": "nesdesignco/FormDrive",
+    "license": "MIT"
+   },
+   "attributions": []
+  },
+  {
+   "id": "parfum-nocturne",
+   "name": "Nocturne",
+   "metier": "Parfumerie",
+   "filter": "luxe",
+   "benefit": "Le flacon se dévoile au scroll, comme en boutique.",
+   "status": "bientot",
+   "live": null,
+   "media": null,
+   "source": {
+    "repo": "blendi-remade/dioramas",
+    "license": "MIT"
+   },
+   "attributions": []
+  },
+  {
+   "id": "aurel-horlogerie",
+   "name": "Aurel Horlogerie",
+   "metier": "Horlogerie",
+   "filter": "luxe",
+   "benefit": "La montre se montre sous tous ses angles.",
+   "status": "bientot",
+   "live": null,
+   "media": null,
+   "source": {
+    "repo": "blendi-remade/dioramas",
+    "license": "MIT"
+   },
+   "attributions": []
+  },
+  {
+   "id": "immobilier-premium",
+   "name": "Concept immobilier premium",
+   "metier": "Agence immobilière",
+   "filter": "immobilier",
+   "benefit": "Le bien se visite avant le premier rendez-vous.",
+   "status": "bientot",
+   "live": null,
+   "media": null,
+   "source": {
+    "repo": "JonathanClintonW/aurel-property-website",
+    "license": "MIT"
+   },
+   "attributions": []
+  },
+  {
+   "id": "faitage-architectes",
+   "name": "Faîtage, architectes",
+   "metier": "Architecte",
+   "filter": "architecte",
+   "benefit": "Votre client voit sa maison se monter couche par couche, puis entre dedans avant le premier coup de pelle.",
+   "status": "live",
+   "live": "https://kotastudio.fr/concepts/faitage-architectes/",
+   "media": {
+    "dPoster": "/showroom-media/faitage-architectes/d-poster.webp",
+    "mPoster": "/showroom-media/faitage-architectes/m-poster.webp",
+    "ratio": "1280/800"
+   },
+   "source": {
+    "repo": "Sam1983Aing/flat-to-3d",
+    "license": "MIT"
+   },
+   "attributions": [
+    "Code « Flat to 3D » de Samnang Aing (MIT), three.js (MIT), polices Chakra Petch et IBM Plex Mono (OFL 1.1). Aucun asset tiers."
+   ]
+  },
+  {
+   "id": "boisson-juicy",
+   "name": "Concept boisson",
+   "metier": "Boissons",
+   "filter": "restaurant",
+   "benefit": "La bouteille donne soif dès l'écran d'accueil.",
+   "status": "bientot",
+   "live": null,
+   "media": null,
+   "source": {
+    "repo": "aniq-ui-pro/nextjs-3d-landing-page",
+    "license": "MIT"
+   },
+   "attributions": []
+  },
+  {
+   "id": "horloger-chronos",
+   "name": "Concept horloger",
+   "metier": "Horloger",
+   "filter": "luxe",
+   "benefit": "La montre se démonte pièce par pièce au scroll.",
+   "status": "bientot",
+   "live": null,
+   "media": null,
+   "source": {
+    "repo": "escabora/chronos-3d-watch",
+    "license": "MIT"
+   },
+   "attributions": []
+  },
+  {
+   "id": "hotel-nature",
+   "name": "Concept hôtel nature",
+   "metier": "Hôtel, location premium",
+   "filter": "hotel",
+   "benefit": "Le séjour se ressent avant la réservation.",
+   "status": "bientot",
+   "live": null,
+   "media": null,
+   "source": {
+    "repo": "Sam1983Aing/ferrow-3d-landing",
+    "license": "MIT"
+   },
+   "attributions": []
+  },
+  {
+   "id": "sneakers-orbit",
+   "name": "Concept sneakers",
+   "metier": "Boutique sneakers",
+   "filter": "ecommerce",
+   "benefit": "Le client compose sa paire en 3D avant d'acheter.",
+   "status": "bientot",
+   "live": null,
+   "media": null,
+   "source": {
+    "repo": "xj16/orbitdeck",
+    "license": "MIT"
+   },
+   "attributions": []
+  },
+  {
+   "id": "institut-prism",
+   "name": "Concept institut",
+   "metier": "Institut, spa, clinique esthétique",
+   "filter": "beaute",
+   "benefit": "L'effet verre liquide fait monter la gamme d'un cran.",
+   "status": "bientot",
+   "live": null,
+   "media": null,
+   "source": {
+    "repo": "enabled404/prism-liquid-glass",
+    "license": "MIT"
+   },
+   "attributions": []
+  },
+  {
+   "id": "cosmetique-flacon",
+   "name": "Concept cosmétique",
+   "metier": "Parfumerie, cosmétique",
+   "filter": "beaute",
+   "benefit": "Le flacon de verre réagit à la souris.",
+   "status": "bientot",
+   "live": null,
+   "media": null,
+   "source": {
+    "repo": "amirmushichge/bottle-studio",
+    "license": "MIT"
+   },
+   "attributions": []
+  }
+ ]
 }
