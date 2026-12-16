@@ -180,19 +180,25 @@
    "attributions": []
   },
   {
-   "id": "cosmetique-flacon",
-   "name": "Concept cosmétique",
-   "metier": "Parfumerie, cosmétique",
+   "id": "atelier-seve",
+   "name": "Atelier Sève",
+   "metier": "Marque de soin",
    "filter": "beaute",
-   "benefit": "Le flacon de verre réagit à la souris.",
-   "status": "bientot",
-   "live": null,
-   "media": null,
+   "benefit": "Vos clientes composent leur flacon (verre, huile, bouchon) et le voient en vrai rendu 3D avant d'acheter.",
+   "status": "live",
+   "live": "https://kotastudio.fr/concepts/atelier-seve/",
    "source": {
     "repo": "amirmushichge/bottle-studio",
     "license": "MIT"
    },
-   "attributions": []
+   "attributions": [
+    "Aucun asset externe (tout est généré par le code). three.js (MIT), polices Inter et Cormorant Garamond (OFL)."
+   ],
+   "media": {
+    "dPoster": "/showroom-media/atelier-seve/d-poster.webp",
+    "mPoster": "/showroom-media/atelier-seve/m-poster.webp",
+    "ratio": "1280/800"
+   }
   }
  ]
 }
