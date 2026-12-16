@@ -95,6 +95,27 @@
    ]
   },
   {
+   "id": "faitage-constructeur",
+   "name": "Faîtage Construction",
+   "metier": "Constructeur de maisons",
+   "filter": "architecte",
+   "benefit": "Le futur propriétaire voit sa maison sortir de terre semaine après semaine, avant de signer.",
+   "live": "https://kotastudio.fr/concepts/faitage-constructeur/",
+   "source": {
+    "repo": "Sam1983Aing/flat-to-3d",
+    "license": "MIT"
+   },
+   "attributions": [
+    "Code « Flat to 3D » de Samnang Aing (MIT), three.js (MIT), polices Chakra Petch et IBM Plex Mono (OFL 1.1). Aucun asset tiers."
+   ],
+   "status": "live",
+   "media": {
+    "dPoster": "/showroom-media/faitage-constructeur/d-poster.webp",
+    "mPoster": "/showroom-media/faitage-constructeur/m-poster.webp",
+    "ratio": "1280/800"
+   }
+  },
+  {
    "id": "presse-minute",
    "name": "Pressé Minute",
    "metier": "Bar à jus",

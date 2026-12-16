@@ -18,7 +18,7 @@ const FILTERS = [
   { key: "auto", label: "Auto" },
   { key: "luxe", label: "Luxe" },
   { key: "immobilier", label: "Immobilier" },
-  { key: "architecte", label: "Architecte" },
+  { key: "architecte", label: "Architecte & construction" },
   { key: "hotel", label: "Hôtel" },
   { key: "restaurant", label: "Resto & boissons" },
   { key: "beaute", label: "Beauté" },
