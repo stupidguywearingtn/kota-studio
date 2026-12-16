@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faîtage, architectes — Entrez dans votre plan | Concept Kota Studio</title>
+<meta name="description" content="Concept Kota Studio pour architectes : la maison se monte couche par couche au défilement, puis on entre dans le projet. Enseigne fictive, site de démonstration.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="sketch.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+<style>#dirSwitch,#camReadout{display:none!important}</style><link rel="stylesheet" href="fonts/fonts.css">
+<style>
+#kota-contact,#kota-foot{position:relative;z-index:10;background:#f2efe7;color:#1d1c19;font-family:"IBM Plex Mono",ui-monospace,monospace}
+#kota-contact{padding:clamp(56px,10vh,120px) clamp(20px,6vw,96px) 40px;border-top:1px solid rgba(29,28,25,.24)}
+#kota-contact h2{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(30px,5vw,64px);line-height:1;margin:0 0 18px;text-transform:uppercase;letter-spacing:-.01em}
+#kota-contact p{max-width:620px;font-size:15px;line-height:1.6;margin:0 0 26px}
+#kota-contact .k-btn{display:inline-block;background:#e85d04;color:#fff;text-decoration:none;font-family:"Chakra Petch",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:15px;padding:15px 26px;border-radius:2px}
+#kota-contact .k-btn:hover{background:#1d1c19}
+#kota-contact .k-note{display:block;margin-top:14px;font-size:12px;opacity:.7}
+#kota-foot{padding:22px clamp(20px,6vw,96px) 30px;font-size:11.5px;line-height:1.7;border-top:1px solid rgba(29,28,25,.24)}
+#kota-foot a{color:inherit}
+#kota-foot strong{font-weight:600}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="grain"></div>
+<div id="cad-frame" aria-hidden="true">
+  <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+  
+  
+</div>
+<svg id="leaders"></svg>
+<div id="labels"></div>
+<div id="ui">
+  <header class="top">
+    <div class="brand">
+      <b id="brand"></b>
+      <span class="brand-sep">//</span>
+      <span class="dwg-badge" id="dwgBadge">AXO.04</span>
+      <span id="brandSub"></span>
+    </div>
+    <div class="dir-switch" id="dirSwitch" role="navigation" aria-label="Variante du dessin">
+      <a href="?dir=a" data-dir="a"><b>01</b><span>LA PLANCHE</span></a>
+      <a href="?dir=b" data-dir="b"><b>02</b><span>LA PIÈCE DÉPLIÉE</span></a>
+      <a href="?dir=c" data-dir="c"><b>03</b><span>ÉTAGE PAR ÉTAGE</span></a>
+    </div>
+    <nav><span id="nav"></span><a class="pill" id="cta" href="#kota-contact"></a></nav>
+  </header>
+  <section id="hero">
+    <div class="kicker" id="kicker"></div>
+    <h1 id="h1"></h1>
+    <p id="lede"></p>
+    <dl id="spec"></dl>
+  </section>
+  <div id="caption"></div>
+  <div id="legend"></div>
+  <div id="cad-map" aria-label="Mini-plan interactif">
+    <div class="cm-head">
+      <span id="cm-lbl">AXO // 000%</span>
+      <span id="cm-scale">1:100</span>
+    </div>
+    <svg id="cm-svg" viewBox="-8.6 -4.6 17.8 9.2" aria-hidden="true">
+      <g id="cm-zones">
+        <rect class="cm-zone" data-stop="loft" data-p="0.89" data-tag="03 // MEZZANINE +3,20 M" x="-7.4" y="-3.5" width="3.7" height="7.0"/>
+        <rect class="cm-zone" data-stop="living" data-p="0.80" data-tag="02 // SALON & POÊLE" x="-3.7" y="-3.5" width="5.2" height="7.0"/>
+        <rect class="cm-zone" data-stop="dining" data-p="0.71" data-tag="01 // TABLE" x="1.5" y="-3.5" width="4.4" height="7.0"/>
+        <rect class="cm-zone" data-stop="porch" data-p="0.62" data-tag="ENTRÉE // +0,33 M" x="5.9" y="-3.5" width="1.9" height="7.0"/>
+      </g>
+      <path id="cm-plan" d="M-7.4 -3.5 H7.4 V3.5 H-7.4 Z M-3.7 -3.5 V3.5 M5.9 -3.5 V3.5 M-7.4 0 H-3.7 M-2.9 -3.4 H3.1 V-2.75 H-2.9 Z M1.7 -0.25 H3.9 V0.75 H1.7 Z M-2.9 1.0 H-0.6 V1.9 H-2.9 Z" fill="none" stroke="#f2efe7" stroke-width="0.22" opacity="0.72" pointer-events="none"/>
+      <polygon id="cm-cone" points="6.5,0.2 3.2,1.6 3.2,-1.2" fill="rgba(232,93,4,0.28)" stroke="#e85d04" stroke-width="0.18" pointer-events="none"/>
+      <circle id="cm-dot" cx="6.5" cy="0.2" r="0.65" fill="#e85d04" pointer-events="none"/>
+    </svg>
+    <div class="cm-stops" id="cm-stops">
+      <button type="button" class="cm-btn" data-stop="axo" data-p="0.18" data-tag="COUCHES // 01-06">COUCHES</button>
+      <button type="button" class="cm-btn" data-stop="porch" data-p="0.62" data-tag="ENTRÉE // +0,33 M">ENTRÉE</button>
+      <button type="button" class="cm-btn" data-stop="dining" data-p="0.71" data-tag="01 // DINING">TABLE</button>
+      <button type="button" class="cm-btn" data-stop="living" data-p="0.80" data-tag="02 // LIVING">SALON</button>
+      <button type="button" class="cm-btn" data-stop="loft" data-p="0.89" data-tag="03 // LOFT">MEZZ.</button>
+      <button type="button" class="cm-btn" data-stop="ridge" data-p="0.98" data-tag="04 // LE VOLUME">VOLUME</button>
+    </div>
+  </div>
+  <footer class="bottom">
+    <span class="hint-wrap"><i class="hint-dot"></i><span id="hint"></span></span>
+    <span class="cam-readout" id="camReadout">PROJ // AXO</span>
+    <span id="counter"></span>
+  </footer>
+</div>
+<div id="loader">
+  <div class="lhead"><span>TRACEUR // FAÎTAGE</span><span id="lpen">PLUME 0,35 MM</span></div>
+  <span id="ltext"></span>
+  <i><b id="lbar"></b></i>
+</div>
+<div id="fade"></div>
+<div id="scroll"></div>
+<script type="module" src="main.js"></script>
+<section id="kota-contact" aria-labelledby="kc-h">
+  <h2 id="kc-h">Parlons de votre projet</h2>
+  <p>Un terrain, une maison à agrandir, une rénovation ? Premier échange à l’agence ou sur place, sur rendez-vous. Esquisse et honoraires sur devis.</p>
+  <a class="k-btn" href="https://kotastudio.fr" target="_blank" rel="noopener">Prendre rendez-vous</a>
+  <span class="k-note">Enseigne fictive : ce bouton mène vers Kota Studio, qui conçoit ce type de site pour les agences.</span>
+</section>
+<footer id="kota-foot">
+  <p><strong>Concept Kota Studio — site de démonstration, enseigne fictive.</strong> <a href="https://kotastudio.fr" target="_blank" rel="noopener">kotastudio.fr</a></p>
+  <p>Code d’origine : « Flat to 3D » de Samnang Aing, <a href="https://github.com/Sam1983Aing/flat-to-3d" target="_blank" rel="noopener">github.com/Sam1983Aing/flat-to-3d</a> (licence MIT, <a href="LICENSE-flat-to-3d.txt">texte</a>), adapté par Kota Studio. Moteur 3D : three.js (licence MIT, <a href="vendor/three/LICENSE">texte</a>). Polices : Chakra Petch et IBM Plex Mono (SIL Open Font License 1.1, <a href="fonts/OFL.txt">texte</a>). Aucune image ni modèle 3D tiers : tout est dessiné en code.</p>
+</footer>
+</body>
+</html>
