@@ -374,6 +374,34 @@
    "featured": false
   },
   {
+   "id": "genz-perfume",
+   "name": "Fruitivo",
+   "sector": "Parfum",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Projet de Gen Z Web Developer",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "React",
+    "Vite",
+    "Framer Motion",
+    "GSAP"
+   ],
+   "effects": [
+    "flacons",
+    "révélations au scroll"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/h-fruitivo-d.mp4",
+    "dPoster": "/labo-media/h-fruitivo-d-poster.webp",
+    "ratio": "1280/720"
+   },
+   "featured": false
+  },
+  {
    "id": "genz-game-of-thrones",
    "name": "Game of Thrones",
    "sector": "Fan-site série",
@@ -540,6 +568,33 @@
    "featured": false
   },
   {
+   "id": "genz-ktm-bikeville-showcase",
+   "name": "Bikeville Moto",
+   "sector": "Showroom moto",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Design de Gen Z Web Developer, reconstruit par Kota Studio",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Three.js",
+    "GSAP"
+   ],
+   "effects": [
+    "showroom 3D",
+    "configurateur de moto",
+    "galerie de riders"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/h-bikeville-d.mp4",
+    "dPoster": "/labo-media/h-bikeville-d-poster.webp",
+    "ratio": "1280/720"
+   },
+   "featured": false
+  },
+  {
    "id": "genz-noolam-saree-showcase",
    "name": "NOOLAM",
    "sector": "Saris de Kanchipuram",
@@ -565,6 +620,61 @@
     "m": "/labo-media/noolam-m.mp4",
     "mPoster": "/labo-media/noolam-m-poster.webp",
     "ratio": "1280/800"
+   },
+   "featured": false
+  },
+  {
+   "id": "genz-3d-table-booking",
+   "name": "The Wok : réservation en 3D",
+   "sector": "Restaurant de plage",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Design de Gen Z Web Developer, reconstruit par Kota Studio",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "Three.js"
+   ],
+   "effects": [
+    "restaurant 3D où l'on marche",
+    "jour / coucher / nuit",
+    "choix de la table"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/h-wok-3d-d.mp4",
+    "dPoster": "/labo-media/h-wok-3d-d-poster.webp",
+    "ratio": "1280/720"
+   },
+   "featured": false
+  },
+  {
+   "id": "genz-bayline-showcase",
+   "name": "Nocturne",
+   "sector": "Showroom auto de nuit",
+   "origin": "genz",
+   "credit": {
+    "label": "Gen Z Web Developer",
+    "text": "Design de Gen Z Web Developer, reconstruit par Kota Studio",
+    "url": "https://www.instagram.com/genz.webdeveloper/"
+   },
+   "tech": [
+    "three.js",
+    "GSAP",
+    "Lenis",
+    "cannon-es"
+   ],
+   "effects": [
+    "showroom 3D",
+    "soufflerie",
+    "0 à 100"
+   ],
+   "live": null,
+   "media": {
+    "d": "/labo-media/h-nocturne-d.mp4",
+    "dPoster": "/labo-media/h-nocturne-d-poster.webp",
+    "ratio": "1280/720"
    },
    "featured": false
   },

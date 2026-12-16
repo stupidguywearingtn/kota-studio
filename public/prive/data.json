@@ -313,7 +313,7 @@
   {
    "id": "genz-perfume",
    "origin": "genz",
-   "name": "The Romantic (parfum)",
+   "name": "Fruitivo (parfum)",
    "category": "Produit 3D",
    "sector": "Parfum",
    "tech": [
@@ -339,7 +339,11 @@
    "fit": "adapt",
    "hasSource": true,
    "build": "npm install && npm run build && npx vite preview",
-   "media": {},
+   "media": {
+    "d": "/labo-media/h-fruitivo-d.mp4",
+    "dPoster": "/labo-media/h-fruitivo-d-poster.webp",
+    "ratio": "1280/720"
+   },
    "mediaNote": "Pas encore filmé (build en cours ou en échec).",
    "why": "Projet de Gen Z Web Developer avec son code source. Sans licence : on étudie et on s'inspire, on ne le réutilise pas tel quel."
   },
@@ -583,7 +587,11 @@
    "fit": "tres",
    "hasSource": false,
    "build": "Reconstruction Kota : rebuilds/bikeville (npm run build && npm start)",
-   "media": {},
+   "media": {
+    "d": "/labo-media/h-bikeville-d.mp4",
+    "dPoster": "/labo-media/h-bikeville-d-poster.webp",
+    "ratio": "1280/720"
+   },
    "mediaNote": "Reconstruit par Kota, vidéo pas encore filmée.",
    "why": "Son repo ne contient que des captures, des prompts et du pseudocode. Kota a reconstruit le site à partir de ces prompts pour le voir vivre au scroll ; c'est aussi la preuve que sa méthode (construire avec un agent IA) est reproductible."
   },
@@ -684,7 +692,11 @@
    "fit": "tres",
    "hasSource": false,
    "build": "Reconstruction Kota : rebuilds/wok-booking (npm run build && npm start)",
-   "media": {},
+   "media": {
+    "d": "/labo-media/h-wok-3d-d.mp4",
+    "dPoster": "/labo-media/h-wok-3d-d-poster.webp",
+    "ratio": "1280/720"
+   },
    "mediaNote": "Reconstruit par Kota, vidéo pas encore filmée.",
    "why": "Son repo ne contient que des captures, des prompts et du pseudocode. Kota a reconstruit le site à partir de ces prompts pour le voir vivre au scroll ; c'est aussi la preuve que sa méthode (construire avec un agent IA) est reproductible."
   },
@@ -1558,6 +1570,34 @@
    "origin": "ref",
    "media": {},
    "mediaNote": "Pas encore filmé : démo hors de portée du serveur cloud."
+  },
+  {
+   "id": "genz-bayline-showcase",
+   "origin": "genz",
+   "name": "Nocturne (d'après Bayline)",
+   "category": "Auto / moto",
+   "sector": "Showroom auto de nuit",
+   "tech": [
+    "three.js",
+    "GSAP",
+    "Lenis",
+    "cannon-es"
+   ],
+   "effects": [
+    "showroom 3D",
+    "soufflerie",
+    "0 à 100"
+   ],
+   "repo": "alagappan567/bayline-showcase",
+   "demo": null,
+   "reel": null,
+   "hasSource": false,
+   "license": "aucune pour son design (making-of sans code) ; reconstruction Kota, voiture Car Concept Khronos CC BY 4.0",
+   "media": {
+    "d": "/labo-media/h-nocturne-d.mp4",
+    "dPoster": "/labo-media/h-nocturne-d-poster.webp",
+    "ratio": "1280/720"
+   }
   }
  ],
  "notes": [
