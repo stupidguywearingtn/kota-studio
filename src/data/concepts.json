@@ -2,19 +2,25 @@
  "_doc": "Page /showroom (TACHE-006). Une entrée par concept Kota Studio. status: live (déployé, URL dans live) ou bientot (en préparation, pas de lien). media: vidéos courtes muettes dans public/showroom-media/<id>/ (d.mp4 1280x800 + d-poster.webp, m.mp4 390x844 + m-poster.webp). filter: clé de filtre métier (voir FILTERS dans src/pages/ShowroomPage.jsx). attributions: textes CC BY à afficher tels quels.",
  "items": [
   {
-   "id": "concession-auto",
-   "name": "Concept concession auto",
-   "metier": "Concession automobile",
+   "id": "atelier-carbone",
+   "name": "Atelier Carbone",
+   "metier": "Detailing et covering auto",
    "filter": "auto",
-   "benefit": "Le client tourne autour de la voiture avant de venir l'essayer.",
-   "status": "bientot",
-   "live": null,
-   "media": null,
+   "benefit": "Le client voit sa teinte et ses jantes en 3D avant de confier ses clés, puis demande son devis.",
+   "status": "live",
+   "live": "https://kotastudio.fr/concepts/atelier-carbone/",
    "source": {
     "repo": "nesdesignco/FormDrive",
     "license": "MIT"
    },
-   "attributions": []
+   "attributions": [
+    "Modèle 3D « Car Concept » : Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, CC BY 4.0 (Khronos glTF Sample Assets), modifié (logos retirés, compression)"
+   ],
+   "media": {
+    "dPoster": "/showroom-media/atelier-carbone/d-poster.webp",
+    "mPoster": "/showroom-media/atelier-carbone/m-poster.webp",
+    "ratio": "1280/800"
+   }
   },
   {
    "id": "parfum-nocturne",
@@ -128,19 +134,23 @@
    "attributions": []
   },
   {
-   "id": "sneakers-orbit",
-   "name": "Concept sneakers",
-   "metier": "Boutique sneakers",
+   "id": "semelle-studio",
+   "name": "Semelle Studio",
+   "metier": "Sneakers personnalisées",
    "filter": "ecommerce",
-   "benefit": "Le client compose sa paire en 3D avant d'acheter.",
-   "status": "bientot",
-   "live": null,
-   "media": null,
+   "benefit": "Le client compose sa paire en 3D et envoie sa demande de commande sans quitter la page.",
+   "status": "live",
+   "live": "https://kotastudio.fr/concepts/semelle-studio/",
    "source": {
     "repo": "xj16/orbitdeck",
     "license": "MIT"
    },
-   "attributions": []
+   "attributions": [],
+   "media": {
+    "dPoster": "/showroom-media/semelle-studio/d-poster.webp",
+    "mPoster": "/showroom-media/semelle-studio/m-poster.webp",
+    "ratio": "1280/800"
+   }
   },
   {
    "id": "institut-prism",
