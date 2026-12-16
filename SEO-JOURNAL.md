@@ -3294,6 +3294,7 @@ ChatGPT / Perplexity)_
 - "création site internet Annecy" : absent (La Fabrique du Net, 118712 ×2, lucasfonseque, Aladom, avis-verifies Local.fr ×5, Infomaniak partenaires, Codeur, Mappy, Sortlist Webies).
 - "agence web Annemasse" : absent (La Fabrique du Net, Gralon ×2, Aladom, 118712 ×2, Sortlist Clickalpe ×2 / Michel Cheval, Infomaniak partenaires ×2, Codeur ×2, Malt, Incremys, Contra, France Travail).
 - `site:kotastudio.fr` : 0 page du domaine.
+Après déploiement (`95233e4`) : Haute-Savoie sert le lien `projets/magnum-securite` et « 16 décembre 2026 » ; Pays de Gex sert `projets/imperium-hortis` ; guide refonte sert `magnum-securite` ; `/` en 200. IndexNow (Haute-Savoie, sitemap, llms.txt ; Gex et guide refonte non pingés : ajout de liens seulement, texte inchangé) : HTTP 200. Item 41(a) déjà fait (contrôle de routine seulement au prochain run).
 
 ### 2026-12-15
 - "création site internet Saint-Julien-en-Genevois" : absent (Aladom, Infomaniak partenaire Genevois Informatique ×6, 118712 ×2, haute-savoie-tourisme, PagesJaunes, edana.ch, lucasfonseque Genève, Annecy Web).
