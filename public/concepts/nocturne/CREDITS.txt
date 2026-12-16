@@ -1,0 +1,11 @@
+NOCTURNE — concept Kota Studio (concession et detailing fictifs). Aucune marque automobile n'est cliente ni partenaire.
+Méthode : playbook public « bayline-showcase » de Gen Z Web Developer (github.com/alagappan567/bayline-showcase), sans code source repris. Code écrit par Kota Studio.
+
+Modèles 3D (tous CC BY 4.0, https://creativecommons.org/licenses/by/4.0/) :
+- Car Concept — Eric Chadwick, Darmstadt Graphics Group (Khronos glTF Sample Assets), d'après Unity Fan (CC0). https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept — modifié : logos Khronos retirés, plaque Kota, allégé.
+- Ferrari F40 — Black Snow (Sketchfab 52a66c41cfcd4f999fb1b1c49bf24d70), copie SceneView (github.com/sceneview/sceneview, release assets-v1) — allégé.
+- Tesla Model 3 — David_Holiday (Sketchfab 123c10f376ec4f18b93c73afc382808b), via SceneView.
+- MINI Cooper S — cenobyte (Sketchfab b262744901a04cda823f17289d1a4847), via SceneView — allégé, version « après detailing » calculée.
+- 2020 Peugeot e-2008 — David_Holiday (Sketchfab 93efd164d3374295a8ac04c36e329429), via SceneView (teinte déjà modifiée par SceneView) — allégé.
+Les noms et logos des voitures appartiennent à leurs constructeurs.
+Police : Archivo (SIL Open Font License 1.1). Bibliothèques : three.js (MIT), GSAP (licence standard GSAP, gratuite), Lenis (MIT), cannon-es (MIT). Police 3D des lettres de fin : Helvetiker (three.js examples).

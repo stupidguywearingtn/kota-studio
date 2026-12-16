@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Nocturne · Concession & detailing · Concept Kota Studio</title>
+  <meta name="description" content="Nocturne : un showroom automobile 3D où l’on entre, tourne autour des voitures, change leur teinte et réserve un essai. Concept Kota Studio." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#05070a" />
+  <script type="module" crossorigin src="./assets/index-CjFIl4im.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B06ovzOV.css">
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <!-- Préchargeur : la voiture en un trait se gare dans l'en-tête -->
+  <div id="preloader" role="status" aria-live="polite">
+    <div class="pl-stage">
+      <svg class="pl-logo" viewBox="0 0 260 70" aria-hidden="true"><use href="#logo-car" /></svg>
+      <div class="pl-word"><span class="pl-fill">NOCTURNE</span><span class="pl-base">NOCTURNE</span></div>
+      <div class="pl-pct"><span id="pl-num">0</span> %</div>
+    </div>
+    <button class="pl-skip" type="button">Passer</button>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="logo-car" viewBox="0 0 260 70">
+        <path d="M6 54 L26 54 C28 44 46 44 48 54 L190 54 C192 44 210 44 212 54 L252 54 L250 40 C244 34 226 31 206 30 L168 14 C150 7 108 7 84 14 L52 28 C34 30 14 34 8 42 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+        <circle cx="37" cy="56" r="8" fill="none" stroke="currentColor" stroke-width="3" />
+        <circle cx="201" cy="56" r="8" fill="none" stroke="currentColor" stroke-width="3" />
+        <path d="M92 28 L112 16 L150 16 L172 28 Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <header id="bar" data-tone="dark">
+    <a class="bar-logo" href="#showroom" aria-label="Nocturne, haut de page">
+      <svg viewBox="0 0 260 70" aria-hidden="true"><use href="#logo-car" /></svg>
+      <b>NOCTURNE</b>
+    </a>
+    <span class="bar-tag">Concept Kota Studio</span>
+    <nav class="bar-links" aria-label="Sections">
+      <a href="#showroom">Showroom</a>
+      <a href="#studio">Configurer</a>
+      <a href="#course">0 à 100</a>
+      <a href="#soufflerie">Soufflerie</a>
+      <a href="#detailing">Detailing</a>
+      <a href="#nuit">De nuit</a>
+    </nav>
+    <a class="btn btn-accent bar-cta" href="#essai">Réserver un essai</a>
+    <button class="bar-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </header>
+  <div id="menu" hidden>
+    <div class="menu-slats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <nav aria-label="Menu">
+      <a href="#showroom">Showroom</a><a href="#studio">Configurer</a><a href="#course">0 à 100</a>
+      <a href="#soufflerie">Soufflerie</a><a href="#detailing">Detailing</a><a href="#nuit">De nuit</a>
+      <a href="#essai">Réserver un essai</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- 1. Showroom : dehors, ouverture, allée des cinq voitures -->
+    <section id="showroom" class="track" data-tone="dark" aria-label="Le showroom">
+      <div class="pane sticky" data-pane="showroom">
+        <div class="sr-hero">
+          <p class="eyebrow">Concession &amp; detailing · Lyon 7e · ouvert jusqu’à 23 h</p>
+          <h1 class="display">La collection<br /><em>de nuit</em></h1>
+          <button class="btn btn-accent sr-open" type="button"><span class="sr-count">0 / 5 voitures</span></button>
+          <p class="sr-hint">Glissez pour regarder autour</p>
+        </div>
+        <div class="sr-card" aria-live="polite">
+          <div class="sr-hp"><span class="odo" data-odo></span><small>ch</small></div>
+          <p class="sr-maker"></p>
+          <h2 class="sr-name"></h2>
+          <dl class="sr-figs"></dl>
+          <button class="btn btn-ghost sr-walk" type="button">Faire le tour</button>
+        </div>
+        <div class="sr-dial" role="tablist" aria-label="Choisir une voiture"></div>
+      </div>
+    </section>
+
+    <!-- 2. Une voiture de près : configurateur -->
+    <section id="studio" data-tone="dark" aria-label="Configurer une voiture">
+      <div class="pane full" data-pane="studio"></div>
+      <aside class="st-panel">
+        <p class="eyebrow st-maker"></p>
+        <h2 class="st-name"></h2>
+        <p class="st-line"></p>
+        <div class="st-views" role="group" aria-label="Vue"></div>
+        <h3>Teinte <span class="st-paint-name"></span></h3>
+        <div class="st-swatches" role="radiogroup" aria-label="Teinte"></div>
+        <h3>Mur de lumière</h3>
+        <div class="st-walls seg" role="radiogroup" aria-label="Mur de lumière"></div>
+        <label class="st-switch"><input type="checkbox" class="st-lights" /> <span>Phares</span></label>
+        <dl class="st-figs"></dl>
+        <p class="st-credit"></p>
+        <div class="st-nav">
+          <button class="btn btn-ghost st-prev" type="button">Précédente</button>
+          <button class="btn btn-accent st-next" type="button">Voiture suivante</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 3. 0 à 100 -->
+    <section id="course" class="track paper" data-tone="light" aria-label="0 à 100 km/h">
+      <div class="pane sticky" data-pane="course">
+        <div class="rc-head">
+          <h2 class="display">0 à 100</h2>
+          <div class="rc-clock"><span class="rc-time">0,00</span> s</div>
+          <div class="rc-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <ol class="rc-board"></ol>
+        <button class="btn btn-dark rc-again" type="button">Relancer la course</button>
+        <p class="rc-note">Temps constructeurs, en vraies secondes. Le Prototype N°1 est notre voiture de démonstration.</p>
+      </div>
+    </section>
+
+    <!-- 4. Soufflerie -->
+    <section id="soufflerie" class="track" data-tone="dark" aria-label="Soufflerie">
+      <div class="pane sticky" data-pane="soufflerie">
+        <div class="wt-copy">
+          <p class="eyebrow">Soufflerie</p>
+          <h2 class="display wt-name"></h2>
+          <p class="wt-fig"></p>
+          <button class="btn btn-ghost wt-pressure" type="button" aria-pressed="false">Voir la pression</button>
+          <p class="wt-note">Les fumées sont une illustration, pas des mesures.</p>
+        </div>
+        <div class="wt-steps" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 5. Detailing : le métier -->
+    <section id="detailing" class="track" data-tone="dark" aria-label="Detailing avant et après">
+      <div class="pane sticky" data-pane="detailing">
+        <div class="dt-copy">
+          <p class="eyebrow">Notre atelier</p>
+          <h2 class="display">Avant.<br /><em>Après.</em></h2>
+          <p>Décontamination, polissage en trois passes, céramique 9H. Faites glisser la ligne : à gauche la voiture qui arrive, à droite celle qui repart.</p>
+          <ul class="dt-steps"><li>Lavage et décontamination</li><li>Correction de la peinture</li><li>Protection céramique</li></ul>
+        </div>
+        <div class="dt-split" role="slider" tabindex="0" aria-label="Comparer avant et après" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span>Avant</span><i></i><span>Après</span></div>
+      </div>
+    </section>
+
+    <!-- 6. Les cinq, de nuit -->
+    <section id="nuit" class="track" data-tone="dark" aria-label="Les cinq voitures de nuit">
+      <div class="pane sticky" data-pane="nuit">
+        <div class="nt-copy">
+          <h2 class="display">Les cinq</h2>
+          <p class="nt-clock"><span>18:30</span></p>
+          <p class="nt-hint">Cliquez une voiture pour la retrouver au showroom.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Réserver un essai -->
+    <section id="essai" data-tone="dark" aria-label="Réserver un essai">
+      <div class="es-wrap">
+        <div class="pane es-stage" data-pane="essai"></div>
+        <div class="es-side">
+          <h2 class="display">Prenez-en<br />une ce soir</h2>
+          <div class="es-cars" role="radiogroup" aria-label="Voiture"></div>
+          <form class="es-pass" autocomplete="off">
+            <div class="es-pass-top">
+              <span>NOCTURNE · PASS ESSAI</span><span class="es-no">N° 0001</span>
+            </div>
+            <div class="es-photo"><canvas width="640" height="300"></canvas></div>
+            <p class="es-car-name"></p>
+            <div class="es-paints" role="radiogroup" aria-label="Teinte"></div>
+            <label>Votre prénom<input name="nom" maxlength="24" placeholder="Camille" required /></label>
+            <label>Le jour<input name="jour" type="date" required /></label>
+            <div class="es-stub"><span>Talon · garder sur soi</span></div>
+            <div class="es-stamp" aria-hidden="true">Pass de démonstration<br />aucune réservation</div>
+            <div class="es-actions">
+              <button class="btn btn-accent es-make" type="submit">Imprimer mon pass</button>
+              <button class="btn btn-ghost es-save" type="button" hidden>Enregistrer le pass</button>
+            </div>
+          </form>
+          <p class="es-note">Démo : rien n’est envoyé ni enregistré.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Fin -->
+    <section id="fin" data-tone="dark" aria-label="Fin">
+      <div class="pane full" data-pane="fin"></div>
+      <div class="fn-ui">
+        <p class="fn-count"><span>0</span> sur 8 à terre</p>
+        <button class="btn btn-ghost fn-reset" type="button">Tout relever</button>
+        <p class="fn-hint">Cliquez n’importe où : la voiture y va.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="pied" data-tone="dark">
+    <div class="ft-cta">
+      <p class="eyebrow">Concept Kota Studio</p>
+      <p class="ft-big">C’est quoi ton métier ?<br /><em>Je refais peut-être ton site.</em></p>
+      <a class="btn btn-accent" href="https://kotastudio.fr/#contact">Parler à Kota Studio</a>
+    </div>
+    <div class="ft-credits">
+      <h3>Les voitures à conduire</h3>
+      <ul class="ft-cars"></ul>
+      <p class="ft-legal">Nocturne est un concept non officiel imaginé par Kota Studio : la concession n’existe pas et aucune marque automobile n’est cliente ni partenaire. Les noms et logos des voitures appartiennent à leurs constructeurs. Mise en page inspirée de la méthode publiée par Gen Z Web Developer (bayline-showcase). Police Archivo (SIL OFL).</p>
+    </div>
+  </footer>
+
+</body>
+</html>
