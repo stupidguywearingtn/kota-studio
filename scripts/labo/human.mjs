@@ -303,8 +303,9 @@ async function where(sel) {
   }, sel);
 }
 const KC = { ArrowRight: 39, ArrowLeft: 37, ArrowDown: 40, ArrowUp: 38, Escape: 27, Enter: 13, " ": 32, "1": 49, "2": 50, "3": 51, "4": 52, "5": 53, "6": 54 };
-for (const a of plan.actions || []) {
-  if (elapsed() > MAXDUR) break;
+async function runActions(list, limit) {
+for (const a of list || []) {
+  if (elapsed() > limit) break;
   try {
     if (a.click || a.hover) {
       const p = await where(a.click || a.hover);
@@ -328,6 +329,8 @@ for (const a of plan.actions || []) {
     else if (a.eval) { await page.evaluate(a.eval); await waitQuiet(a.min ?? 0.3, a.max ?? 1.2); }
   } catch (e) { console.log("  action ratée :", JSON.stringify(a), e.message); }
 }
+}
+await runActions(plan.actions, MAXDUR);
 if (!plan.actions) await interact(-1);
 for (let i = 0; i < FPS * 0.4; i++) await tick();
 if (plan.noScroll) { await waitQuiet(0.5, 1.0); ff.stdin.end(); await new Promise((r) => ff.on("close", r)); await browser.close();
@@ -376,6 +379,8 @@ if (pg.max > 200) {
     i++;
   }
 }
+// 2c) Actions de fin (ex. ouvrir le formulaire de rendez-vous), même si la durée max est atteinte.
+await runActions(plan.after, MAXDUR + 12);
 // 3) Fin : on laisse respirer.
 await waitQuiet(0.5, 1.0);
 for (let i = 0; i < FPS * 0.4; i++) await tick();
