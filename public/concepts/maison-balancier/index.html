@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Maison Balancier — Horlogerie | Concept Kota Studio</title>
+  <meta name="description" content="Maison Balancier, horlogerie (enseigne fictive) : faites défiler et la montre s’ouvre, pièce par pièce, jusqu’au tourbillon. Concept de site 3D par Kota Studio.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f3efe7">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22%23f3efe7%22 stroke=%22%239a6a41%22 stroke-width=%222%22/%3E%3Cpath d=%22M16 5v22M6.5 10.5l19 11M6.5 21.5l19-11%22 stroke=%22%2316213d%22 stroke-width=%221.4%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-Ckg9m7aH.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D9obu7UO.css">
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <div class="loader" role="status" aria-live="polite">
+    <svg class="loader-gauge" viewBox="0 0 200 200" aria-hidden="true">
+      <circle class="lg-track" cx="100" cy="100" r="86"/>
+      <circle class="lg-fill" cx="100" cy="100" r="86"/>
+      <g class="lg-ticks"></g>
+      <g class="lg-balance">
+        <circle cx="100" cy="100" r="34" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M100 66V134M70.6 83L129.4 117M70.6 117L129.4 83" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="100" cy="100" r="4" fill="currentColor"/>
+      </g>
+      <path class="lg-spring" d="M100 100m0-6a6 6 0 1 1-6 6a9 9 0 1 1 9 9a12 12 0 1 1-12-12a15 15 0 1 1 15 15a18 18 0 1 1-18-18" fill="none" stroke="currentColor" stroke-width=".8"/>
+    </svg>
+    <p class="loader-h"><span class="loader-n">0</span><small>%</small></p>
+    <p class="loader-line caps">On remonte le ressort</p>
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Maison Balancier — accueil">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M16 4.5v23M6 10.2l20 11.6M6 21.8l20-11.6" stroke="currentColor" stroke-width=".7"/><circle cx="16" cy="16" r="2.2" fill="currentColor"/></svg>
+      <span class="brand-name">Balancier</span>
+      <span class="brand-sub caps">Maison d’horlogerie</span>
+    </a>
+    <nav class="links" aria-label="Navigation principale">
+      <a href="#calibre">Le calibre</a>
+      <a href="#finishing">Finitions</a>
+      <a href="#collection">Collection</a>
+      <a href="#atelier">Atelier</a>
+    </nav>
+    <div class="nav-r">
+      <button class="sound caps" type="button" aria-pressed="true" data-cursor="link"><i></i><span>Son</span></button>
+      <a class="btn btn-line js-rdv" href="#appointment" data-magnetic>Prendre rendez-vous</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top" aria-label="Introduction">
+      <div class="hero-inner">
+        <p class="eyebrow caps">Tourbillon squelette &nbsp;·&nbsp; Fait main</p>
+        <h1 class="hero-title"><span class="ln">Des centaines</span><span class="ln">de pièces.</span><span class="ln"><em>Un seul battement.</em></span></h1>
+        <p class="hero-lede">Chaque pièce de notre calibre est taillée, anglée et polie à la main. Faites défiler : nous ouvrons la montre pour vous, pièce par pièce.</p>
+        <div class="hero-cta">
+          <a class="btn btn-solid js-rdv" href="#appointment" data-magnetic>Prendre rendez-vous</a>
+          <a class="btn-text caps" href="#calibre">Ouvrir le boîtier <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <dl class="hero-spec caps">
+        <div><dt>Boîtier</dt><dd>Or rose</dd></div>
+        <div><dt>Remontage</dt><dd>Manuel</dd></div>
+        <div><dt>Complication</dt><dd>Tourbillon</dd></div>
+      </dl>
+      <p class="hint caps" aria-hidden="true"><span class="hint-dot"></span>Bougez pour incliner la montre &nbsp;·&nbsp; défilez pour l’ouvrir</p>
+    </section>
+
+    <section class="calibre" id="calibre" aria-label="Le calibre, en vue éclatée">
+      <div class="stage">
+        <article class="step" data-k="1">
+          <p class="fig caps">Fig. I &nbsp;—&nbsp; Le boîtier s’ouvre</p>
+          <h2>Retirez l’or, il reste <em>une machine.</em></h2>
+          <p>Un tourbillon squelette à remontage manuel : aucune pièce cachée derrière un cadran. Continuez à défiler, nous le démontons étage par étage, dans l’ordre où il a été assemblé.</p>
+        </article>
+        <article class="step" data-k="2">
+          <p class="fig caps">Fig. II &nbsp;—&nbsp; Vue éclatée</p>
+          <h2>Étage par étage, <em>tout s’écarte.</em></h2>
+          <p>Glace, aiguilles, rehaut, ponts, remontoir, rouage, tourbillon, barillet, platine, boîtier. Chaque roue tourne à son vrai rapport, et les aiguilles affichent votre heure.</p>
+        </article>
+        <article class="step" data-k="3">
+          <p class="fig caps">Fig. III &nbsp;—&nbsp; L’énergie</p>
+          <h2>Tenez la couronne. <em>Sentez le cliquet.</em></h2>
+          <p>Le ressort de barillet s’enroule dans son tambour denté. Chaque tour de couronne le serre un peu plus, et le cliquet l’empêche de se détendre.</p>
+          <p class="step-hint caps"><span class="hint-dot"></span>Maintenez la couronne ou la jauge</p>
+        </article>
+        <article class="step" data-k="4">
+          <p class="fig caps">Fig. IV &nbsp;—&nbsp; La transmission</p>
+          <h2>Quatre roues changent les heures <em>en secondes.</em></h2>
+          <p>Le barillet tourne lentement ; la roue de centre porte l’aiguille des minutes ; la roue moyenne démultiplie encore, jusqu’à la cage du tourbillon qui fait un tour par minute.</p>
+        </article>
+        <article class="step" data-k="5">
+          <p class="fig caps">Fig. V &nbsp;—&nbsp; Le réglage &nbsp;·&nbsp; au ralenti</p>
+          <h2>Plusieurs fois par seconde, <em>il lâche prise.</em></h2>
+          <p>L’ancre libère la roue d’échappement d’une demi-dent et rend une petite impulsion au balancier ; le spiral, plus fin qu’un cheveu, garde la cadence. Toute la cage tourne pour compenser la gravité.</p>
+        </article>
+        <ol class="rail caps" aria-hidden="true">
+          <li data-k="1">I</li><li data-k="2">II</li><li data-k="3">III</li><li data-k="4">IV</li><li data-k="5">V</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="finishing" id="finishing" aria-label="Finitions">
+      <div class="stage">
+        <header class="fin-head" data-k="6">
+          <p class="fig caps">Finitions</p>
+          <h2>Ce que personne ne verra, <em>nous le polissons quand même.</em></h2>
+        </header>
+        <article class="fin" data-k="6">
+          <p class="fin-n"><b>I</b><span class="caps">sur chaque pont</span></p>
+          <h3>Côtes de Genève</h3>
+          <p>Des vagues tracées sur chaque pont, une passe par bande, alignées d’un pont à l’autre comme si tout venait d’une seule plaque de métal.</p>
+        </article>
+        <article class="fin" data-k="7">
+          <p class="fin-n"><b>II</b><span class="caps">sur la platine</span></p>
+          <h3>Perlage</h3>
+          <p>Des cercles qui se chevauchent, grainés un à un dans la platine. Ils dispersent la lumière et retiennent la poussière loin des pivots.</p>
+        </article>
+        <article class="fin" data-k="8">
+          <p class="fin-n"><b>III</b><span class="caps">angles rentrants, à la main</span></p>
+          <h3>Anglage</h3>
+          <p>Chaque arête limée en biseau puis polie jusqu’à renvoyer un seul trait de lumière. Un angle rentrant ne se fait pas à la machine.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="collection" id="collection" aria-label="La collection">
+      <div class="stage">
+        <header class="col-head" data-k="9">
+          <p class="fig caps">Remontée</p>
+          <h2>Assemblée deux fois. <em>Une pour tester, une pour garder.</em></h2>
+          <p>Chaque montre est entièrement assemblée et réglée, puis démontée pour ses dernières finitions, et remontée une dernière fois par les mêmes mains.</p>
+        </header>
+        <header class="refs-head" data-k="10">
+          <p class="fig caps">La collection</p>
+          <h2>Trois habillages. <em>Un seul calibre.</em></h2>
+        </header>
+        <div class="refs" data-k="10">
+          <article class="ref">
+            <p class="caps ref-n">Platine</p>
+            <h3>Glacier</h3>
+            <p>Boîtier platine, ponts rhodiés, bracelet bleu nuit.</p>
+            <p class="price">Sur rendez-vous</p>
+          </article>
+          <article class="ref ref-main">
+            <p class="caps ref-n">Or rose</p>
+            <h3>Rose</h3>
+            <p>Boîtier or rose, ponts anthracite, bracelet brun cousu main.</p>
+            <p class="price">Sur rendez-vous</p>
+          </article>
+          <article class="ref">
+            <p class="caps ref-n">Titane noir</p>
+            <h3>Nuit</h3>
+            <p>Titane noir sur rouage or rose, bracelet veau noir mat.</p>
+            <p class="price">Sur rendez-vous</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="atelier" id="atelier" aria-label="L’atelier">
+      <div class="stage">
+        <div class="at" data-k="11">
+          <p class="fig caps">L’atelier</p>
+          <h2>Une montre, <em>une seule paire de mains.</em></h2>
+          <p>Chaque montre est faite par la même personne, du premier coup de lime à la dernière vis, puis signée sous le pont de balancier, là où seul un autre horloger la lira.</p>
+          <ul class="at-list caps"><li>Visite de l’atelier sur rendez-vous</li><li>Habillage et gravure sur mesure</li><li>Révision et restauration</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="appointment" aria-label="Rendez-vous">
+      <div class="cta-inner" data-k="12">
+        <p class="fig caps">Rendez-vous &nbsp;·&nbsp; à l’atelier</p>
+        <h2>Votre montre commence <em>par une conversation.</em></h2>
+        <p>Les visites se font sur rendez-vous. Dites-nous quelques mots sur vous et sur la montre que vous imaginez : nous revenons vers vous pour fixer une date.</p>
+        <div class="cta-row">
+          <button class="btn btn-solid js-rdv" type="button" data-magnetic>Prendre rendez-vous</button>
+          <a class="btn-text caps" href="#calibre">Revoir le calibre <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="foot-top">
+        <p class="foot-word">Balancier</p>
+        <p class="foot-line">Fait à la main, <em>pièce par pièce.</em></p>
+      </div>
+      <div class="foot-cols caps">
+        <p>Maison Balancier<br>Enseigne fictive</p>
+        <p><a href="#atelier">Atelier</a><br><a href="#collection">Collection</a><br><a href="#appointment" class="js-rdv">Rendez-vous</a></p>
+        <p><a href="#calibre">Le calibre</a><br><a href="#finishing">Finitions</a></p>
+        <p>Concept Kota Studio<br><a href="https://kotastudio.fr">kotastudio.fr</a></p>
+      </div>
+      <div class="foot-kota">
+        <p>Concept Kota Studio — site de démonstration, enseigne fictive. <a href="https://kotastudio.fr">kotastudio.fr</a></p>
+        <p>Crédits : modèle 3D de la montre « Dioramas (github.com/blendi-remade/dioramas) », licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>, utilisé tel quel (habillages recolorés dans le code). Mouvement mécanique généré par le code.</p>
+        <p>Code d’origine : <a href="https://github.com/blendi-remade/dioramas">github.com/blendi-remade/dioramas</a> (licence MIT) — voir <a href="./LICENSE">LICENSE</a> et <a href="./THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES</a>. Polices Cormorant Garamond et Montserrat : SIL Open Font License.</p>
+      </div>
+    </footer>
+  </main>
+
+  <dialog class="rdv" id="rdv" aria-labelledby="rdv-t">
+    <form class="rdv-form" method="dialog">
+      <button class="rdv-x" type="submit" value="close" aria-label="Fermer">×</button>
+      <p class="fig caps">Rendez-vous</p>
+      <h2 id="rdv-t">Prendre <em>rendez-vous</em></h2>
+      <p class="rdv-demo">Formulaire de démonstration : rien n’est envoyé.</p>
+      <label>Nom<input name="nom" autocomplete="name" placeholder="Votre nom"></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr"></label>
+      <label>Votre projet<select name="projet"><option>Découvrir la collection</option><option>Montre sur mesure</option><option>Révision ou restauration</option></select></label>
+      <label>Message<textarea name="msg" rows="3" placeholder="La montre que vous imaginez…"></textarea></label>
+      <button class="btn btn-solid rdv-send" type="submit" value="send">Envoyer la demande</button>
+    </form>
+  </dialog>
+
+  <svg class="orbit" viewBox="0 0 400 400" aria-hidden="true">
+    <defs><path id="obPath" d="M200,200 m-166,0 a166,166 0 1,1 332,0 a166,166 0 1,1 -332,0"/></defs>
+    <circle cx="200" cy="200" r="196" class="ob-c"/>
+    <g class="ob-rot"><g class="ob-ticks"></g><circle cx="200" cy="7" r="2.4" class="ob-dot"/></g>
+    <text class="ob-t"><textPath href="#obPath" startOffset="0">Maison Balancier · Tourbillon squelette · Fait main · Sur rendez-vous ·</textPath></text>
+    <path d="M4 200H40M360 200H396" class="ob-c"/>
+  </svg>
+  <div class="labels" aria-hidden="true"><svg class="leaders"></svg></div>
+  <div class="crown-hint" aria-hidden="true"><i></i><b></b><span class="caps">Maintenir pour remonter</span></div>
+  <aside class="reserve" aria-label="Réserve de marche">
+    <button class="reserve-btn" type="button" data-cursor="drag" data-cursor-label="Maintenir" aria-label="Maintenez pour remonter le ressort">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="rv-track" cx="60" cy="60" r="50"/>
+        <circle class="rv-fill" cx="60" cy="60" r="50"/>
+        <g class="rv-ticks"></g>
+      </svg>
+      <span class="rv-val"><b>30</b><small>%</small></span>
+    </button>
+    <p class="rv-label caps"><span>Réserve de marche</span><em>Maintenir pour remonter</em></p>
+  </aside>
+  <div class="toast caps" role="status"></div>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+Maison Balancier — concept Kota Studio (site de démonstration, enseigne fictive)
+Code d'origine : https://github.com/blendi-remade/dioramas @ 868539fb5b64a843071a2247d5d8bacb706a07b1 (exemple « horologie »), licence MIT — voir LICENSE.
+Modifications Kota Studio : textes en français, enseigne fictive, retrait des prix, chiffres, adresses et historique, formulaire de rendez-vous de démonstration.
+
+=== Licences des assets (ASSET-LICENSES.md du repo d'origine) ===
+# Asset licenses
+
+The 3D models in `public/models/` were generated with Meshy 7.1 (image-to-3D) and the images in `public/img/` and
+`docs/media/` with Nano Banana 2, both via fal, from the prompts in `assets/jobs/`. They are released under
+**Creative Commons Attribution 4.0 (CC BY 4.0)**. Credit: "Dioramas (github.com/blendi-remade/dioramas)".
+
+Fonts are loaded from Google Fonts and remain under the SIL Open Font License.
+
+Modèle utilisé ici : models/horologie/watch.glb — « Dioramas (github.com/blendi-remade/dioramas) », CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modifications : aucune sur le fichier ; recolorations des habillages faites dans le code (shaders).
+
+=== Notices tierces (THIRD_PARTY_NOTICES.md du repo d'origine) ===
+# Third-party notices
+
+- three.js — MIT
+- postprocessing (pmndrs) — Zlib
+- n8ao — CC0-1.0
+- GSAP (incl. ScrollTrigger, SplitText) — GSAP Standard "no charge" license (https://gsap.com/standard-license)
+- Lenis — MIT
+- @dimforge/rapier3d-compat — Apache-2.0
+- @fal-ai/client — MIT
+- @gltf-transform/* — MIT; meshoptimizer — MIT; sharp — Apache-2.0; playwright — Apache-2.0
