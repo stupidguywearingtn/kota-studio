@@ -1,0 +1,1 @@
+import{c as a,R as n}from"./three-B-sK8iRr.js";const o=t=>t;function r(t,e=o){const s=n.useSyncExternalStore(t.subscribe,n.useCallback(()=>e(t.getState()),[t,e]),n.useCallback(()=>e(t.getInitialState()),[t,e]));return n.useDebugValue(s),s}const c=t=>{const e=a(t),s=u=>r(e,u);return Object.assign(s,e),s},i=(t=>t?c(t):c);export{i as c};
