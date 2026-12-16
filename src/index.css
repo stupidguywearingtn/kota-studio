@@ -1349,3 +1349,4 @@ html.kl-lock{overflow:hidden}
 .ksr-legal summary{cursor:pointer;font-weight:600;font-size:13px}
 .ksr-legal ul{margin-top:8px;display:flex;flex-direction:column;gap:4px;font-size:12px}
 .ksr-legal p{margin-top:8px;font-size:12px}
+.ksr-ctas .kl-back{display:inline-flex;align-items:center;min-height:44px}
