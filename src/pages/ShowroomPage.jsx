@@ -136,7 +136,8 @@ export default function ShowroomPage() {
           <ul>
             {items.map((it) => (
               <li key={it.id}>
-                <b>{it.name}</b> : code d'origine {it.source?.repo} ({it.source?.license}).{" "}
+                <b>{it.name}</b> :{" "}
+                {it.source ? <>code d'origine {it.source.repo} ({it.source.license}).{" "}</> : null}
                 {(it.attributions || []).join(" ")}
               </li>
             ))}

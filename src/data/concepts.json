@@ -24,6 +24,26 @@
    }
   },
   {
+   "id": "nocturne",
+   "name": "Nocturne",
+   "metier": "Concession auto & detailing",
+   "filter": "auto",
+   "benefit": "La façade s'ouvre sur la collection : le client choisit sa voiture, sa teinte et réserve son essai.",
+   "live": "https://kotastudio.fr/concepts/nocturne/",
+   "source": null,
+   "attributions": [
+    "Code écrit par Kota Studio d'après le playbook public bayline-showcase de Gen Z Web Developer.",
+    "Modèle 3D « Car Concept » : Eric Chadwick, Darmstadt Graphics Group GmbH (Khronos glTF Sample Assets), d'après « Free Concept Car 004 » de Unity Fan (CC0), licence CC BY 4.0, modifié (logos retirés, teintes, allègement). Police Archivo (OFL), Helvetiker (MgOpen). three.js, Lenis, cannon-es (MIT), GSAP (licence standard)."
+   ],
+   "status": "live",
+   "media": {
+    "dPoster": "/showroom-media/nocturne/d-poster.webp",
+    "mPoster": "/showroom-media/nocturne/m-poster.webp",
+    "ratio": "1280/800",
+    "d": "/showroom-media/nocturne/d.mp4"
+   }
+  },
+  {
    "id": "maison-cendre",
    "name": "Maison Cendre",
    "metier": "Parfumerie",
