@@ -137,19 +137,25 @@
    }
   },
   {
-   "id": "horloger-chronos",
-   "name": "Concept horloger",
+   "id": "atelier-brevine",
+   "name": "Atelier Brévine",
    "metier": "Horloger",
    "filter": "luxe",
-   "benefit": "La montre se démonte pièce par pièce au scroll.",
-   "status": "bientot",
-   "live": null,
-   "media": null,
+   "benefit": "Le client voit le mouvement de l'intérieur et comprend la valeur de l'atelier avant de confier sa montre.",
+   "live": "https://kotastudio.fr/concepts/atelier-brevine/",
    "source": {
     "repo": "escabora/chronos-3d-watch",
     "license": "MIT"
    },
-   "attributions": []
+   "attributions": [
+    "Code « Chronos 3D Watch » de Gabriel Escabora (MIT), three.js (MIT), anime.js (MIT), GSAP (licence standard gratuite), polices Inter et Playfair Display (OFL 1.1). Montre procédurale, aucun asset tiers."
+   ],
+   "status": "live",
+   "media": {
+    "dPoster": "/showroom-media/atelier-brevine/d-poster.webp",
+    "mPoster": "/showroom-media/atelier-brevine/m-poster.webp",
+    "ratio": "1280/800"
+   }
   },
   {
    "id": "hotel-nature",
