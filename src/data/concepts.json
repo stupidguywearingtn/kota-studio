@@ -95,19 +95,25 @@
    ]
   },
   {
-   "id": "boisson-juicy",
-   "name": "Concept boisson",
-   "metier": "Boissons",
+   "id": "presse-minute",
+   "name": "Pressé Minute",
+   "metier": "Bar à jus",
    "filter": "restaurant",
-   "benefit": "La bouteille donne soif dès l'écran d'accueil.",
-   "status": "bientot",
-   "live": null,
-   "media": null,
+   "benefit": "Le client fait tourner vos jus, choisit son parfum et commande en un geste.",
+   "status": "live",
+   "live": "https://kotastudio.fr/concepts/presse-minute/",
    "source": {
     "repo": "aniq-ui-pro/nextjs-3d-landing-page",
     "license": "MIT"
    },
-   "attributions": []
+   "attributions": [
+    "HDRI « Forest Slope » Poly Haven (CC0). Polices Anton et Inter (OFL). Étiquettes, fruits, feuilles et glaçons créés en code par Kota Studio."
+   ],
+   "media": {
+    "dPoster": "/showroom-media/presse-minute/d-poster.webp",
+    "mPoster": "/showroom-media/presse-minute/m-poster.webp",
+    "ratio": "1280/800"
+   }
   },
   {
    "id": "horloger-chronos",
