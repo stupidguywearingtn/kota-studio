@@ -63,7 +63,7 @@ function jumpToP(targetP, smooth = true) {
   const maxScroll = Math.max(1, document.getElementById('scroll').offsetHeight - innerHeight);
   window.scrollTo({ top: clamp(targetP, 0, 1) * maxScroll, behavior: smooth ? 'smooth' : 'auto' });
 }
-window.__jumpTo = (stopOrP, smooth = true) => {
+if (DRIVE) window.__jumpTo = (stopOrP, smooth = true) => {
   if (typeof stopOrP === 'number') { jumpToP(stopOrP, smooth); return stopOrP; }
   const btn = document.querySelector(`#cad-map [data-stop="${stopOrP}"]`);
   if (btn) { const tp = parseFloat(btn.dataset.p); jumpToP(tp, smooth); return tp; }
@@ -176,10 +176,9 @@ function frame() {
   if (FIXED == null) p += (target() - p) * 0.12;
   if (T_FIXED == null) T = (performance.now() - t0) / 1000;
   step();
-  if (++frames === 3) window.__ready = true;
+  if (++frames === 3 && DRIVE) window.__ready = true;
   requestAnimationFrame(frame);
 }
-window.__S = S;
-window.__frame = (t, pp) => { T = t; p = pp; step(); return true; };
+if (DRIVE) window.__frame = (t, pp) => { T = t; p = pp; step(); return true; };
 if (DRIVE) { step(); window.__ready = true; } else requestAnimationFrame(frame);
 

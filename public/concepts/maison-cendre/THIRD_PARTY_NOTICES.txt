@@ -1,0 +1,24 @@
+Maison Cendre — Concept Kota Studio (site de démonstration, enseigne fictive)
+Avis de tiers / Third-party notices
+
+CODE
+- Code d'origine : Dioramas, exemple « nocturne » — https://github.com/blendi-remade/dioramas
+  (commit 868539fb5b64a843071a2247d5d8bacb706a07b1), licence MIT, Copyright (c) 2026 Blendi.
+  Texte complet : voir le fichier LICENSE de ce dossier.
+- three.js — MIT
+- postprocessing (pmndrs) — Zlib
+- n8ao — CC0-1.0
+- GSAP (dont ScrollTrigger, SplitText) — GSAP Standard "no charge" license (https://gsap.com/standard-license)
+- Lenis — MIT
+- @dimforge/rapier3d-compat — Apache-2.0
+(Liste reprise du fichier THIRD_PARTY_NOTICES.md du dépôt d'origine.)
+
+MODÈLES 3D ET IMAGES
+- Modèles 3D (models/nocturne/*.glb) : « Dioramas (github.com/blendi-remade/dioramas) »,
+  Creative Commons Attribution 4.0 (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/
+  Modifications : textes et nom gravé sur le flacon (Kota Studio).
+
+POLICES (chargées depuis Google Fonts)
+- Bodoni Moda — SIL Open Font License 1.1 (OFL) — https://openfontlicense.org
+- Hanken Grotesk — SIL Open Font License 1.1 (OFL)
+- Italiana — SIL Open Font License 1.1 (OFL)

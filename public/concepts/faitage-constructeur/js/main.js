@@ -383,7 +383,6 @@ const Q_ = { n: 0, t: 0, at: 0 };
 function frame(now) {
   if (!OFFLINE) requestAnimationFrame(frame);
   heroTick(now);
-  if (now - last > 120 && S.drawT > 0) (window.__hitches || (window.__hitches = [])).push([Math.round(now - last), +sv.toFixed(2), +S.now.toFixed(1)]);
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   const target = clamp(scrollY / innerHeight, 0, END.total);
   sv = STILL ? target : sv + (target - sv) * (1 - Math.exp(-dt * 5.5));
@@ -394,10 +393,10 @@ function frame(now) {
     const t = (now - S.drawT) / 1000 / DRAW_S * (ps > 0.01 ? 3 : 1);
     if (ps > 0.01) S.drawT -= dt * 1000 * 2;
     S.now = nowAt(t);
-    if (t >= 1) { S.drawn = true; S.now = WEEKS; hint.classList.add('on'); window.__heroDone = true; }
+    if (t >= 1) { S.drawn = true; S.now = WEEKS; hint.classList.add('on'); if (OFFLINE) window.__heroDone = true; }
     caps.forEach((c, i) => c.classList.toggle('done', S.now >= TILES[i].w1));
   }
-  if (STILL) window.__heroDone = true;
+  if (STILL && OFFLINE) window.__heroDone = true;
 
   const ending = sv >= END.out[0];
   const live = ending ? 5 : 0;
@@ -494,7 +493,7 @@ function placeHud() {
 }
 if (!OFFLINE) requestAnimationFrame(frame);
 const animStart = new WeakMap();
-window.__frame = (vt) => {
+if (OFFLINE) window.__frame = (vt) => {
   frame(vt);
   for (const a of document.getAnimations()) { if (!animStart.has(a)) animStart.set(a, vt); a.pause(); a.currentTime = Math.max(0, vt - animStart.get(a)); }
 };
@@ -504,5 +503,4 @@ addEventListener('resize', () => {
   renderer.setSize(W, H, false); pipe.setSize(W, H, DPR, DPR_REAL);
   measure(); if (prog.classList.contains('hud')) placeHud(); else SEQ.place(SEQ.docked ? 'dock' : 'loader'); lastKey = '';
 });
-window.__seq = { pipe, cam, scene, U, S, renderer, END, get sv() { return sv; } };
-window.__ready = true;
+if (OFFLINE) window.__ready = true;
