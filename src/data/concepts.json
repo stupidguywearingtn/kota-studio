@@ -66,19 +66,25 @@
    }
   },
   {
-   "id": "aurel-horlogerie",
-   "name": "Aurel Horlogerie",
+   "id": "maison-balancier",
+   "name": "Maison Balancier",
    "metier": "Horlogerie",
    "filter": "luxe",
-   "benefit": "La montre se montre sous tous ses angles.",
-   "status": "bientot",
-   "live": null,
-   "media": null,
+   "benefit": "Le client voit le travail invisible, du mouvement aux finitions, et prend rendez-vous à l'atelier.",
+   "live": "https://kotastudio.fr/concepts/maison-balancier/",
    "source": {
     "repo": "blendi-remade/dioramas",
     "license": "MIT"
    },
-   "attributions": []
+   "attributions": [
+    "Modèle 3D de la montre : Dioramas (github.com/blendi-remade/dioramas), CC BY 4.0. Polices Cormorant Garamond et Montserrat (OFL)."
+   ],
+   "status": "live",
+   "media": {
+    "dPoster": "/showroom-media/maison-balancier/d-poster.webp",
+    "ratio": "1280/800",
+    "d": "/showroom-media/maison-balancier/d.mp4"
+   }
   },
   {
    "id": "rive-et-pierre",
