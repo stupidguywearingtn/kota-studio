@@ -1,0 +1,9 @@
+NOCTURNE — concept Kota Studio. La concession, l'atelier et la marque « Altaïr » sont fictifs ; aucune marque automobile n'est représentée. Chiffres fictifs.
+Méthode : playbook public « bayline-showcase » de Gen Z Web Developer (github.com/alagappan567/bayline-showcase), sans code source repris. Code écrit par Kota Studio.
+
+Modèle 3D unique (les 4 versions et la voiture de l'atelier) :
+- « Car Concept » — Eric Chadwick, Darmstadt Graphics Group GmbH (Khronos glTF Sample Assets), d'après le modèle « Free Concept Car 004 » de Unity Fan (domaine public CC0).
+  Licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), vérifiée à la source : https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/CarConcept/LICENSE.md
+  Modifications : logos Khronos et 3D Commerce retirés (marques exclues de la licence), plaque « KOTA · 2027 », géométrie allégée, textures WebP, teintes et jantes modifiées, salissures procédurales pour l'avant/après.
+Police : Archivo (SIL Open Font License 1.1). Police 3D des lettres de fin : Helvetiker (MgOpen, © 2004 MAGENTA Ltd., licence permissive, texte complet dans LICENSE-police-helvetiker-mgopen.txt).
+Bibliothèques : three.js (MIT), GSAP (licence standard GSAP, gratuite), Lenis (MIT), cannon-es (MIT).
