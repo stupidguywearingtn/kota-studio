@@ -1,0 +1,19 @@
+Lisière — concept Kota Studio (site de démonstration, enseigne fictive)
+https://kotastudio.fr
+
+Code d'origine
+- ferrow-3d-landing — https://github.com/Sam1983Aing/ferrow-3d-landing (commit fc7d3fb0af5aa5895b9d1586b4ea3dfa6c597d38)
+  Licence MIT, Copyright (c) 2026 Sam Aing — texte complet dans le fichier LICENSE.
+  Modifications Kota Studio : textes traduits en français, enseigne renommée, prix, témoignages et chiffres retirés,
+  médias (films/photos) retirés, formulaire de réservation de démonstration ajouté, dépendances servies en local.
+
+Bibliothèques incluses (dossier vendor/)
+- three.js 0.160.0 — licence MIT (vendor/three/LICENSE)
+- Lenis 1.1.14 — licence MIT (vendor/lenis/LICENSE)
+- GSAP 3.12.5 — licence standard GreenSock « no charge » (https://gsap.com/standard-license), en-tête conservé dans vendor/gsap/gsap.min.js
+
+Polices (chargées depuis Google Fonts) — SIL Open Font License 1.1
+- Barlow, Barlow Condensed, Edu SA Beginner, EB Garamond, Newsreader, Caveat, Kalam, Patrick Hand
+
+Visuels
+- Toutes les images sont des rendus de la scène 3D, générés par le code dans le navigateur. Aucune photo, vidéo ni modèle 3D tiers.

@@ -1,0 +1,79 @@
+/* Three progress rails for the story (js/rail-options.js). Nothing here applies without ?rail=. */
+.rx-on #rail, .rx-on #rail li { visibility: hidden !important; }
+.rx { position: absolute; left: var(--pad); right: var(--pad); bottom: calc(var(--pad) * .7); opacity: 0; pointer-events: none; font-family: var(--caps); text-transform: uppercase; color: var(--paper); --p: 0; --ink-l: rgba(244, 241, 233, .42); }
+/* scale and dimension sit on a soft dark floor, so they read over the paper as well as over the desk */
+.rx.rx-scale::before, .rx.rx-dim::before { content: ""; position: absolute; left: calc(var(--pad) * -1); right: calc(var(--pad) * -1); bottom: calc(var(--pad) * -.7); height: calc(100% + var(--pad) * .7 + 46px); background: linear-gradient(rgba(20, 19, 18, 0), rgba(20, 19, 18, .5) 55%, rgba(20, 19, 18, .72)); z-index: -1; }
+
+/* ---- Scale: the scale bar of a drawing -------------------------------------------------------------------------- */
+.rx.rx-scale { bottom: calc(var(--pad) * .45); height: 46px; }
+.rx.rx-scale .rx-names { position: absolute; left: 0; right: 0; top: 0; height: 14px; }
+.rx.rx-scale .rx-names span { position: absolute; top: 0; display: flex; align-items: center; gap: 7px; font-size: var(--fs-2xs); letter-spacing: .2em; white-space: nowrap; color: var(--ink-l); }
+.rx.rx-scale .rx-names span i { width: 5px; height: 5px; background: var(--red); opacity: 0; }
+.rx.rx-scale .rx-names span.past { color: rgba(244, 241, 233, .62); }
+.rx.rx-scale .rx-names span.on { color: var(--paper); }
+.rx.rx-scale .rx-names span.on i { opacity: 1; }
+.rx.rx-scale .rx-bar { position: absolute; left: 0; right: 0; top: 18px; height: 8px; box-shadow: inset 0 0 0 1px rgba(244, 241, 233, .55); }
+.rx.rx-scale .rx-fill { position: absolute; inset: 0; background:
+  linear-gradient(90deg, rgba(244, 241, 233, .95) 50%, transparent 0) 0 0 / 40px 50% repeat-x,
+  linear-gradient(90deg, transparent 50%, rgba(244, 241, 233, .95) 0) 0 100% / 40px 50% repeat-x;
+  clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0); }
+.rx.rx-scale .rx-bar b { position: absolute; top: -5px; width: 1px; height: 18px; background: rgba(244, 241, 233, .8); }
+.rx.rx-scale .rx-at { position: absolute; top: -7px; left: calc(var(--p) * 100%); width: 2px; height: 22px; margin-left: -1px; background: var(--red); }
+.rx.rx-scale .rx-nums { position: absolute; left: 0; right: 0; top: 33px; height: 12px; font-size: var(--fs-2xs); letter-spacing: .16em; color: var(--ink-l); }
+.rx.rx-scale .rx-nums span { position: absolute; top: 0; font-variant-numeric: tabular-nums; }
+.rx.rx-scale .rx-nums .rx-end { right: 0; }
+
+/* ---- Dimension: a dimension string ---------------------------------------------------------------------------------- */
+.rx.rx-dim { bottom: calc(var(--pad) * .5); height: 44px; }
+.rx.rx-dim .rx-line { position: absolute; left: 0; right: 0; top: 24px; height: 1px; background: rgba(244, 241, 233, .5); }
+.rx.rx-dim .rx-run { position: absolute; left: 0; top: -0.5px; height: 2px; width: 100%; background: var(--red); transform-origin: left; transform: scaleX(var(--p)); }
+.rx.rx-dim .rx-dot { position: absolute; top: -3px; left: calc(var(--p) * 100%); width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px rgba(200, 55, 45, .22); }
+.rx.rx-dim .rx-tk { position: absolute; top: 14px; width: 1px; height: 20px; margin-left: -0.5px; background: rgba(244, 241, 233, .55); }
+.rx.rx-dim .rx-tk::after { content: ""; position: absolute; left: -5px; top: 5px; width: 11px; height: 1.6px; background: var(--paper); transform: rotate(-45deg); }
+.rx.rx-dim .rx-lb { position: absolute; top: 0; transform: translateX(-50%); font-size: var(--fs-2xs); letter-spacing: .2em; white-space: nowrap; color: var(--ink-l); }
+.rx.rx-dim .rx-lb.past { color: rgba(244, 241, 233, .62); }
+.rx.rx-dim .rx-lb.on { color: var(--paper); }
+.rx.rx-dim .rx-lb.on::after { content: ""; position: absolute; left: 50%; top: 17px; width: 5px; height: 5px; margin-left: -2.5px; background: var(--red); transform: rotate(45deg); opacity: 0; }
+.rx.rx-dim .rx-ms { position: absolute; top: 31px; transform: translateX(-50%); font-size: var(--fs-2xs); letter-spacing: .18em; color: rgba(244, 241, 233, .7); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---- Block: the title block of the sheets ------------------------------------------------------------------------- */
+.rx.rx-block { bottom: calc(var(--pad) * .5); height: 40px; display: flex; background: rgba(23, 22, 21, .78); border: 1px solid rgba(244, 241, 233, .22); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.rx.rx-block .rx-c { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 0 16px; border-left: 1px solid rgba(244, 241, 233, .16); white-space: nowrap; }
+.rx.rx-block .rx-c:first-child { border-left: 0; }
+.rx.rx-block small { font-size: var(--fs-2xs); letter-spacing: .22em; color: rgba(244, 241, 233, .5); }
+.rx.rx-block b { font-weight: 500; font-size: var(--fs-sm); letter-spacing: .16em; color: var(--paper); font-variant-numeric: tabular-nums; }
+.rx.rx-block .rx-mark { flex-direction: row; align-items: center; gap: 10px; font-size: var(--fs-xs); letter-spacing: .3em; font-weight: 500; }
+.rx.rx-block .rx-mark svg { width: 16px; height: 16px; fill: none; stroke: var(--paper); stroke-width: 1.6; }
+.rx.rx-block .rx-mark svg line { stroke: var(--red); stroke-width: 2; }
+.rx.rx-block .rx-draw { min-width: 170px; }
+.rx.rx-block .rx-draw b { color: var(--paper); }
+.rx.rx-block .rx-prog { flex: 1; }
+.rx.rx-block .rx-pb { position: relative; height: 5px; margin-top: 2px; box-shadow: inset 0 0 0 1px rgba(244, 241, 233, .3); }
+.rx.rx-block .rx-pb .rx-fill { position: absolute; inset: 0; background: var(--red); transform-origin: left; transform: scaleX(var(--p)); }
+.rx.rx-block .rx-pb b { position: absolute; top: -3px; width: 1px; height: 11px; background: rgba(244, 241, 233, .55); }
+.rx.rx-block .rx-pct { flex-direction: row; align-items: baseline; justify-content: flex-end; gap: 3px; min-width: 70px; }
+.rx.rx-block .rx-pct b { font-size: var(--fs-lg); letter-spacing: .04em; font-weight: 400; }
+
+@media (max-width: 760px) {
+  .rx.rx-scale .rx-names span:not(.on), .rx.rx-dim .rx-lb:not(.on) { display: none; }
+  .rx.rx-scale .rx-names span.on { left: 0 !important; }
+  .rx.rx-scale .rx-nums span:not(.rx-end) { display: none; }
+  .rx.rx-scale .rx-nums .rx-end { left: 0; right: auto; }
+  .rx.rx-scale .rx-names span, .rx.rx-dim .rx-lb { font-size: var(--fs-2xs); letter-spacing: .14em; }
+  .rx.rx-dim .rx-lb.on { left: 0 !important; transform: none; }
+  .rx.rx-dim .rx-ms { left: auto !important; right: 0; transform: none; top: 0; }
+  .rx.rx-block { height: 36px; }
+  .rx.rx-block .rx-mark, .rx.rx-block .rx-sc { display: none; }
+  .rx.rx-block .rx-c { padding: 0 10px; }
+  .rx.rx-block .rx-draw { min-width: 0; }
+  .rx.rx-block small { font-size: var(--fs-2xs); }
+  .rx.rx-block b { font-size: var(--fs-2xs); letter-spacing: .12em; }
+  .rx.rx-block .rx-pct { min-width: 0; }
+  .rx.rx-block .rx-pct b { font-size: var(--fs-md); }
+}
+/* the labels keep a soft shadow, so the quiet ones still read where the rail crosses the paper */
+.rx.rx-scale .rx-names span, .rx.rx-scale .rx-nums, .rx.rx-dim .rx-lb, .rx.rx-dim .rx-ms { text-shadow: 0 1px 10px rgba(15, 14, 13, .75), 0 0 2px rgba(15, 14, 13, .5); }
+
+/* round two (page fixes): the title block's small labels at 11 px and clearer */
+.rx.rx-block small { font-size: var(--fs-2xs); letter-spacing: .18em; color: rgba(244, 241, 233, .64); }
+@media (max-width: 760px) { .rx.rx-block small { font-size: var(--fs-2xs); letter-spacing: .12em; } .rx.rx-block b { font-size: var(--fs-xs); } }

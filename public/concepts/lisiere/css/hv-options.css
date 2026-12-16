@@ -1,0 +1,36 @@
+/* The hero's three verbs, three ways (js/hv-options.js). Loaded only with ?hv=, so nothing here applies without it.
+   The words keep their lines, places and size; only the verbs' own layers and marks are added. */
+.hv { --hv-red: var(--red); --hv-ink: var(--ink); }
+.hv .hero h1 .wm.hv-m { overflow: visible; }            /* the verbs don't rise out of a mask: their own moves may reach past it */
+.hv .hero h1 .hv-v { position: relative; padding-bottom: .25em; margin-bottom: -.25em; }   /* room for the g's tail inside a mask, the same line */
+.hv-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.hv-svg { position: absolute; left: 0; top: 0; overflow: visible; fill: none; stroke-linecap: butt; }
+.hv-svg text { font: inherit; letter-spacing: 0; text-rendering: geometricPrecision; stroke: currentColor; stroke-linejoin: round; opacity: 0; }
+.hv-svg .hv-pen { stroke-linecap: round; }
+.hv-svg .hv-solid { stroke: none; fill: #000; opacity: 1; }
+.hv-svg .hv-fillred { stroke: none; fill: var(--hv-red); }
+.hv-svg line { opacity: 0; }
+.hv-svg pattern line { opacity: 1; }
+.hv-svg .hv-hair { stroke: currentColor; stroke-opacity: .26; stroke-width: 1px; }
+.hv-svg .hv-red { stroke: var(--hv-red); stroke-width: 2px; }
+.hv-svg .hv-thin, .hv-svg .hv-tick { stroke-width: 1px; }
+.hv-svg .hv-tick { stroke-width: 1.4px; }
+.hv-svg .hv-scan { stroke: currentColor; stroke-width: 1.3px; }
+.hv-svg .hv-hatch { opacity: 0; }
+.hv-clone { position: absolute; white-space: nowrap; opacity: 0; will-change: transform, opacity; }
+
+/* Pressed: the verbs in the Ink set capitals, a light layer and an outline layer over the heavy word */
+.hv-pressed .hero h1 .hv-v { font-family: var(--caps); font-weight: 600; text-transform: uppercase; letter-spacing: .01em; }
+.hv-pressed .hero h1 .hv-v .hv-h, .hv-pressed .hero h1 .hv-v .hv-c { display: inline-block; }
+.hv-pressed .hero h1 .hv-v .hv-l, .hv-pressed .hero h1 .hv-v .hv-o { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; }
+.hv-pressed .hero h1 .hv-v .hv-l { right: 0; bottom: 0; }
+.hv-pressed .hero h1 .hv-v .hv-l > span { position: absolute; top: 0; transform: translateX(-50%); font-weight: 400; letter-spacing: 0; white-space: pre; }
+.hv-pressed .hero h1 .hv-v .hv-o { color: transparent; -webkit-text-stroke: 1.2px var(--hv-ink); }
+.hv-pressed .hero h1 .hv-design { transform-origin: 50% 80%; }
+.hv-rule { position: absolute; left: 0; top: 0; display: block; background: var(--hv-red); transform-origin: 0 50%; transform: scaleX(0); }
+
+@media (max-width: 760px) {
+  /* on a phone the words are paper on the dark mat */
+  .hv { --hv-red: var(--red-lt); --hv-ink: var(--paper); }
+  .hv-pressed .hero h1 .hv-v .hv-o { -webkit-text-stroke-width: .9px; }
+}

@@ -1,0 +1,280 @@
+/* Testimonials and the final call to action (js/end-options.js). Nothing here applies without ?voices= or ?get=. */
+.vo-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin: 18px 0 10px; }
+.vo-head h2 { margin: 0 !important; }
+.vo-score { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.vo-score b { font-weight: 200; font-size: clamp(54px, 5vw, 88px); letter-spacing: -.04em; line-height: .9; }
+.vo-score span { font-family: var(--caps); text-transform: uppercase; letter-spacing: .16em; font-size: var(--fs-xs); color: var(--ink2); }
+
+/* One: one quote at a time, big, a red quote mark, dots that fill */
+.vx-one .quotes { display: block; position: relative; min-height: clamp(260px, 26vw, 400px); margin-top: 40px; border-top: 1px solid var(--ink); }
+.vx-one .quotes li { position: absolute; inset: 0; border: 0; padding-top: 30px; opacity: 0; transform: translateY(16px); transition: opacity .7s, transform .7s; }
+.vx-one .quotes li.on { opacity: 1 !important; transform: none !important; }
+.vx-one .quotes li:not(.on) { opacity: 0 !important; transform: translateY(16px) !important; }   /* the page's reveal writes inline opacity */
+.vx-one .quotes .qm { position: absolute; left: -6px; top: 6px; font-style: normal; font-weight: 300; font-size: 120px; line-height: 1; color: var(--red); }
+.vx-one .quotes blockquote { font-size: clamp(34px, 3.6vw, 64px); line-height: 1.12; letter-spacing: -.025em; max-width: 18em; padding-left: 64px; }
+.vx-one .quotes cite { padding-left: 64px; margin-top: 28px; }
+.vo-dots { display: flex; gap: 8px; margin-top: 10px; }
+.vo-dots i { position: relative; width: 44px; height: 2px; background: var(--rule); }
+.vo-dots i::after { content: ""; position: absolute; inset: 0; background: var(--red); transform: scaleX(var(--p, 0)); transform-origin: left; }
+
+/* Guestbook: postcards pinned on a board, a postmark on each */
+.vx-guestbook .quotes { grid-template-columns: repeat(3, 1fr); gap: clamp(22px, 3vw, 44px); margin-top: 44px; }
+.vx-guestbook .quotes li { position: relative; border: 0; padding: 30px 26px 26px; background: #fbf8f1; box-shadow: 0 30px 50px -34px rgba(30, 26, 20, .55), 0 1px 0 rgba(30, 26, 20, .06); transform: rotate(var(--r)); }
+.vx-guestbook .quotes li::before { content: ""; position: absolute; left: 50%; top: -7px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--red); box-shadow: 0 3px 5px rgba(0, 0, 0, .25); }
+.vx-guestbook .quotes blockquote { font-size: clamp(19px, 1.5vw, 24px); padding-right: 70px; }
+.vx-guestbook .stamp { position: absolute; right: 16px; top: 18px; width: 64px; height: 64px; border: 1.5px solid rgba(200, 55, 45, .6); border-radius: 50%; display: grid; place-items: center; text-align: center; font-family: var(--caps); text-transform: uppercase; letter-spacing: .08em; font-size: 8.5px; line-height: 1.2; color: rgba(200, 55, 45, .75); transform: rotate(-14deg); }
+.vx-guestbook .stamp small { font-size: 8px; }
+
+/* River: two rows drifting past in opposite directions */
+.vo-river { margin-top: 44px; width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; display: flex; flex-direction: column; gap: 18px; }
+.vo-lane { display: flex; gap: 18px; width: max-content; will-change: transform; }
+.vo-lane li { list-style: none; flex: none; width: min(460px, 80vw); border: 1px solid var(--rule); padding: 22px 24px; background: #fbf8f1; }
+.vo-lane blockquote { font-weight: 300; font-size: 21px; line-height: 1.3; }
+.vo-lane cite { display: block; margin-top: 14px; font-style: normal; font-family: var(--caps); text-transform: uppercase; letter-spacing: .14em; font-size: var(--fs-2xs); color: var(--ink2); }
+.vo-lane cite::before { content: ""; display: block; color: var(--red); letter-spacing: .2em; margin-bottom: 6px; font-size: var(--fs-2xs); }
+
+/* ---- round fifteen: the guestbook made by the guests (?gb=notebook|tags|postcard), on top of Guestbook ---------------- */
+.gx .quotes { gap: clamp(34px, 3.6vw, 56px) clamp(24px, 3vw, 46px); margin-top: 56px; }
+.gx .quotes li { padding: 0; background: none; box-shadow: none; will-change: transform, opacity; }
+.gx .quotes li::before { display: none; }
+.gx .gx-card { position: relative; height: 100%; transition: transform .45s cubic-bezier(.2, .8, .2, 1); filter: drop-shadow(0 16px 18px rgba(40, 30, 20, .2)) drop-shadow(0 1px 1px rgba(40, 30, 20, .12)); }
+.gx .quotes li:hover .gx-card { transform: translateY(-10px) rotate(calc(var(--r) * -1)) scale(1.015); }
+.gx .gx-stamp { position: absolute; z-index: 3; pointer-events: none; mix-blend-mode: multiply; opacity: 0; }
+.gx .gx-stamp svg, .gx .gx-mark svg { display: block; width: 100%; height: auto; font-family: var(--caps); }
+.gx .gx-dd { position: absolute; width: 48px; height: auto; }
+.gx blockquote { letter-spacing: 0; }
+
+/* Notebook: torn guestbook pages, ruled, taped, handwritten, a rubber stamp and a pencil doodle */
+.gx-notebook .gx-page { position: relative; min-height: 250px; height: 100%; padding: 40px 26px 34px 56px;
+  background-color: #faf6ea; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.2  0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(90deg, transparent 40px, rgba(200, 55, 45, .42) 40px, rgba(200, 55, 45, .42) 41.5px, transparent 41.5px), repeating-linear-gradient(transparent 0 33px, rgba(70, 110, 160, .2) 33px 34px);
+  background-position: 0 0, 0 0, 0 22px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='10' preserveAspectRatio='none'%3E%3Cpath d='M0 10 L0 6 L3 4 L7 6.5 L11 2.5 L15 5 L19 1.5 L24 5.5 L28 3 L33 6 L37 2 L42 5 L46 1.8 L51 5.5 L55 3 L60 6 L64 4 L64 10 Z'/%3E%3C/svg%3E") 0 0 / 64px 10px repeat-x, linear-gradient(#000, #000) 0 9px / 100% calc(100% - 9px) no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='10' preserveAspectRatio='none'%3E%3Cpath d='M0 10 L0 6 L3 4 L7 6.5 L11 2.5 L15 5 L19 1.5 L24 5.5 L28 3 L33 6 L37 2 L42 5 L46 1.8 L51 5.5 L55 3 L60 6 L64 4 L64 10 Z'/%3E%3C/svg%3E") 0 0 / 64px 10px repeat-x, linear-gradient(#000, #000) 0 9px / 100% calc(100% - 9px) no-repeat; }
+.gx-notebook .quotes li:nth-child(3n + 2) .gx-page { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.2  0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(90deg, transparent 40px, rgba(200, 55, 45, .42) 40px, rgba(200, 55, 45, .42) 41.5px, transparent 41.5px), repeating-linear-gradient(transparent 0 33px, rgba(70, 110, 160, .2) 33px 34px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ccircle cx='60' cy='60' r='44' fill='none' stroke='rgb(120,80,40)' stroke-opacity='0.13' stroke-width='5'/%3E%3Ccircle cx='61' cy='59' r='41' fill='none' stroke='rgb(120,80,40)' stroke-opacity='0.08' stroke-width='2'/%3E%3C/svg%3E"); background-position: 0 0, 0 0, 0 22px, 88% 92%; background-repeat: repeat, repeat, repeat, no-repeat; background-size: auto, auto, auto, 130px; }
+.gx-notebook blockquote { font-family: "Caveat", "Bradley Hand", cursive; font-weight: 500; font-size: clamp(25px, 2.05vw, 31px); line-height: 34px; color: #233149; padding-right: 0; margin-top: 52px; }
+.gx-notebook cite { display: block; margin-top: 16px; font-family: "Kalam", "Bradley Hand", cursive; font-style: normal; font-weight: 300; font-size: var(--fs-base); letter-spacing: .01em; text-transform: none; color: rgba(40, 38, 36, .62); }
+.gx-notebook .gx-dd { right: 18px; bottom: 16px; color: rgba(60, 58, 56, .5); }
+.gx-notebook .gx-tape { position: absolute; z-index: 2; top: -12px; left: 50%; width: 104px; height: 30px; margin-left: -52px; transform: rotate(var(--t)); background: rgba(238, 229, 205, .8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='2' seed='6' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.42  0 0 0 0 0.3  0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); clip-path: polygon(3% 8%, 0 22%, 4% 40%, 1% 60%, 4% 80%, 2% 96%, 97% 92%, 100% 76%, 96% 58%, 99% 38%, 96% 20%, 99% 4%); }
+.gx-notebook .gx-stamp { right: 8px; top: 18px; width: 136px; color: rgba(30, 84, 64, .95); }
+
+/* Tags: kraft tags on twine, brown ink, a round red stamp, a pressed sprig; they swing on the loop */
+.gx-tags .quotes li { transform-origin: 50% -36px; }
+.gx-tags .gx-tag { position: relative; min-height: 260px; height: 100%; padding: 58px 26px 34px; color: #2e1d10;
+  background-color: #c9a67c; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.32' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.24  0 0 0 0 0.15  0 0 0 0 0.07  0 0 0 0.55 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.19  0 0 0 0 0.09  0 0 0 0.6 -0.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.24  0 0 0 0 0.18  0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  clip-path: polygon(16% 0, 84% 0, 100% 13%, 100% 100%, 0 100%, 0 13%); }
+.gx-tags .gx-eye { position: absolute; top: 16px; left: 50%; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: radial-gradient(circle, var(--paper) 0 4.5px, #e7dac0 5px 8px, rgba(90, 60, 30, .35) 8.5px 9px, transparent 9.5px); }
+.gx-tags .gx-twine { position: absolute; z-index: 2; top: -36px; left: 50%; width: 2px; height: 63px; margin-left: -1px; background: repeating-linear-gradient(to bottom, #7d5d3d 0 3px, #a8875f 3px 6px); }
+.gx-tags .gx-twine::before { content: ""; position: absolute; top: -5px; left: -4px; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #8b857c, #2c2926 70%); }
+.gx-tags blockquote { font-family: "Caveat", "Bradley Hand", cursive; font-weight: 600; font-size: clamp(24px, 1.95vw, 30px); line-height: 1.18; padding-right: 0; margin-top: 74px; }
+.gx-tags cite { display: block; margin-top: 16px; font-family: "Kalam", "Bradley Hand", cursive; font-style: normal; font-weight: 400; font-size: var(--fs-base); text-transform: none; letter-spacing: 0; color: rgba(46, 29, 16, .72); }
+.gx-tags .gx-dd { right: 16px; bottom: 16px; width: 44px; color: rgba(46, 29, 16, .48); }
+.gx-tags .gx-stamp { right: 4px; top: 26px; width: 102px; color: rgba(160, 30, 24, .95); }
+
+/* Postcards: the note side with a postage stamp and a wavy postmark; the front is the guest's sketch */
+.gx-postcard .quotes li { perspective: 1400px; cursor: pointer; }
+.gx-postcard .gx-flip { position: relative; height: 100%; min-height: 270px; transform-style: preserve-3d; }
+.gx-postcard .gx-face { height: 100%; min-height: 270px; background-color: #f8f2e2; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.2  0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.gx-postcard .gx-note { position: relative; padding: 18px 22px 22px; }
+.gx-postcard .gx-front { position: absolute; inset: 0; transform: rotateY(180deg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 18px; border: 10px solid #f8f2e2; outline: 1px solid rgba(40, 30, 20, .12); outline-offset: -10px; }
+.gx-postcard .gx-sk { width: 92%; height: auto; }
+.gx-postcard .gx-front p { font-family: "Caveat", cursive; font-size: 28px; color: #2a2522; }
+.gx-postcard .gx-front b { font-weight: 600; color: var(--red); }
+.gx-postcard .gx-top { position: relative; height: 82px; }
+.gx-postcard .gx-post { position: absolute; right: 0; top: 0; padding: 4px; background: radial-gradient(circle, transparent 2px, #fffaf0 2.5px) -1px -1px / 7px 7px; transform: rotate(3deg); }
+.gx-postcard .gx-post i { display: block; width: 50px; height: 60px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='60'%3E%3Crect width='50' height='60' fill='rgb(63,106,88)'/%3E%3Cpath d='M25 8 L15 26 h6 L11 40 h8 L7 52 h36 L31 40 h8 L29 26 h6 Z' fill='rgb(244,238,222)' opacity='0.92'/%3E%3Ccircle cx='39' cy='12' r='4' fill='rgb(244,238,222)' opacity='0.8'/%3E%3C/svg%3E") center / cover; }
+.gx-postcard .gx-mark { position: absolute; right: 30px; top: 8px; width: 190px; color: rgba(28, 26, 30, .88); mix-blend-mode: multiply; transform: rotate(-7deg); }
+.gx-postcard blockquote { font-family: "Kalam", "Bradley Hand", cursive; font-weight: 400; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.45; color: #1f2a44; }
+.gx-postcard cite { display: block; margin-top: 10px; font-family: "Caveat", cursive; font-style: normal; font-size: 22px; text-transform: none; letter-spacing: 0; color: #1f2a44; }
+.gx-postcard .gx-to { display: grid; gap: 2px; margin-top: 14px; font-family: "Caveat", cursive; font-size: var(--fs-lg); color: rgba(31, 42, 68, .8); }
+.gx-postcard .gx-to span { border-bottom: 1px solid rgba(40, 30, 20, .22); padding: 0 0 1px 2px; }
+@media (max-width: 760px) {
+  .gx .quotes { gap: 40px; }
+  .gx-notebook blockquote { font-size: 26px; padding-right: 90px; }
+  .gx-tags blockquote { font-size: 26px; }
+}
+
+/* the surface each guestbook hangs on: a spruce wall inside, a charred larch wall outside, the oak table */
+.gx #voices { isolation: isolate; border-top: 0; }
+.gx #voices::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; box-shadow: inset 0 40px 60px -40px rgba(0, 0, 0, .35), inset 0 -40px 60px -40px rgba(0, 0, 0, .3); }
+.gx-notebook #voices::before { background-color: #d9bf98; background-image: radial-gradient(ellipse 70% 60% at 30% 20%, rgba(255, 244, 222, .35), rgba(255, 244, 222, 0) 70%), repeating-linear-gradient(90deg, transparent 0 196px, rgba(70, 45, 20, .42) 196px 198px, rgba(255, 240, 210, .25) 198px 199px, transparent 199px 200px), repeating-linear-gradient(90deg, rgba(120, 80, 40, .05) 0 200px, rgba(255, 240, 210, .06) 200px 400px, rgba(120, 80, 40, .09) 400px 600px, transparent 600px 800px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.09 0.0035' numOctaves='4' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36  0 0 0 0 0.22  0 0 0 0 0.1  0 0 0 1.1 -0.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.gx-tags #voices::before { background-color: #1e1b19; background-image: radial-gradient(ellipse 60% 55% at 50% 30%, rgba(255, 214, 160, .1), rgba(255, 214, 160, 0) 70%), repeating-linear-gradient(90deg, transparent 0 150px, rgba(0, 0, 0, .7) 150px 153px, rgba(255, 255, 255, .05) 153px 154px, transparent 154px 155px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.08 0.004' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.9  0 0 0 0 0.85  0 0 0 0 0.78  0 0 0 0.55 -0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9 0.3' numOctaves='4' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.3 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.gx-postcard #voices::before { background-color: #9c7148; background-image: radial-gradient(ellipse 70% 60% at 40% 30%, rgba(255, 230, 190, .22), rgba(255, 230, 190, 0) 70%), repeating-linear-gradient(0deg, transparent 0 236px, rgba(50, 28, 10, .5) 236px 238px, rgba(255, 225, 180, .18) 238px 239px, transparent 239px 240px), repeating-linear-gradient(0deg, rgba(80, 45, 15, .08) 0 240px, rgba(255, 225, 180, .05) 240px 480px, rgba(80, 45, 15, .12) 480px 720px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.003 0.09' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.17  0 0 0 0 0.07  0 0 0 1.2 -0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.gx-tags #voices .kick, .gx-tags #voices .vo-score span { color: rgba(244, 241, 233, .66); }
+.gx-tags #voices h2, .gx-tags #voices .vo-score b { color: var(--paper); }
+.gx-tags #voices h2 em { color: var(--red-lt); }
+.gx-postcard #voices .kick, .gx-postcard #voices .vo-score span { color: rgba(255, 246, 230, .78); }
+.gx-postcard #voices h2, .gx-postcard #voices .vo-score b { color: #fff8ec; text-shadow: 0 1px 20px rgba(60, 35, 12, .35); }
+.gx-postcard #voices h2 em { color: var(--red-lt); }
+.gx-notebook #voices h2 em { color: var(--red); }
+
+/* the final image, the parallax happens on its canvas */
+.gt-img { position: relative; overflow: hidden; background: #1b1a19; }
+.gt-img canvas { will-change: transform; }
+.gt-img .gi { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; will-change: transform; }
+@media (max-width: 760px) { .gt-img .gi { object-position: 54% 50%; } }
+.gt-img .tag { z-index: 2; }
+/* Dusk: full-bleed under the last line, the footer over the bottom of it */
+.gt-dusk #get { position: relative; max-width: none; padding: 0; min-height: 110vh; color: var(--paper); display: flex; flex-direction: column; justify-content: flex-end; }
+.gt-dusk #get .gt-img { position: absolute; inset: 0; }
+.gt-dusk #get .gt-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15, 14, 13, .55), rgba(15, 14, 13, 0) 62%), linear-gradient(rgba(15, 14, 13, .05) 22%, rgba(15, 14, 13, .5) 55%, rgba(15, 14, 13, .86)); z-index: 1; pointer-events: none; }
+.gt-dusk #get .gt-img .tag { top: 92px; }   /* clear of the header */
+.gt-dusk #get > :not(.gt-img) { position: relative; z-index: 2; margin-left: max(var(--pad), calc(50% - 660px + var(--pad))); margin-right: var(--pad); }
+.gt-dusk #get .kick, .gt-dusk #get .lede, .gt-dusk #get .row { color: rgba(244, 241, 233, .85) !important; }
+.gt-dusk #get h2 { color: var(--paper); }
+.gt-dusk #get .btn.ghost-ink { color: var(--paper); border-color: rgba(244, 241, 233, .6); }
+.gt-dusk #get .foot { color: rgba(244, 241, 233, .7); border-top: 1px solid rgba(244, 241, 233, .2); max-width: none; padding: 22px 0 30px; margin-top: 70px; }
+.gt-dusk main > .foot { display: none; }
+/* Window: the image in a frame under the line, opening as it arrives */
+.gt-window #get .gt-img { margin-top: 60px; height: 70vh; clip-path: inset(calc((1 - var(--o, 1)) * 18%) calc((1 - var(--o, 1)) * 26%) round 2px); }
+/* Postcard: the image beside two big choices */
+.gt-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 90px); align-items: stretch; }
+.gt-postcard #get .gt-img { min-height: 78vh; }
+.gt-right { display: flex; flex-direction: column; justify-content: center; }
+.gt-postcard #get h2 { font-size: clamp(44px, 5vw, 92px); }
+.gt-choices { display: grid; gap: 14px; margin-top: 34px; }
+.gt-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 18px; padding: 22px 24px; border: 1px solid var(--ink); transition: background .35s, color .35s; }
+.gt-card span { grid-row: span 2; font-family: var(--caps); color: var(--red); letter-spacing: .14em; font-size: var(--fs-xs); }
+.gt-card b { font-weight: 300; font-size: clamp(30px, 2.6vw, 44px); letter-spacing: -.02em; line-height: 1; }
+.gt-card em { font-style: normal; font-size: var(--fs-base); color: var(--ink2); grid-column: 2; }
+.gt-card i { grid-row: 1 / span 2; grid-column: 3; font-style: normal; font-size: 28px; transition: transform .35s; }
+.gt-card:hover { background: var(--ink); color: var(--paper); }
+.gt-card:hover em { color: rgba(244, 241, 233, .7); }
+.gt-card:hover i { transform: translateX(6px); }
+@media (max-width: 760px) {
+  .gt-dusk #get .gt-img::after { background: linear-gradient(rgba(15, 14, 13, .1) 18%, rgba(15, 14, 13, .62) 46%, rgba(15, 14, 13, .9)); }
+  .gt-dusk #get .gt-img .tag { top: 76px; }
+  .vo-head { flex-direction: column; align-items: flex-start; }
+  .vx-one .quotes { min-height: 360px; }
+  .vx-one .quotes blockquote, .vx-one .quotes cite { padding-left: 40px; }
+  .vx-guestbook .quotes { grid-template-columns: 1fr; }
+  .gt-grid { grid-template-columns: 1fr; }
+  .gt-postcard #get .gt-img { min-height: 52vh; }
+}
+
+/* ---- Notebook, Sam's note (Nov 24): rustic cabin wood, and the whole section on one screen, two levels of notes ---- */
+/* the wall: wide rough-sawn planks of uneven width in weathered honey and brown, dark gaps, knots, nail heads */
+.gx-notebook #voices::before {
+  background-color: #6e4a2c;
+  background-image:
+    radial-gradient(ellipse 80% 70% at 35% 25%, rgba(255, 214, 160, .16), rgba(255, 214, 160, 0) 70%),
+    radial-gradient(ellipse 120% 90% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(25, 14, 6, .45)),
+    radial-gradient(circle at 13% 31%, rgba(40, 22, 10, .75) 0 7px, rgba(70, 40, 18, .55) 8px 15px, rgba(70, 40, 18, 0) 26px),
+    radial-gradient(circle at 61% 72%, rgba(40, 22, 10, .7) 0 6px, rgba(70, 40, 18, .5) 7px 13px, rgba(70, 40, 18, 0) 22px),
+    radial-gradient(circle at 84% 18%, rgba(40, 22, 10, .65) 0 5px, rgba(70, 40, 18, .45) 6px 11px, rgba(70, 40, 18, 0) 19px),
+    radial-gradient(circle at 37% 88%, rgba(40, 22, 10, .6) 0 5px, rgba(70, 40, 18, .4) 6px 12px, rgba(70, 40, 18, 0) 20px),
+    repeating-linear-gradient(90deg, transparent 0 231px, rgba(22, 12, 5, .9) 231px 235px, rgba(255, 220, 170, .12) 235px 236px, transparent 236px 237px),
+    repeating-linear-gradient(90deg, transparent 0 157px, rgba(22, 12, 5, .55) 157px 160px, transparent 160px 474px),
+    repeating-linear-gradient(90deg, rgba(150, 100, 55, .22) 0 237px, rgba(60, 35, 15, .18) 237px 474px, rgba(120, 78, 40, .1) 474px 711px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5 0.011' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.13  0 0 0 0 0.07  0 0 0 0 0.02  0 0 0 1.5 -0.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4 0.04' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 0.86  0 0 0 0 0.66  0 0 0 0.5 -0.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+.gx-notebook #voices::after { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; pointer-events: none;
+  background-image: radial-gradient(circle, rgba(30, 24, 20, .85) 0 2px, rgba(30, 24, 20, 0) 3px); background-size: 237px 180px; background-position: 116px 40px; opacity: .55; }
+/* the head reads light on the darker wall */
+.gx-notebook #voices .kick, .gx-notebook #voices .vo-score span { color: rgba(255, 240, 215, .78); }
+.gx-notebook #voices h2, .gx-notebook #voices .vo-score b { color: #fbf3e4; text-shadow: 0 2px 24px rgba(30, 16, 6, .35); }
+.gx-notebook #voices h2 em { color: var(--red-lt); }
+/* one screen: a tighter head, the top row of notes as it was, the bottom row a size down */
+.gx-notebook #voices { padding-top: clamp(70px, 8vw, 110px); padding-bottom: clamp(60px, 6vw, 90px); }
+.gx-notebook #voices h2 { font-size: clamp(36px, 4vw, 70px); }
+.gx-notebook .quotes { gap: clamp(26px, 2.6vw, 40px) clamp(22px, 2.6vw, 40px); margin-top: 34px; align-items: start; }
+.gx-notebook .gx-page { min-height: 0; padding: 34px 24px 28px 52px; }
+.gx-notebook blockquote { font-size: clamp(22px, 1.75vw, 28px); line-height: 31px; margin-top: 44px; }
+.gx-notebook .quotes li:nth-child(n + 4) { width: 88%; justify-self: center; }
+.gx-notebook .quotes li:nth-child(n + 4) .gx-page { padding: 30px 20px 24px 46px; background-position: 0 0, 0 0, 0 18px; }
+.gx-notebook .quotes li:nth-child(n + 4) blockquote { font-size: clamp(19px, 1.5vw, 24px); line-height: 27px; margin-top: 40px; }
+.gx-notebook .quotes li:nth-child(n + 4) .gx-stamp { width: 112px; }
+.gx-notebook .quotes li:nth-child(n + 4) cite { font-size: var(--fs-md); margin-top: 12px; }
+
+/* ---- round two (page fixes): the wall behind the guestbook ----
+   The honey planks with drawn knots and nail heads read as a pattern. Now a calm wall of charred, oiled larch: narrow
+   boards of one width with a fine vertical grain, a tone that shifts a little board to board, a soft light from above
+   and a falloff to the edges. The notes, the tape and the stamps are as they were. */
+.gx-notebook #voices::before {
+  background-color: #2a211b;
+  background-image:
+    radial-gradient(ellipse 75% 60% at 45% 0%, rgba(255, 222, 178, .13), rgba(255, 222, 178, 0) 72%),
+    radial-gradient(ellipse 130% 110% at 50% 45%, rgba(0, 0, 0, 0) 52%, rgba(10, 7, 5, .55)),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 142px, rgba(8, 5, 3, .8) 142px 143px, rgba(255, 226, 190, .07) 143px 144px),
+    repeating-linear-gradient(90deg, rgba(255, 226, 190, .028) 0 144px, rgba(0, 0, 0, .07) 144px 288px, rgba(255, 226, 190, .012) 288px 432px, rgba(0, 0, 0, .035) 432px 576px, rgba(255, 226, 190, .04) 576px 720px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='576' height='576'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.62 0.0065' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.05  0 0 0 0 0.03  0 0 0 0 0.015  0 0 0 1.5 -0.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='432' height='432'%3E%3Cfilter id='h'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1 0.012' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.86  0 0 0 0 0.7  0 0 0 0 0.52  0 0 0 0.7 -0.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23h)'/%3E%3C/svg%3E");
+}
+.gx-notebook #voices::after { display: none; }
+.gx-notebook #voices h2, .gx-notebook #voices .vo-score b { color: #f4efe5; text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }
+.gx-notebook #voices h2 em { color: var(--red-lt); }
+.gx-notebook #voices .kick, .gx-notebook #voices .vo-score span { color: rgba(244, 238, 226, .74); }
+/* the notes answer the pointer with the page's easing; a calmer lift */
+.gx .gx-card { transition: transform var(--t-l) var(--ease), filter var(--t-l) var(--ease); }
+.gx .quotes li:hover .gx-card { transform: translateY(-6px) rotate(calc(var(--r) * -1)) scale(1.01); filter: drop-shadow(0 24px 22px rgba(0, 0, 0, .3)) drop-shadow(0 1px 1px rgba(0, 0, 0, .2)); }
+.gx-notebook .gx-card { filter: drop-shadow(0 16px 18px rgba(0, 0, 0, .32)) drop-shadow(0 1px 1px rgba(0, 0, 0, .25)); }
+
+/* ---- round four (page fixes): Sheets, the guestbook as cards from a drawing office (?gb=sheet, the default) ----
+   The lined paper, tape, coffee rings, torn edges and the script were scrapbook props in a page that otherwise speaks
+   in drawing sheets. Same six notes, same places (the notebook's two rows on the charred larch wall), now: clean paper,
+   a hairline edge and a frame line inside it like a sheet's border, a short red rule, the quote in Barlow, the name in
+   small caps, and a title block at the foot whose first cell carries the site as a small stamp. The title block's top
+   line rules itself in from the left as each card lands (js/end-options.js sets --tb). */
+.gx-sheet .gx-notebook .quotes, .gx-sheet #voices .quotes { align-items: stretch; }
+.gx-sheet .gx-dc { position: relative; height: 100%; display: flex; flex-direction: column; padding: 30px 28px 0; background: #f7f4ec;
+  border: 1px solid rgba(23, 22, 21, .2); outline: 1px solid rgba(23, 22, 21, .3); outline-offset: -9px; color: var(--ink); }
+.gx-sheet .gx-card { filter: none; box-shadow: 0 18px 30px -20px rgba(0, 0, 0, .65), 0 2px 4px rgba(0, 0, 0, .18); transition: transform var(--t-l) var(--ease), box-shadow var(--t-l) var(--ease); }
+.gx-sheet .quotes li:hover .gx-card { transform: translateY(-4px); filter: none; box-shadow: 0 26px 36px -20px rgba(0, 0, 0, .7), 0 2px 4px rgba(0, 0, 0, .2); }
+.gx-sheet .quotes li:nth-child(n) blockquote { font-family: var(--sans); font-weight: 400; font-size: clamp(17px, 1.2vw, 20px); line-height: 1.45; letter-spacing: -.003em; color: var(--ink); margin: 0; padding: 0; }
+.gx-sheet .quotes li:nth-child(n) blockquote::before { content: ""; display: block; width: 24px; height: 1px; margin-bottom: 16px; background: var(--red); }
+.gx-sheet .quotes li:nth-child(n) cite { display: flex; flex-wrap: wrap; gap: 2px 9px; margin: 16px 0 22px; font-family: var(--caps); font-style: normal; font-size: var(--fs-xs); font-weight: 400; letter-spacing: .16em; text-transform: uppercase; color: var(--ink2); }
+.gx-sheet .quotes cite b { font-weight: 600; color: var(--ink); }
+.gx-sheet .gx-tb { position: relative; display: grid; grid-template-columns: 1.25fr 1.45fr .7fr; margin: auto -20px 8px; border-top: 1px solid rgba(23, 22, 21, .18); }
+.gx-sheet .gx-tb::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: rgba(23, 22, 21, .5); transform: scaleX(var(--tb, 1)); transform-origin: left; }
+.gx-sheet .gx-tb div { padding: 8px 10px 9px; border-left: 1px solid rgba(23, 22, 21, .18); min-width: 0; }
+.gx-sheet .gx-tb div:first-child { border-left: 0; padding-left: 10px; }
+.gx-sheet .gx-tb dt { font-family: var(--caps); text-transform: uppercase; font-size: var(--fs-2xs); letter-spacing: .16em; color: rgba(74, 71, 68, .78); }
+.gx-sheet .gx-tb dd { margin-top: 3px; font-family: var(--caps); text-transform: uppercase; font-size: var(--fs-xs); font-weight: 500; letter-spacing: .12em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the site mark: the name in red in a hairline box, like the stamp in a drawing's title block */
+.gx-sheet .gx-tb-site dd { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 2px 6px 1px 5px; border: 1px solid rgba(200, 55, 45, .7); color: var(--red); font-weight: 600; opacity: calc(.2 + .8 * var(--tb, 1)); }
+.gx-sheet .gx-mk { flex: none; width: 5px; height: 5px; background: var(--red); }
+/* the second row, a size down as before */
+.gx-sheet .quotes li:nth-child(n + 4) blockquote { font-size: clamp(16px, 1.08vw, 18px); }
+.gx-sheet .quotes li:nth-child(n + 4) .gx-dc { padding-top: 26px; }
+@media (max-width: 760px) {
+  .gx-sheet .quotes li:nth-child(n) blockquote, .gx-sheet .quotes li:nth-child(n + 4) blockquote { font-size: 18px; padding-right: 0; }
+  .gx-sheet .gx-dc { padding: 26px 24px 0; }
+  .gx-sheet .gx-tb { margin-left: -16px; margin-right: -16px; }
+}
+
+/* the notes are read before the last call covers them: the guestbook holds on screen for a while after it has fully
+   arrived (it is sticky, see css/last-options.css), and only then does the last call slide up over it. The margin is
+   that stretch of scroll; it adds no height to the section itself. */
+.la-lines.gx #voices { margin-bottom: 38vh; }
+@media (max-width: 760px) { .la-lines.gx #voices { margin-bottom: 30vh; } }
+
+/* ---- round five (page fixes): Guests and owners ----
+   1. The second row was 88 % wide and centred, so its cards sat about 25 px in from the first row's and read as a
+      mistake. All six cards are now the same width on the same grid, with the same type.
+   2. The charred larch wall read as a CG texture. The ground is now one flat charcoal with a faint paper grain, the same
+      family as the desk under the 3D and the night of the last call. */
+.gx-sheet .quotes li:nth-child(n + 4) { width: auto; justify-self: stretch; }
+.gx-sheet .quotes li:nth-child(n + 4) .gx-dc { padding-top: 30px; }
+.gx-sheet .quotes li:nth-child(n + 4) blockquote { font-size: clamp(17px, 1.2vw, 20px); }
+.gx-sheet.gx-notebook #voices::before {
+  background-color: #1e1c1a;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(244, 241, 233, .035), rgba(244, 241, 233, 0) 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.96  0 0 0 0 0.95  0 0 0 0 0.91  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: auto, 240px 240px;
+}
+@media (max-width: 760px) {
+  .gx-sheet .quotes li:nth-child(n) blockquote, .gx-sheet .quotes li:nth-child(n + 4) blockquote { font-size: 18px; }
+  .gx-sheet .quotes li:nth-child(n + 4) .gx-dc { padding-top: 26px; }
+}
+/* r20, package 05: our own 3D film (?dusk=ours, the default). Composed with the cabin on the right already, so no shift,
+   and on phone a portrait cut of the same evening (media/dusk-50-film-p.mp4) */
+.gt-img.ours .gi { object-position: 50% 45%; }
+@media (max-width: 760px) { .gt-img.ours .gi { object-position: 50% 100%; } }
+/* with the real footer (package 05) the picture ends on the footer's own dark, no seam; the words' shade is the last
+   call's own (css/last-options.css), only its foot changes */
+.la-freal.la-lines.gt-dusk #get .gt-img.ours::after { background: linear-gradient(90deg, rgba(15, 14, 13, .68), rgba(15, 14, 13, .2) 50%, rgba(15, 14, 13, 0) 70%), linear-gradient(rgba(19, 18, 17, 0) 64%, rgba(19, 18, 17, .5) 86%, #131211); }
+/* r20: with the footer inside the last call (wide screens) the picture darkens into it from just above its rule */
+.la-fin.la-freal.la-lines.gt-dusk #get .gt-img.ours::after { background: linear-gradient(90deg, rgba(15, 14, 13, .68), rgba(15, 14, 13, .2) 50%, rgba(15, 14, 13, 0) 70%), linear-gradient(rgba(19, 18, 17, 0) 58%, rgba(19, 18, 17, .72) 74%, rgba(19, 18, 17, .9) 84%, #131211); }
+@media (max-width: 760px) {
+  .la-freal.la-lines.gt-dusk #get .gt-img.ours::after { background: linear-gradient(rgba(15, 14, 13, .82) 0%, rgba(15, 14, 13, .7) 30%, rgba(15, 14, 13, .34) 44%, rgba(15, 14, 13, 0) 56%), linear-gradient(rgba(19, 18, 17, 0) 80%, #131211); }
+}

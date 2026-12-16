@@ -1,0 +1,85 @@
+/* The headlines with weight (rounds nineteen and twenty). Loaded by js/hl-options.js unless ?hl=now: Ink set by
+   default, Weighted pair and Big word behind ?hl=pair and ?hl=scale. Same blocks, same places: only sizes, weights, faces, tracking and the entrances change. */
+
+/* ---- shared ---- */
+.hl .hl-ln, .hl .hl-in { display: block; }
+.hl .hl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hl .hl-kw { display: block; }
+.hl .hl-c { display: inline-block; }
+.hl #cap .k::before { transform-origin: 0 50%; }
+/* the captions may run a little wider so the lead keeps to one line on a desktop */
+.hl #cap { width: min(500px, 78vw); }
+@media (max-width: 760px) { .hl #cap { width: calc(100vw - var(--pad) * 2); } }
+
+/* ---- 01 Weighted pair: Light over SemiBold, each line in its own mask ---- */
+.hl-pair #cap h2 { font-size: clamp(27px, 2.3vw, 39px); line-height: 1.02; letter-spacing: -.015em; }
+.hl-pair .hl-ln { overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.hl-pair .hl-lead { font-weight: 300; }
+.hl-pair .hl-key { font-weight: 600; letter-spacing: -.034em; }
+.hl-pair .end .hl-key { color: var(--red-lt); }
+
+/* ---- 02 Big word: the key phrase in a large italic serif, the lead small and a step back ---- */
+.hl-scale #cap { width: min(540px, 80vw); }
+.hl-scale #cap h2, .hl-scale .end h2 { margin: 12px 0 14px; }
+.hl-scale .hl-lead { display: block; font-family: var(--sans); font-weight: 400; font-size: clamp(17px, 1.25vw, 22px); line-height: 1.28; letter-spacing: 0; color: rgba(244, 241, 233, .84); }
+.hl-scale .hl-key { font-family: "Newsreader", Georgia, "Times New Roman", serif; font-style: italic; font-weight: 500; font-size: clamp(50px, 4.5vw, 80px); line-height: .98; letter-spacing: -.022em; margin-top: .06em; }
+.hl-scale .hl-key .hl-in { transform-origin: 0 85%; padding-right: .12em; }   /* the italic leans past its box */
+.hl-scale .end .hl-lead { font-size: clamp(18px, 1.4vw, 25px); }
+.hl-scale .end .hl-key { font-size: clamp(76px, 7.2vw, 132px); line-height: .9; color: var(--red-lt); margin-top: .1em; }
+
+/* ---- 03 Ink set, the default since round twenty: the key line in the sheet titles' face, a red rule under it ---- */
+.hl-ink #cap h2 { font-size: clamp(27px, 2.3vw, 39px); line-height: 1.04; letter-spacing: -.015em; margin-bottom: 16px; }
+.hl-ink .hl-lead { font-weight: 300; }
+.hl-ink .hl-key { font-family: var(--caps); font-weight: 600; font-style: normal; text-transform: uppercase; letter-spacing: .012em; }
+.hl-ink .hl-kl { position: relative; max-width: 100%; }
+.hl-ink .hl-rule { position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--red-lt); transform-origin: 0 50%; }
+/* the captions over the 3D, the walk's captions and the end card: the key line on a line of its own */
+.hl-ink .hl-ln.hl-key { font-size: 1.12em; line-height: 1; margin-top: .04em; }
+.hl-ink .hl-ln.hl-key .hl-kl { display: block; width: fit-content; padding-bottom: .2em; }
+.hl-ink .end .hl-key { color: var(--red-lt); }
+/* the section headlines: the key is the section's own red <em>, inline or on its own line as it was; its rule is its red */
+.hl-ink .hl-head .hl-key { font-size: var(--hk, 1.1em); line-height: 1; }
+.hl-ink .hl-head .hl-key.is-block { display: block; margin-top: .02em; }
+.hl-ink .hl-head .hl-key.is-block .hl-kl { display: block; width: fit-content; padding-bottom: .1em; }
+.hl-ink .hl-head .hl-key.is-inline .hl-kl { display: inline-block; padding-bottom: .1em; }
+.hl-ink .hl-head .hl-rule { background: currentColor; height: max(2px, .04em); }
+.hl-ink .hl-head .hl-key.is-inline.is-one { display: inline-block; position: relative; padding-bottom: .1em; }
+.hl-ink .hl-head .hl-key.is-one .hl-kl { display: inline; position: static; padding-bottom: 0; }
+/* the words, and the light layer each key word lands as before it inks up (letters centred on the heavy ones) */
+.hl-ink .hl-w { display: inline-block; position: relative; transform-origin: 50% 80%; }
+.hl-ink .hl-b { display: inline-block; position: relative; z-index: 1; }
+.hl-ink .hl-a { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hl-ink .hl-a > span { position: absolute; top: 0; transform: translateX(-50%); font-weight: 400; letter-spacing: 0; white-space: pre; }
+
+@media (max-width: 760px) {
+  .hl-pair #cap h2, .hl-ink #cap h2 { font-size: 27px; }
+  .hl-scale .hl-lead { font-size: 17px; }
+  .hl-scale .hl-key { font-size: 48px; }
+  .hl-scale .end .hl-lead { font-size: 19px; }
+  .hl-scale .end .hl-key { font-size: 84px; }
+}
+
+/* ---- r16, package 01 (Sam approved it on 2 Dec): the red rule only under the last call's key line ----
+   Under eight titles in a row it read as a link (the page's links are red caps and a ruled line) and as a template.
+   The caps and the colour stay. The rule's room stays too (the key line's padding), so nothing moves. Gone from the
+   story captions, the walk's captions and the end card as well. ?ui=now brings it back everywhere. */
+.ui.hl-ink .hl-rule { display: none; }
+.ui.hl-ink #get .hl-rule { display: block; }
+
+/* ---- r16, package 05 (Sam approved it on 2 Dec): the titles' rhythm, set in js/hl-options.js (RHYTHM) ----
+   Five titles leave the couplet. Same two faces, same reveal: the light words press in one by one, the caps ink up.
+   Nothing here applies under ?tt=now. */
+.tt.hl-ink .tt-c .hl-key.is-inline { display: inline; }
+.tt.hl-ink .tt-c .hl-key.is-inline .hl-kl { display: inline; padding-bottom: 0; }
+.tt.hl-ink .tt-c .hl-key.is-block .hl-kl { padding-bottom: .04em; }
+.tt.hl-ink .tt-c .tt-u { text-transform: none; }   /* m² stays m² inside caps */
+/* About: one word picked out of the light line */
+.tt.hl-ink .tt-word .hl-key { letter-spacing: .02em; }
+/* The cabins: the red caps lead, the light line follows (the 30 / 50 / 80 index sits right under it) */
+.tt.hl-ink .tt-lead .hl-key.is-block { margin: 0 0 .06em; }
+/* The 50's plan: a sheet title, all caps in ink, like the drawing's own title block */
+.tt.hl-ink .tt-sheet .hl-key { color: var(--ink); letter-spacing: .02em; }
+/* Build with us: each line starts on its red verb */
+.tt.hl-ink .tt-steps .hl-key { letter-spacing: .03em; margin-right: .02em; }
+/* Guests and owners: one quiet light line */
+.tt.hl-ink .tt-quiet { text-wrap: balance; }

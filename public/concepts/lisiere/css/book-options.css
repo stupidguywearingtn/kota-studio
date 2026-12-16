@@ -1,0 +1,132 @@
+/* The header's Book a stay, its own button: three options behind ?book= (js/book-options.js). Loaded only with ?book=. */
+
+/* ---- 01 Split flap: the price cell is a small departure board ------------------------------------------------- */
+body.ui.bk-flap .top .cta.ui-btn.ui-sm .bl { padding: 10px 12px 9px 15px; }
+body.ui.bk-flap .top .cta.ui-btn.ui-sm .pc.bk-board { display: flex; align-items: center; gap: 1px; margin: 4px 4px 4px 0; padding: 3px 4px; border-left: 0; opacity: 1; background: #121110; border-radius: 2px; }
+.bk-flap .bk-c { position: relative; display: grid; place-items: center; width: 10px; height: 18px; border-radius: 1.5px; overflow: hidden;
+  background: linear-gradient(#2c2a27 0 48%, #0b0a09 48% 54%, #23211f 54%); color: #f4f1e9; font-family: var(--caps); font-size: 11px; font-style: normal; font-weight: 500; letter-spacing: 0; line-height: 1; }
+.bk-flap .bk-c b { display: block; font-style: normal; font-weight: 500; transform-origin: 50% 50%; }
+.bk-flap .bk-c::after { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - .5px); height: 1px; background: rgba(0, 0, 0, .55); }   /* the hinge */
+
+/* ---- 02 Plotter: an outlined button drawn by a red pen ------------------------------------------------------- */
+/* drawn on a sheet of tracing film: a little frost behind it, so it reads over the dark scene, the sky and the paper alike */
+body.ui.bk-plot .top .cta.ui-btn.ui-sm { background: rgba(23, 22, 21, .34); border-color: transparent; color: var(--paper); -webkit-backdrop-filter: blur(7px) saturate(.8); backdrop-filter: blur(7px) saturate(.8); }
+body.ui.bk-plot .top .cta.ui-btn.ui-sm .pc { border-left-color: currentColor; opacity: .7; }
+@media (min-width: 761px) { body.ui.bk-plot:where(.gl-paper.gl-lit) .top .cta.ui-btn.ui-sm { background: rgba(250, 248, 242, .55); color: var(--ink); } }
+body.ui.bk-plot .top.ink .cta.ui-btn.ui-sm, body.ui.bk-plot .top .cta.ui-btn.ui-sm.on-light { background: rgba(250, 248, 242, .55); color: var(--ink); }
+body.ui.bk-plot .top .cta.ui-btn.ui-sm::before { clip-path: inset(0 100% 100% 0); transition: clip-path .45s var(--ease) 0s; }   /* the solid fill comes after the hatching */
+body.ui.bk-plot .top .cta.ui-btn.ui-sm .bl, body.ui.bk-plot .top .cta.ui-btn.ui-sm .pc { position: relative; z-index: 1; }
+body.bt.bk-plot .top .cta .bk-pl { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+.bk-plot .bk-fr { fill: none; stroke: currentColor; stroke-width: 1; opacity: .6; stroke-dasharray: 1; stroke-dashoffset: 1; animation: bk-draw 1.4s var(--ease) .4s forwards; }
+.bk-plot .bk-pen { fill: none; stroke: var(--red); stroke-width: 2.2; stroke-linecap: square; stroke-dasharray: .06 .94; stroke-dashoffset: 0; animation: bk-pen 8s cubic-bezier(.45, 0, .2, 1) 1.8s infinite; }
+@keyframes bk-draw { to { stroke-dashoffset: 0; } }
+@keyframes bk-pen { 0% { stroke-dashoffset: 0; } 62% { stroke-dashoffset: -1; } 100% { stroke-dashoffset: -1; } }   /* round the frame, then a rest in the top left corner */
+.bk-plot .bk-cm { position: absolute; width: 6px; height: 6px; opacity: .55; pointer-events: none; border: 0 solid currentColor; }
+.bk-plot .bk-cm.a { left: -9px; top: -9px; border-right-width: 1px; border-bottom-width: 1px; }
+.bk-plot .bk-cm.b { right: -9px; top: -9px; border-left-width: 1px; border-bottom-width: 1px; }
+.bk-plot .bk-cm.c { right: -9px; bottom: -9px; border-left-width: 1px; border-top-width: 1px; }
+.bk-plot .bk-cm.d { left: -9px; bottom: -9px; border-right-width: 1px; border-top-width: 1px; }
+body.bt.bk-plot .top .cta .bk-hatch { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--red); pointer-events: none; z-index: 0; clip-path: inset(0 100% 0 0); transition: clip-path .5s var(--ease); }
+body.ui.bk-plot .top .cta.ui-btn.ui-sm:is(:hover, .is-hover, :focus-visible) { color: #fff; }
+body.ui.bk-plot .top .cta.ui-btn.ui-sm:is(:hover, .is-hover, :focus-visible) .bk-hatch { clip-path: inset(0 0 0 0); }
+body.ui.bk-plot .top .cta.ui-btn.ui-sm:is(:hover, .is-hover, :focus-visible)::before { clip-path: inset(0 0 0 0); transition-delay: .38s; }
+body.ui.bk-plot .top .cta.ui-btn.ui-sm:is(:hover, .is-hover, :focus-visible) .bk-pen { animation-play-state: paused; }
+
+/* ---- 03 Key tag: a leather fob on a brass ring --------------------------------------------------------------- */
+body.ui.bk-tag .top .cta.ui-btn.ui-sm { padding: 0; border: 0; background: none; color: #f6ead8; overflow: visible; }
+body.ui.bk-tag .top .cta.ui-btn.ui-sm::before { display: none; }
+.bk-tag .bk-fob { position: relative; display: inline-flex; align-items: center; gap: 12px; padding: 9px 18px 8px 30px; border-radius: 4px 17px 17px 4px; transform-origin: 13px 50%;
+  background: linear-gradient(180deg, #9b6440 0%, #84522f 55%, #6f4426 100%); color: #f6ead8;
+  box-shadow: 0 7px 14px -4px rgba(0, 0, 0, .45), 0 1px 0 rgba(255, 255, 255, .14) inset, 0 -1px 0 rgba(0, 0, 0, .25) inset; will-change: transform; }
+.bk-tag .bk-fob::before { content: ""; position: absolute; inset: 3px 3px 3px 22px; border: 1px dashed rgba(255, 236, 210, .42); border-radius: 2px 14px 14px 2px; pointer-events: none; }   /* the stitching */
+.bk-tag .bk-hole { position: absolute; left: 8px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: #1a1009; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .8), 0 1px 0 rgba(255, 255, 255, .18); }
+.bk-tag .bk-ring { position: absolute; left: 5px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; z-index: 2; pointer-events: none;
+  border: 2px solid #c9a25a; box-shadow: 0 1px 1px rgba(0, 0, 0, .5), inset 0 0 0 .5px rgba(255, 236, 190, .6); clip-path: polygon(0 0, 100% 0, 100% 50%, 62% 50%, 62% 100%, 0 100%); }   /* the ring passes behind the leather below the hole */
+.bk-tag .bk-ring::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; background: conic-gradient(from 200deg, transparent 0 70%, rgba(255, 246, 220, .95) 78%, transparent 86%); opacity: 0; transition: opacity .4s; }
+body.ui.bk-tag .top .cta:is(:hover, .is-hover, :focus-visible) .bk-ring::after { opacity: 1; animation: bk-glint 1.1s var(--ease) both; }
+@keyframes bk-glint { from { transform: rotate(-60deg); } to { transform: rotate(80deg); } }
+.bk-tag .bk-fob .bl { font-family: var(--caps); letter-spacing: .16em; text-shadow: 0 1px 0 rgba(0, 0, 0, .35); }
+.bk-tag .bk-fob .pc { display: inline-flex; align-items: baseline; gap: 5px; padding-left: 12px; border-left: 1px solid rgba(255, 236, 210, .3); opacity: .9; font-family: var(--caps); letter-spacing: .12em; text-shadow: 0 1px 0 rgba(0, 0, 0, .35); }
+.bk-tag .bk-fob .pc small { font-size: .78em; opacity: .75; }
+.bk-tag .bk-fob .pc em { font-style: normal; opacity: .7; margin-left: 4px; letter-spacing: .08em; }
+body.ui.bk-tag .top .cta:is(:hover, .is-hover, :focus-visible) .bk-fob { background: linear-gradient(180deg, #a86d46 0%, #8f5a34 55%, #774a29 100%); }
+
+@media (max-width: 760px) {
+  .bk-flap .bk-c { width: 9px; height: 16px; font-size: 10px; }
+  .bk-tag .bk-fob .pc em { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bk-plot .bk-fr { animation: none; stroke-dashoffset: 0; }
+  .bk-plot .bk-pen { animation: none; }
+}
+
+/* ==== Round two (picks13: three new ones) ======================================================================= */
+
+/* ---- 04 Golden hour: a strip of sky behind the label, one evening every 16 s -------------------------------- */
+@property --sky-top { syntax: '<color>'; inherits: false; initial-value: #5a3524; }
+@property --sky-hor { syntax: '<color>'; inherits: false; initial-value: #c9763e; }
+body.ui.bk-dusk .top .cta.ui-btn.ui-sm { position: relative; border-color: rgba(246, 234, 216, .22); background: #20160f; color: #f6ead8; }
+body.ui.bk-dusk .top .cta.ui-btn.ui-sm::before { display: none; }
+body.ui.bk-dusk .top .cta.ui-btn.ui-sm .bl, body.ui.bk-dusk .top .cta.ui-btn.ui-sm .pc { position: relative; z-index: 1; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+body.ui.bk-dusk .top .cta.ui-btn.ui-sm .pc { border-left-color: rgba(246, 234, 216, .3); opacity: .9; }
+.bk-dusk .bk-sky { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-hor) 92%); animation: bk-sky 16s ease-in-out infinite; }
+/* (the button rule .bt .top .cta svg sizes every svg in the header button to 12 px: these are bigger) */
+body.bt.bk-dusk .top .cta .bk-sky svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+@keyframes bk-sky {
+  0%, 16% { --sky-top: #5a3524; --sky-hor: #c9763e; }    /* golden hour */
+  40% { --sky-top: #2b2238; --sky-hor: #9a4634; }        /* the sun on the trees */
+  60%, 86% { --sky-top: #0b1120; --sky-hor: #1d2536; }   /* night */
+  100% { --sky-top: #5a3524; --sky-hor: #c9763e; }
+}
+.bk-dusk .bk-sun { fill: #ffd9a2; filter: drop-shadow(0 0 2.5px #ffb15e); animation: bk-sun 16s ease-in-out infinite; }
+@keyframes bk-sun { 0%, 14% { transform: translate(0, 0); opacity: 1; } 50% { transform: translate(5px, 24px); opacity: 1; } 52%, 89% { transform: translate(-5px, 24px); opacity: 0; } 91% { opacity: 1; } 100% { transform: translate(0, 0); opacity: 1; } }
+.bk-dusk .bk-st { fill: #fff6e6; opacity: 0; animation: bk-stars 16s ease-in-out infinite; }
+@keyframes bk-stars { 0%, 50% { opacity: 0; } 62%, 84% { opacity: .9; } 70%, 78% { opacity: .55; } 94%, 100% { opacity: 0; } }
+.bk-dusk .bk-trees, .bk-dusk .bk-cab { fill: #0e0b09; }
+.bk-dusk .bk-win { fill: #ffb35c; opacity: 0; filter: drop-shadow(0 0 2px #ff9a3c); animation: bk-win 16s ease-in-out infinite; }
+@keyframes bk-win { 0%, 46% { opacity: 0; } 54%, 90% { opacity: 1; } 97%, 100% { opacity: 0; } }
+body.ui.bk-dusk .top .cta:is(:hover, .is-hover, :focus-visible) .bk-win { animation: none; opacity: 1; }
+body.ui.bk-dusk .top .cta:is(:hover, .is-hover, :focus-visible) { border-color: rgba(255, 179, 92, .7); box-shadow: 0 0 18px -4px rgba(255, 160, 80, .55); }
+
+/* ---- 05 Compass: a needle that finds north (Sam's pick, picks14) -------------------------------------------------
+   With depth (his note): a brass medallion set half outside the button's left edge, a recessed dark card with 24 ticks
+   and an N, the needle casting a shadow on the card, a glass dome over it, and a raised plate that leans toward the
+   pointer. */
+body.ui.bk-compass .top .cta.ui-btn.ui-sm { margin-left: 14px; transform: perspective(420px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .14) inset, 0 -1px 0 rgba(0, 0, 0, .22) inset, 0 8px 16px -8px rgba(0, 0, 0, .55);
+  transition: transform .5s var(--ease), color var(--t-m) var(--ease), background-color var(--t-m) var(--ease), border-color var(--t-m) var(--ease); }
+.bk-compass .bk-cp { position: relative; display: grid; place-items: center; width: 30px; height: 30px; margin: -3px 2px -3px -16px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 34% 28%, #f3dca0 0, #c99d4f 32%, #8b6427 70%, #5b3f16 100%);
+  box-shadow: 0 4px 9px -2px rgba(0, 0, 0, .55), 0 1px 1px rgba(255, 244, 210, .55) inset, 0 -1px 2px rgba(0, 0, 0, .35) inset; transform: translateZ(14px); }
+body.bt.bk-compass .top .cta .bk-cp svg { display: block; width: 24px; height: 24px; overflow: visible; border-radius: 50%; box-shadow: 0 1px 2px rgba(0, 0, 0, .7) inset; }
+.bk-compass .bk-cd { stroke: rgba(0, 0, 0, .6); stroke-width: .5; }
+.bk-compass .bk-tk { stroke: #d8cbb4; stroke-width: .45; opacity: .7; }
+.bk-compass .bk-nn { fill: #d8cbb4; font: 600 3.4px/1 var(--caps); opacity: .8; }
+.bk-compass .bk-nd { filter: drop-shadow(.5px 1.1px .5px rgba(0, 0, 0, .75)); }   /* the light is fixed above left, so the shadow stays put as the needle turns */
+.bk-compass .bk-n { fill: #e0483b; transition: fill .3s; }
+.bk-compass .bk-s { fill: #efe6d6; }
+.bk-compass .bk-pv { fill: #c99d4f; stroke: #5b3f16; stroke-width: .35; }
+.bk-compass .bk-gl { fill: rgba(255, 255, 255, .22); }   /* the glass */
+body.ui.bk-compass .top .cta.ui-btn.ui-sm .bl { padding: 10px 12px 9px 8px; transform: translateZ(4px); }
+body.ui.bk-compass .top .cta.ui-btn.ui-sm .pc { transform: translateZ(2px); }
+body.ui.bk-compass .top .cta.ui-btn.ui-sm::before { clip-path: inset(0 0 calc(100% - 6px) calc(100% - 6px)); }   /* the red square moves to the top right, clear of the medallion */
+body.ui.bk-compass .top .cta.ui-btn.ui-sm:is(:hover, .is-hover, :focus-visible)::before { clip-path: inset(0 0 0 0); }
+@media (max-width: 760px) { .bk-compass .bk-cp { width: 26px; height: 26px; margin-left: -13px; } body.bt.bk-compass .top .cta .bk-cp svg { width: 21px; height: 21px; } body.ui.bk-compass .top .cta.ui-btn.ui-sm { margin-left: 12px; } }
+
+/* ---- 06 Ticker: the label runs through the four sites --------------------------------------------------------- */
+body.ui.bk-ticker .top .cta.ui-btn.ui-sm { position: relative; }
+.bk-ticker .bk-tw { display: block; width: 184px; overflow: hidden; padding: 10px 0 9px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%); transition: opacity .25s; }
+.bk-ticker .bk-trk { display: inline-flex; align-items: center; gap: 12px; padding-right: 12px; white-space: nowrap; animation: bk-tick 22s linear infinite; will-change: transform; }
+.bk-ticker .bk-sq { display: inline-block; width: 5px; height: 5px; background: var(--red); flex: none; }
+@keyframes bk-tick { to { transform: translateX(-50%); } }
+body.ui.bk-ticker .top .cta.ui-btn.ui-sm .bk-still { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0; opacity: 0; transform: translateY(4px); transition: opacity .3s var(--ease) .08s, transform .4s var(--ease) .08s; }
+body.ui.bk-ticker .top .cta:is(:hover, .is-hover, :focus-visible) .bk-tw { opacity: 0; }
+body.ui.bk-ticker .top .cta:is(:hover, .is-hover, :focus-visible) .bk-trk { animation-play-state: paused; }
+body.ui.bk-ticker .top .cta:is(:hover, .is-hover, :focus-visible) .bk-still { opacity: 1; transform: none; }
+
+@media (max-width: 760px) { .bk-ticker .bk-tw { width: 132px; } }
+@media (prefers-reduced-motion: reduce) {
+  .bk-dusk .bk-sky, .bk-dusk .bk-sun, .bk-dusk .bk-st, .bk-dusk .bk-win { animation: none; }
+  .bk-ticker .bk-trk { animation: none; }
+}

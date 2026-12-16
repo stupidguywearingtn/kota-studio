@@ -1,0 +1,231 @@
+/* The last call and the footer, three ways (js/last-options.js). Nothing here applies without ?last=. On the Dusk layout. */
+.la #get h2 { line-height: 1.02; }
+.la #get h2 .la-ln { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.la #get h2 .la-ln > span { display: inline-block; position: relative; will-change: transform; }
+.la #get h2 .la-w { display: inline-block; will-change: transform, opacity, filter; }
+.la #get h2 em { color: var(--red-lt); font-style: normal; }
+
+/* Lines: a red pen under "build your own", the two choices as cards, the address on its own */
+.la-pen { position: absolute; left: -1%; right: -2%; bottom: -.12em; height: .3em; pointer-events: none; }
+.la-pen svg { width: 100%; height: 100%; overflow: visible; }
+.la-pen path { fill: none; stroke: var(--red-lt); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; }
+.la-lines #get .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; }
+.la-card { --in: 1; position: relative; display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: 18px; align-items: baseline; min-width: min(330px, 100%); padding: 20px 22px 18px; border: 1px solid rgba(244, 241, 233, .28); background: rgba(20, 19, 18, .35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--paper); opacity: var(--in); transform: translateY(calc((1 - var(--in)) * 16px)); transition: background .35s, border-color .35s; }
+.la-card:first-child { background: rgba(200, 55, 45, .82); border-color: rgba(200, 55, 45, .9); }
+.la-card small { grid-row: 1 / 3; font-family: var(--caps); font-size: var(--fs-xs); letter-spacing: .16em; color: rgba(244, 241, 233, .7); }
+.la-card b { font-weight: 300; font-size: clamp(28px, 2.4vw, 40px); letter-spacing: -.01em; line-height: 1; }
+.la-card em { grid-column: 2; font-style: normal; font-size: var(--fs-md); color: rgba(244, 241, 233, .78); margin-top: 6px; }
+.la-card i { grid-row: 1 / 3; grid-column: 3; align-self: center; font-style: normal; font-size: 22px; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.la-card:hover i { transform: translateX(8px); }
+.la-card:not(:first-child):hover { background: rgba(244, 241, 233, .12); border-color: rgba(244, 241, 233, .55); }
+.la-mail { align-self: center; margin-left: 10px; font-family: var(--caps); letter-spacing: .16em; font-size: var(--fs-sm); color: rgba(244, 241, 233, .8); border-bottom: 1px solid rgba(244, 241, 233, .3); padding-bottom: 3px; }
+.la-fcols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 30px; padding: 46px 0 34px; border-top: 1px solid rgba(244, 241, 233, .2); }
+.la-fcols > div { display: flex; flex-direction: column; gap: 9px; }
+.la-fcols small { font-family: var(--caps); font-size: var(--fs-2xs); letter-spacing: .2em; color: var(--red-lt); margin-bottom: 6px; }
+.la-fcols a, .la-fcols span { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: var(--fs-base); color: rgba(244, 241, 233, .78); }
+.la-fcols a:hover { color: var(--paper); }
+.la-fbrand b { font-weight: 400; font-family: var(--caps); letter-spacing: .32em; font-size: var(--fs-lg); color: var(--paper); text-transform: uppercase; }
+.la-mark { position: relative; display: block; width: 34px; height: 34px; margin-bottom: 8px; }
+.la-mark i { position: absolute; width: 15px; height: 15px; border: 1.4px solid var(--paper); }
+.la-mark i:nth-child(1) { left: 0; top: 0; } .la-mark i:nth-child(2) { left: 19px; top: 0; } .la-mark i:nth-child(3) { left: 0; top: 19px; }
+.la-mark s { position: absolute; left: 19px; top: 19px; width: 21px; height: 1.6px; background: var(--red-lt); transform-origin: 0 0; transform: rotate(45deg); }
+.la-fbar { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0 26px; border-top: 1px solid rgba(244, 241, 233, .12); color: rgba(244, 241, 233, .5); }
+.la .foot { display: block !important; letter-spacing: .2em; }
+
+/* Tonight: the live line, the buttons that lean, the big wordmark */
+.la-ticker { display: flex; align-items: center; gap: 12px; height: 1.5em; overflow: hidden; margin: 4px 0 34px; font-family: var(--caps); text-transform: uppercase; letter-spacing: .16em; font-size: var(--fs-sm); color: rgba(244, 241, 233, .8); }
+.la-ticker b { font-weight: 600; color: var(--red-lt); }
+.la-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red-lt); box-shadow: 0 0 0 4px rgba(227, 89, 75, .18); }
+.la-roll { display: flex; flex-direction: column; line-height: 1.5em; will-change: transform; align-self: flex-start; }
+.la-roll span { display: block; height: 1.5em; white-space: nowrap; }
+.la-roll i { font-style: normal; color: var(--paper); margin-right: 10px; }
+.la-tonight #get .btn { transform: translate(var(--mx, 0px), var(--my, 0px)); transition: transform .4s cubic-bezier(.2, .8, .2, 1), background .3s; }
+.la-fline { display: flex; justify-content: space-between; gap: 16px; padding: 24px 0 18px; border-top: 1px solid rgba(244, 241, 233, .2); color: rgba(244, 241, 233, .65); }
+.la-fline a { color: rgba(244, 241, 233, .85); }
+.la-big { --f: 0; position: relative; font-family: var(--caps); font-weight: 600; font-size: 18.6vw; line-height: .8; letter-spacing: .01em; margin: 10px 0 -1.2vw; white-space: nowrap; }
+.la-big .o { color: transparent; -webkit-text-stroke: 1px rgba(244, 241, 233, .35); }
+.la-big .f { position: absolute; left: 0; top: 0; color: rgba(244, 241, 233, .92); clip-path: inset(0 calc((1 - var(--f)) * 100%) 0 0); }
+.la-tonight #get .foot { padding-bottom: 0; overflow: hidden; }
+
+/* Lantern: a warm pool of light over the picture, the title block */
+.la-light { position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(circle 440px at var(--lx, 40%) var(--ly, 55%), rgba(255, 186, 112, .34), rgba(255, 160, 80, .1) 45%, rgba(255, 160, 80, 0) 72%); }
+.la-lantern #get h2 { text-shadow: 0 0 40px rgba(255, 190, 120, .18); }
+.la-tb { display: grid; grid-template-columns: 1.4fr 1.8fr 1.4fr .7fr .6fr .6fr; border: 1px solid rgba(244, 241, 233, .32); margin: 10px 0 30px; }
+.la-tb .c { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-left: 1px solid rgba(244, 241, 233, .22); }
+.la-tb .c1 { border-left: 0; }
+.la-tb small { font-size: var(--fs-2xs); letter-spacing: .2em; color: var(--red-lt); }
+.la-tb b { font-weight: 500; color: var(--paper); font-size: var(--fs-base); letter-spacing: .24em; }
+.la-tb span, .la-tb a { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: var(--fs-md); color: rgba(244, 241, 233, .78); }
+.la-lantern #get .foot { border-top: 0; padding-top: 0; }
+
+@media (max-width: 760px) {
+  .la-card { min-width: 100%; }
+  .la-fcols { grid-template-columns: 1fr 1fr; }
+  .la-fbar, .la-fline { flex-direction: column; gap: 6px; }
+  .la-tb { grid-template-columns: 1fr 1fr; }
+  .la-tb .c { border-left: 0; border-top: 1px solid rgba(244, 241, 233, .22); }
+  .la-ticker { font-size: var(--fs-2xs); letter-spacing: .12em; }
+}
+/* one rule above the footer, not two: the footer's own content draws it */
+.la.gt-dusk #get .foot { border-top: 0; margin-top: 46px; padding-top: 0; }
+/* the picture stops at the footer, so the cabin sits in view beside the cards instead of behind the footer's columns;
+   the footer has its own dark ground that the picture fades into */
+.la.gt-dusk #get .gt-img { bottom: var(--fh, 0px); }
+.la.gt-dusk #get .gt-img::after { background: linear-gradient(90deg, rgba(15, 14, 13, .6), rgba(15, 14, 13, 0) 58%), linear-gradient(rgba(15, 14, 13, .05) 30%, rgba(15, 14, 13, .35) 70%, #131211); }
+.la.gt-dusk #get { background: #131211; }
+
+/* Lines, Sam's round-sixteen note: the picture locks right under the header and the whole last call fits that one
+   screen; the headline is condensed, the footer is one slim line over the picture */
+.la-lines.gt-dusk #get { min-height: 0; height: calc(100vh - var(--th, 98px)); height: calc(100dvh - var(--th, 98px)); justify-content: center; padding: 0; background: #131211; }
+.la-lines.gt-dusk #get .gt-img { bottom: 0; }
+.la-lines.gt-dusk #get .gt-img::after { background: linear-gradient(90deg, rgba(15, 14, 13, .68), rgba(15, 14, 13, .2) 50%, rgba(15, 14, 13, 0) 70%), linear-gradient(rgba(15, 14, 13, 0) 70%, rgba(15, 14, 13, .55)); }
+.la-lines.gt-dusk #get .kick { margin-top: -3vh; }
+.la-lines.gt-dusk #get h2 { font-size: clamp(40px, 4.6vw, 86px); line-height: 1.0; margin-top: 14px; margin-bottom: 18px; }
+.la-lines.gt-dusk #get .lede { font-size: clamp(15px, 1.15vw, 19px); margin-top: 0; margin-bottom: 24px; }
+.la-lines .la-card { padding: 16px 20px 14px; min-width: min(300px, 100%); }
+.la-lines .la-card b { font-size: clamp(24px, 2vw, 34px); }
+.la-lines.gt-dusk #get .foot { position: absolute; z-index: 2; left: max(var(--pad), calc(50% - 660px + var(--pad))); right: var(--pad); bottom: 0; margin: 0; padding: 0; }
+.la-fslim { display: flex; align-items: center; gap: 22px; padding: 13px 0 16px; border-top: 1px solid rgba(244, 241, 233, .16); font-size: var(--fs-2xs); letter-spacing: .2em; color: rgba(244, 241, 233, .55); }
+.la-fslim .la-mark { width: 16px; height: 16px; margin: 0; flex: none; }
+.la-fslim .la-mark i { width: 7px; height: 7px; border-width: 1px; }
+.la-fslim .la-mark i:nth-child(2) { left: 9px; } .la-fslim .la-mark i:nth-child(3) { top: 9px; }
+.la-fslim .la-mark s { left: 9px; top: 9px; width: 10px; height: 1px; }
+.la-fslim b { font-weight: 500; color: rgba(244, 241, 233, .85); margin-right: auto; }
+.la-fslim a { color: rgba(244, 241, 233, .75); }
+@media (max-width: 760px) {
+  .la-lines.gt-dusk #get { height: auto; min-height: calc(100svh - var(--th, 70px)); padding: 60px 0 70px; }
+  .la-fslim { flex-wrap: wrap; gap: 6px 14px; }
+}
+
+/* round eighteen (Sam): the guestbook holds and the last call scrolls up over it like a sheet laid on top */
+.la-lines #voices { position: sticky; top: var(--gbtop, 0px); z-index: 1; }
+.la-lines #get { z-index: 2; box-shadow: 0 -34px 70px -24px rgba(0, 0, 0, .5); }
+
+/* ---- round two (page fixes): the last call and the footer ---- */
+/* the two choices: a small lift, a firmer fill, a press */
+.la-card { transition: background var(--t-m) var(--ease), border-color var(--t-m) var(--ease), transform var(--t-m) var(--ease), box-shadow var(--t-m) var(--ease); }
+.la-card i { transition: transform var(--t-m) var(--ease); }
+.la-card:hover { transform: translateY(calc((1 - var(--in)) * 16px - 3px)); box-shadow: 0 18px 30px -18px rgba(0, 0, 0, .6); }
+.la-card:first-child:hover { background: var(--red); border-color: var(--red); }
+.la-card:active { transform: translateY(calc((1 - var(--in)) * 16px)); box-shadow: none; transition-duration: 90ms; }
+/* the address, in plain lower case like an address, a faint rule that a full one draws over */
+.la-mail { font-family: var(--sans); text-transform: none; letter-spacing: .01em; font-size: var(--fs-base); color: rgba(244, 241, 233, .9); border-bottom: 0; padding-bottom: 3px;
+  background: linear-gradient(var(--paper), var(--paper)) 0 100% / 0 1px no-repeat, linear-gradient(rgba(244, 241, 233, .32), rgba(244, 241, 233, .32)) 0 100% / 100% 1px no-repeat; transition: background-size var(--t-m) var(--ease), color var(--t-m) var(--ease); }
+.la-mail:hover, .la-mail:focus-visible { background-size: 100% 1px, 100% 1px; color: var(--paper); }
+/* the slim footer: 12 px and clear on the dark */
+.la-fslim { font-size: var(--fs-xs); letter-spacing: .16em; color: rgba(244, 241, 233, .7); border-top-color: rgba(244, 241, 233, .2); }
+.la-fslim b { color: rgba(244, 241, 233, .94); }
+.la-fslim a { font-family: var(--sans); text-transform: none; letter-spacing: .01em; font-size: var(--fs-sm); color: rgba(244, 241, 233, .88);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--t-m) var(--ease), color var(--t-m) var(--ease); }
+.la-fslim a:hover, .la-fslim a:focus-visible { background-size: 100% 1px; color: var(--paper); }
+
+/* ---- round four (page fixes): the last call and the footer ----
+   "hello@ferrow.example" read as a placeholder: the link says "Write to us" and keeps the address (js/last-options.js).
+   The footer stays one row, larger and clearer, with the four sites, Write to us, Instagram and Privacy in it. */
+.la-mail { display: inline-flex; align-items: baseline; gap: 8px; font-size: var(--fs-body); }
+.la-mail i { font-style: normal; transition: transform var(--t-m) var(--ease); }
+.la-mail:hover i, .la-mail:focus-visible i { transform: translateX(4px); }
+.la-fslim { gap: 26px; padding: 16px 0 19px; font-size: var(--fs-sm); letter-spacing: .16em; color: rgba(244, 241, 233, .84); border-top-color: rgba(244, 241, 233, .28); }
+.la-fslim b { font-size: var(--fs-sm); letter-spacing: .3em; color: var(--paper); }
+.la-fslim .la-mark { width: 18px; height: 18px; }
+.la-fslim .la-mark i { width: 8px; height: 8px; }
+.la-fslim .la-mark i:nth-child(2) { left: 10px; } .la-fslim .la-mark i:nth-child(3) { top: 10px; }
+.la-fslim .la-mark s { left: 10px; top: 10px; width: 11px; }
+.la-fsites { display: flex; gap: 20px; }
+.la-fslim .la-fsites a { font-family: var(--caps); text-transform: uppercase; letter-spacing: .16em; font-size: var(--fs-sm); color: rgba(244, 241, 233, .84); }
+.la-fslim .la-fsites a:hover, .la-fslim .la-fsites a:focus-visible { color: var(--paper); }
+.la-fsep { width: 1px; height: 14px; background: rgba(244, 241, 233, .3); }
+.la-fslim a.la-fmail { font-size: var(--fs-base); color: var(--paper); }
+.la-fplain { font-family: var(--sans); text-transform: none; letter-spacing: .01em; font-size: var(--fs-base); color: rgba(244, 241, 233, .84); }
+.la-fc { color: rgba(244, 241, 233, .7); }
+@media (max-width: 1100px) and (min-width: 761px) { .la-fslim { gap: 16px; } .la-fsites { gap: 12px; } }
+@media (max-width: 760px) {
+  /* the two choices reach the right margin */
+  .la-lines .la-card { flex: 1 1 100%; min-width: 0; }
+  .la-fslim { gap: 8px 16px; padding: 14px 0 16px; }
+  .la-fslim b { margin-right: auto; }
+  .la-fsites { order: 3; flex-basis: 100%; flex-wrap: wrap; gap: 4px 14px; }
+  .la-fsep { display: none; }
+  .la-fmail, .la-fplain, .la-fc { order: 4; }
+  /* the words sit at the top of the screen and the night film's lit cabin below the two choices, clear of them */
+  .la-lines.gt-dusk #get { justify-content: flex-start; padding-top: 74px; }
+}
+
+/* ---- round five (page fixes): the footer in one type style ----
+   The row mixed spaced caps (the sites), sentence-case links (Write to us, Instagram, Privacy) and a smaller copyright.
+   Every item is now the sites' style: 13 px condensed caps, spaced .16em, one colour. "Write to us" is gone from the row
+   (the one in the call to action sits right above it). */
+.la-fslim .la-fsites a, .la-fplain, .la-fc { font-family: var(--caps); text-transform: uppercase; letter-spacing: .16em; font-size: var(--fs-sm); font-weight: 400; color: rgba(244, 241, 233, .84); }
+.la-fslim .la-fsites a:hover, .la-fslim .la-fsites a:focus-visible { color: var(--paper); }
+.la-fplain + .la-fplain, .la-fplain + .la-fc { margin-left: -6px; }
+@media (max-width: 760px) {
+  .la-fplain + .la-fplain, .la-fplain + .la-fc { margin-left: 0; }
+  /* the words run over the tree tops of the night film: a soft dark wash from the top of the picture keeps them clear */
+  .la-lines.gt-dusk #get .gt-img::after { background:
+    linear-gradient(rgba(15, 14, 13, .82) 0%, rgba(15, 14, 13, .7) 30%, rgba(15, 14, 13, .34) 44%, rgba(15, 14, 13, 0) 56%),
+    linear-gradient(rgba(15, 14, 13, 0) 70%, rgba(15, 14, 13, .55)); }
+}
+
+/* ==== r16, package 05: the real footer (Sam approved it on 2 Dec). ?foot=slim for the slim line above ==============
+   It leaves the last call and closes the page on the last call's own dark ground, after the picture: the brand, the
+   four sites with where they are (each lands on its film in Stays), the address with how soon we answer, and a small
+   bottom bar. Nothing the last call right above it already says (its Stay and Build cards, its Write to us). */
+.la-freal :is(main, #get) > .foot.la-real { position: relative; z-index: 2; max-width: none; margin: 0; padding: 0 max(var(--pad), calc(50% - 660px + var(--pad)));
+  border-top: 0; background: #131211; color: rgba(244, 241, 233, .84); font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: var(--fs-base); }
+.la-fr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); gap: 40px; padding: 64px 0 56px; border-top: 1px solid rgba(244, 241, 233, .16); }
+.la-fr small { display: block; margin-bottom: 20px; font-family: var(--caps); font-size: var(--fs-xs); line-height: 1; letter-spacing: .2em; text-transform: uppercase; color: rgba(244, 241, 233, .5); }
+.la-fr-brand .la-mark { margin-bottom: 18px; }
+.la-fr-brand b { display: block; font-family: var(--caps); font-weight: 600; font-size: var(--fs-lg); line-height: 1; letter-spacing: .3em; text-transform: uppercase; color: var(--paper); }
+.la-fr-brand span { display: block; margin-top: 8px; font-family: var(--caps); font-size: var(--fs-xs); letter-spacing: .2em; text-transform: uppercase; color: rgba(244, 241, 233, .6); }
+.la-fr-sites ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 40px; }
+.la-fr-sites a { display: inline-flex; flex-direction: column; gap: 7px; }
+.la-fr-sites b, .la-fr-mail { width: fit-content; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--t-m) var(--ease), color var(--t-m) var(--ease); }
+.la-fr-sites b { padding-bottom: 3px; font-family: var(--caps); font-weight: 500; font-size: var(--fs-base); line-height: 1; letter-spacing: .16em; text-transform: uppercase; color: var(--paper); }
+.la-fr-sites span, .la-fr-contact span { font-size: var(--fs-md); line-height: 1.35; color: rgba(244, 241, 233, .6); }
+.la-fr-sites span i { font-style: normal; }
+.la-fr-contact { display: flex; flex-direction: column; align-items: flex-start; }
+.la-fr-contact small { align-self: stretch; }
+.la-fr-mail { padding-bottom: 4px; margin-bottom: 8px; font-size: var(--fs-lg); line-height: 1.2; color: var(--paper);
+  background: linear-gradient(var(--paper), var(--paper)) 0 100% / 0 1px no-repeat, linear-gradient(rgba(244, 241, 233, .3), rgba(244, 241, 233, .3)) 0 100% / 100% 1px no-repeat; }
+.la-fr-sites a:is(:hover, :focus-visible) b, .la-fr-mail:is(:hover, :focus-visible) { background-size: 100% 1px; }
+.la-fr-mail:is(:hover, :focus-visible) { background-size: 100% 1px, 100% 1px; }
+.la-fr-sites a:active, .la-fr-mail:active { transform: translateY(1px); }
+.la-fr-bar { display: flex; gap: 28px; padding: 18px 0 26px; border-top: 1px solid rgba(244, 241, 233, .1); font-family: var(--caps); font-size: var(--fs-xs); line-height: 1.2; letter-spacing: .16em; text-transform: uppercase; color: rgba(244, 241, 233, .46); }
+.la-fr-bar span:first-child { margin-right: auto; }
+.la-freal .foot.la-real { --focus: var(--paper); }
+@media (max-width: 1100px) and (min-width: 761px) { .la-fr { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr); gap: 28px; } .la-fr-sites ul { gap: 20px 24px; } }
+@media (max-width: 760px) {
+  .la-freal :is(main, #get) > .foot.la-real { padding: 0 var(--pad); }
+  .la-fr { grid-template-columns: minmax(0, 1fr); gap: 34px; padding: 46px 0 34px; }
+  .la-fr small { margin-bottom: 12px; }
+  .la-fr-brand { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+  .la-fr-brand .la-mark { grid-row: 1 / 3; margin: 0; }
+  .la-fr-brand span { margin-top: 6px; }
+  /* the four sites as a list, one site a row: the name, then where it is and how far (the city is implied here) */
+  .la-fr-sites ul { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid rgba(244, 241, 233, .1); }
+  .la-fr-sites li { border-bottom: 1px solid rgba(244, 241, 233, .1); }
+  .la-fr-sites a { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; }   /* a thumb's 44 px and more */
+  .la-fr-sites b { padding-bottom: 2px; }
+  .la-fr-sites span { text-align: right; }
+  .la-fr-sites span i { display: none; }
+  .la-fr-mail { position: relative; margin: 6px 0 12px; }
+  .la-fr-mail::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+  .la-fr-bar { flex-wrap: wrap; gap: 8px 22px; padding: 16px 0 calc(22px + env(safe-area-inset-bottom)); }
+  .la-freal.la-lines.gt-dusk #get { padding-bottom: 56px; }   /* the room the slim line had at its foot */
+}
+
+/* r20, Sam: the last call and the footer in one screen on a wide screen (.la-fin, js/last-options.js). The footer is
+   the last child of the last call, on the picture's dark foot, tighter than when it stood on its own. The words and
+   the two choices centre in the room above it (an auto margin above the kicker and one above the footer). */
+@media (min-width: 761px) {
+  .la-fin.la-freal.la-lines.gt-dusk #get { justify-content: flex-start; }
+  .la-fin.la-freal.la-lines.gt-dusk #get > .kick { margin-top: auto; }
+  .la-fin.la-freal #get > .foot.la-real { left: 0; right: auto; margin: auto 0 0; align-self: stretch; box-sizing: border-box; width: 100%; max-width: none; background: transparent; padding: 0 max(var(--pad), calc(50% - 660px + var(--pad))); }
+  .la-fin .la-fr { padding: 28px 0 22px; gap: 32px; }
+  .la-fin .la-fr small { margin-bottom: 12px; }
+  .la-fin .la-fr-brand .la-mark { margin-bottom: 12px; }
+  .la-fin .la-fr-sites ul { gap: 14px 40px; }
+  .la-fin .la-fr-sites a { gap: 5px; }
+  .la-fin .la-fr-mail { margin-bottom: 6px; }
+  .la-fin .la-fr-bar { padding: 12px 0 16px; }
+}

@@ -1,0 +1,263 @@
+/* Three button styles (js/btn-options.js). Nothing here applies without ?btn=. All square corners, like the logo. */
+.bt .hero .btn, .bt .top .cta { border-radius: 0; display: inline-flex; align-items: stretch; position: relative; overflow: hidden; isolation: isolate; }
+.bt .top .cta { font-family: var(--caps); text-transform: uppercase; letter-spacing: .16em; font-size: var(--fs-xs); font-weight: 500; }
+.bt .hero .btn svg, .bt .top .cta svg { display: block; width: 12px; height: 12px; }
+.bt .pc { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: var(--fs-sm); font-weight: 400; }
+
+/* ---- Stamp: the logo's fourth square as a mark, its red diagonal draws on hover ---------------------------------- */
+.bt-stamp .hero .btn, .bt-stamp .top .cta { align-items: center; gap: 12px; }
+.bt-stamp .mk .d { stroke: var(--red); stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .45s cubic-bezier(.2, .8, .2, 1); }
+.bt-stamp .hero .btn:hover .mk .d, .bt-stamp .hero .btn.is-hover .mk .d, .bt-stamp .top .cta:hover .mk .d, .bt-stamp .top .cta.is-hover .mk .d { stroke-dashoffset: 0; }
+.bt-stamp .hero .btn { padding: 15px 22px 14px 16px; background: var(--red); color: #fff; border: 1px solid var(--red); transition: background .3s, color .3s, border-color .3s; }
+.bt-stamp .hero .btn .mk .d { stroke: #fff; }
+.bt-stamp .hero .btn:hover, .bt-stamp .hero .btn.is-hover { background: var(--ink); border-color: var(--ink); }
+.bt-stamp .hero .btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); padding: 15px 22px 14px 16px; }
+.bt-stamp .hero .btn.ghost .mk .d { stroke: var(--red); }
+.bt-stamp .hero .btn.ghost:hover, .bt-stamp .hero .btn.ghost.is-hover { background: var(--ink); color: var(--paper); }
+.bt-stamp .top .cta { padding: 0 0 0 14px; border: 1px solid currentColor; background: none; color: inherit; transition: background .3s, color .3s, border-color .3s; }
+.bt-stamp .top .cta .mk .d { stroke-dashoffset: 0; }
+.bt-stamp .top .cta .bl { padding: 10px 14px 9px 0; }
+.bt-stamp .top .cta { align-items: stretch; }
+.bt-stamp .top .cta .mk { align-self: center; }
+.bt-stamp .top .cta .pc { display: flex; align-items: center; padding: 0 14px; border-left: 1px solid currentColor; opacity: .85; }
+.bt-stamp .top .cta:hover, .bt-stamp .top .cta.is-hover { background: var(--red); color: #fff; border-color: var(--red); }
+.bt-stamp .top .cta:hover .mk .d, .bt-stamp .top .cta.is-hover .mk .d { stroke: #fff; }
+.bt-stamp .top.ink .cta { background: none; color: var(--ink); border-color: var(--ink); }
+.bt-stamp .top.ink .cta:hover, .bt-stamp .top.ink .cta.is-hover { background: var(--red); color: #fff; border-color: var(--red); }
+
+/* ---- Ledger: cells like a title block, an arrow cell that fills on hover ------------------------------------------- */
+.bt-ledger .hero .btn { padding: 0; background: none; border: 1px solid var(--red); color: #fff; }
+.bt-ledger .hero .btn .bl { padding: 15px 20px 14px; background: var(--red); }
+.bt-ledger .bx { display: grid; place-items: center; width: 44px; flex: none; border-left: 1px solid currentColor; transition: background .35s, color .35s; }
+.bt-ledger .bx .ui-ar { transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+.bt-ledger .hero .btn .bx { background: var(--ink); color: var(--paper); border-left-color: var(--red); }
+.bt-ledger .hero .btn:hover .bx .ui-ar, .bt-ledger .hero .btn.is-hover .bx .ui-ar, .bt-ledger .top .cta:hover .bx .ui-ar, .bt-ledger .top .cta.is-hover .bx .ui-ar { transform: translateX(3px); }   /* r16: the arrow points right now, so it steps right */
+.bt-ledger .hero .btn:hover .bx, .bt-ledger .hero .btn.is-hover .bx { background: var(--red); }
+.bt-ledger .hero .btn.ghost { border-color: var(--ink); color: var(--ink); padding: 0; }
+.bt-ledger .hero .btn.ghost .bl { background: none; }
+.bt-ledger .hero .btn.ghost .bx { background: none; color: var(--ink); border-left-color: var(--ink); }
+.bt-ledger .hero .btn.ghost:hover, .bt-ledger .hero .btn.ghost.is-hover { background: none; color: var(--ink); }
+.bt-ledger .hero .btn.ghost:hover .bx, .bt-ledger .hero .btn.ghost.is-hover .bx { background: var(--ink); color: var(--paper); }
+.bt-ledger .top .cta { padding: 0; border: 1px solid currentColor; background: none; color: inherit; }
+.bt-ledger .top .cta .bl { padding: 10px 16px 9px; }
+.bt-ledger .top .cta .pc { display: flex; align-items: center; padding: 0 14px; border-left: 1px solid currentColor; opacity: .85; }
+.bt-ledger .top .cta .bx { width: 38px; background: var(--red); color: #fff; border-left-color: currentColor; }
+.bt-ledger .top .cta:hover .bx, .bt-ledger .top .cta.is-hover .bx { background: var(--paper); color: var(--ink); }
+.bt-ledger .top.ink .cta { background: none; color: var(--ink); border-color: var(--ink); }
+.bt-ledger .top.ink .cta:hover .bx, .bt-ledger .top.ink .cta.is-hover .bx { background: var(--ink); color: var(--paper); }
+
+/* ---- Ruled: an ink block whose red corner square grows to fill it; the second button is a ruled line ---------------- */
+.bt-rule .hero .btn { align-items: center; gap: 14px; padding: 15px 22px 14px; background: var(--ink); color: var(--paper); border: 0; }
+.bt-rule .hero .btn::before, .bt-rule .top .cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--red); clip-path: inset(0 calc(100% - 8px) calc(100% - 8px) 0); transition: clip-path .5s cubic-bezier(.2, .8, .2, 1); }
+.bt-rule .hero .btn:hover::before, .bt-rule .hero .btn.is-hover::before, .bt-rule .top .cta:hover::before, .bt-rule .top .cta.is-hover::before { clip-path: inset(0 0 0 0); }
+.bt-rule .hero .btn:hover, .bt-rule .hero .btn.is-hover { background: var(--ink); }
+.bt-rule .ar .ui-ar { transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+.bt-rule .hero .btn:hover .ar .ui-ar, .bt-rule .hero .btn.is-hover .ar .ui-ar { transform: translateX(3px); }
+.bt-rule .hero .btn.ghost { background: none; color: var(--ink); padding: 15px 4px 14px; margin-left: 14px; overflow: visible; }
+.bt-rule .hero .btn.ghost::before { display: none; }
+.bt-rule .hero .btn.ghost::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: var(--ink); transform-origin: left; transition: transform .55s cubic-bezier(.2, .8, .2, 1); }
+.bt-rule .hero .btn.ghost .bl::after { content: ""; position: absolute; right: -1px; bottom: 6px; width: 5px; height: 5px; background: var(--red); }
+.bt-rule .hero .btn.ghost:hover, .bt-rule .hero .btn.ghost.is-hover { background: none; color: var(--ink); }
+.bt-rule .hero .btn.ghost:hover::after, .bt-rule .hero .btn.ghost.is-hover::after { animation: bt-redraw .6s cubic-bezier(.2, .8, .2, 1); }
+@keyframes bt-redraw { 0% { transform: scaleX(1); transform-origin: right; } 45% { transform: scaleX(0); transform-origin: right; } 46% { transform: scaleX(0); transform-origin: left; } 100% { transform: scaleX(1); transform-origin: left; } }
+/* the header one outlined, so it is not a twin of the hero's solid ink block (Sam, Nov 24); it takes the header's colour */
+.bt-rule .top .cta { align-items: center; gap: 0; padding: 0; border: 1px solid currentColor; background: none; color: inherit; }
+.bt-rule .top .cta::before { clip-path: inset(0 calc(100% - 6px) calc(100% - 6px) 0); }
+.bt-rule .top .cta:hover, .bt-rule .top .cta.is-hover { border-color: var(--red); }
+.bt-rule .top .cta .bl { padding: 11px 14px 10px 18px; }
+.bt-rule .top .cta .pc { padding: 0 16px 0 14px; border-left: 1px solid currentColor; line-height: 1.6; opacity: .75; }
+.bt-rule .top .cta:hover, .bt-rule .top .cta.is-hover { color: #fff; }
+.bt-rule .top .cta:hover .pc, .bt-rule .top .cta.is-hover .pc { border-left-color: rgba(255, 255, 255, .5); }
+.bt-rule .top.ink .cta, .bt-rule.gl-lit .top .cta { background: none; color: var(--ink); }   /* gl-lit: the header's ink look over the Paper hero */
+.bt-rule .top.ink .cta .pc, .bt-rule.gl-lit .top .cta .pc { border-left-color: rgba(23, 22, 21, .3); }
+
+@media (max-width: 760px) {
+  .bt .top .cta .pc { display: none; }
+  .bt-stamp .top .cta .bl { padding: 9px 12px 8px 0; }
+  .bt-stamp .top .cta { padding-left: 11px; gap: 10px; }
+  .bt-ledger .top .cta .bl { padding: 9px 12px 8px; }
+  .bt-ledger .top .cta .bx { width: 32px; }
+  .bt-rule .top .cta .bl { padding: 9px 12px 8px 14px; }
+  .bt-stamp .hero .btn, .bt-stamp .hero .btn.ghost, .bt-rule .hero .btn { padding: 12px 14px 11px; font-size: var(--fs-xs); }
+  .bt-ledger .hero .btn .bl { padding: 12px 14px 11px; font-size: var(--fs-xs); }
+  .bt-ledger .hero .btn .bx { width: 38px; }
+  /* the phone hero is light on dark (the words sit on the mat), so the second button and Ruled's block turn light */
+  .bt-stamp .hero .btn.ghost { color: var(--paper); border-color: rgba(244, 241, 233, .6); }
+  .bt-ledger .hero .btn.ghost { color: var(--paper); border-color: rgba(244, 241, 233, .6); }
+  .bt-ledger .hero .btn.ghost .bx { color: var(--paper); border-left-color: rgba(244, 241, 233, .6); }
+  .bt-rule .hero .btn { background: var(--paper); color: var(--ink); }
+  .bt-rule .hero .btn:hover, .bt-rule .hero .btn.is-hover { background: var(--paper); color: #fff; }
+  .bt-rule .hero .btn.ghost { background: none; color: var(--paper); }
+  .bt-rule .hero .btn.ghost::after { background: var(--paper); }
+}
+
+/* ==== round two (page fixes): the layer every section shares. Last stylesheet on the page, so it settles ties. ==== */
+
+/* production notes (the Higgsfield tags, the prompts, "draft", the Seedance labels, the slot's red corner marks) show
+   only with ?notes (the class comes from js/about-options.js); the markup stays */
+body:not(.notes) .ph .tag, body:not(.notes) .ph .si, body:not(.notes) .bo-ltag, body:not(.notes) .bo-tag { display: none !important; }
+body:not(.notes) .site .ph::after { opacity: 0; }
+
+/* a clear focus ring for keyboard users, red on paper, paper on the dark grounds */
+html body :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+html body :focus:not(:focus-visible) { outline: none; }
+.top:not(.ink), #get, .inside-stage { --focus: var(--paper); }
+.gl-lit .top { --focus: var(--red); }
+.xb-adds button:focus-visible { outline-offset: 0; }
+.xb-adds button:focus-visible i { border-color: var(--red); }
+::selection { background: rgba(200, 55, 45, .22); }
+a, button { -webkit-tap-highlight-color: transparent; }
+
+/* the solid button on the paper (Start a build): ink sweeps in from the left, a press settles it */
+.pg .btn:not(.ghost):not(.ghost-ink) { position: relative; overflow: hidden; isolation: isolate; transition: transform var(--t-s) var(--ease); }
+.pg .btn:not(.ghost):not(.ghost-ink)::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); transform: scaleX(0); transform-origin: right; transition: transform var(--t-l) var(--ease); }
+.pg .btn:not(.ghost):not(.ghost-ink):hover::before, .pg .btn:not(.ghost):not(.ghost-ink):focus-visible::before { transform: scaleX(1); transform-origin: left; }
+.pg .btn:active, .bt-rule .hero .btn:active, .bt-rule .top .cta:active { transform: translateY(1px); transition-duration: 90ms; }
+
+/* Ruled (the hero's buttons and the header's Book a stay): the same easing as everything else */
+.bt-rule .hero .btn::before, .bt-rule .top .cta::before { transition: clip-path var(--t-l) var(--ease); }
+.bt-rule .ar .ui-ar { transition: transform var(--t-m) var(--ease); }
+.bt-rule .hero .btn, .bt-rule .top .cta { transition: transform var(--t-s) var(--ease), color var(--t-m) var(--ease), border-color var(--t-m) var(--ease), background var(--t-m) var(--ease); }
+.bt-rule .hero .btn.ghost::after { transition: transform var(--t-l) var(--ease); }
+.bt-rule .hero .btn.ghost:hover::after, .bt-rule .hero .btn.ghost.is-hover::after { animation: bt-redraw 560ms var(--ease); }
+
+/* anything that moves on its own stays still for visitors who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; transition-delay: 0s !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* ---- round four (page fixes): Book a stay in the header on the phone hero ----
+   The ink look for the button belongs to the desktop hero, where the paper reaches up under the header. On a phone the
+   hero words sit on the dark mat and the header keeps its dark wash, so the button stays paper on dark there. */
+@media (max-width: 760px) {
+  .bt-rule.gl-lit .top:not(.ink) .cta { color: var(--paper); }
+  .bt-rule.gl-lit .top:not(.ink) .cta .pc { border-left-color: rgba(244, 241, 233, .4); }
+  .gl-lit .top:not(.ink) { --focus: var(--paper); }
+}
+
+/* ==== r16, package 01 "UI and buttons" (Sam approved it on 2 Dec) ====================================================
+   "One Book a stay button everywhere (the hero's ink block), one link style, one arrow. Hover, focus and unchecked
+   states. ... Phone: 44 px touch targets, Write to us back in the gutter ... No layout change."
+   js/btn-options.js hands out the classes: body.ui (unless ?ui=now), .ui-btn for every Book a stay, Book <site> and
+   Start a build, .ui-sm for the two small ones (the header's and the four sites'), .ui-link for the secondary actions.
+   The header's Book a stay used to be outlined so it was not a twin of the hero's (Sam, Nov 24): it is the same block
+   now, as approved, only compact. Colours, states and hit areas only. Nothing changes size by more than a few px. */
+
+/* -- the one arrow: drawn here once, used as <i class="ui-ar"> (or a mask) by every button, link, tile and step -------- */
+:root { --ui-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M.6 6h10.1M6.8 2.1 10.7 6l-3.9 3.9' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3C/svg%3E"); }
+.ui-ar { display: inline-block; flex: none; width: 12px; height: 12px; vertical-align: middle; background: currentColor; transition: transform var(--t-m) var(--ease);
+  -webkit-mask: var(--ui-arrow) center / contain no-repeat; mask: var(--ui-arrow) center / contain no-repeat; }
+.ui-ar-back { transform: scaleX(-1); }
+.bt .ar { display: flex; }
+
+/* -- the primary: the hero's ruled ink block, its red corner square growing to fill it on hover and keyboard focus ----- */
+.ui .ui-btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 14px; padding: 15px 22px 14px; border: 0; border-radius: 0;
+  background: var(--ink); color: var(--paper); font-family: var(--caps); font-size: var(--fs-md); font-weight: 500; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
+.ui .ui-btn, .ui .hero .btn.ui-btn, .ui .top .cta.ui-btn, .ui .pg .btn.ui-btn { overflow: visible;   /* the hit area below reaches past the block */
+  transition: transform var(--t-s) var(--ease), color var(--t-m) var(--ease), background-color var(--t-m) var(--ease), border-color var(--t-m) var(--ease); }
+.ui .ui-btn::before, .ui .pg .btn.ui-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--red); transform: none; pointer-events: none;
+  clip-path: inset(0 calc(100% - 8px) calc(100% - 8px) 0); transition: clip-path var(--t-l) var(--ease); }
+.ui .ui-btn:is(:hover, .is-hover, :focus-visible)::before, .ui .pg .btn.ui-btn:is(:hover, :focus-visible)::before { clip-path: inset(0 0 0 0); transform: none; }
+.ui .ui-btn:is(:hover, .is-hover, :focus-visible) .ui-ar { transform: translateX(3px); }
+.ui .ui-btn:active, .ui .pg .btn.ui-btn:active { transform: translateY(1px); transition-duration: 90ms; }
+/* the hit area: an empty layer centred on the block, never under 44 x 44, so a thumb finds it and nothing moves */
+.ui .ui-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); margin: 0; background: none; transform: translate(-50%, -50%); transition: none; }
+/* compact: the same block, smaller type and a 6 px square */
+.ui .ui-sm { gap: 10px; padding: 9px 14px 8px 16px; font-size: var(--fs-xs); }
+.ui .ui-sm::before { clip-path: inset(0 calc(100% - 6px) calc(100% - 6px) 0); }
+/* on a dark ground the same block turns over: paper on ink (the last call's pair under ?last=now) */
+.ui #get .row .btn.ui-btn { border: 0; background: var(--paper); color: var(--ink); }
+.ui #get .row .btn.ui-btn:is(:hover, :focus-visible) { color: #fff; }
+
+/* the four Book <site> links (they were red caps text): the compact block, held in the row's own height */
+.ui .site-cap .go.ui-btn { margin: -6px 0; font-weight: 500; }
+@media (max-width: 760px) { .ui .site-cap .go.ui-btn { gap: 8px; padding: 9px 11px 8px 13px; } }
+
+/* the header's Book a stay: compact, with its price. Paper on ink over the dark scene; ink on paper over the paper bar,
+   the white sheet (.on-light, read from the pixels under it) and the desktop hero's paper (.gl-lit). Same hover */
+body.ui .top .cta.ui-btn.ui-sm { padding: 0; gap: 0; border: 1px solid var(--paper); background: var(--paper); color: var(--ink); font-size: var(--fs-xs); }
+body.ui .top .cta.ui-btn.ui-sm .pc { border-left: 1px solid rgba(23, 22, 21, .24); opacity: .8; }
+@media (min-width: 761px) {
+  body.ui:where(.gl-paper.gl-lit) .top .cta.ui-btn.ui-sm { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+  body.ui:where(.gl-paper.gl-lit) .top .cta.ui-btn.ui-sm .pc { border-left-color: rgba(244, 241, 233, .3); }
+}
+body.ui .top.ink .cta.ui-btn.ui-sm, body.ui .top .cta.ui-btn.ui-sm.on-light { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+body.ui .top.ink .cta.ui-btn.ui-sm .pc, body.ui .top .cta.ui-btn.ui-sm.on-light .pc { border-left-color: rgba(244, 241, 233, .3); }
+body.ui .top .cta.ui-btn.ui-sm:is(:hover, .is-hover, :focus-visible) { border-color: var(--red); color: #fff; }
+body.ui .top .cta.ui-btn.ui-sm:is(:hover, .is-hover, :focus-visible) .pc { border-left-color: rgba(255, 255, 255, .45); }
+
+/* -- the secondary: the ruled line under the words, a red square at its end, the arrow (the hero's Build with us) ----- */
+.ui .ui-link { position: relative; display: inline-flex; align-items: center; gap: 12px; font-family: var(--caps); font-size: var(--fs-md); font-weight: 500; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; transition: transform var(--t-s) var(--ease); }
+.ui .ui-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: currentColor; transform-origin: left; }
+.ui .ui-link .bl::after { content: ""; position: absolute; right: -1px; bottom: 6px; width: 5px; height: 5px; background: var(--red); }
+.ui .ui-link:is(:hover, .is-hover, :focus-visible)::after { animation: bt-redraw 560ms var(--ease); }
+.ui .ui-link:is(:hover, .is-hover, :focus-visible) .ui-ar { transform: translateX(3px); }
+.ui .ui-link:active { transform: translateY(1px); transition-duration: 90ms; }
+.ui .ui-link .bl::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }   /* hit area */
+/* Write to us, in the last call: the same line, light on the dark, its square the light red. It was sentence case on a
+   faint rule. On a phone it starts on the gutter, under the two tiles, where it sat 10 px in over the roof */
+.ui #get .la-mail.ui-link { padding: 0 4px 7px; border: 0; background: none; color: var(--paper); font-size: var(--fs-md); letter-spacing: .16em; }
+.ui #get .la-mail.ui-link::after { bottom: 0; }
+.ui #get .la-mail.ui-link .bl::after { bottom: -2px; background: var(--red-lt); }
+@media (max-width: 760px) { .ui #get .la-mail.ui-link { margin-left: 0; padding-left: 0; } }
+
+/* -- the last call's two tiles: tiles still (that is the layout), with the block's corner, fill, arrow and press. Stay
+   is the primary turned over (paper on the night), Build keeps its dark glass. They no longer lift on hover ------------ */
+.ui .la-card { isolation: isolate; border-radius: 0; transition: background var(--t-m) var(--ease), border-color var(--t-m) var(--ease), color var(--t-m) var(--ease), transform var(--t-s) var(--ease); }
+.ui .la-card::before { content: ""; position: absolute; inset: -1px; z-index: -1; background: var(--red); pointer-events: none; clip-path: inset(0 calc(100% - 8px) calc(100% - 8px) 0); transition: clip-path var(--t-l) var(--ease); }
+.ui .la-card:not(:first-child)::before { clip-path: inset(0 100% 100% 0); }   /* r16b: the red corner marks the primary only (a judge: on the Build tile too it meant nothing); the fill still comes on hover */
+.ui .la-card:first-child { background: var(--paper); border-color: var(--paper); color: var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ui .la-card:first-child small { color: rgba(23, 22, 21, .62); }
+.ui .la-card:first-child em { color: var(--ink2); }
+.ui .la-card .ui-ar { width: 16px; height: 16px; }
+.ui .la-card:is(:hover, :focus-visible), .ui .la-card:first-child:is(:hover, :focus-visible) { transform: translateY(calc((1 - var(--in)) * 16px)); box-shadow: none; border-color: var(--red); color: #fff; }
+.ui .la-card:is(:hover, :focus-visible)::before { clip-path: inset(0 0 0 0); }
+.ui .la-card:is(:hover, :focus-visible) :is(small, em) { color: rgba(255, 255, 255, .82); }
+.ui .la-card:is(:hover, :focus-visible) .ui-ar { transform: translateX(4px); }
+.ui .la-card:active { transform: translateY(calc((1 - var(--in)) * 16px + 1px)); transition-duration: 90ms; }
+
+/* -- the guestbook cards' Book cell (on the back of each card): the same block inside the title block --------------- */
+body.ui.gbm-turn .gbm-back .gbm-go { background: var(--ink); }
+.ui .gbm-go a { position: relative; isolation: isolate; transition: transform var(--t-s) var(--ease); }
+.ui .gbm-go a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--red); pointer-events: none; clip-path: inset(0 calc(100% - 6px) calc(100% - 6px) 0); transition: clip-path var(--t-l) var(--ease); }
+.ui .gbm-go a:is(:hover, :focus-visible)::before { clip-path: inset(0 0 0 0); }
+.ui .gbm-go a:is(:hover, :focus-visible) .ui-ar { transform: translateX(3px); }
+.ui .gbm-go a:active { transform: translateY(1px); }
+.ui .gbm-go a:focus-visible { outline-color: var(--paper); }
+.ui .gbm-go .ui-ar { width: 10px; height: 10px; vertical-align: 0; }
+
+/* -- the add-ons: an empty box reads as a box you can tick. A firmer edge pressed into the paper; pointed at, it turns
+   red and the tick shows faintly where it will go. The checked state (red box, white tick) is as it was -------------- */
+.ui .xb-adds i { border: 1.5px solid var(--ink); background: #fbf9f4; box-shadow: inset 0 1px 2px rgba(23, 22, 21, .16); }
+.ui .xb-adds i::after { left: 4.6px; top: -0.4px; width: 5.6px; height: 10.6px; border-width: 0 1.9px 1.9px 0; }   /* r16b: a touch bigger and up to the box's middle (both judges: small and low) */
+.ui .xb-adds button:not(.on):is(:hover, :focus-visible) i { border-color: var(--red); background: #fff; }
+.ui .xb-adds button:not(.on):is(:hover, :focus-visible) i::after { border-color: rgba(200, 55, 45, .5); clip-path: inset(0 0 0 0); transition: clip-path var(--t-m) var(--ease); }
+.ui .xb-adds .on i { border-color: var(--red); background: var(--red); box-shadow: none; }
+.ui .xb-adds button.on:hover i { border-color: #ad2f26; background: #ad2f26; }
+.ui .xb-tiers button:focus-visible { outline-offset: 2px; }
+
+/* -- the small controls: the Stays steps, the maquette's arrows (under ?cabins=now), the nav, the brand, the footer ---- */
+.ui .st-arw { position: relative; }
+.ui .st-arw .ui-ar { display: block; }
+.ui .st-arw:active, .ui .top nav a:active, .ui .top .brand:active, .ui .la-fslim a:active { transform: translateY(1px); }
+.ui .maq-arrow { border-radius: 0; padding: 0; font-size: 0; }
+.ui .maq-arrow::before { content: ""; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--ui-arrow) center / contain no-repeat; mask: var(--ui-arrow) center / contain no-repeat; }
+.ui .maq-arrow.prev::before { transform: scaleX(-1); }
+.ui .maq-arrow:active { transform: translateY(calc(-50% + 1px)); }
+.ui .top .brand { position: relative; }
+.ui .top .brand:hover { opacity: .74; }
+.ui .top .brand::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 44px); transform: translateY(-50%); }   /* hit area */
+
+/* -- the focus ring on every dark ground is paper, on paper it is red (ink would vanish on the ink blocks) ------------ */
+.ui .maq-view { --focus: var(--paper); }
+.ui .top:not(.ink) .on-light { --focus: var(--red); }
+@media (max-width: 760px) { .ui .hud { --focus: var(--paper); } }
+
+/* -- phone: hit areas of 44 x 44 for the small links, as empty layers over them (nothing moves) ----------------------- */
+@media (max-width: 760px) {
+  .ui .st-arw::after { content: ""; position: absolute; top: -6px; bottom: -6px; left: -5px; right: -5px; }   /* from inside the 1 px border: 34 + 10 */
+  .ui .st-arw.prev::after { left: -7px; }
+  .ui .st-arw.next::after { right: -7px; }
+  .ui .la-fslim a { position: relative; }
+  .ui .la-fslim a::after { content: ""; position: absolute; z-index: 1; left: -6px; right: -6px; top: 50%; height: 44px; transform: translateY(-50%); }
+}

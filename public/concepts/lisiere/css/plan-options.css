@@ -1,0 +1,115 @@
+/* The 50 m² section, three ways (js/plan-options.js). Nothing here applies without ?plan=. */
+.px-on .plan50 h3 { white-space: nowrap; font-size: clamp(30px, 2.9vw, 50px); margin: 18px 0 30px; }
+.px-on #rooms { display: none; }
+.px-on #planPrint { position: relative; line-height: 0; }
+.px-marks { position: absolute; inset: 0; pointer-events: none; }
+.px-room { position: absolute; inset: 0; opacity: 0; }
+.px-room i { position: absolute; display: block; border: 2px solid var(--red); background: rgba(200, 55, 45, .07); pointer-events: auto; }
+.px-room.dashed i { border-style: dashed; background: rgba(200, 55, 45, .05); }
+.px-on .plan50 ol { list-style: none; margin: 0; padding: 0; }
+.px-on .plan50 .px-n { font-family: var(--caps); font-weight: 600; font-size: var(--fs-xs); letter-spacing: .16em; color: var(--red); }
+.px-on .plan50 .px-dim { font-family: var(--caps); text-transform: uppercase; letter-spacing: .12em; font-size: var(--fs-sm); color: var(--ink2); }
+.px-on .plan50 .px-a { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Rows: index, name, size, area, and a hairline bar to scale under each */
+.px-rows { border-top: 1px solid var(--ink); }
+.px-row, .px-sum { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto 92px; align-items: baseline; column-gap: 14px; padding: 15px 0 17px; border-bottom: 1px solid var(--rule); cursor: default; }
+.px-row .px-name { font-size: var(--fs-lg); letter-spacing: -.005em; transition: none; }
+.px-row .px-a { font-size: var(--fs-lg); text-align: right; font-weight: 300; }
+.px-row .px-bar { position: absolute; left: 58px; right: 0; bottom: -1px; height: 2px; }
+.px-row .px-bar i { display: block; height: 100%; background: rgba(23, 22, 21, .22); transform-origin: left; transform: scaleX(0); }
+.px-row.on .px-bar i { background: var(--red); }
+.px-row.on .px-name { color: var(--red); }
+.px-sum { grid-template-columns: 44px minmax(0, 1fr) 92px; padding: 15px 0; border-bottom: 1.5px solid var(--ink); font-weight: 500; font-size: var(--fs-lg); }
+.px-sum span:first-child { grid-column: 2; }
+.px-sum .px-a { text-align: right; }
+
+/* Trace: a red pen line over the print while it draws, numbered markers, a two-column index */
+.px-pen { position: absolute; left: -2%; right: -2%; height: 2px; margin-top: -1px; background: var(--red); box-shadow: 0 0 12px rgba(200, 55, 45, .55); display: block; opacity: 0; }
+.px-mk { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: var(--red); color: #fff; font: 600 11px/26px var(--caps); letter-spacing: .06em; text-align: center; opacity: 0; box-shadow: 0 0 0 3px rgba(250, 248, 242, .9); }
+.px-index { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(20px, 2.6vw, 40px); border-top: 1px solid var(--ink); }
+.px-ent { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 10px; row-gap: 4px; align-items: baseline; padding: 16px 0 15px; border-bottom: 1px solid var(--rule); }
+.px-ent .px-pin { grid-row: 1 / 3; align-self: start; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--red); color: var(--red); font: 600 11px/23px var(--caps); letter-spacing: .06em; text-align: center; }
+.px-ent.on .px-pin { background: var(--red); color: #fff; }
+.px-ent .px-name { font-size: var(--fs-lg); }
+.px-ent .px-a { font-size: var(--fs-lg); font-weight: 300; text-align: right; }
+.px-ent .px-dim { grid-column: 2 / 4; font-size: var(--fs-xs); }
+
+/* Cells: six cells like a title block, the area large */
+.px-cells { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); border-left: 1px solid var(--rule); }
+.px-cell { display: flex; flex-direction: column; gap: 6px; min-height: 150px; padding: 14px 16px 16px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: rgba(23, 22, 21, calc(var(--k, 0) * 1)); }
+.px-cell .px-a { margin-top: 8px; font-size: clamp(30px, 2.5vw, 42px); font-weight: 300; letter-spacing: -.02em; line-height: 1; }
+.px-cell .px-a small { font-size: .45em; letter-spacing: 0; }
+.px-cell .px-name { margin-top: auto; font-size: var(--fs-body); }
+.px-cell .px-dim { font-size: var(--fs-2xs); letter-spacing: .1em; }
+.px-cell.on { color: var(--paper); }
+.px-cell.on .px-dim { color: rgba(244, 241, 233, .7); }
+.px-cell.on .px-n { color: var(--red-lt); }
+.px-cells ~ .nums { margin-top: 30px; }
+
+@media (max-width: 760px) {
+  .px-on .plan50 h3 { white-space: normal; font-size: clamp(28px, 8.4vw, 36px); }
+  .px-row, .px-sum { grid-template-columns: 34px minmax(0, 1fr) 78px; }
+  .px-row .px-dim { grid-column: 2; grid-row: 2; font-size: var(--fs-2xs); }
+  .px-row .px-a { grid-column: 3; grid-row: 1; }
+  .px-row .px-bar { left: 48px; }
+  .px-row .px-name, .px-row .px-a, .px-sum { font-size: var(--fs-lg); }
+  .px-index { grid-template-columns: 1fr; }
+  .px-cells { grid-template-columns: 1fr 1fr; }
+  .px-cell { min-height: 128px; padding: 12px 12px 14px; }
+  .px-mk { width: 20px; height: 20px; font-size: var(--fs-2xs); line-height: 20px; }
+}
+
+/* ---- round four (page fixes) ----
+   The markers sit beside the room names now (js/plan-options.js). On a phone the print's painted names were about 4 px
+   high: there each room's number and name are set as page type over them, 11 px Barlow Condensed on a patch of the
+   print's paper, and the floating markers step aside (the number fills red when its room is lit, as in the index). */
+.px-lab { display: none; position: absolute; z-index: 1; transform: translateX(-50%); align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px 4px; padding: 2px 4px; background: #f4f1e9;
+  pointer-events: none; opacity: 0; width: max-content; font-family: var(--caps); text-transform: uppercase; line-height: 1.05; color: var(--ink); }
+.px-lab b { font-weight: 600; font-size: var(--fs-2xs); letter-spacing: .05em; text-align: center; }
+.px-lab i { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--red); color: var(--red); font: 600 10px/14px var(--caps); letter-spacing: .02em; text-align: center; font-style: normal; transition: background var(--t-m) var(--ease), color var(--t-m) var(--ease); }
+.px-lab.on i { background: var(--red); color: #fff; }
+.px-lab.st { flex-direction: column; flex-wrap: nowrap; padding: 1px 1px 2px; background: none; }
+.px-lab.st b { white-space: nowrap; letter-spacing: .02em; padding: 1px 1px 0; background: #f4f1e9; }
+@media (max-width: 760px) {
+  .px-lab { display: flex; }
+  .px-mk { display: none; }
+}
+
+/* ---- r14: the scan (js/plan-options.js, Trace only) ----
+   Sam, after r13: "it freezes for a moment, as we scroll everything is fixed, and we have some scanning on each room, from
+   top to bottom, and when the scan is done the section can go away". On a desktop the whole section (plan, headline,
+   index, totals) sticks in one block for --px-scan of scroll while the line crosses the plan, then for --px-slide more
+   while Stays slides over it from the right (css/stays-options.css). The phone and reduced motion keep the old flow. */
+:root { --px-scan: 175vh; --px-slide: 100vh; --px-top: clamp(90px, 10vw, 150px); }
+.px-pinned .plan50 { display: block; }
+.px-hold { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 110px); align-items: start; }
+@media (max-width: 760px) { .px-hold { grid-template-columns: 1fr; } }
+@media (min-width: 761px) {
+  .px-pinned .plan50 { height: calc(100vh + var(--px-scan) + var(--px-slide)); padding-top: 0; }
+  .px-pinned:not(.sx-journey) .plan50 { height: calc(100vh + var(--px-scan)); }   /* the other Stays layouts don't slide over, so no hold for it */
+  .px-hold { position: sticky; top: 0; height: 100vh; padding-top: var(--px-top); will-change: transform; }
+  .px-pinned .px-hold .sched { position: relative; top: auto; }
+  /* the print as composed (at 1728 x 992 it fits as it was), smaller on a shorter screen so its foot stays 48 px clear */
+  .px-pinned .px-hold .print { width: min(100%, calc((100vh - var(--px-top) - 48px - 2 * clamp(10px, 1.4vw, 22px) - 28px) * .7674 + 2 * clamp(10px, 1.4vw, 22px))); }
+  /* the plan dims a little under Stays as it slides over (a touch wider than the screen, the block gives way to the left) */
+  .px-hold::after { content: ""; position: absolute; z-index: 3; top: 0; height: 100vh; left: calc(50% - 50vw); width: 110vw; background: #171615; opacity: var(--px-dim, 0); pointer-events: none; }
+}
+
+/* the line: a red hairline with a soft glow, the faint band it leaves behind, a small square at each end */
+.px-line { position: absolute; z-index: 2; left: -2.5%; right: -2.5%; top: 0; height: 0; opacity: 0; pointer-events: none; will-change: transform, opacity; }
+.px-line::before { content: ""; position: absolute; left: 2.381%; right: 2.381%; bottom: 0; height: clamp(36px, 5.5vh, 64px); background: linear-gradient(rgba(227, 89, 75, 0), rgba(227, 89, 75, .1)); }
+.px-line::after { content: ""; position: absolute; left: 0; right: 0; top: -.5px; height: 1px; background: var(--red-lt); box-shadow: 0 0 10px 1px rgba(227, 89, 75, .7); }
+.px-line i { position: absolute; top: -2.5px; width: 5px; height: 5px; background: var(--red); }
+.px-line i:first-child { left: -2px; }
+.px-line i:last-child { right: -2px; }
+/* a room surveyed: a red hairline round it and the faintest wash, under the room being scanned */
+.px-done i { border-width: 1px; border-color: rgba(200, 55, 45, .5); background: rgba(200, 55, 45, .025); pointer-events: none; }
+.px-done.dashed i { border-style: dashed; }
+/* the markers: an outline until the line reaches their room, filled while it is scanned (with a glow) and after */
+.px-scan .px-mk { background: color-mix(in srgb, var(--red) calc(var(--f, 1) * 100%), #faf8f2); color: color-mix(in srgb, #fff calc(var(--f, 1) * 100%), var(--red));
+  box-shadow: inset 0 0 0 1.5px var(--red), 0 0 0 3px rgba(250, 248, 242, .9), 0 0 calc(var(--g, 0) * 18px) calc(var(--g, 0) * 4px) rgba(227, 89, 75, calc(var(--g, 0) * .55)); }
+/* the index: the pin fills while its room is scanned, a red rule runs under the row */
+.px-scan .px-ent { position: relative; }
+.px-scan .px-ent .px-pin { background: color-mix(in srgb, var(--red) calc(var(--f, 0) * 100%), transparent); color: color-mix(in srgb, #fff calc(var(--f, 0) * 100%), var(--red)); }
+.px-sbar { position: absolute; left: 0; right: 0; bottom: -1px; height: 1.5px; background: var(--red); transform-origin: left; transform: scaleX(0); opacity: 0; }

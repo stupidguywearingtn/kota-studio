@@ -1,0 +1,138 @@
+/* The hero's headline and eyebrow (js/hh-options.js): Drawn by default since round twelve, Setting out and Fold up
+   behind ?hh=, Drawn's three treatments behind ?hw=, and the quiet scroll hint (every version, ?hint=now for the old
+   one). The option rules only match once the script has set body.hh-<option>, so ?hh=now is exactly as it was. */
+
+/* ---- the quiet hint: small and dim at the foot of the screen, out of the buttons' way ---- */
+.hh-hq .hero .hint { visibility: hidden; }                 /* the old hint keeps its room, so nothing else in the hero moves */
+.hh-hint { position: absolute; left: 50%; bottom: 0; margin: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px;
+  font-family: var(--caps); font-size: var(--fs-2xs); line-height: 1; letter-spacing: .24em; text-transform: uppercase; white-space: nowrap;
+  color: rgba(244, 241, 233, .52); text-shadow: 0 1px 8px rgba(15, 14, 13, .45); opacity: 0; pointer-events: none; }
+.hh-hint span { padding-left: .24em; }                     /* the tracking after the last letter, matched on the left, so the words sit centred on the line */
+.hh-hint i { position: relative; display: block; width: 1px; height: 44px; overflow: hidden; background: rgba(244, 241, 233, .16); }
+.hh-hint b { position: absolute; left: 0; top: 0; width: 1px; height: 42%; background: linear-gradient(rgba(227, 89, 75, 0), var(--red-lt)); transform: translateY(-100%); }
+@media (max-width: 760px) {
+  .hh-hint { gap: 8px; bottom: env(safe-area-inset-bottom, 0px); }
+  .hh-hint i { height: 18px; }
+}
+
+/* ---- shared by the three options ---- */
+.hh { --hh-red: var(--red); --hh-hair: rgba(23, 22, 21, .34); }
+@media (max-width: 760px) { .hh { --hh-red: var(--red-lt); --hh-hair: rgba(244, 241, 233, .32); } }
+/* the words that change face: their moves reach past their masks, they sit on the line's baseline, and their own
+   line height is kept small so a taller face never makes its line taller */
+.hh .hero h1 .hh-v { position: relative; line-height: .8; }
+.hh .hero h1 .wm.hh-m { overflow: visible; vertical-align: baseline; padding-bottom: 0; margin-bottom: 0; }
+.hh .hero h1 em.hh-wild { will-change: auto; line-height: .8; }
+/* "wild places." as its own kerned text (hidden, it keeps the layout) and a copy of each letter on top, placed by the
+   script at the letter's real position, so the letters can move one by one and still sit where the face sets them */
+.hh .hero h1 em.hh-cl, .hh .hero h1 em.hh-sc { position: relative; }
+.hh .hero h1 em.hh-cl .hh-et, .hh .hero h1 em.hh-sc .hh-et { opacity: 0; }
+.hh-lc { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.hh-lc > span { position: absolute; top: 0; white-space: pre; }
+.hh-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.hh-svg { position: absolute; left: 0; top: 0; overflow: visible; fill: none; }
+.hh-svg text { letter-spacing: 0; text-rendering: geometricPrecision; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; opacity: 0; }
+.hh-svg .hh-solid { stroke: none; fill: #000; opacity: 1; }
+.hh-svg .hh-redpen { stroke: var(--hh-red); }
+.hh-svg line, .hh-svg path { opacity: 0; }
+.hh-svg pattern line { opacity: .55; }
+.hh-svg .hh-hatch { opacity: 0; }
+.hh-svg .hh-hair { stroke: var(--hh-hair); stroke-width: 1px; }
+.hh-svg .hh-ink { stroke: currentColor; stroke-width: 1px; }
+.hh-svg .hh-tick { stroke-width: 1.4px; }
+.hh-svg .hh-contour { stroke: var(--hh-red); stroke-linecap: round; stroke-linejoin: round; }
+.hh-svg .hh-paint { stroke: var(--hh-red); stroke-linecap: round; stroke-linejoin: round; }
+.hh-svg .hh-stem { stroke: var(--hh-red); stroke-linecap: round; stroke-linejoin: round; }
+.hh-svg .hh-leaf { fill: var(--hh-red); stroke: none; }
+/* the soft paper panel behind the words (open-options.css) grows with the widest line */
+@media (min-width: 761px) { .hh.gl-paper.op-center .hero h1::before { width: max(7.5em, var(--hh-pw, 7.5em)); } }
+
+/* the eyebrow: the Ferrow square is ours now (the page drew it as .kick::before), same size, same place */
+.hh .hero .kick::before { display: none; }
+.hh-sq { position: relative; display: block; flex: none; width: 7px; height: 7px; background: var(--red); opacity: 0; }
+.hh-sq s { position: absolute; display: block; pointer-events: none; }
+.hh-sq .hh-glow { z-index: -1; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, rgba(255, 130, 98, .95) 0%, rgba(238, 78, 58, .55) 14%, rgba(214, 60, 46, .2) 38%, rgba(200, 55, 45, 0) 66%); }
+.hh-sq .hh-core { inset: -1px; background: #fff3ea; box-shadow: 0 0 4px 2px rgba(255, 176, 148, .95), 0 0 14px 5px rgba(255, 98, 72, .65); opacity: 0; }
+.hh-sq .hh-ring { inset: 0; border: 1px solid var(--red); opacity: 0; }
+.hh .hero .kick .hh-kw, .hh .hero .kick .hh-fl { display: inline-block; }
+.hh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- 01 Drawn, built, grown ---- */
+.hh-drawn .hero h1 .hh-design { font-family: Michroma, var(--sans); font-weight: 400; font-size: .74em; letter-spacing: 0; color: transparent; }
+.hh-drawn .hero h1 .hh-build { font-weight: 800; letter-spacing: -.03em; }
+/* "run" as a red rubber stamp (Sam's pick, Nov 30, from a sheet of five): condensed caps in a ruled box, turned a little,
+   the ink uneven the way a stamp prints. Lifted with top, not vertical-align, so the line keeps its height */
+.hh-drawn .hero h1 .hh-run { display: inline-block; position: relative; top: -.16em; font-family: var(--caps); font-weight: 700; text-transform: uppercase;
+  font-size: .62em; line-height: 1; letter-spacing: .14em; color: var(--red); padding: .1em .2em .04em .34em; margin: -.3em .08em;
+  border: .08em solid currentColor; border-radius: .08em;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='70'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='70'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.6 2.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-size: 140px 70px; mask-size: 140px 70px; }
+@media (max-width: 760px) { .hh-drawn .hero h1 .hh-run { color: var(--red-lt, #e0594d); border-width: 2px; } }
+/* Sam's pick (Nov 30): EB Garamond italic, a touch larger to match the x-height of the Barlow beside it; the line
+   height is held so the three lines keep their places */
+.hh-drawn .hero h1 .hh-wild { font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-weight: 500; font-variation-settings: normal; font-size: 1.06em; letter-spacing: -.005em; line-height: .9; }
+/* the markers hang off the end of the label, out of the flow, so the label stays centred where it was */
+.hh .hero .kick .hh-k2 { position: relative; }
+.hh-mks { position: absolute; left: calc(100% + 12px); top: 50%; margin-top: -3px; display: flex; gap: 4px; opacity: 0; }
+.hh-mk { position: relative; display: block; width: 6px; height: 6px; box-shadow: inset 0 0 0 1px currentColor; }
+.hh-mk s { position: absolute; inset: 0; background: var(--red); opacity: 0; }
+@media (max-width: 760px) { .hh-drawn .hero h1 .hh-design { color: rgba(244, 241, 233, .14); } }
+
+/* Drawn's three treatments (?hw=): only the faces and sizes change, the moves stay */
+/* Field guide: the old letterpress italic of a natural history book, and a sprig under it (svg) */
+.hh-drawn.hw-field .hero h1 .hh-wild { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-weight: 400; font-variation-settings: normal; font-size: 1.12em; letter-spacing: 0; line-height: .62; }
+/* Pen script: a monoline script, a little larger, written by the pen */
+.hh-drawn.hw-script .hero h1 .hh-wild { font-family: Gwendolyn, cursive; font-style: normal; font-weight: 700; font-variation-settings: normal; font-size: 1.34em; letter-spacing: 0; line-height: .5; }
+/* Big wild: the place is the hero. The first two lines (and "in") a touch smaller and lighter, "wild places." large */
+.hh-drawn.hw-big .hero h1 .ln:nth-child(1), .hh-drawn.hw-big .hero h1 .ln:nth-child(2) { font-size: .82em; }
+.hh-drawn.hw-big .hero h1 .ln:nth-child(3) .w { font-size: .82em; }
+.hh-drawn.hw-big .hero h1 .ln { font-weight: 200; }
+.hh-drawn.hw-big .hero h1 .hh-wild { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-variation-settings: normal; font-size: 1.75em; letter-spacing: -.012em; }
+@media (max-width: 760px) {
+  .hh-drawn.hw-big .hero h1 .ln:nth-child(1), .hh-drawn.hw-big .hero h1 .ln:nth-child(2), .hh-drawn.hw-big .hero h1 .ln:nth-child(3) .w { font-size: .86em; }
+  .hh-drawn.hw-big .hero h1 .hh-wild { font-size: 1.55em; }
+}
+
+/* ---- 02 Setting out ---- */
+.hh-setout .hero h1 .hh-design { font-family: Syncopate, var(--sans); font-weight: 700; font-size: .6em; letter-spacing: .03em; color: transparent; }
+.hh-setout .hero h1 .hh-build, .hh-setout .hero h1 .hh-run { font-family: var(--caps); text-transform: uppercase; letter-spacing: 0; }
+.hh-setout .hero h1 .hh-hv { display: inline-block; position: relative; z-index: 1; }
+.hh-setout .hero h1 .hh-build .hh-hv { font-weight: 800; }
+.hh-setout .hero h1 .hh-run .hh-hv { font-weight: 600; }
+.hh-lt { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hh-lt > span { position: absolute; top: 0; transform: translateX(-50%); font-weight: 300; letter-spacing: 0; white-space: pre; }
+.hh-setout .hero h1 .hh-wild { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.12em; letter-spacing: -.005em; }
+/* the counts on an odometer: the final digit keeps the room, a column of digits rolls behind a one line window */
+.hh-odo { position: relative; display: inline-block; line-height: 1em; clip-path: inset(-.06em -.3em -.12em -.3em); }
+.hh-odo-n { visibility: hidden; }
+.hh-odo-c { position: absolute; left: 0; top: 0; }
+.hh-odo-c b { display: block; height: 1em; font-weight: inherit; }
+
+/* ---- 03 Fold up ---- */
+.hh-fold .hero h1 .wm { overflow: visible; }
+.hh-fold .hero h1 .hh-design { font-family: 'Big Shoulders Inline Display', var(--caps); font-weight: 700; font-size: 1.04em; letter-spacing: .01em; }
+.hh-fold .hero h1 .hh-design .hh-in { display: inline-block; }
+.hh-sl { position: absolute; inset: 0; pointer-events: none; }
+.hh-sl > span { position: absolute; top: 0; transform: translateX(-50%); font-family: 'Big Shoulders Display', var(--caps); font-weight: 700; letter-spacing: 0; white-space: pre; }
+.hh-fold .hero h1 .hh-build { font-family: 'Big Shoulders Display', var(--caps); font-weight: 900; font-size: 1.04em; letter-spacing: .01em; }
+.hh-fold .hero h1 .hh-wild { font-family: Alegreya, Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.04em; }
+.hh-fold .hh-sq { transform-origin: 50% 100%; }
+
+/* ---- Dec 3, one voice for the headline (?hh=settle | serif | inkset, js/hh-options.js) ---- */
+/* Settle: everything in the page's Barlow Light, "wild places." keeps Drawn's green serif */
+.hh-settle .hero h1 .hh-run { display: inline-block; }
+.hh-settle .hero h1 .hh-wild { font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-weight: 500; font-variation-settings: normal; font-size: 1.06em; letter-spacing: -.005em; line-height: .9; }
+/* One serif: the whole headline in Cormorant Garamond, its italic for "wild places." */
+.hh-serif .hero h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; letter-spacing: -.015em; }
+.hh-serif .hero h1 .ln { font-size: 1.1em; }
+.hh-serif .hero h1 .hh-v { line-height: inherit; }
+.hh-serif .hero h1 .hh-wild { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-variation-settings: normal; font-size: 1.04em; letter-spacing: -.01em; line-height: .9; }
+.hh-svg .hh-rule { stroke: var(--hh-red); stroke-width: 1.3px; }
+/* Ink set: the first two lines in the section titles' condensed capitals, pressed in; the last line light */
+.hh-inkset .hero h1 .wm { overflow: visible; }
+.hh-inkset .hero h1 .ln:nth-child(-n+2) { font-family: var(--caps); font-weight: 600; text-transform: uppercase; letter-spacing: .005em; font-size: .96em; }
+.hh-inkset .hero h1 .ln:nth-child(-n+2) .hh-hv { display: inline-block; position: relative; z-index: 1; }
+/* Sam (picks19): "wild places." keeps its current face and style, Drawn's EB Garamond italic in the green */
+.hh-inkset .hero h1 .hh-wild { font-family: 'EB Garamond', Georgia, serif; font-style: italic; font-weight: 500; font-variation-settings: normal; font-size: 1.06em; letter-spacing: -.005em; line-height: .9; }

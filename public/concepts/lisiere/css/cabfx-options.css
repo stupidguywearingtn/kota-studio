@@ -1,0 +1,41 @@
+/* Dec 3 (Sam): the cabins run, two rounds of options. js/cphoto-options.js (?cphoto=) and js/cwalk-options.js (?cwalk=) */
+
+/* ?cphoto=: the canvas that plays the change between two photos sits over them, under the shade and the words */
+.cp-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; visibility: hidden; display: block; }
+
+/* ?cwalk=: the handoff into the walk, wide screens only */
+@media (min-width: 761px) {
+  .cw .inside { height: 980vh; }                       /* a screen longer: the walk holds its first view for one screen */
+  .cw.co-hold .co-track + .inside { box-shadow: none; }
+  /* Lift away: no hold, the walk sits under the cabins and they lift off it */
+  .cw-lift.co-hold .co-track { height: 320vh; z-index: 4; }
+  .cw-lift .co-stage { box-shadow: 0 34px 80px -12px rgba(0, 0, 0, .62); }
+  .cw-shade { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: #0d0c0b; opacity: 0; }
+  /* Gable window and Walk in: the walk is already in place behind the held 80, shown through a window or a dissolve */
+  .cw-gable.co-hold .co-track + .inside, .cw-walkin.co-hold .co-track + .inside { margin-top: -200vh; }
+  .cw-gable .inside-stage { clip-path: polygon(0 0, 0 0, 0 0); }
+  .cw-walkin .inside-stage { opacity: 0; will-change: opacity, transform; }
+  .cw-walkin .co-stage .maq-view { will-change: transform; }
+  .cw-gable svg.cw-win { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; opacity: 0; overflow: visible; }
+  .cw-dim { fill: #0d0c0b; opacity: 0; }
+  .cw-line { fill: none; stroke: var(--red, #c8372d); stroke-width: 3; stroke-linejoin: miter; }
+}
+
+/* Dec 3 (Sam): two more changes on the cabins run, wide screens only.
+   ?cwalk=drawn, the default: the walk waits fixed behind the held 80 and the Drawn change carries the 80 into it. */
+@media (min-width: 761px) {
+  .cw-drawn.co-hold .co-track + .inside { margin-top: -200vh; }
+  .cw-drawn .inside-stage { opacity: 0; visibility: hidden; }     /* until the change has drawn it (js/cwalk-options.js) */
+}
+/* ?abx, the default: About lifts off the cabins, which are already pinned under it (js/cabins-options.js ABX). About
+   sits above the run, opaque edge to edge, with the page's own paper and tooth, and a shadow on its lower edge only. */
+@media (min-width: 761px) {
+  .abx #about { z-index: 2; }
+  .abx #about::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none;
+    background: radial-gradient(rgba(23, 22, 21, .025) 1px, transparent 1.2px) 0 0 / 3px 3px, var(--paper);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, .35); clip-path: inset(0 0 -240px 0); }
+  .abx #cabins { padding-top: 0; border-top: 0; }
+  .abx .co-track { margin-top: -100vh; height: 420vh; }
+  .abx-shade { position: absolute; inset: 0; z-index: 9; pointer-events: none; background: #0d0c0b; opacity: 0; }
+}
+@media (max-width: 760px) { .abx-shade { display: none; } }

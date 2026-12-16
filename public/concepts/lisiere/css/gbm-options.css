@@ -1,0 +1,113 @@
+/* Guests and owners, motion and interaction for the Sheets cards (js/gbm-options.js, ?gbm=drafted|table|turn).
+   Loaded by that file only when the switch is on. Nothing here changes a card's size or place: transforms, opacity,
+   and layers laid over or under the card. */
+
+/* ---- shared: js drives every state, so a scripted pointer and a real one look the same ---- */
+body.gbm .gx-card { transition: none; }
+body.gbm .quotes li:hover .gx-card { transform: none; box-shadow: 0 18px 30px -20px rgba(0, 0, 0, .65), 0 2px 4px rgba(0, 0, 0, .18); }
+body.gbm #voices .quotes li { outline-offset: 7px; --focus: var(--paper); cursor: default; }
+body.gbm #voices .quotes li:focus:not(:focus-visible) { outline: none; }
+/* a deeper shadow under the card, on the table, faded in by js */
+.gbm-sh { position: absolute; inset: 0; pointer-events: none; opacity: 0; box-shadow: 0 34px 46px -22px rgba(0, 0, 0, .8), 0 8px 14px -6px rgba(0, 0, 0, .3); will-change: transform, opacity; }
+
+/* ---- 01 Drafted ---- */
+body.gbm-drafted .gx-dc { outline-color: transparent; }                 /* the pen draws the frame instead */
+.gbm-pen { position: absolute; inset: 7px; pointer-events: none; }
+.gbm-pen i { position: absolute; background: rgba(23, 22, 21, .3); }
+.gbm-pen .t { left: 0; right: 0; top: 0; height: 1px; transform-origin: left; transform: scaleX(0); }
+.gbm-pen .r { top: 0; bottom: 0; right: 0; width: 1px; transform-origin: top; transform: scaleY(0); }
+.gbm-pen .b { left: 0; right: 0; bottom: 0; height: 1px; transform-origin: right; transform: scaleX(0); }
+.gbm-pen .l { top: 0; bottom: 0; left: 0; width: 1px; transform-origin: bottom; transform: scaleY(0); }
+.gbm-nib { position: absolute; left: -2px; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px rgba(23, 22, 21, .12); opacity: 0; }
+.gbm-w { display: inline-block; }
+body.gbm-drafted .quotes li:nth-child(n) blockquote::before { transform: scaleX(var(--rule, 1)); transform-origin: left; }
+/* the title block: its top rule and its two dividers draw in */
+body.gbm-drafted .gx-tb { border-top-color: transparent; }
+body.gbm-drafted .gx-tb::before { background: rgba(23, 22, 21, .59); }
+body.gbm-drafted .gx-tb div { position: relative; }
+body.gbm-drafted .gx-tb div + div { border-left-color: transparent; }
+body.gbm-drafted .gx-tb div + div::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 1px; background: rgba(23, 22, 21, .18); transform: scaleY(var(--tv, 1)); transform-origin: top; }
+body.gbm-drafted .gx-tb-site dd { opacity: 1; }
+/* corner marks, like the crop marks on a print, ticked in on hover just outside the sheet */
+.gbm-reg { position: absolute; inset: -9px; pointer-events: none; }
+.gbm-reg i { position: absolute; width: 12px; height: 12px; opacity: 0; border: 0 solid rgba(244, 241, 233, .7); }
+.gbm-reg .tl { left: 0; top: 0; border-width: 1px 0 0 1px; }
+.gbm-reg .tr { right: 0; top: 0; border-width: 1px 1px 0 0; }
+.gbm-reg .bl { left: 0; bottom: 0; border-width: 0 0 1px 1px; }
+.gbm-reg .br { right: 0; bottom: 0; border-width: 0 1px 1px 0; }
+
+/* ---- 02 Light table ---- */
+body.gbm-table #voices .quotes li { perspective: 1000px; }
+body.gbm-table .gx-dc { isolation: isolate; }   /* so the sheen can sit under the ink, on the paper */
+.gbm-sheen { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; }
+
+/* ---- 03 Turn over ---- */
+body.gbm-turn #voices .quotes li { perspective: 1300px; cursor: pointer; }
+body.gbm-turn .gx-card { transform-style: preserve-3d; }
+body.gbm-turn .gx-dc, .gbm-back { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+/* the small mark that says it turns */
+.gbm-tn { display: inline-flex; align-items: center; gap: 5px; font-family: var(--caps); text-transform: uppercase; font-size: var(--fs-2xs); letter-spacing: .16em; color: rgba(74, 71, 68, .85); white-space: nowrap; }
+.gbm-tn svg { width: 11px; height: 11px; flex: none; }
+.gx-dc > .gbm-tn { position: absolute; top: 15px; right: 19px; pointer-events: none; opacity: var(--hint, 1); }
+/* the back: the same sheet, a shade darker, the site drawn in ink */
+.gbm-back { position: absolute; inset: 0; transform: rotateY(180deg); display: flex; flex-direction: column; padding: 18px 28px 0; background: #efebe1;
+  border: 1px solid rgba(23, 22, 21, .2); outline: 1px solid rgba(23, 22, 21, .3); outline-offset: -9px; color: var(--ink); overflow: hidden; }
+.gbm-bk-h { display: flex; justify-content: space-between; gap: 12px; font-family: var(--caps); text-transform: uppercase; font-size: var(--fs-2xs); letter-spacing: .16em; color: rgba(74, 71, 68, .85); }
+.gbm-bk-h > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gbm-sk { display: block; flex: 1 1 auto; min-height: 0; width: 100%; margin: 4px 0 0; }
+/* round two: the drawings are pen and ink, built in js/gbm-options.js; each stroke keeps its own pen width */
+.gbm-sk path[data-t], .gbm-fv path[data-t] { fill: none; stroke: #1c1916; stroke-linecap: round; stroke-linejoin: round; }
+.gbm-sk .ik-red path[data-t], .gbm-fv .ik-red path[data-t] { stroke: var(--red); }
+.gbm-bk-n { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 2px; }
+.gbm-bk-n b { font-weight: 300; font-size: 24px; line-height: 1.1; letter-spacing: -.01em; white-space: nowrap; }
+.gbm-bk-n span { font-family: var(--caps); text-transform: uppercase; font-size: var(--fs-xs); letter-spacing: .12em; color: var(--ink2); white-space: nowrap; }
+body.gbm-turn .gbm-back .gbm-tb { grid-template-columns: 1fr 1fr 1.15fr; margin-top: 8px; }
+body.gbm-turn .gbm-back .gbm-tb::before { transform: none; }
+body.gbm-turn .gbm-back .gbm-go { padding: 0; background: var(--red); }
+.gbm-go a { display: block; height: 100%; padding: 8px 10px 9px; color: var(--paper); font-family: var(--caps); text-transform: uppercase; }
+.gbm-go small { display: block; font-size: var(--fs-2xs); letter-spacing: .16em; color: rgba(244, 241, 233, .78); }
+.gbm-go span { display: block; margin-top: 3px; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .12em; white-space: nowrap; }
+.gbm-go i { font-style: normal; display: inline-block; transition: transform var(--t-m) var(--ease); }
+.gbm-go a:hover i, .gbm-go a:focus-visible i { transform: translateX(4px); }
+.gbm-go a:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+/* ---- round two: each card its own sheet of the set, at a glance and before anyone reads it ----
+   its paper (laid, squared, smooth, dotted, sandy, surveyed), its stamp's shape and mark, and a small ink drawing of its
+   site in the free corner above the title block, on the paper under the words. The back is the same paper, a shade
+   darker. Nothing here changes a size: backgrounds, borders of the same width, a layer under the text. */
+body.gbm-turn #voices .quotes li[data-gbm="0"] { --gsheet: repeating-linear-gradient(0deg, rgba(90, 68, 36, .045) 0 1px, transparent 1px 3.5px), repeating-linear-gradient(90deg, rgba(90, 68, 36, .06) 0 1px, transparent 1px 28px), #f8f3e7; }
+body.gbm-turn #voices .quotes li[data-gbm="1"] { --gsheet: linear-gradient(rgba(64, 98, 118, .1) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, rgba(64, 98, 118, .1) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(rgba(64, 98, 118, .05) 1px, transparent 1px) 0 0 / 8px 8px, linear-gradient(90deg, rgba(64, 98, 118, .05) 1px, transparent 1px) 0 0 / 8px 8px, #f3f4f0; }
+body.gbm-turn #voices .quotes li[data-gbm="2"] { --gsheet: linear-gradient(rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 65%), #edf0ee; }
+body.gbm-turn #voices .quotes li[data-gbm="3"] { --gsheet: radial-gradient(rgba(40, 38, 34, .16) .7px, transparent 1.15px) 5px 5px / 10px 10px, #f4f2eb; }
+body.gbm-turn #voices .quotes li[data-gbm="4"] { --gsheet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.22  0 0 0 0.13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), #f6efe1; }
+body.gbm-turn #voices .quotes li[data-gbm="5"] { --gsheet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 9v6M9 12h6' stroke='rgb(64,98,118)' stroke-opacity='.28' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 24px 24px, #eff0ea; }
+body.gbm-turn .gx-dc { background: var(--gsheet, #f7f4ec); isolation: isolate; }
+body.gbm-turn .gbm-back { background: linear-gradient(rgba(60, 44, 24, .04), rgba(60, 44, 24, .04)), var(--gsheet, #efebe1); }
+/* the stamps: a box, a dashed plot line, a pill, a chevron, a double rule; their marks a pine, a survey cross, a dot,
+   a diamond, a ring */
+body.gbm-turn .quotes li[data-gbm="0"] .gx-mk { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+body.gbm-turn .quotes li:is([data-gbm="1"], [data-gbm="5"]) .gx-tb-site dd { border-style: dashed; }
+body.gbm-turn .quotes li:is([data-gbm="1"], [data-gbm="5"]) .gx-mk { background: linear-gradient(var(--red), var(--red)) center / 100% 1.3px no-repeat, linear-gradient(var(--red), var(--red)) center / 1.3px 100% no-repeat; }
+body.gbm-turn .quotes li[data-gbm="2"] .gx-tb-site dd { border-radius: 9px; }
+body.gbm-turn .quotes li[data-gbm="2"] .gx-mk { border-radius: 50%; }
+body.gbm-turn .quotes li[data-gbm="3"] .gx-tb-site dd { border-color: transparent; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M.5 .5H93.5L99.5 10L93.5 19.5H.5Z' fill='none' stroke='%23c8372d' stroke-opacity='.75' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+body.gbm-turn .quotes li[data-gbm="3"] .gx-mk { transform: rotate(45deg) scale(.82); }
+body.gbm-turn .quotes li[data-gbm="4"] .gx-tb-site dd { outline: 1px solid rgba(200, 55, 45, .45); outline-offset: 2px; }
+body.gbm-turn .quotes li[data-gbm="4"] .gx-mk { background: none; border: 1.3px solid var(--red); border-radius: 50%; }
+/* the front's drawing */
+.gbm-fv { position: absolute; right: 16px; z-index: -1; pointer-events: none; overflow: visible; opacity: .78; }
+@media (max-width: 760px) {
+  .gx-dc > .gbm-tn { top: 13px; right: 16px; }
+  .gbm-fv { right: 14px; }
+  .gbm-back { padding: 16px 24px 0; }
+  .gbm-bk-n b { font-size: 22px; }
+}
+
+/* ---- the demo pointer (&gbdemo=1) ---- */
+.gbm-dot { position: fixed; left: 0; top: 0; z-index: 40; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: rgba(23, 22, 21, .92); box-shadow: 0 0 0 2px rgba(244, 241, 233, .95), 0 3px 10px rgba(0, 0, 0, .4); will-change: transform, opacity; }
+.gbm-dot.touch { width: 36px; height: 36px; margin: -18px 0 0 -18px; background: rgba(23, 22, 21, .3); box-shadow: 0 0 0 1.5px rgba(244, 241, 233, .9), 0 2px 12px rgba(0, 0, 0, .3); }
+.gbm-dot-ring { position: absolute; inset: -8px; border-radius: 50%; border: 1.5px solid rgba(244, 241, 233, .95); opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gbm-go i { transition: none; }
+}

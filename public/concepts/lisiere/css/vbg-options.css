@@ -1,0 +1,139 @@
+/* Guests and owners: the grounds behind the cards (js/vbg-options.js, ?vbg=survey|spruce|porch, round two dapple|cyano|ink). Nothing here applies
+   without ?vbg=. The layer sits inside #voices, under everything in it, full width like the old ground, and covers it. */
+.vb #voices .vb-bg { position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; overflow: hidden; pointer-events: none; }
+.vb #voices .vb-bg > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---- 01 Survey sheet ---- */
+.vb-survey #voices .vb-bg { background-color: #e6e0d0;
+  background-image: radial-gradient(ellipse 90% 70% at 40% 30%, rgba(255, 253, 246, .35), rgba(255, 253, 246, 0) 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.2  0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: auto, 240px 240px; box-shadow: inset 0 1px 0 rgba(23, 22, 21, .12); }
+.vb-map { fill: none; stroke-linecap: round; stroke-linejoin: round; will-change: transform; }
+.vb-map-soft { opacity: 0; }
+.vb-map .vb-grid { stroke: rgba(64, 98, 118, .16); stroke-width: .6; }
+.vb-map .vb-c { stroke: rgba(98, 74, 48, .32); stroke-width: .75; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.vb-map .vb-ix { stroke: rgba(98, 74, 48, .5); stroke-width: 1.25; }
+.vb-map .vb-hatch { stroke: rgba(64, 98, 118, .3); stroke-width: .7; }
+.vb-map .vb-shore { stroke: rgba(64, 98, 118, .72); stroke-width: 1.1; }
+.vb-map .vb-road { stroke: rgba(23, 22, 21, .42); stroke-width: 3.6; }
+.vb-map .vb-road-in { stroke: #e6e0d0; stroke-width: 1.9; }
+.vb-map .vb-track { stroke: rgba(23, 22, 21, .45); stroke-width: .9; stroke-dasharray: 4 3; }
+.vb-map text { font-family: var(--caps); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; fill: rgba(23, 22, 21, .56); stroke: none; }
+/* a paper halo round the names, as a printed map knocks the lines out behind its lettering */
+.vb-map-top text, .vb-map-soft text { paint-order: stroke; stroke: #e6e0d0; stroke-width: 3.5px; stroke-linejoin: round; }
+.vb-map .vb-spot circle { fill: rgba(23, 22, 21, .55); stroke: none; }
+.vb-map .vb-spot text { letter-spacing: .06em; }
+.vb-map .vb-site { opacity: 0; }
+.vb-map .vb-site path, .vb-map .vb-site > circle:not(.vb-halo) { fill: var(--red); stroke: none; }
+.vb-map .vb-site .vb-ring { fill: none; stroke: var(--red); stroke-width: 1.5; }
+.vb-map .vb-site .vb-halo { fill: none; stroke: rgba(200, 55, 45, .45); stroke-width: .8; }
+.vb-map .vb-site text { fill: var(--red); font-weight: 600; }
+.vb-map .vb-edge { stroke: rgba(23, 22, 21, .38); stroke-width: 1; }
+.vb-map .vb-edge2 { stroke: rgba(23, 22, 21, .2); stroke-width: .6; }
+.vb-map .vb-north path { fill: rgba(23, 22, 21, .14); stroke: rgba(23, 22, 21, .6); stroke-width: .8; }
+.vb-map .vb-north .vb-north-r { fill: rgba(23, 22, 21, .62); stroke: none; }
+.vb-map .vb-north text { font-size: 12px; font-weight: 600; letter-spacing: 0; fill: rgba(23, 22, 21, .7); }
+.vb-map .vb-scale path { stroke: rgba(23, 22, 21, .6); stroke-width: .8; }
+.vb-map .vb-scale rect { fill: rgba(23, 22, 21, .6); }
+.vb-map .vb-scale text { letter-spacing: .08em; }
+.vb-map .vb-title rect { fill: rgba(240, 236, 226, .9); stroke: rgba(23, 22, 21, .45); stroke-width: .8; }
+.vb-map .vb-title path { stroke: rgba(23, 22, 21, .3); stroke-width: .6; }
+.vb-map .vb-title .vb-t1 { fill: rgba(23, 22, 21, .8); font-weight: 600; }
+/* the head on a light sheet: ink, the red of the paper sections, no glow */
+body.vb.vb-survey #voices h2, body.vb.vb-survey #voices .vo-score b { color: var(--ink); text-shadow: none; }
+body.vb.vb-survey #voices h2 em { color: var(--red); }
+body.vb.vb-survey #voices .kick { color: rgba(23, 22, 21, .76); }
+body.vb.vb-survey #voices .vo-score span { color: var(--ink2); }
+body.vb.vb-survey #voices .quotes li { --focus: var(--red); }
+
+/* ---- 02 Cabin wall ---- */
+.vb-spruce #voices .vb-bg { background: #c99c66; box-shadow: inset 0 26px 40px -28px rgba(40, 22, 8, .5); }
+.vb-bg-spruce .vb-wood { transition: opacity .6s; }
+.shoot .vb-bg-spruce .vb-wood { transition: none; }
+.vb-bg-spruce .vb-sun { mix-blend-mode: color-dodge; will-change: transform, opacity; }
+/* the room around the window light: a little warmer and darker at the far wall and along the floor, a touch at the top */
+.vb-bg-spruce .vb-room { mix-blend-mode: multiply; background: linear-gradient(90deg, rgba(255, 255, 255, 0) 45%, rgba(214, 160, 110, .5)), linear-gradient(rgba(200, 150, 100, .4), rgba(255, 255, 255, 0) 14%, rgba(255, 255, 255, 0) 78%, rgba(190, 130, 80, .5)); }
+body.vb.vb-spruce #voices h2, body.vb.vb-spruce #voices .vo-score b { color: #1d150e; text-shadow: none; }
+body.vb.vb-spruce #voices h2 em { color: #771b13; }   /* a deeper red than the paper's, so the key line holds against the grain */
+body.vb.vb-spruce #voices .kick { color: rgba(29, 21, 14, .86); }
+body.vb.vb-spruce #voices .vo-score span { color: #1d150e; }
+body.vb.vb-spruce #voices .quotes li { --focus: #8f2219; }
+
+/* ---- 03 Porch at dusk ---- */
+.vb-porch #voices .vb-bg { background: #15120f; }
+/* the small labels a little brighter than on the flat ground, so they hold over the bulbs */
+body.vb.vb-porch #voices .kick, body.vb.vb-porch #voices .vo-score span { color: rgba(244, 238, 226, .9); }
+.vb-bg-porch .vb-dusk { background: linear-gradient(#11151a, rgba(17, 21, 26, 0) 38%), radial-gradient(ellipse 80% 60% at 12% 100%, #2a1a10, rgba(42, 26, 16, 0) 70%), linear-gradient(#141210, #19130f); }
+.vb-bg-porch .vb-air { will-change: transform; }
+
+.vb-bk { position: absolute; border-radius: 50%; will-change: opacity;
+  background: radial-gradient(circle closest-side, #ff9d45, #ff9640 70%, #ffb465 86%, rgba(255, 150, 64, 0) 100%); }
+.vb-bk1 { background: radial-gradient(circle closest-side, #ffb35e, #ffa04c 68%, #ffc47c 85%, rgba(255, 160, 76, 0) 100%); }
+.vb-bk2 { background: radial-gradient(circle closest-side, rgba(255, 160, 80, .9), rgba(255, 140, 60, .4) 55%, rgba(255, 140, 60, 0) 100%); }
+.vb-spark { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform, opacity; background: radial-gradient(circle closest-side, rgba(255, 214, 150, 1), rgba(255, 150, 60, .6) 60%, rgba(255, 120, 40, 0)); }
+
+/* ---- round two (Dec 2): three more grounds, ?vbg=dapple|cyano|ink ---- */
+/* the paper's grain over a canvas ground, shared */
+.vb-dapple #voices .vb-bg::after, .vb-cyano #voices .vb-bg::after, .vb-ink #voices .vb-bg::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.2  0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px; }
+
+/* ---- 04 Sun through spruce ---- */
+.vb-dapple #voices .vb-bg { background: #e9dfcb; box-shadow: inset 0 1px 0 rgba(23, 22, 21, .1); }
+.vb-bg-dapple .vb-shade { mix-blend-mode: multiply; will-change: opacity; }
+/* the overcast before the sun comes out: cooler and a little darker, gone once it has arrived */
+.vb-bg-dapple .vb-cloud { mix-blend-mode: multiply; background: linear-gradient(rgb(224, 224, 222), rgb(216, 216, 215)); will-change: opacity; }
+body.vb.vb-dapple #voices h2, body.vb.vb-dapple #voices .vo-score b { color: #1c1915; text-shadow: none; }
+body.vb.vb-dapple #voices h2 em { color: #9a2419; }   /* a deeper red, so the key line holds where the shade falls */
+body.vb.vb-dapple #voices .kick { color: rgba(28, 25, 21, .8); }
+body.vb.vb-dapple #voices .vo-score span { color: rgba(28, 25, 21, .82); }
+body.vb.vb-dapple #voices .quotes li { --focus: var(--red); }
+
+/* ---- 05 Cyanotype ---- */
+.vb-cyano #voices .vb-bg { background: #f2efe7; }
+.vb-cyano #voices .vb-bg::after { opacity: .7; }
+.vb #voices .vb-bg-cyano .vb-cy-deep { inset: 36px 28px 0; width: auto; height: auto; mix-blend-mode: multiply; background: rgb(150, 162, 190); opacity: 0; will-change: opacity; }
+.vb-bg-cyano .vb-cy-w { will-change: contents; }
+.vb-cy-l { overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.vb-cy-l path, .vb-cy-l circle, .vb-cy-l rect { vector-effect: non-scaling-stroke; }
+.vb-cy-l .vb-cy-g1 { stroke: rgba(236, 242, 246, .78); stroke-width: 1.2; }
+.vb-cy-l .vb-cy-dat { stroke: rgba(236, 242, 246, .3); stroke-width: .8; stroke-dasharray: 14 4 2 4; }
+.vb-cy-l .vb-cy-l1 { stroke: rgba(240, 244, 247, .86); stroke-width: 1.1; }
+.vb-cy-l .vb-cy-l2 { stroke: rgba(240, 244, 247, .8); stroke-width: 1; }
+.vb-cy-l .vb-cy-l3, .vb-cy-l .vb-cy-l3 path, .vb-cy-l .vb-cy-l3 circle { stroke: rgba(236, 242, 246, .5); stroke-width: .8; }
+.vb-cy-l .vb-cy-dash { stroke-dasharray: 3 3; }
+.vb-cy-l .vb-cy-poche { fill: rgba(240, 244, 247, .82); stroke: rgba(240, 244, 247, .9); stroke-width: 1; }
+.vb-cy-l .vb-cy-tree path { stroke: rgba(236, 242, 246, .6); stroke-width: .95; }
+.vb-cy-l .vb-cy-dim { stroke: rgba(236, 242, 246, .62); stroke-width: .8; }
+.vb-cy-l .vb-cy-cut { stroke: rgba(240, 244, 247, .8); stroke-width: 1.1; stroke-dasharray: 12 3 2 3; }
+.vb-cy-l .vb-cy-lv path { fill: rgba(236, 242, 246, .7); stroke: none; }
+.vb-cy-l text { font-family: var(--caps); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; fill: rgba(236, 242, 246, .74); stroke: none; }
+.vb-cy-l .vb-cy-lab circle { stroke: rgba(240, 244, 247, .8); stroke-width: 1; }
+.vb-cy-l .vb-cy-lab text { font-size: 10.5px; fill: rgba(240, 244, 247, .82); }
+.vb-cy-l .vb-cy-lab .vb-cy-n { font-weight: 600; letter-spacing: 0; }
+.vb-cy-l .vb-cy-north circle, .vb-cy-l .vb-cy-north path { stroke: rgba(240, 244, 247, .8); stroke-width: .9; }
+.vb-cy-l .vb-cy-north path { fill: rgba(240, 244, 247, .8); }
+.vb-cy-l .vb-cy-north text { font-weight: 600; letter-spacing: 0; }
+.vb-cy-l .vb-cy-tb rect, .vb-cy-l .vb-cy-tb path { stroke: rgba(236, 242, 246, .6); stroke-width: .8; }
+.vb-cy-l .vb-cy-tb .vb-cy-t1 { font-weight: 600; fill: rgba(240, 244, 247, .86); }
+/* the head on the blue: paper, and a red light enough to hold on it */
+body.vb.vb-cyano #voices h2, body.vb.vb-cyano #voices .vo-score b { color: #f6f3ec; text-shadow: 0 1px 18px rgba(10, 30, 60, .35); }
+body.vb.vb-cyano #voices h2 em { color: #f46f5a; }
+body.vb.vb-cyano #voices .kick, body.vb.vb-cyano #voices .vo-score span { color: rgba(240, 244, 247, .86); }
+
+/* ---- 06 Ink wash valley ---- */
+.vb-ink #voices .vb-bg { background: #f2eee5; box-shadow: inset 0 1px 0 rgba(23, 22, 21, .1); }
+.vb #voices .vb-bg-ink .vb-ink-sc { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vb-ink-sc > * { position: absolute; left: 0; display: block; }
+.vb-ink-sc .vb-ink-l, .vb-ink-sc .vb-ink-lake { width: 100%; will-change: transform, opacity; }
+.vb-ink-sc .vb-ink-near { width: auto; }
+.vb-ink-sc .vb-ink-mist { will-change: transform, opacity; }
+.vb-bg-ink .vb-ink-veil { background: #f2eee5; opacity: .9; will-change: opacity; }
+.vb-ink-seal { width: 26px; height: 26px; opacity: 0; transform: rotate(-1.5deg); }
+.vb-ink-seal svg { width: 100%; height: 100%; display: block; }
+.vb-ink-col { left: auto; font-family: var(--caps); font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: rgba(33, 32, 31, .58); white-space: nowrap; opacity: 0; }
+body.vb.vb-ink #voices h2, body.vb.vb-ink #voices .vo-score b { color: #1d1b19; text-shadow: none; }
+body.vb.vb-ink #voices h2 em { color: #b42d22; }
+body.vb.vb-ink #voices .kick { color: rgba(29, 27, 25, .78); }
+body.vb.vb-ink #voices .vo-score span { color: rgba(29, 27, 25, .8); }
+body.vb.vb-ink #voices .quotes li { --focus: var(--red); }
