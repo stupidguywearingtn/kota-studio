@@ -198,19 +198,25 @@
    }
   },
   {
-   "id": "hotel-nature",
-   "name": "Concept hôtel nature",
-   "metier": "Hôtel, location premium",
+   "id": "lisiere",
+   "name": "Lisière",
+   "metier": "Hôtel nature, cabanes",
    "filter": "hotel",
-   "benefit": "Le séjour se ressent avant la réservation.",
-   "status": "bientot",
-   "live": null,
-   "media": null,
+   "benefit": "On visite la cabane en 3D avant de réserver, du plan à la nuit au coin du feu.",
+   "live": "https://kotastudio.fr/concepts/lisiere/",
    "source": {
     "repo": "Sam1983Aing/ferrow-3d-landing",
     "license": "MIT"
    },
-   "attributions": []
+   "attributions": [
+    "three.js (MIT), Lenis (MIT), GSAP (licence standard), polices Google Fonts (OFL). Visuels 100 % 3D en code, médias d'origine retirés."
+   ],
+   "status": "live",
+   "media": {
+    "dPoster": "/showroom-media/lisiere/d-poster.webp",
+    "ratio": "1280/800",
+    "d": "/showroom-media/lisiere/d.mp4"
+   }
   },
   {
    "id": "semelle-studio",
