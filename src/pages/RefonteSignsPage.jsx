@@ -196,6 +196,13 @@ export default function RefonteSignsPage() {
                   >
                     Cas réel : Imperium Hortis, un site existant rafraîchi sans tout recommencer (3 langues, portfolio, même base) →
                   </Link>
+                  {/* Cas réel côté refonte (content.js > projects : magnum-securite) */}
+                  <Link
+                    to="/projets/magnum-securite"
+                    className="text-sm font-semibold text-or hover:underline sm:col-span-2"
+                  >
+                    Cas réel : Magnum Sécurité, un site daté et lent en cours de refonte complète →
+                  </Link>
                 </div>
               )}
 

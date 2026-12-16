@@ -213,6 +213,10 @@ export const cities = [
     intro:
       "Kota Studio conçoit des sites internet sur-mesure pour les entreprises, artisans, commerces et indépendants du Pays de Gex (Saint-Genis-Pouilly, Ferney-Voltaire, Prévessin-Moëns, Thoiry, Cessy, Gex, Divonne-les-Bains). L'agence est basée à Saint-Julien-en-Genevois, de l'autre côté de Genève, à environ 20 km de Saint-Genis-Pouilly et de Ferney-Voltaire : le suivi se fait en visio, avec un rendez-vous en présentiel possible si besoin.",
     updatedAt: "20 novembre 2026",
+    /* Q4 (site en anglais) -> étude de cas multilingue réelle (content.js > projects). */
+    answerLinks: {
+      3: [{ to: "/projets/imperium-hortis", label: "Cas réel : Imperium Hortis, un site traduit en trois langues (français, anglais, italien)" }],
+    },
     faqs: [
       {
         q: "Kota Studio travaille-t-il dans le Pays de Gex, côté Ain ?",
@@ -411,7 +415,7 @@ export const cities = [
     h1: "Création et refonte de site internet en Haute-Savoie",
     intro:
       "Kota Studio conçoit et refond des sites internet sur-mesure pour les entreprises, artisans et indépendants de toute la Haute-Savoie. L'agence est basée à Saint-Julien-en-Genevois : les rendez-vous se font en visio pour l'essentiel du projet, avec un présentiel possible selon votre localisation dans le département.",
-    updatedAt: "12 décembre 2026",
+    updatedAt: "16 décembre 2026",
     /* Liens contextuels affichés sous la Q1 (CityPage) : les pages dédiées,
        groupées par secteur. À tenir à jour avec le texte de la Q1. */
     localPages: [
@@ -421,6 +425,14 @@ export const cities = [
       { area: "Faucigny", slugs: ["creation-site-internet-cluses", "creation-site-internet-la-roche-sur-foron"] },
       { area: "Hors Haute-Savoie", slugs: ["creation-site-internet-pays-de-gex", "creation-site-internet-chambery", "agence-web-lyon"] },
     ],
+    /* Q4 (création / refonte / mise à jour) -> les 2 études de cas citées dans la
+       réponse (content.js > projects). Rendu par CityPage (answerLinks). */
+    answerLinks: {
+      3: [
+        { to: "/projets/imperium-hortis", label: "Cas réel : Imperium Hortis, un site existant rafraîchi sans tout recommencer" },
+        { to: "/projets/magnum-securite", label: "Cas réel : Magnum Sécurité, la refonte complète d'un site daté et lent" },
+      ],
+    },
     faqs: [
       {
         q: "Kota Studio intervient-il dans toute la Haute-Savoie ?",
@@ -436,7 +448,7 @@ export const cities = [
       },
       {
         q: "Quelle est la différence entre une création et une refonte de site internet ?",
-        a: "Une création part de zéro : arborescence, design et contenu sont pensés dès le départ pour votre activité. Une refonte reprend un site existant jugé daté, lent ou mal positionné sur Google, et le reconstruit avec le même niveau de soin (design, code, structure), en conservant ce qui fonctionne déjà (contenu, images, nom de domaine) plutôt que de tout jeter.",
+        a: "Une création part de zéro : arborescence, design et contenu sont pensés dès le départ pour votre activité. Une refonte reprend un site existant jugé daté, lent ou mal positionné sur Google, et le reconstruit avec le même niveau de soin (design, code, structure), en conservant ce qui fonctionne déjà (contenu, images, nom de domaine) plutôt que de tout jeter. Entre les deux, une simple mise à jour suffit parfois : deux projets réels de Kota Studio montrent la différence. Le site d'un paysagiste haut de gamme de la Côte d'Azur (Imperium Hortis) a seulement été rafraîchi, sans changer de base : traduction en trois langues, nouvel en-tête, portfolio ajouté. Celui d'une société de sécurité événementielle de Cagnes-sur-Mer (Magnum Sécurité), daté, lent et peu visible sur Google, est en cours de refonte complète.",
       },
       {
         q: "Qu'est-ce qui est inclus dans un projet Kota Studio ?",

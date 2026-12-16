@@ -268,6 +268,18 @@ export default function CityPage() {
                   </Link>
                 </div>
               )}
+
+              {/* Questions 4 et suivantes -> liens optionnels par index de question
+                  (cities.js > answerLinks, ex. { 3: [{ to, label }] }) : étude de cas
+                  qui prouve la réponse. Ne lier que des faits de content.js > projects. */}
+              {i >= 3 &&
+                city.answerLinks?.[i]?.map((link) => (
+                  <p key={link.to} className="mt-4 text-sm">
+                    <Link to={link.to} className="font-semibold text-or hover:underline">
+                      {link.label} →
+                    </Link>
+                  </p>
+                ))}
             </div>
           ))}
         </section>
