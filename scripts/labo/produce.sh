@@ -12,7 +12,7 @@ node "$HERE/serve.mjs" "$DIST" $PORT & SRV=$!
 trap "kill $SRV 2>/dev/null" EXIT
 sleep 1
 URL="http://127.0.0.1:$PORT$PTH"
-node "$HERE/human.mjs" "$SLUG-desktop" "$URL" "$OUT/raw" --w 1920 --h 1200 --maxdur 30 $PLAN > "$OUT/raw/desktop.log" 2>&1 &
+node "$HERE/human.mjs" "$SLUG-desktop" "$URL" "$OUT/raw" --w ${DW:-1440} --h ${DH:-900} --maxdur 30 $PLAN > "$OUT/raw/desktop.log" 2>&1 &
 P1=$!
 node "$HERE/human.mjs" "$SLUG-mobile" "$URL" "$OUT/raw" --w 390 --h 844 --maxdur 20 --cursor 0 $PLAN > "$OUT/raw/mobile.log" 2>&1 &
 P2=$!

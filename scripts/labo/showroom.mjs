@@ -25,6 +25,9 @@ const DUR = +(cfg.dur || 12);
 const END = 2;                          // carton final
 const W = 1080, H = 1920, FPS = 30;
 const ACC = cfg.accent || "#111";
+// Accent clair (jaune…) illisible sur gris perle : on passe en surlignage, texte noir.
+const lum = (() => { const h = ACC.replace("#", ""); const c = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; })();
+const EM = lum > 0.35 ? `color:#111;background:${ACC};padding:0 .12em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone` : `color:${ACC}`;
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "showroom-"));
 const logo = "data:image/png;base64," + fs.readFileSync(path.join(HERE, "../../public/logo-kota-studio.png")).toString("base64");
 
@@ -47,7 +50,7 @@ html,body{width:${W}px;height:${H}px;background:transparent;font-family:"Inter D
 .title{left:60px;right:60px;top:270px;height:320px;display:flex;flex-direction:column;justify-content:flex-end}
 .kicker{font:600 30px "Inter";letter-spacing:.02em;text-transform:uppercase;color:#6b6b66;margin-bottom:22px;display:flex;gap:14px;align-items:center}
 .big{font:800 92px/0.98 "Inter Display";letter-spacing:-.045em}
-.big em{font-style:normal;color:${ACC};-webkit-text-stroke:0}
+.big em{font-style:normal;${EM}}
 .card{border-radius:30px;background:#ddd;box-shadow:0 30px 60px -20px rgba(0,0,0,.28),0 8px 18px rgba(0,0,0,.08)}
 `;
 
