@@ -23,19 +23,25 @@
    }
   },
   {
-   "id": "parfum-nocturne",
-   "name": "Nocturne",
+   "id": "maison-cendre",
+   "name": "Maison Cendre",
    "metier": "Parfumerie",
    "filter": "luxe",
-   "benefit": "Le flacon se dévoile au scroll, comme en boutique.",
-   "status": "bientot",
-   "live": null,
-   "media": null,
+   "benefit": "On ne sent pas un parfum en ligne : on le montre, note par note, dans un flacon 3D qu'on fait tourner.",
+   "status": "live",
+   "live": "https://kotastudio.fr/concepts/maison-cendre/",
    "source": {
     "repo": "blendi-remade/dioramas",
     "license": "MIT"
    },
-   "attributions": []
+   "attributions": [
+    "Modèles 3D et visuels : Dioramas (github.com/blendi-remade/dioramas), CC BY 4.0, modifiés. Polices sous licence OFL."
+   ],
+   "media": {
+    "dPoster": "/showroom-media/maison-cendre/d-poster.webp",
+    "mPoster": "/showroom-media/maison-cendre/m-poster.webp",
+    "ratio": "1280/800"
+   }
   },
   {
    "id": "aurel-horlogerie",
