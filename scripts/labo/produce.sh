@@ -22,7 +22,7 @@ MARG=(); [ -s "$M" ] && MARG=(--mobile "$M" --mstart $MSTART)
 node "$HERE/showroom.mjs" "$CFG" "$D" "$OUT/$SLUG-showroom-kota-9x16.mp4" --dstart $DSTART "${MARG[@]}"
 cp "$D" "$OUT/$SLUG-capture-ordinateur-16x10.mp4"
 # Boucles page showroom
-SM=/mnt/project-files/labo/showroom-media/$SLUG; mkdir -p "$SM"
+SM=${LOOPS_DIR:-$OUT/boucles}; mkdir -p "$SM"
 ffmpeg -loglevel error -y -ss $DSTART -i "$D" -t 10 -vf "fps=30,scale=1280:800:flags=lanczos" -an -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart "$SM/d.mp4"
 ffmpeg -loglevel error -y -ss $(echo "$DSTART+1.5" | bc) -i "$D" -frames:v 1 -vf scale=1280:800 -c:v libwebp -quality 80 "$SM/d-poster.webp"
 if [ -s "$M" ]; then

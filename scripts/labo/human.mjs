@@ -49,6 +49,7 @@ await page.evaluateOnNewDocument(`(() => {
   };
   window.__curSet = (x, y, s) => { mk(); const c = document.getElementById("__cur"); if (c) c.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")"; };
 })();`);
+if (plan.prep) await page.evaluateOnNewDocument(plan.prep);
 const cdp = await page.createCDPSession();
 
 console.log(slug, "chargement", url);
@@ -290,8 +291,47 @@ while (elapsed() < INTRO && (await loaderUp())) for (let i = 0; i < 6; i++) awai
 await waitQuiet(1.0, Math.max(1.5, INTRO - elapsed()), 0.8);
 // petite entrée de la souris pour réveiller les effets de survol / parallaxe
 await moveTo(W * 0.56, H * 0.5, 0.6);
-await interact(-1);
+// Scénario d'actions précis (configurateurs) : plan.actions = [{click:"sel"}, {hover:"sel"}, {drag:"sel", dx, dy},
+// {key:"ArrowRight"}, {wheel:px}, {wait:s}, {eval:"js"}]. Chaque sélecteur vise le premier élément visible.
+async function where(sel) {
+  return page.evaluate((sel) => {
+    for (const el of document.querySelectorAll(sel)) {
+      const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+      if (r.width > 4 && r.height > 4 && cs.visibility !== "hidden" && r.bottom > 0 && r.top < innerHeight) return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    }
+    return null;
+  }, sel);
+}
+const KC = { ArrowRight: 39, ArrowLeft: 37, ArrowDown: 40, ArrowUp: 38, Escape: 27, Enter: 13, " ": 32, "1": 49, "2": 50, "3": 51, "4": 52, "5": 53, "6": 54 };
+for (const a of plan.actions || []) {
+  if (elapsed() > MAXDUR) break;
+  try {
+    if (a.click || a.hover) {
+      const p = await where(a.click || a.hover);
+      if (!p) { console.log("  introuvable :", a.click || a.hover); continue; }
+      await moveTo(p.x, p.y);
+      for (let i = 0; i < 5; i++) await tick();
+      if (a.click) await click();
+      await waitQuiet(a.min ?? 0.35, a.max ?? 1.4);
+    } else if (a.drag) {
+      const p = (await where(a.drag)) || { x: W / 2, y: H / 2 };
+      await moveTo(p.x, p.y);
+      press = 0.86;
+      await cdp.send("Input.dispatchMouseEvent", { type: "mousePressed", x: cx, y: cy, button: "left", clickCount: 1 });
+      const x0 = cx, y0 = cy, n = Math.round((a.dur || 1.2) * FPS);
+      for (let i = 1; i <= n; i++) { const t = i / n, e = t * t * (3 - 2 * t); cx = x0 + (a.dx || 0) * e; cy = y0 + (a.dy || 0) * e; await cdp.send("Input.dispatchMouseEvent", { type: "mouseMoved", x: cx, y: cy, button: "left", buttons: 1 }); lastSent = [cx, cy]; await tick(); }
+      await cdp.send("Input.dispatchMouseEvent", { type: "mouseReleased", x: cx, y: cy, button: "left", clickCount: 1 });
+      press = 1; await waitQuiet(0.3, 1.0);
+    } else if (a.key) { await key(a.key, a.key, KC[a.key] || 0); await waitQuiet(a.min ?? 0.4, a.max ?? 1.4); }
+    else if (a.wheel) { await wheel(a.wheel); await waitQuiet(a.min ?? 0.3, a.max ?? 1.2); }
+    else if (a.wait) { for (let i = 0; i < a.wait * FPS; i++) await tick(); }
+    else if (a.eval) { await page.evaluate(a.eval); await waitQuiet(a.min ?? 0.3, a.max ?? 1.2); }
+  } catch (e) { console.log("  action ratée :", JSON.stringify(a), e.message); }
+}
+if (!plan.actions) await interact(-1);
 for (let i = 0; i < FPS * 0.4; i++) await tick();
+if (plan.noScroll) { await waitQuiet(0.5, 1.0); ff.stdin.end(); await new Promise((r) => ff.on("close", r)); await browser.close();
+  console.log(`ok ${slug} : ${(frameNo / FPS).toFixed(1)} s (actions seules)`); process.exit(0); }
 
 let pg = await info();
 if (pg.max > 200) {
