@@ -25,6 +25,7 @@ import LegalNoticeGuidePage from "./pages/LegalNoticeGuidePage";
 import WebsiteAidPage from "./pages/WebsiteAidPage";
 import YanisPage from "./pages/YanisPage";
 import Projets3dPage from "./pages/Projets3dPage";
+import ShowroomPage from "./pages/ShowroomPage";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -148,6 +149,8 @@ export default function App() {
             gère aussi le 404 propre pour un slug inconnu (comme /projets/:slug). */}
         <Route path="/yanis" element={<YanisPage />} />
         <Route path="/projets-3d" element={<Projets3dPage />} />
+        {/* Showroom des concepts 3D (TACHE-006) : aperçu noindex, non relié à l'accueil avant validation de Yanis. */}
+        <Route path="/showroom" element={<ShowroomPage />} />
         <Route path="/:citySlug" element={<CityPage />} />
         {/* URL à plusieurs segments inconnue (ex. /a/b) : servie par dist/404.html
             en HTTP 404 ; CityPage sans slug connu affiche « Page introuvable ». */}

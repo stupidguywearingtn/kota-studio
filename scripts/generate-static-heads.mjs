@@ -288,6 +288,12 @@ writeRoute("/projets-3d", {
   description: "Sites 3D, vidéo et animations au scroll, filmés en vrai défilement : projets Kota Studio, Gen Z Web Developer et Wow Sites Club.",
 });
 
+writeRoute("/showroom", {
+  title: "Showroom : tous nos sites 3D par métier | Kota Studio",
+  description: "Concepts de sites 3D imaginés par Kota Studio pour chaque métier : concession, parfumerie, architecte, hôtel, institut. Chaque site est en ligne.",
+  noindex: true,
+});
+
 writeRoute("/mentions-legales", {
   title: "Mentions légales | Kota Studio",
   description:

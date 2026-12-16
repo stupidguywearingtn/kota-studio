@@ -55,6 +55,7 @@ const routes = [
   })),
   { routePath: "/yanis", filePath: path.join(distDir, "yanis", "index.html") },
   { routePath: "/projets-3d", filePath: path.join(distDir, "projets-3d", "index.html") },
+  { routePath: "/showroom", filePath: path.join(distDir, "showroom", "index.html") },
   {
     routePath: "/combien-coute-un-site-internet",
     filePath: path.join(distDir, "combien-coute-un-site-internet", "index.html"),
