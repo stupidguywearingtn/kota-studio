@@ -1338,3 +1338,14 @@ html.kl-lock{overflow:hidden}
 .ksr-final__t{font-family:"Unbounded",sans-serif;font-weight:600;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em}
 .ksr-final__p{color:var(--onmat2);font-size:17px;max-width:52ch}
 .ksr-legal{margin-top:28px;font-size:13px;color:var(--ink2);max-width:80ch}
+/* /showroom v2 : cartes vidéo (le site qui défile) */
+.ksr-grid{margin-top:8px;display:grid;gap:34px 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
+.ksr-media{position:relative;display:block;background:#0b1a14;border-bottom:2px solid var(--ink);overflow:hidden}
+.ksr-media video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#0b1a14;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ksr-card:hover .ksr-media video{transform:scale(1.025)}
+.ksr-tag{position:absolute;left:14px;top:14px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--hi);color:var(--ink);border:1.5px solid var(--ink);border-radius:7px;padding:4px 8px;box-shadow:2px 2px 0 var(--ink)}
+.ksr-metier{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.ksr-card .kw-card__name{margin-top:8px}
+.ksr-legal summary{cursor:pointer;font-weight:600;font-size:13px}
+.ksr-legal ul{margin-top:8px;display:flex;flex-direction:column;gap:4px;font-size:12px}
+.ksr-legal p{margin-top:8px;font-size:12px}

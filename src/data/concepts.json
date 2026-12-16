@@ -19,7 +19,8 @@
    "media": {
     "dPoster": "/showroom-media/atelier-carbone/d-poster.webp",
     "mPoster": "/showroom-media/atelier-carbone/m-poster.webp",
-    "ratio": "1280/800"
+    "ratio": "1280/800",
+    "d": "/showroom-media/atelier-carbone/d.mp4"
    }
   },
   {
@@ -59,19 +60,26 @@
    "attributions": []
   },
   {
-   "id": "immobilier-premium",
-   "name": "Concept immobilier premium",
-   "metier": "Agence immobilière",
+   "id": "rive-et-pierre",
+   "name": "Rive & Pierre",
+   "metier": "Agence immobilière, promoteur",
    "filter": "immobilier",
-   "benefit": "Le bien se visite avant le premier rendez-vous.",
-   "status": "bientot",
-   "live": null,
-   "media": null,
+   "benefit": "Le client choisit son étage et visite l'appartement en 3D avant de se déplacer.",
+   "live": "https://kotastudio.fr/concepts/rive-et-pierre/",
    "source": {
     "repo": "JonathanClintonW/aurel-property-website",
     "license": "MIT"
    },
-   "attributions": []
+   "attributions": [
+    "Tour 3D 100 % procédurale (aucun modèle ni image tiers). Polices Cormorant Garamond et Manrope (OFL)."
+   ],
+   "status": "live",
+   "media": {
+    "dPoster": "/showroom-media/rive-et-pierre/d-poster.webp",
+    "mPoster": "/showroom-media/rive-et-pierre/m-poster.webp",
+    "ratio": "1280/800",
+    "d": "/showroom-media/rive-et-pierre/d.mp4"
+   }
   },
   {
    "id": "faitage-architectes",
@@ -84,7 +92,9 @@
    "media": {
     "dPoster": "/showroom-media/faitage-architectes/d-poster.webp",
     "mPoster": "/showroom-media/faitage-architectes/m-poster.webp",
-    "ratio": "1280/800"
+    "ratio": "1280/800",
+    "d": "/showroom-media/faitage-architectes/d.mp4",
+    "m": "/showroom-media/faitage-architectes/m.mp4"
    },
    "source": {
     "repo": "Sam1983Aing/flat-to-3d",
@@ -188,23 +198,31 @@
    "media": {
     "dPoster": "/showroom-media/semelle-studio/d-poster.webp",
     "mPoster": "/showroom-media/semelle-studio/m-poster.webp",
-    "ratio": "1280/800"
+    "ratio": "1280/800",
+    "d": "/showroom-media/semelle-studio/d.mp4"
    }
   },
   {
-   "id": "institut-prism",
-   "name": "Concept institut",
-   "metier": "Institut, spa, clinique esthétique",
+   "id": "maison-ondine",
+   "name": "Maison Ondine",
+   "metier": "Institut de beauté & spa",
    "filter": "beaute",
-   "benefit": "L'effet verre liquide fait monter la gamme d'un cran.",
-   "status": "bientot",
-   "live": null,
-   "media": null,
+   "benefit": "Les clientes parcourent vos soins comme une vitrine de luxe et réservent en un clic.",
+   "live": "https://kotastudio.fr/concepts/maison-ondine/",
    "source": {
     "repo": "enabled404/prism-liquid-glass",
     "license": "MIT"
    },
-   "attributions": []
+   "attributions": [
+    "Code MIT de Saad Khalid (enabled404). Images d'origine retirées et remplacées par des visuels faits en code par Kota Studio. Polices Plus Jakarta Sans et JetBrains Mono (OFL). Sons synthétisés (Web Audio)."
+   ],
+   "status": "live",
+   "media": {
+    "dPoster": "/showroom-media/maison-ondine/d-poster.webp",
+    "mPoster": "/showroom-media/maison-ondine/m-poster.webp",
+    "ratio": "1280/800",
+    "d": "/showroom-media/maison-ondine/d.mp4"
+   }
   },
   {
    "id": "atelier-seve",

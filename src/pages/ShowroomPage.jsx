@@ -1,9 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import FloatingWhatsApp from "../components/FloatingWhatsApp";
-import DeviceDuo from "../components/DeviceDuo";
 import concepts from "../data/concepts.json";
 
 /* PAGE /showroom — « tous les sites 3D » (TACHE-006).
@@ -25,31 +24,42 @@ const FILTERS = [
   { key: "ecommerce", label: "E-commerce" },
 ];
 
-const items = concepts.items;
-const liveItems = items.filter((i) => i.status === "live" && i.live);
-const soonItems = items.filter((i) => !(i.status === "live" && i.live));
+/* Un site n'apparaît que s'il est en ligne ET qu'il a sa vidéo de scroll. */
+const items = concepts.items.filter((i) => i.status === "live" && i.live && i.media?.d);
 
-function Credits({ item }) {
-  const a = item.attributions || [];
-  if (!item.source && !a.length) return null;
-  return (
-    <span className="ksr-credits">
-      {item.source && <>Code d'origine : {item.source.repo} ({item.source.license})</>}
-      {a.map((t) => <span key={t} className="block">{t}</span>)}
-    </span>
-  );
+/* Vidéo du site qui défile : chargée à l'approche de l'écran, lue en boucle
+   muette, mise en pause hors écran. */
+function ScrollVideo({ src, poster, label }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    let loaded = false;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          if (!loaded) { loaded = true; v.src = src; v.load(); }
+          v.play().catch(() => {});
+        } else if (loaded) v.pause();
+      },
+      { rootMargin: "300px" }
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, [src]);
+  return <video ref={ref} muted loop playsInline autoPlay preload="none" poster={poster} aria-label={label} />;
 }
 
 function ConceptCard({ item }) {
   return (
-    <article className="kw-card ks3-card ksr-card">
-      <a href={item.live} target="_blank" rel="noopener noreferrer" className="ks3-card__media" aria-label={`Ouvrir le site ${item.name}`}>
-        <DeviceDuo media={item.media || {}} name={item.name} />
+    <article className="kw-card ksr-card">
+      <a href={item.live} target="_blank" rel="noopener noreferrer" className="ksr-media" aria-label={`Ouvrir le site ${item.name}`}>
+        <ScrollVideo src={item.media.d} poster={item.media.dPoster} label={`Vidéo : le site ${item.name} qui défile`} />
+        <span className="ksr-tag">Concept Kota Studio</span>
       </a>
       <span className="kw-card__txt">
-        <span className="kl-badge kl-badge--kota kl-badge--paper">Concept Kota Studio</span>
+        <span className="ksr-metier">{item.metier}</span>
         <span className="kw-card__name">{item.name}</span>
-        <span className="kw-card__sector">{item.metier}</span>
         <span className="ksr-benefit">{item.benefit}</span>
         <span className="ksr-ctas">
           <a href={item.live} target="_blank" rel="noopener noreferrer" className="btn-3d inline-flex items-center justify-center gap-2 rounded-xl bg-hi px-5 py-3 text-[15px] font-semibold text-encre">
@@ -58,20 +68,8 @@ function ConceptCard({ item }) {
           </a>
           <a href="/#contact" className="kl-back text-[15px]">Le même pour mon métier</a>
         </span>
-        <Credits item={item} />
       </span>
     </article>
-  );
-}
-
-function SoonCard({ item }) {
-  return (
-    <li className="ksr-soon">
-      <span className="ksr-soon__metier">{item.metier}</span>
-      <span className="ksr-soon__name">{item.name}</span>
-      <span className="ksr-soon__benefit">{item.benefit}</span>
-      <span className="ksr-soon__tag">Mise en ligne en cours</span>
-    </li>
   );
 }
 
@@ -98,8 +96,7 @@ export default function ShowroomPage() {
 
   const tabs = FILTERS.filter((f) => f.key === "all" || items.some((i) => i.filter === f.key));
   const count = (k) => (k === "all" ? items.length : items.filter((i) => i.filter === k).length);
-  const live = useMemo(() => (tab === "all" ? liveItems : liveItems.filter((i) => i.filter === tab)), [tab]);
-  const soon = useMemo(() => (tab === "all" ? soonItems : soonItems.filter((i) => i.filter === tab)), [tab]);
+  const live = useMemo(() => (tab === "all" ? items : items.filter((i) => i.filter === tab)), [tab]);
 
   return (
     <div className="relative overflow-x-hidden">
@@ -121,20 +118,9 @@ export default function ShowroomPage() {
           ))}
         </div>
 
-        {live.length > 0 && (
-          <div className="kw-grid ks3-grid">
-            {live.map((it) => <ConceptCard key={it.id} item={it} />)}
-          </div>
-        )}
-
-        {soon.length > 0 && (
-          <section className={live.length ? "mt-20" : "mt-2"}>
-            <h2 className="ksr-h3">{live.length ? "Bientôt en ligne" : "Les premiers concepts arrivent"}</h2>
-            <ul className="ksr-soon-grid">
-              {soon.map((it) => <SoonCard key={it.id} item={it} />)}
-            </ul>
-          </section>
-        )}
+        <div className="ksr-grid">
+          {live.map((it) => <ConceptCard key={it.id} item={it} />)}
+        </div>
 
         <aside className="ksr-final mat">
           <h2 className="ksr-final__t">Ton métier n'est pas encore là ?</h2>
@@ -144,9 +130,18 @@ export default function ShowroomPage() {
             <iconify-icon icon="solar:arrow-right-linear" class="arrow-advance text-xl" aria-hidden="true"></iconify-icon>
           </a>
         </aside>
-        <p className="ksr-legal">
-          Concepts Kota Studio : marques et données fictives, aucun de ces sites ne représente un client réel. Code d'origine sous licence libre, crédité sur chaque carte.
-        </p>
+        <details className="ksr-legal">
+          <summary>Mentions et crédits</summary>
+          <p>Concepts Kota Studio : marques et données fictives, aucun de ces sites ne représente un client réel. Chaque concept part d'un code sous licence libre, adapté par Kota Studio.</p>
+          <ul>
+            {items.map((it) => (
+              <li key={it.id}>
+                <b>{it.name}</b> : code d'origine {it.source?.repo} ({it.source?.license}).{" "}
+                {(it.attributions || []).join(" ")}
+              </li>
+            ))}
+          </ul>
+        </details>
       </main>
       <Footer />
       <FloatingWhatsApp />
