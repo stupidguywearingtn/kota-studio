@@ -22,6 +22,7 @@ import PrepareSitePage from "./pages/PrepareSitePage";
 import GoogleDelayPage from "./pages/GoogleDelayPage";
 import RentOrBuyPage from "./pages/RentOrBuyPage";
 import LegalNoticeGuidePage from "./pages/LegalNoticeGuidePage";
+import AccessibilityGuidePage from "./pages/AccessibilityGuidePage";
 import WebsiteAidPage from "./pages/WebsiteAidPage";
 import YanisPage from "./pages/YanisPage";
 import Projets3dPage from "./pages/Projets3dPage";
@@ -140,6 +141,10 @@ export default function App() {
         <Route
           path="/mentions-legales-obligatoires-site-internet"
           element={<LegalNoticeGuidePage />}
+        />
+        <Route
+          path="/accessibilite-site-internet-obligatoire"
+          element={<AccessibilityGuidePage />}
         />
         <Route
           path="/aide-subvention-creation-site-internet"

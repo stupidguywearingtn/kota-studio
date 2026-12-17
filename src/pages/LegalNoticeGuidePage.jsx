@@ -224,6 +224,11 @@ export default function LegalNoticeGuidePage() {
                 </Link>
               </li>
               <li>
+                <Link to="/accessibilite-site-internet-obligatoire" className="font-semibold text-or hover:underline">
+                  Accessibilité d'un site internet : est-ce obligatoire pour une petite entreprise ? →
+                </Link>
+              </li>
+              <li>
                 <Link to="/creation-site-internet-artisan" className="font-semibold text-or hover:underline">
                   Site internet pour artisan : quoi mettre, quel prix, quel délai ? →
                 </Link>

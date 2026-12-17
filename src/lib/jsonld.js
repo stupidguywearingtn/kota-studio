@@ -991,6 +991,93 @@ export function buildLegalNoticeJsonLd() {
   };
 }
 
+export const ACCESSIBILITY_PATH = "/accessibilite-site-internet-obligatoire";
+
+/* Les 8 questions/réponses affichées sur AccessibilityGuidePage.jsx, reprises
+   mot pour mot dans le JSON-LD FAQPage. Page ajoutée le 2026-12-17 (question
+   réelle « accessibilité site internet obligatoire » : SERP occupée par des
+   éditeurs d'outils et des blogs qui mélangent les régimes et les montants ;
+   aucun guide ne tranche le cas du site vitrine d'une TPE). Faits vérifiés le
+   2026-12-17 :
+   - Entreprendre.Service-Public (actualité du 27/11/2025) : application depuis
+     le 28/06/2025, commerce électronique visé, exemption < 10 salariés et CA
+     ou bilan ≤ 2 M€, loi n° 2023-171 / directive (UE) 2019/882.
+   - Access42 (chronologie de la réglementation) : décret n° 2023-931, amende
+     de 5e classe (7 500 € personne morale, 15 000 € en récidive), 50 000 €
+     = secteur public (art. 47 loi 2005-102, contrôle Arcom).
+   - Victoris Avocat (analyse du décret n° 2026-883 du 23/09/2026) : art.
+     L. 412-13 (exemption totale pour les services, pas pour les produits),
+     D. 412-57 (informations sur l'accessibilité), R. 451-4 (1 500 € / 7 500 €).
+   - TJ Caen, ordonnance de référé du 04/06/2026 (RG 25/00691), Carrefour :
+     informations.handicap.fr, Deque ; Lille/Auchan rejeté en mai 2026.
+   - FTC, 03/01/2025 et ordre final du 22/04/2025 : accessiBe, 1 M$.
+   - Définition du commerce électronique : directive (UE) 2019/882, art. 3.
+   Aucune pratique propre au studio affirmée (non confirmée par Yanis). */
+export const accessibilityFaqs = [
+  {
+    q: "Un site internet doit-il obligatoirement être accessible depuis 2025 ?",
+    a: "Pas tous. Depuis le 28 juin 2025, la directive européenne sur l'accessibilité (directive 2019/882, transposée par la loi du 9 mars 2023 et le décret du 9 octobre 2023) impose l'accessibilité aux sites et applications de commerce électronique, ainsi qu'à quelques services grand public comme la banque, les transports ou les livres numériques. Les organismes publics y étaient déjà soumis depuis la loi de 2005. Pour une petite entreprise, tout dépend de deux questions : vendez-vous en ligne à des particuliers, et êtes-vous une microentreprise ?",
+  },
+  {
+    q: "Mon site vitrine est-il concerné par la loi sur l'accessibilité ?",
+    a: "En principe non. La directive vise le commerce électronique, c'est-à-dire un service fourni à distance par un site ou une application, à la demande d'un consommateur, pour conclure un contrat avec lui. Un site qui présente votre activité avec un formulaire de contact ou de devis ne conclut aucun contrat en ligne. La frontière se déplace dès qu'un particulier peut acheter, ou réserver et payer une prestation, directement sur le site : il faut alors vérifier si l'exemption des microentreprises s'applique.",
+  },
+  {
+    q: "Qu'est-ce que l'exemption des microentreprises pour l'accessibilité ?",
+    a: "Une entreprise qui emploie moins de 10 personnes et dont le chiffre d'affaires annuel ou le total du bilan ne dépasse pas 2 millions d'euros est dispensée des obligations d'accessibilité pour les services qu'elle fournit, boutique en ligne comprise (article L. 412-13 du code de la consommation). Cette dispense ne vaut pas pour les produits : une microentreprise qui fabrique, importe ou distribue un produit visé, comme un ordinateur ou un terminal de paiement, reste concernée. Le décret du 23 septembre 2026 a précisé les définitions sans changer ces seuils.",
+  },
+  {
+    q: "Que doit faire une boutique en ligne concernée par l'accessibilité ?",
+    a: "Le site doit pouvoir être utilisé de bout en bout par une personne aveugle, malvoyante, sourde ou qui navigue sans souris, de la fiche produit jusqu'au paiement : images décrites par un texte alternatif, navigation complète au clavier, contrastes suffisants, champs de formulaire étiquetés, messages d'erreur compréhensibles, vidéos sous-titrées. L'entreprise doit aussi publier des informations expliquant comment son service répond à ces exigences (article D. 412-57 du code de la consommation), dans un format accessible et tant que le service existe, en pratique dans ses conditions générales ou un document équivalent. Les audits s'appuient sur les critères internationaux WCAG, repris par la norme européenne EN 301 549 et, en France, par le RGAA.",
+  },
+  {
+    q: "Que risque une boutique en ligne qui n'est pas accessible ?",
+    a: "Une amende de cinquième classe : jusqu'à 7 500 € pour une société et 1 500 € pour un entrepreneur individuel, par manquement constaté, et jusqu'à 15 000 € pour une société en cas de récidive dans l'année (article R. 451-4 du code de la consommation, contrôles de la DGCCRF pour le commerce en ligne). Le risque est aussi judiciaire : le 4 juin 2026, le tribunal judiciaire de Caen a ordonné en référé à Carrefour de rendre son site et son application accessibles sous six mois, sous astreinte, à la demande d'associations, alors que le tribunal de Lille avait rejeté une demande comparable contre Auchan un mois plus tôt. Les amendes de 50 000 € souvent citées concernent les organismes publics, pas les commerçants.",
+  },
+  {
+    q: "Un widget ou une barre d'accessibilité suffit-il à rendre un site conforme ?",
+    a: "Non. Ces surcouches ajoutées par un script proposent d'agrandir le texte ou de changer les couleurs, mais elles ne corrigent pas le code du site : une image sans description ou un bouton impossible à atteindre au clavier le restent. Aux États-Unis, la FTC a condamné en 2025 l'éditeur accessiBe à payer 1 million de dollars pour avoir promis qu'un tel outil rendait n'importe quel site conforme. L'accessibilité se construit dans le code et les contenus, pas avec un plugin ajouté à la fin.",
+  },
+  {
+    q: "Un site vitrine a-t-il intérêt à être accessible même sans obligation ?",
+    a: "Oui, parce que les mêmes règles rendent le site plus simple pour tout le monde : texte lisible au soleil sur un téléphone, boutons assez grands pour le pouce, formulaires qui disent clairement ce qui manque. Elles servent aussi la lisibilité par les moteurs : Google se sert du texte alternatif des images et d'une hiérarchie de titres propre pour comprendre une page. Et si vous ajoutez un jour la vente ou le paiement en ligne, un site construit accessible dès le départ évite une refonte.",
+  },
+  {
+    q: "Qui est responsable de l'accessibilité du site : l'agence web ou l'entreprise ?",
+    a: "Devant la loi, c'est l'entreprise qui vend en ligne, pas l'agence qui a fabriqué le site. D'où l'intérêt de l'écrire dans le devis ou le contrat : niveau visé (par exemple les critères WCAG niveau AA), qui rédige les textes alternatifs des images, quels tests sont faits avant la mise en ligne (navigation au clavier, lecteur d'écran, contrastes) et qui met à jour les informations sur l'accessibilité. Demandez aussi si les ajouts que vous ferez seul ensuite, comme une nouvelle fiche produit ou une vidéo, resteront conformes.",
+  },
+];
+
+export function buildAccessibilityJsonLd() {
+  const pageUrl = `${SITE_URL}${ACCESSIBILITY_PATH}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildArticleNode(ACCESSIBILITY_PATH, "Accessibilité d'un site internet : est-ce obligatoire pour une petite entreprise ?"),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Accessibilité d'un site : obligatoire ?",
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: accessibilityFaqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  };
+}
+
 export const WEBSITE_AID_PATH = "/aide-subvention-creation-site-internet";
 
 /* Les 9 questions/réponses affichées sur WebsiteAidPage.jsx, reprises mot pour
@@ -1167,6 +1254,7 @@ export const GUIDE_DATES = {
   [RENT_OR_BUY_PATH]: { published: "2026-12-02", updated: "2 décembre 2026" },
   [LEGAL_NOTICE_PATH]: { published: "2026-12-04", updated: "4 décembre 2026" },
   [WEBSITE_AID_PATH]: { published: "2026-12-09", updated: "15 décembre 2026" },
+  [ACCESSIBILITY_PATH]: { published: "2026-12-17", updated: "17 décembre 2026" },
 };
 
 /* Première mise en ligne des pages villes/zones (SEO-JOURNAL.md). La date de

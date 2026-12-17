@@ -53,6 +53,7 @@ import {
   buildGoogleDelayJsonLd,
   buildRentOrBuyJsonLd,
   buildLegalNoticeJsonLd,
+  buildAccessibilityJsonLd,
   buildWebsiteAidJsonLd,
   buildAiVisibilityJsonLd,
   buildProjectJsonLd,
@@ -265,6 +266,14 @@ writeRoute("/mentions-legales-obligatoires-site-internet", {
     "Mentions légales obligatoires d'un site professionnel en 2026 : entrepreneur individuel, société, hébergeur, cookies, CGV, sanctions. Textes vérifiés sur Légifrance, à jour de la loi SREN.",
   schemaId: "legal-notice",
   jsonLd: buildLegalNoticeJsonLd(),
+});
+
+writeRoute("/accessibilite-site-internet-obligatoire", {
+  title: "Accessibilité d'un site internet : obligatoire pour une TPE ? | Kota Studio",
+  description:
+    "Loi accessibilité 2025 : site vitrine, boutique en ligne, exemption des microentreprises (moins de 10 salariés, 2 M€), sanctions, jugement Carrefour de juin 2026, widgets. Textes officiels vérifiés.",
+  schemaId: "accessibility",
+  jsonLd: buildAccessibilityJsonLd(),
 });
 
 writeRoute("/aide-subvention-creation-site-internet", {
