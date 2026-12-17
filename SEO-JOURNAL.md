@@ -3311,6 +3311,7 @@ ChatGPT / Perplexity)_
 - "création site vitrine Haute-Savoie" : absent (lucasfonseque ×3, Malt ×3, 118712 ×6, Codeur, La Fabrique du Net Annecy/Chambéry, Sortlist Webies).
 - "agence web Lyon création site internet" : absent (La Fabrique du Net ×n, Clutch YMHB, digitiz ×2, PagesJaunes, Codeur blog, tool-advisor ×2, 118712, lucasfonseque Lyon).
 - `site:kotastudio.fr` : 0 page du domaine.
+Après déploiement (`1faf5c1`) : `/accessibilite-site-internet-obligatoire` en 200 en prod (FAQPage servi), sitemap servi = 36 `<loc>`, guide mentions légales sert le lien, llms.txt servi avec la nouvelle entrée, `/` en 200. IndexNow (nouvelle page, mentions légales, sitemap, llms.txt) : HTTP 200. Item 42(a) déjà fait (contrôle de routine seulement au prochain run).
 
 ### 2026-12-16
 - "création site internet Annecy" : absent (La Fabrique du Net, 118712 ×2, lucasfonseque, Aladom, avis-verifies Local.fr ×5, Infomaniak partenaires, Codeur, Mappy, Sortlist Webies).
