@@ -39,6 +39,12 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-18 (vendredi — pas de recherche du lundi, étape 5 non applicable) :**
+
+- Prod : `main` distant = `1c23d83` avant run (`git fetch origin main` seul, = HEAD local). `/`, `/accessibilite-site-internet-obligatoire` (FAQPage servi), guide mentions légales (sert le lien vers le guide accessibilité), sitemap.xml (36 `<loc>`), llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www` → 308 apex. NAP accueil : `33615802619` ×3, « Palluel » ×1, ancien numéro absent. **Item 42a OK.** Rien de cassé.
+- Positions (WebSearch, jamais la marque) : **kotastudio.fr absent** sur "création site internet Saint-Julien-en-Genevois" (Aladom, Infomaniak partenaire Genevois Informatique ×6, 118712 ×2, haute-savoie-tourisme, PagesJaunes, edana.ch, lucasfonseque Genève, Annecy Web) et "freelance création site internet Genève" (Malt ×12, lucasfonseque Genève ×2, Infomaniak partenaires ×2 dont igeneve, Codeur ×2). `site:kotastudio.fr` : 0 page du domaine (Contra AUREA seule). Inchangé depuis le 07/09 (15 semaines) : le blocage reste l'indexation (Search Console + Bing Webmaster Tools côté Yanis).
+- Chantier : maillage vers le guide accessibilité (item 42b, 1 seul lien contextuel). Voir "Chantiers faits".
+
 **Au 2026-12-17 (jeudi — pas de recherche du lundi, étape 5 non applicable) :**
 
 - Prod : `main` distant = `50181ef` avant run (`git fetch origin main` seul). **~30 commits depuis le run du 16/12** (Yanis + sessions Claude) : **`/showroom`** (galerie de concepts 3D, `noindex, follow`, hors sitemap) et **13 sites concepts statiques `/concepts/<slug>/`** (Maison Balancier, Nocturne, Lisière, Semelle Studio…) : tous en 200 avec `<meta name="robots" content="noindex">` → aucun risque d'indexation de faux commerces ; sitemap toujours 35 URLs avant ce run. `/`, Haute-Savoie, Pays de Gex, guide refonte, sitemap, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www` → 308 apex. NAP accueil : `33615802619` ×3, « Palluel » ×1, ancien numéro absent. **Item 41a OK** (Haute-Savoie : `projets/magnum-securite` ×1 + « 16 décembre 2026 » ; Pays de Gex : `projets/imperium-hortis` ; guide refonte : `magnum-securite`). Rien de cassé.
@@ -877,6 +883,16 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-18 (vendredi) — Maillage interne : guide « accessibilité » (1 → 4 liens contextuels)
+
+- **Pourquoi** : alternance (contenu 17/12, maillage 16/12 → maillage ou technique) ; item 42b. Le guide publié la veille ne recevait qu'1 lien contextuel (mentions légales) + footer. Les liens sont placés là où la question se pose vraiment, pas en vrac : un commerçant qui envisage une boutique en ligne (guide aides), un prospect qui prépare ses questions à l'agence (le guide accessibilité dit justement « écrivez-le dans le devis »), un artisan qui vend aussi en ligne.
+- **Fait** (aucun texte de FAQ modifié → aucun JSON-LD, date visible, `dateModified`, lastmod ni llms.txt à changer) :
+  - `src/pages/ChooseAgencyGuidePage.jsx` : sous la Q5 « Quelles questions poser avant de vous engager avec une agence web ? », après le lien mentions légales : « Vous vendez en ligne ? Accessibilité du site : qui en est responsable et quoi écrire dans le devis → » (import `ACCESSIBILITY_PATH`).
+  - `src/pages/WebsiteAidPage.jsx` : sous la Q6 « Un site à 790 € ou 1 290 € peut-il être subventionné ? » (qui parle de boutique en ligne = « sites marchands »), après le lien prix : « Une boutique en ligne doit-elle être accessible ? Obligation, exemption des petites entreprises, sanctions → ». Pertinent aussi parce que Rumilly finance des entreprises jusqu'à 49 salariés, donc au-delà de l'exemption des moins de 10 salariés.
+  - `src/pages/ArtisanSitePage.jsx` : bloc « Pour aller plus loin » : « Vous vendez aussi en ligne ? Accessibilité du site : obligatoire ou non pour une petite entreprise → » (avant le lien Haute-Savoie).
+- **Contrôles** : build OK (38 routes pré-rendues) ; HTML statique des 3 pages : 2 `href` vers le guide (contexte + footer) ; audit `dist/` hors header/nav/footer : guide accessibilité reçu depuis **4 pages** (mentions légales, choisir une agence, aides, artisan). Mobile iPhone 13 (Playwright, vite preview) : scrollWidth 390 = viewport sur les 3 pages, 0 erreur JS, liens lisibles sur 2–3 lignes (capture du guide aides relue).
+- **Décidé de NE PAS faire** : pas de lien depuis le guide sur-mesure/WordPress (la piste notée le 17/12 parlait d'une « Q plugins/widgets » qui n'existe pas sur cette page : lien forcé) ; pas de lien depuis location/achat (aucune question sur la vente en ligne) ; pas de lien depuis l'accueil (sections validées) ; pas de lien depuis la page prix (déjà 5 guides dans son bloc, et la boutique en ligne y est « sur devis » sans contenu dédié).
 
 ### 2026-12-17 (jeudi) — Guide « Accessibilité d'un site internet : est-ce obligatoire pour une petite entreprise ? » (`/accessibilite-site-internet-obligatoire`)
 
@@ -2878,6 +2894,8 @@ Par ordre de priorité pour les prochains runs :
 
 42. **Après le run du 17/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/accessibilite-site-internet-obligatoire | grep -c FAQPage` ≥ 1 et 200 ; sitemap servi = 36 `<loc>` ; `curl -s https://kotastudio.fr/mentions-legales-obligatoires-site-internet | grep -c accessibilite-site-internet-obligatoire` ≥ 1. Ping IndexNow (nouvelle page, guide mentions légales, sitemap, llms.txt) si pas noté dans l'historique du 17/12. (b) Maillage : la page ne reçoit qu'1 lien contextuel (mentions légales) + footer → pistes : guide sur-mesure/WordPress (Q plugins/widgets), page artisan (artisan qui vend en ligne), guide location/achat. (c) **Revalider chaque trimestre** : jugement au fond Carrefour / appel, audience E.Leclerc (Créteil, 22/09/2026 : issue à chercher), éventuelle harmonisation de l'EN 301 549 au titre de l'EAA ; si changement : texte + `GUIDE_DATES` + lastmod + llms.txt. (d) Dès que Yanis dit ce que Kota fait en accessibilité (voir Hypothèses 17/12) : ajouter une Q/R « données propres au studio » (texte + date). (e) Prochain angle suggéré : maillage (item b) ou données structurées/technique (contenu 17/12, maillage 16/12) ; lundi 21/12 = recherche état de l'art + Business Hub (item 39b) + core update de décembre.
 
+43. **Après le run du 18/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/comment-choisir-une-agence-web | grep -c 'href="/accessibilite-site-internet-obligatoire"'` = 2, idem = 2 sur `/aide-subvention-creation-site-internet` et `/creation-site-internet-artisan`. Pas de ping IndexNow nécessaire (ajout de liens seulement, texte inchangé). (b) Prochain angle suggéré : contenu ou page ville ou technique (maillage 18/12, contenu 17/12, maillage 16/12). Pistes : audit accessibilité de kotastudio.fr lui-même (Hypothèses 17/12, chantier technique sans toucher la DA : textes alternatifs, contrastes, labels de formulaire — à faire seulement si correctif sans risque de rendu) ; question réelle non couverte (SERP + grep des `q:`). (c) Lundi 21/12 : recherche état de l'art + Business Hub (item 39b) + core update de décembre. (d) Échéance commune du 31/12/2026 (item 40b) : prévoir le run de début janvier pour les règlements Rumilly / CCPMB / ECOPROX.
+
 ---
 
 ## Hypothèses à vérifier
@@ -3306,6 +3324,11 @@ ChatGPT / Perplexity)_
   pour toute future page avec schema structuré sur ce site.
 
 ## Historique des positions mesurées
+
+### 2026-12-18
+- "création site internet Saint-Julien-en-Genevois" : absent (Aladom, Infomaniak partenaire Genevois Informatique ×6, 118712 ×2, haute-savoie-tourisme, PagesJaunes, edana.ch, lucasfonseque Genève, Annecy Web).
+- "freelance création site internet Genève" : absent (Malt ×12, lucasfonseque Genève ×2, Infomaniak partenaires ×2, Codeur ×2).
+- `site:kotastudio.fr` : 0 page du domaine.
 
 ### 2026-12-17
 - "création site vitrine Haute-Savoie" : absent (lucasfonseque ×3, Malt ×3, 118712 ×6, Codeur, La Fabrique du Net Annecy/Chambéry, Sortlist Webies).
@@ -3866,6 +3889,8 @@ Absent sur « freelance création site internet Genève » et « création site 
 Après déploiement (`2d6414c`) : `/agence-web-annemasse`, `/creation-site-internet-artisan`, `/site-internet-location-ou-achat` servent chacune 2 liens vers le guide aides (contexte + footer) ; `/` en 200. Pas d'IndexNow (ajout de liens, aucun texte de réponse modifié). Item 35(a) déjà fait.
 
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
+
+0octodecies. **18/12** : rien de nouveau à fournir. Toujours n° 1 : valider Search Console (TXT DNS OVH) + Bing Webmaster Tools — 15 semaines sans aucune page indexée visible ; tout le travail de contenu attend ce déblocage.
 
 0septdecies. **Accessibilité (17/12)** : ce que Kota fait vraiment en accessibilité sur les sites livrés (et sur les CGV d'une boutique en ligne) — voir Hypothèses 17/12. Rappel n° 1 inchangé : Search Console + Bing Webmaster Tools.
 

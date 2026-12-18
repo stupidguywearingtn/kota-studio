@@ -11,6 +11,7 @@ import {
   WEBSITE_AID_PATH,
   PRICING_GUIDE_PATH,
   RENT_OR_BUY_PATH,
+  ACCESSIBILITY_PATH,
   PAGE_SCHEMA_ATTR,
 } from "../lib/jsonld";
 import { whatsapp } from "../data/content";
@@ -153,6 +154,15 @@ export default function WebsiteAidPage() {
                 <p className="mt-4 text-sm">
                   <Link to={PRICING_GUIDE_PATH} className="font-semibold text-or hover:underline">
                     Combien coûte un site internet ? Prix, délais, ce qui est inclus →
+                  </Link>
+                </p>
+              )}
+
+              {/* Q6 (boutique en ligne = « site marchand ») : obligation d'accessibilité */}
+              {i === 5 && (
+                <p className="mt-2 text-sm">
+                  <Link to={ACCESSIBILITY_PATH} className="font-semibold text-or hover:underline">
+                    Une boutique en ligne doit-elle être accessible ? Obligation, exemption des petites entreprises, sanctions →
                   </Link>
                 </p>
               )}

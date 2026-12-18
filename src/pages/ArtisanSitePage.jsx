@@ -244,6 +244,11 @@ export default function ArtisanSitePage() {
                 </Link>
               </li>
               <li>
+                <Link to="/accessibilite-site-internet-obligatoire" className="font-semibold text-or hover:underline">
+                  Vous vendez aussi en ligne ? Accessibilité du site : obligatoire ou non pour une petite entreprise →
+                </Link>
+              </li>
+              <li>
                 <Link to="/creation-refonte-site-internet-haute-savoie" className="font-semibold text-or hover:underline">
                   Création et refonte de site internet en Haute-Savoie →
                 </Link>

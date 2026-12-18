@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { setupReveals } from "../lib/reveal";
-import { GUIDE_DATES, buildAgencyGuideJsonLd, agencyGuideFaqs, PAGE_SCHEMA_ATTR, RENT_OR_BUY_PATH, LEGAL_NOTICE_PATH } from "../lib/jsonld";
+import { GUIDE_DATES, buildAgencyGuideJsonLd, agencyGuideFaqs, PAGE_SCHEMA_ATTR, RENT_OR_BUY_PATH, LEGAL_NOTICE_PATH, ACCESSIBILITY_PATH } from "../lib/jsonld";
 import { promises, whatsapp } from "../data/content";
 import { cities } from "../data/cities";
 import Logo from "../components/Logo";
@@ -284,6 +284,14 @@ export default function ChooseAgencyGuidePage() {
                   className="mt-2 block text-sm font-semibold text-or hover:underline"
                 >
                   Mentions légales, cookies, confidentialité : qui s'en charge, l'agence ou vous ? →
+                </Link>
+              )}
+              {i === 4 && (
+                <Link
+                  to={ACCESSIBILITY_PATH}
+                  className="mt-2 block text-sm font-semibold text-or hover:underline"
+                >
+                  Vous vendez en ligne ? Accessibilité du site : qui en est responsable et quoi écrire dans le devis →
                 </Link>
               )}
             </div>
