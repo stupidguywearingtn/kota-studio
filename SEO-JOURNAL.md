@@ -3329,6 +3329,7 @@ ChatGPT / Perplexity)_
 - "création site internet Saint-Julien-en-Genevois" : absent (Aladom, Infomaniak partenaire Genevois Informatique ×6, 118712 ×2, haute-savoie-tourisme, PagesJaunes, edana.ch, lucasfonseque Genève, Annecy Web).
 - "freelance création site internet Genève" : absent (Malt ×12, lucasfonseque Genève ×2, Infomaniak partenaires ×2, Codeur ×2).
 - `site:kotastudio.fr` : 0 page du domaine.
+Après déploiement (`4e102cf`) : les 3 pages servent 2 `href` vers le guide accessibilité (contexte + footer), `/` en 200. Item 43(a) déjà fait (contrôle de routine seulement au prochain run).
 
 ### 2026-12-17
 - "création site vitrine Haute-Savoie" : absent (lucasfonseque ×3, Malt ×3, 118712 ×6, Codeur, La Fabrique du Net Annecy/Chambéry, Sortlist Webies).
