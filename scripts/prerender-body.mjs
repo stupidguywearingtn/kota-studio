@@ -113,6 +113,10 @@ const routes = [
     filePath: path.join(distDir, "accessibilite-site-internet-obligatoire", "index.html"),
   },
   {
+    routePath: "/site-internet-charge-ou-immobilisation",
+    filePath: path.join(distDir, "site-internet-charge-ou-immobilisation", "index.html"),
+  },
+  {
     routePath: "/aide-subvention-creation-site-internet",
     filePath: path.join(distDir, "aide-subvention-creation-site-internet", "index.html"),
   },

@@ -54,6 +54,7 @@ import {
   buildRentOrBuyJsonLd,
   buildLegalNoticeJsonLd,
   buildAccessibilityJsonLd,
+  buildSiteTaxJsonLd,
   buildWebsiteAidJsonLd,
   buildAiVisibilityJsonLd,
   buildProjectJsonLd,
@@ -274,6 +275,14 @@ writeRoute("/accessibilite-site-internet-obligatoire", {
     "Loi accessibilité 2025 : site vitrine, boutique en ligne, exemption des microentreprises (moins de 10 salariés, 2 M€), sanctions, jugement Carrefour de juin 2026, widgets. Textes officiels vérifiés.",
   schemaId: "accessibility",
   jsonLd: buildAccessibilityJsonLd(),
+});
+
+writeRoute("/site-internet-charge-ou-immobilisation", {
+  title: "Site internet : charge, amortissement ou TVA ? | Kota Studio",
+  description:
+    "Achat d'un site internet : charge ou immobilisation, durée d'amortissement, TVA récupérable ou non, cas du micro-entrepreneur, hébergement et maintenance. Vérifié au BOFiP et sur impots.gouv.fr (2026).",
+  schemaId: "site-tax",
+  jsonLd: buildSiteTaxJsonLd(),
 });
 
 writeRoute("/aide-subvention-creation-site-internet", {

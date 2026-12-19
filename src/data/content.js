@@ -653,6 +653,7 @@ export const footer = {
         { label: "Mentions légales obligatoires", href: "/mentions-legales-obligatoires-site-internet" },
         { label: "Accessibilité : obligatoire ?", href: "/accessibilite-site-internet-obligatoire" },
         { label: "Aide pour financer son site", href: "/aide-subvention-creation-site-internet" },
+        { label: "Site : charge ou amortissement ?", href: "/site-internet-charge-ou-immobilisation" },
       ],
     },
     {

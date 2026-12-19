@@ -1078,6 +1078,101 @@ export function buildAccessibilityJsonLd() {
   };
 }
 
+export const SITE_TAX_PATH = "/site-internet-charge-ou-immobilisation";
+
+/* Les 7 questions/réponses affichées sur SiteTaxGuidePage.jsx, reprises mot
+   pour mot dans le JSON-LD FAQPage. Page ajoutée le 2026-12-19 (questions
+   réelles « site internet charge ou immobilisation », « amortissement site
+   internet », « micro-entrepreneur déduire site internet » : SERP = BOFiP,
+   Bpifrance, cabinets comptables, aucun ne relie la fiscalité au cas d'un
+   micro-entrepreneur qui achète un site à un prestataire lui-même en franchise
+   de TVA). Faits vérifiés le 2026-12-19 aux sources primaires :
+   - BOFiP BOI-BIC-CHG-20-30-30 (version en vigueur depuis le 01/03/2017),
+     § 150-210 : site acquis auprès d'un prestataire et utilisé plusieurs
+     exercices = élément incorporel de l'actif immobilisé assimilable à un
+     logiciel, amortissement linéaire sur la durée probable d'utilisation ;
+     amortissement exceptionnel sur 12 mois abrogé pour les logiciels acquis à
+     compter du 01/01/2017 (LF 2017, art. 32) ; logiciels ≤ 500 € HT déductibles
+     immédiatement ; maintenance, actualisation, référencement dans des annuaires
+     ou moteurs = charges ; hébergement = charge de l'exercice ; nom de domaine
+     à l'actif seulement si les coûts de développement le sont ; transformation
+     d'un site de présentation en site de commerce électronique = nouveau
+     logiciel.
+   - Bpifrance Création, « Dépenses de création de site Internet : quel
+     traitement comptable et fiscal ? » (publié en janvier 2026) : site
+     « passif » (simple vitrine) présenté comme non amortissable ; durée
+     d'amortissement ne devant pas dépasser cinq ans.
+   - impots.gouv.fr, « Je suis micro-entrepreneur, puis-je déduire des
+     charges ? » (modifié le 14/10/2026) : pas de déduction des charges pour
+     leur montant réel.
+   - impots.gouv.fr, fiche « Les régimes réservés aux petites entreprises »
+     2026 : abattements 71 % / 50 % / 34 % (minimum 305 €), franchise en base
+     de TVA 85 000 € (ventes) / 37 500 € (services), réformes LF 2025 et LF 2026
+     de la franchise non entrées en vigueur.
+   - Donnée propre au studio : « TVA non applicable, art. 293 B du CGI »
+     (content.js > legal.company.vat, Offer.jsx, Faq.jsx), landing page à partir
+     de 790 €, site sur-mesure à partir de 1 290 € (content.js > offer.plans). */
+export const siteTaxFaqs = [
+  {
+    q: "Un site internet est-il une charge ou une immobilisation ?",
+    a: "Pour une entreprise au régime réel, un site acheté à un prestataire pour être utilisé pendant plusieurs années est en principe une immobilisation incorporelle, traitée fiscalement comme un logiciel : son prix est amorti sur sa durée probable d'utilisation au lieu d'être déduit en une fois (doctrine fiscale BOI-BIC-CHG-20-30-30, en vigueur depuis le 1er mars 2017). Les dépenses autour du site restent des charges de l'année : hébergement, maintenance, mises à jour. Bpifrance Création présente toutefois un simple site vitrine comme une charge non amortissable : c'est votre expert-comptable qui tranche, selon l'usage réel du site.",
+  },
+  {
+    q: "Je suis micro-entrepreneur : puis-je déduire le prix de mon site internet ?",
+    a: "Non, pas pour son montant réel. Au régime de la micro-entreprise, l'impôt est calculé sur le chiffre d'affaires après un abattement forfaitaire qui représente toutes les charges professionnelles : 71 % pour l'achat-revente, 50 % pour les autres activités commerciales et artisanales, 34 % pour les professions libérales (barème 2026 d'impots.gouv.fr). Le prix de votre site est donc déjà couvert par cet abattement, comme votre téléphone ou vos déplacements : le payer ne réduit pas votre impôt. Pour déduire les frais réels, il faut quitter le régime micro, ce qui ne vaut la peine que si vos charges réelles dépassent l'abattement.",
+  },
+  {
+    q: "Peut-on récupérer la TVA sur l'achat d'un site internet ?",
+    a: "Oui si votre entreprise est assujettie à la TVA et que la facture de l'agence en contient : vous la déduisez comme pour vos autres achats professionnels. Non si vous êtes en franchise en base de TVA, ce qui est souvent le cas des micro-entrepreneurs (seuils 2026 : 37 500 € de chiffre d'affaires pour les prestations de services, 85 000 € pour les ventes) : vous payez le prix TVA comprise sans rien récupérer. Et si l'agence est elle-même en franchise de TVA, sa facture ne contient aucune TVA : il n'y a rien à récupérer, quel que soit votre régime.",
+  },
+  {
+    q: "Combien coûte vraiment un site Kota Studio, TVA comprise ?",
+    a: "Le prix affiché, sans rien ajouter : à partir de 790 € pour une landing page et de 1 290 € pour un site sur-mesure. Kota Studio est une micro-entreprise en franchise de TVA (« TVA non applicable, art. 293 B du CGI ») : le prix annoncé est le prix payé. Pour un client qui ne récupère pas la TVA, comme un micro-entrepreneur en franchise ou une association non assujettie, c'est le bon point de comparaison : un devis de 1 000 € HT chez un prestataire qui facture la TVA lui coûte 1 200 €. Une entreprise assujettie, à l'inverse, n'a aucune TVA à déduire sur une facture Kota Studio.",
+  },
+  {
+    q: "Sur combien d'années amortir un site internet ?",
+    a: "Sur sa durée probable d'utilisation, en amortissement linéaire : la doctrine fiscale ne fixe pas de nombre d'années pour un site, et Bpifrance Création indique une durée qui ne doit pas dépasser cinq ans. L'amortissement exceptionnel sur douze mois, longtemps utilisé pour les sites achetés, a été supprimé pour les logiciels acquis depuis le 1er janvier 2017. Seuls les logiciels d'une valeur unitaire de 500 € HT au plus peuvent encore passer directement en charges, un seuil qu'un site professionnel dépasse presque toujours.",
+  },
+  {
+    q: "Hébergement, nom de domaine, maintenance : comment sont-ils traités ?",
+    a: "L'hébergement est un abonnement : une charge déductible l'année où le service est rendu. La maintenance, les mises à jour et les frais payés pour faire référencer le site dans des annuaires ou des moteurs de recherche sont aussi des charges de l'année. Le nom de domaine suit le sort du site : il n'est inscrit à l'actif que si le coût de création du site l'est aussi. Une exception compte : ajouter une vraie nouvelle fonction, par exemple transformer un site de présentation en boutique en ligne qui prend des commandes, est traité comme un nouvel investissement, pas comme de l'entretien.",
+  },
+  {
+    q: "Un site en location est-il plus avantageux fiscalement qu'un site acheté ?",
+    a: "Rarement. Au régime réel, les mensualités d'un site en location sont des charges de l'année, alors qu'un site acheté s'amortit : la location donne une déduction plus rapide, pas plus grande. Une charge déductible ne réduit l'impôt que d'une fraction de son montant, égale au taux d'imposition de l'entreprise : payer 1 000 € de plus pour pouvoir les déduire reste une perte. Et pour un micro-entrepreneur, rien n'est déductible dans les deux cas. Comparez donc le coût total sur la durée du contrat, pas l'avantage fiscal.",
+  },
+];
+
+export function buildSiteTaxJsonLd() {
+  const pageUrl = `${SITE_URL}${SITE_TAX_PATH}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildArticleNode(SITE_TAX_PATH, "Site internet : charge ou amortissement, et quelle TVA ?"),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Site internet : charge ou immobilisation ?",
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: siteTaxFaqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  };
+}
+
 export const WEBSITE_AID_PATH = "/aide-subvention-creation-site-internet";
 
 /* Les 9 questions/réponses affichées sur WebsiteAidPage.jsx, reprises mot pour
@@ -1255,6 +1350,7 @@ export const GUIDE_DATES = {
   [LEGAL_NOTICE_PATH]: { published: "2026-12-04", updated: "4 décembre 2026" },
   [WEBSITE_AID_PATH]: { published: "2026-12-09", updated: "15 décembre 2026" },
   [ACCESSIBILITY_PATH]: { published: "2026-12-17", updated: "17 décembre 2026" },
+  [SITE_TAX_PATH]: { published: "2026-12-19", updated: "19 décembre 2026" },
 };
 
 /* Première mise en ligne des pages villes/zones (SEO-JOURNAL.md). La date de

@@ -17,6 +17,7 @@ import {
   PREPARE_SITE_PATH,
   GOOGLE_DELAY_PATH,
   RENT_OR_BUY_PATH,
+  SITE_TAX_PATH,
 } from "../lib/jsonld";
 import { offer, process, whatWeDo, promises, whatsapp } from "../data/content";
 import { cities } from "../data/cities";
@@ -186,6 +187,10 @@ export default function PricingGuidePage() {
                 <p className="mt-4 text-sm">
                   <Link to={RENT_OR_BUY_PATH} className="font-semibold text-or hover:underline">
                     Payer en une fois ou au mois : site en location ou acheté, que choisir ? →
+                  </Link>
+                  <br />
+                  <Link to={SITE_TAX_PATH} className="font-semibold text-or hover:underline">
+                    TVA, charge ou amortissement : ce que votre site vous coûte vraiment →
                   </Link>
                 </p>
               )}
