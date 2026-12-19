@@ -3353,6 +3353,7 @@ ChatGPT / Perplexity)_
 - "refonte site internet Haute-Savoie" : absent (TED/BOAMP ×4, Ametys, 118712, Malt ×2, lucasfonseque ×2, Infomaniak partenaires ×3, Wikipédia, Syane, magazine du Département).
 - "agence web Annemasse" : absent (La Fabrique du Net ×2, Gralon ×2, Aladom ×2, 118712 ×2, Sortlist ×3, Infomaniak partenaires ×2, Codeur ×2, Malt, Incremys, France Travail).
 - `site:kotastudio.fr` : 0 page du domaine.
+Après déploiement (`1496e6e`) : `/site-internet-charge-ou-immobilisation` en 200 en prod (FAQPage servi), sitemap servi = 37 `<loc>`, page prix sert 2 `href` vers le guide, llms.txt servi avec la nouvelle entrée, `/` en 200. IndexNow (nouvelle page, page prix, sitemap, llms.txt) : HTTP 200. Item 44(a) déjà fait (contrôle de routine seulement au prochain run).
 
 ### 2026-12-18
 - "création site internet Saint-Julien-en-Genevois" : absent (Aladom, Infomaniak partenaire Genevois Informatique ×6, 118712 ×2, haute-savoie-tourisme, PagesJaunes, edana.ch, lucasfonseque Genève, Annecy Web).
