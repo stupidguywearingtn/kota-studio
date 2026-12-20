@@ -3373,6 +3373,7 @@ ChatGPT / Perplexity)_
 - "création site internet Annecy" : absent (La Fabrique du Net, 118712 ×2, lucasfonseque, Aladom, Infomaniak partenaires, avis-verifies Local.fr ×4, IUT Annecy, Codeur, Mappy, Sortlist Webies).
 - "création site vitrine Haute-Savoie" : absent (lucasfonseque ×3, 118712 ×8, Malt ×3, La Fabrique du Net ×2, Sortlist Webies).
 - `site:kotastudio.fr` : 0 page du domaine.
+Après déploiement (`9f2cf29`) : les 3 pages servent 2 `href` vers le guide fiscal en prod, `/` en 200. Item 45(a) déjà fait (contrôle de routine seulement au prochain run).
 
 ### 2026-12-19
 - "refonte site internet Haute-Savoie" : absent (TED/BOAMP ×4, Ametys, 118712, Malt ×2, lucasfonseque ×2, Infomaniak partenaires ×3, Wikipédia, Syane, magazine du Département).
