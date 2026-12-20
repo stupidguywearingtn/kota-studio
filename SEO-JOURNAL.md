@@ -39,6 +39,12 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-20 (dimanche — pas de recherche du lundi, étape 5 non applicable) :**
+
+- Prod : `main` distant = `69b5e8f` avant run (`git fetch origin main` seul, = HEAD local). `/`, guide fiscal, page prix, sitemap.xml (37 `<loc>`), llms.txt, robots.txt en 200 ; URL inconnue 404. NAP accueil : `33615802619` ×3, « Palluel » ×1, ancien numéro absent. **Item 44a OK** (guide fiscal : FAQPage servi ; page prix : 2 `href` vers le guide). Rien de cassé.
+- Positions (WebSearch, jamais la marque) : **kotastudio.fr absent** sur "création site internet Annecy" (La Fabrique du Net, 118712 ×2, lucasfonseque, Aladom, Infomaniak partenaires, avis-verifies Local.fr ×4, IUT Annecy, Codeur, Mappy, Sortlist Webies) et "création site vitrine Haute-Savoie" (lucasfonseque ×3, 118712 ×8, Malt ×3, La Fabrique du Net Annecy/Chambéry, Sortlist Webies). `site:kotastudio.fr` : 0 page du domaine (Contra AUREA seule). Inchangé depuis le 07/09 (15 semaines) : le blocage reste l'indexation (Search Console + Bing Webmaster Tools côté Yanis).
+- Chantier : maillage vers le guide fiscal (item 44b, 1 seul lien contextuel). Voir "Chantiers faits".
+
 **Au 2026-12-19 (samedi — pas de recherche du lundi, étape 5 non applicable) :**
 
 - Prod : `main` distant = `c55f664` avant run (`git fetch origin main` seul, = HEAD local). `/`, choisir une agence, guide aides, page artisan, guide accessibilité, sitemap.xml (36 `<loc>`), llms.txt, robots.txt en 200 ; URL inconnue 404 ; en-têtes sans `X-Robots-Tag`, canonical propre. NAP accueil : `33615802619` ×3, « Palluel » ×1, ancien numéro absent. **Item 43a OK** (2 `href` vers le guide accessibilité sur les 3 pages). Rien de cassé.
@@ -890,6 +896,16 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-20 (dimanche) — Maillage interne : guide fiscal « charge ou amortissement, TVA » (1 → 4 liens contextuels)
+
+- **Pourquoi** : alternance (contenu 19/12, maillage 18/12 → maillage) ; item 44b. Le guide publié la veille ne recevait qu'1 lien contextuel (page prix) + footer. Liens placés sous les questions où le lecteur se pose réellement la question fiscale, pas en vrac.
+- **Fait** (aucun texte de FAQ modifié → aucun JSON-LD, date visible, `dateModified`, lastmod ni llms.txt à changer) :
+  - `src/pages/RentOrBuyPage.jsx` : sous la Q2 « Site en location ou site acheté : lequel revient le moins cher ? », après le lien aides : « Les mensualités se déduisent plus vite : la location est-elle plus avantageuse fiscalement ? → » (répond à la Q7 du guide fiscal ; l'argument « c'est déductible » est le principal argument de vente des sites en location).
+  - `src/pages/ArtisanSitePage.jsx` : sous la Q4 « Combien coûte un site internet pour un artisan ? » (qui écrit « TVA non applicable (art. 293 B du CGI) »), après le lien aides : « Micro-entrepreneur : pouvez-vous déduire ce prix, et que change « TVA non applicable » ? → ».
+  - `src/pages/PrepareSitePage.jsx` : sous la Q6 « Quel budget prévoir avant de se lancer ? » (même mention TVA), après le lien prix : « Dans votre budget : charge ou amortissement, et TVA récupérable ou non → ».
+- **Contrôles** : build OK (39 routes pré-rendues) ; HTML statique des 3 pages : 2 `href` vers le guide (contexte + footer) ; audit `dist/` hors header/nav/footer : guide fiscal reçu depuis **4 pages** (prix, location/achat, artisan, que préparer). Mobile iPhone 13 (Playwright, vite preview) : scrollWidth 390 = viewport sur les 3 pages, 0 erreur JS, capture de la page artisan relue (3 liens empilés, lisibles sur 2 lignes, rendu identique aux liens existants).
+- **Décidé de NE PAS faire** : pas de lien depuis le guide aides (subvention ≠ fiscalité, décision du 19/12 maintenue) ; pas de lien depuis les pages villes (la Q prix des villes passe par `priceRelatedLinks`, réservé aux guides qui traitent la ville — règle 35b) ; pas de lien depuis l'accueil (sections validées) ; pas de ping IndexNow (ajout de liens seulement, texte inchangé).
 
 ### 2026-12-19 (samedi) — Guide « Site internet : charge ou amortissement, et quelle TVA ? » (`/site-internet-charge-ou-immobilisation`)
 
@@ -2918,9 +2934,13 @@ Par ordre de priorité pour les prochains runs :
 
 44. **Après le run du 19/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/site-internet-charge-ou-immobilisation | grep -c FAQPage` ≥ 1 et 200 ; sitemap servi = 37 `<loc>` ; `curl -s https://kotastudio.fr/combien-coute-un-site-internet | grep -c 'href="/site-internet-charge-ou-immobilisation"'` = 2. Ping IndexNow (nouvelle page, page prix, sitemap, llms.txt) si pas noté dans l'historique du 19/12. (b) Maillage : le guide ne reçoit qu'1 lien contextuel (page prix) + footer → pistes : guide location/achat (Q coût total), page artisan (Q prix), guide « que préparer » (Q budget). (c) **Janvier 2027** : relire la fiche impots.gouv.fr « régimes réservés aux petites entreprises » 2027 (seuils de franchise, abattements) et le BOFiP BOI-BIC-CHG-20-30-30 ; échéance commune du 31/12/2026 pour les aides (item 40b). (d) Prochain angle suggéré : maillage (b) ou page ville ou technique (contenu 19/12, maillage 18/12) ; lundi 21/12 = recherche état de l'art + Business Hub (item 39b) + core update de décembre.
 
+45. **Après le run du 20/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/site-internet-location-ou-achat | grep -o 'href="/site-internet-charge-ou-immobilisation"' | wc -l` = 2, idem = 2 sur `/creation-site-internet-artisan` et `/que-preparer-avant-de-creer-son-site-internet`. (b) **Lundi 21/12 = recherche état de l'art** (étape 5) + Business Hub (item 39b) + core update de décembre. (c) Prochain angle suggéré : contenu, page ville ou technique (maillage 20/12, contenu 19/12). (d) Échéance commune du 31/12/2026 (item 40b) et relecture fiscale de janvier (item 44c).
+
 ---
 
 ## Hypothèses à vérifier
+
+- **2026-12-20** : rien de nouveau ; les liens ajoutés reprennent la mention « TVA non applicable, art. 293 B » déjà publiée → **si Kota sort de la franchise de TVA, prévenir** (item 2026-12-19 (1)), car 4 pages lient désormais vers la Q4 du guide fiscal. Blocage n° 1 inchangé : Search Console (TXT DNS OVH) + Bing Webmaster Tools, 15 semaines sans page indexée visible.
 
 - **2026-12-19 — Guide fiscal** : (1) La Q4 repose sur la franchise de TVA de Kota Studio (art. 293 B, publiée sur le site). **Si le chiffre d'affaires de Kota dépasse 37 500 € (seuil services 2026, 41 250 € majoré) ou si Yanis opte pour la TVA, cette Q4 devient fausse** ainsi que les mentions de `Offer.jsx`, `Process.jsx`, `Faq.jsx` et `content.js > legal.company.vat` : Yanis doit prévenir. (2) Les factures Kota portent-elles bien la mention « TVA non applicable, art. 293 B du CGI » ? (obligatoire ; si oui, on peut l'écrire dans la Q4). (3) Seuils de franchise 2027 à relire en janvier sur impots.gouv.fr (fiche 2027) : si changement, Q3 (texte + `GUIDE_DATES` + lastmod + llms.txt).
 - **2026-12-19 — Accessibilité du site lui-même** : axe-core = 0 violation automatique sur toutes les pages ; reste à vérifier à la main les contrastes sur fonds texturés et l'absence de sous-titres sur les vidéos de l'accueil (`video-caption` : vidéos muettes de démonstration, donc probablement sans enjeu — à confirmer). Ne pas toucher la DA pour ça.
@@ -3348,6 +3368,11 @@ ChatGPT / Perplexity)_
   pour toute future page avec schema structuré sur ce site.
 
 ## Historique des positions mesurées
+
+### 2026-12-20
+- "création site internet Annecy" : absent (La Fabrique du Net, 118712 ×2, lucasfonseque, Aladom, Infomaniak partenaires, avis-verifies Local.fr ×4, IUT Annecy, Codeur, Mappy, Sortlist Webies).
+- "création site vitrine Haute-Savoie" : absent (lucasfonseque ×3, 118712 ×8, Malt ×3, La Fabrique du Net ×2, Sortlist Webies).
+- `site:kotastudio.fr` : 0 page du domaine.
 
 ### 2026-12-19
 - "refonte site internet Haute-Savoie" : absent (TED/BOAMP ×4, Ametys, 118712, Malt ×2, lucasfonseque ×2, Infomaniak partenaires ×3, Wikipédia, Syane, magazine du Département).

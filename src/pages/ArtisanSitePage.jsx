@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { setupReveals } from "../lib/reveal";
-import { GUIDE_DATES, buildArtisanSiteJsonLd, artisanSiteFaqs, PAGE_SCHEMA_ATTR, LEGAL_NOTICE_PATH, RENT_OR_BUY_PATH, WEBSITE_AID_PATH } from "../lib/jsonld";
+import { GUIDE_DATES, buildArtisanSiteJsonLd, artisanSiteFaqs, PAGE_SCHEMA_ATTR, LEGAL_NOTICE_PATH, RENT_OR_BUY_PATH, WEBSITE_AID_PATH, SITE_TAX_PATH } from "../lib/jsonld";
 import { whatsapp } from "../data/content";
 import Logo from "../components/Logo";
 import Button from "../components/Button";
@@ -204,6 +204,15 @@ export default function ArtisanSitePage() {
                 <p className="mt-2 text-sm">
                   <Link to={WEBSITE_AID_PATH} className="font-semibold text-or hover:underline">
                     Artisan avec un point de vente : une aide publique peut-elle financer votre site ? →
+                  </Link>
+                </p>
+              )}
+
+              {/* Q4 (prix, « TVA non applicable ») -> guide fiscal (micro-entrepreneur, TVA, amortissement) */}
+              {i === 3 && (
+                <p className="mt-2 text-sm">
+                  <Link to={SITE_TAX_PATH} className="font-semibold text-or hover:underline">
+                    Micro-entrepreneur : pouvez-vous déduire ce prix, et que change « TVA non applicable » ? →
                   </Link>
                 </p>
               )}

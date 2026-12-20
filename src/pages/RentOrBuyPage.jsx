@@ -12,6 +12,7 @@ import {
   AGENCY_GUIDE_PATH,
   PRICING_GUIDE_PATH,
   WEBSITE_AID_PATH,
+  SITE_TAX_PATH,
   PAGE_SCHEMA_ATTR,
 } from "../lib/jsonld";
 import { whatsapp } from "../data/content";
@@ -162,6 +163,15 @@ export default function RentOrBuyPage() {
                 <p className="mt-4 text-sm">
                   <Link to={WEBSITE_AID_PATH} className="font-semibold text-or hover:underline">
                     Vous comptez sur une aide publique ? Un site loué est exclu des aides de la Région et d'Annemasse Agglo →
+                  </Link>
+                </p>
+              )}
+
+              {/* Q2 (coût total) : renvoi vers le guide fiscal (Q7 location vs achat fiscalement) */}
+              {i === 1 && (
+                <p className="mt-2 text-sm">
+                  <Link to={SITE_TAX_PATH} className="font-semibold text-or hover:underline">
+                    Les mensualités se déduisent plus vite : la location est-elle plus avantageuse fiscalement ? →
                   </Link>
                 </p>
               )}

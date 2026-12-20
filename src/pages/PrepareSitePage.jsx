@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { setupReveals } from "../lib/reveal";
-import { GUIDE_DATES, buildPrepareSiteJsonLd, prepareSiteFaqs, PAGE_SCHEMA_ATTR, LEGAL_NOTICE_PATH } from "../lib/jsonld";
+import { GUIDE_DATES, buildPrepareSiteJsonLd, prepareSiteFaqs, PAGE_SCHEMA_ATTR, LEGAL_NOTICE_PATH, SITE_TAX_PATH } from "../lib/jsonld";
 import { whatsapp } from "../data/content";
 import Logo from "../components/Logo";
 import Button from "../components/Button";
@@ -183,6 +183,15 @@ export default function PrepareSitePage() {
                 <p className="mt-4 text-sm">
                   <Link to="/combien-coute-un-site-internet" className="font-semibold text-or hover:underline">
                     Combien coûte un site internet ? Prix, délais et inclus détaillés →
+                  </Link>
+                </p>
+              )}
+
+              {/* Q6 (budget) : renvoi vers le guide fiscal (charge ou amortissement, TVA) */}
+              {i === 5 && (
+                <p className="mt-2 text-sm">
+                  <Link to={SITE_TAX_PATH} className="font-semibold text-or hover:underline">
+                    Dans votre budget : charge ou amortissement, et TVA récupérable ou non →
                   </Link>
                 </p>
               )}
