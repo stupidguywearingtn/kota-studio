@@ -17,7 +17,7 @@ const META_DESCRIPTION =
   "Comment apparaître dans ChatGPT et les AI Overviews de Google : ce que disent Google et OpenAI, ce qui rend une page citable et ce que Kota Studio applique sur son site.";
 const UPDATED_AT = GUIDE_DATES[PAGE_PATH].updated;
 
-/* Les 6 questions/réponses affichées ci-dessous + reprises mot pour mot dans
+/* Les 7 questions/réponses affichées ci-dessous + reprises mot pour mot dans
    le JSON-LD FAQPage. Définies une seule fois dans lib/jsonld.js (source de
    vérité partagée avec le pré-rendu statique), réutilisées ici pour
    l'affichage sous le nom `faqs`. */
@@ -129,7 +129,7 @@ export default function AiVisibilityPage() {
               <h2 className="kota-title text-2xl lg:text-3xl">{f.q}</h2>
               <p className="mt-4 leading-relaxed text-taupe">{f.a}</p>
 
-              {/* Q2 / Q3 / Q4 -> sources officielles */}
+              {/* Q2 / Q3 / Q4 -> sources officielles ; Q5 -> études 2026 ; Q7 -> cas réel */}
               {i === 1 && (
                 <p className="mt-4 text-sm">
                   <a
@@ -155,7 +155,7 @@ export default function AiVisibilityPage() {
                   <span className="ml-2 text-taupe/70">(consultée le 23 novembre 2026)</span>
                 </p>
               )}
-              {i === 5 && (
+              {i === 6 && (
                 <p className="mt-4 text-sm">
                   <Link to="/projets/markus-immobilier" className="font-semibold text-or hover:underline">
                     Cas réel : d'après Markus Immobilier (Villeurbanne), 3 à 5 personnes l'ont trouvée en posant leur question à ChatGPT et aux IA (point fait fin octobre 2026) → l'étude de cas
@@ -173,6 +173,27 @@ export default function AiVisibilityPage() {
                     Source : aide OpenAI sur les entreprises dans ChatGPT →
                   </a>
                   <span className="ml-2 text-taupe/70">(consultée le 14 décembre 2026)</span>
+                </p>
+              )}
+              {i === 4 && (
+                <p className="mt-4 flex flex-col gap-2 text-sm">
+                  <a
+                    href="https://www.steadydemand.com/ai-overviews-and-ai-mode-both-cite-local-businesses-in-almost-opposite-ways-ai-optimization-is-different-for-each/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-or hover:underline"
+                  >
+                    Source : étude Steady Demand, AI Overviews et AI Mode (août 2026) →
+                  </a>
+                  <a
+                    href="https://www.brightlocal.com/research/local-ai-visibility-study/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-or hover:underline"
+                  >
+                    Source : BrightLocal, Local AI Visibility Study (novembre 2026) →
+                  </a>
+                  <span className="text-taupe/70">(consultées le 21 décembre 2026)</span>
                 </p>
               )}
 

@@ -39,6 +39,13 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-21 (lundi — recherche du lundi faite) :**
+
+- Prod : `main` distant = `55a6fe9` avant run (`git ls-remote origin main` ; la ref locale `origin/main` était périmée à `69b5e8f` et le fetch combiné avec la branche claude échoue toujours → se fier à `ls-remote`). `/`, les 3 pages de l'item 45a, sitemap.xml (37 `<loc>`), llms.txt, robots.txt en 200 ; URL inconnue 404. NAP accueil : `33615802619` ×3, « Palluel » ×1, ancien numéro absent. **Item 45a OK** (2 `href` vers le guide fiscal sur location/achat, artisan, que préparer). Googlebot, bingbot, OAI-SearchBot et PerplexityBot reçoivent tous 200 et le même HTML (34 724 o sur `/agence-web-lyon`), pas de `X-Robots-Tag`. Rien de cassé.
+- Positions (WebSearch, jamais la marque) : **kotastudio.fr absent** sur "agence web Lyon création site internet" (La Fabrique du Net ×6, Clutch YMHB, digitiz ×2, PagesJaunes, Codeur blog, tool-advisor, DesignRush Jalis, 118712 ×2, lucasfonseque Lyon) et "création site internet Saint-Julien-en-Genevois" (Aladom, Infomaniak partenaire Genevois Informatique ×6, 118712 ×2, haute-savoie-tourisme, La Fabrique du Net **Wavyew** (nouveau, dès 990 €), PagesJaunes, edana.ch, lucasfonseque Genève, Annecy Web). `site:kotastudio.fr` : 0 page du domaine (Contra AUREA seule). Inchangé depuis le 07/09 (15 semaines).
+- Recherche du lundi : core update de décembre **lancé le 02/12, terminé le 18/12** ; core update de **janvier 2027 pré-annoncé le 16/12** ; Business Hub inchangé ; deux études 2026 sur les sources citées par AI Mode / AI Overviews / ChatGPT pour le local (voir "Techniques apprises").
+- Chantier : page IA, nouvelle Q5 sourcée sur ces études. Voir "Chantiers faits".
+
 **Au 2026-12-20 (dimanche — pas de recherche du lundi, étape 5 non applicable) :**
 
 - Prod : `main` distant = `69b5e8f` avant run (`git fetch origin main` seul, = HEAD local). `/`, guide fiscal, page prix, sitemap.xml (37 `<loc>`), llms.txt, robots.txt en 200 ; URL inconnue 404. NAP accueil : `33615802619` ×3, « Palluel » ×1, ancien numéro absent. **Item 44a OK** (guide fiscal : FAQPage servi ; page prix : 2 `href` vers le guide). Rien de cassé.
@@ -896,6 +903,17 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-21 (lundi) — Page « Apparaître dans ChatGPT et les IA » : nouvelle Q5 « quelles sources citent-ils pour une entreprise locale ? » (6 → 7 Q/R)
+
+- **Pourquoi** : alternance (maillage 20/12, contenu 19/12 → contenu) ; le catalogue des questions est saturé (152 `q:` sur le site, aucune question prospect évidente non couverte : textes, modification, paiement, fiche Google vs site, landing page… tous déjà traités) et la seule ville candidate proche (Sallanches) est déjà couverte par la page Cluses → pas de page mince. La recherche du lundi a apporté un fait nouveau, chiffré, daté et directement utile à un commerçant qui demande à une IA « comment être recommandé par ChatGPT / Google » : les outils IA ne citent pas les mêmes sources (AI Mode → fiche Google ; AI Overviews → site ; ChatGPT → sites + annuaires, presque jamais la fiche Google). Aucune page concurrente de la SERP locale ne le dit en français.
+- **Sources lues aujourd'hui (pages primaires)** : Steady Demand (Ben Fisher), « AI Overviews and AI Mode both cite local businesses in almost opposite ways », publiée 22/08/2026, révisée 09/09/2026 : 3 992 requêtes AIO + 3 998 AI Mode, 50 métropoles, 10 métiers, 86 645 citations ; intention locale : AI Mode 79,8 % Maps/GBP / 12,8 % site ; AIO 3,1 % / 70,7 % (le chiffre « site » est une catégorie résiduelle, ~11,7 % de mauvais classement estimé). BrightLocal « Local AI Visibility Study », 13/11/2026 : 1 342 établissements, ~200 000 prompts, ~1,9 M citations ; GBP 28,5 % des citations, « by far, the most important source » pour AI Mode et AIO, « hardly used by ChatGPT » ; 93 % des domaines sources = sites d'entreprises. **Aucun des deux n'écrit le pays** ; tous les exemples sont américains (Phoenix AZ, Pittsburgh, New York, Los Angeles) → écrit « villes américaines » et « ces études portent sur les États-Unis ».
+- **Fait** :
+  - `src/lib/jsonld.js` : nouvelle Q5 dans `aiVisibilityFaqs` (insérée après la Q Business Hub), réponse directe en tête (« Pas les mêmes… fiche Google à jour et site indexable »), chiffres sourcés et datés, réserve explicite (« tendance, pas une règle », pas d'équivalent français trouvé) ; commentaire de sources complet ; `GUIDE_DATES` → updated « 21 décembre 2026 » (dateModified 2026-12-21).
+  - `src/pages/AiVisibilityPage.jsx` : 2 liens sources sous la Q5 (« consultées le 21 décembre 2026 ») ; le lien d'étude de cas Markus Immobilier, indexé par position, passé de `i === 5` à `i === 6` pour rester sous la Q « Que fait Kota Studio ».
+  - `public/sitemap.xml` : lastmod 2026-12-21 ; `public/llms.txt` : entrée de la page complétée.
+- **Contrôles** : build OK (39 routes pré-rendues) ; HTML statique : 1 H1, 2 blocs JSON-LD, Article 2026-10-01 / 2026-12-21, **FAQPage 7/7 Q et R présentes mot pour mot dans le texte visible**, « 21 décembre 2026 » ×2, liens Steady Demand + BrightLocal + Markus présents. Mobile iPhone 13 (Playwright, vite preview) : scrollWidth 390 = viewport, 8 H2, 2 JSON-LD après hydratation, 0 erreur JS ; capture de la Q5 relue (rendu identique aux autres Q).
+- **Décidé de NE PAS faire** : pas de chiffre d'adoption « 45 % des consommateurs » ni « 68 % des recherches locales avec AIO » (sources secondaires / Whitespark non relu) ; pas de modification de la Q4 (Business Hub relu : toujours « Outside the U.S., some listings can be claimed… », France non nommée → texte du 14/12 exact) ; aucune réécriture en réaction au core update (site non indexé) ; pas de nouvelle page ville Sallanches (déjà dans la page Cluses, cannibalisation).
 
 ### 2026-12-20 (dimanche) — Maillage interne : guide fiscal « charge ou amortissement, TVA » (1 → 4 liens contextuels)
 
@@ -2936,9 +2954,13 @@ Par ordre de priorité pour les prochains runs :
 
 45. **Après le run du 20/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/site-internet-location-ou-achat | grep -o 'href="/site-internet-charge-ou-immobilisation"' | wc -l` = 2, idem = 2 sur `/creation-site-internet-artisan` et `/que-preparer-avant-de-creer-son-site-internet`. (b) **Lundi 21/12 = recherche état de l'art** (étape 5) + Business Hub (item 39b) + core update de décembre. (c) Prochain angle suggéré : contenu, page ville ou technique (maillage 20/12, contenu 19/12). (d) Échéance commune du 31/12/2026 (item 40b) et relecture fiscale de janvier (item 44c).
 
+46. **Après le run du 21/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/apparaitre-dans-chatgpt-et-ia-site-local | grep -c "21 décembre 2026"` ≥ 1, `grep -c steadydemand` ≥ 1, `grep -c projets/markus-immobilier` ≥ 1 ; sitemap lastmod 2026-12-21. Ping IndexNow (page IA, sitemap, llms.txt) si pas noté dans l'historique du 21/12. (b) Prochain angle suggéré : maillage ou technique (contenu 21/12, maillage 20/12). Piste maillage : la Q5 est un argument fort pour la fiche Google → lien contextuel depuis `/site-internet-ou-reseaux-sociaux` (Q « La fiche Google Business Profile suffit-elle… ») et depuis la Q « trouvé sur Google et par les IA » de la page artisan vers la page IA (vérifier d'abord le nombre de liens contextuels qu'elle reçoit déjà). (c) Lundi 28/12 : core update de janvier 2027 (date ?), Business Hub. (d) Échéances du 31/12/2026 (item 40b) inchangées.
+
 ---
 
 ## Hypothèses à vérifier
+
+- **2026-12-21** : la nouvelle Q5 de la page IA dit qu'une entreprise locale a besoin d'une **fiche Google à jour** : c'est d'autant plus vrai pour Kota (AI Mode cite à ~80 % la fiche). Yanis : (1) toujours la photo de l'extérieur manquante sur la fiche ; (2) vérifier que la catégorie principale, la zone desservie, les horaires et le **site** (`https://kotastudio.fr`) de la fiche sont exacts (seule recommandation concrète de l'étude Steady Demand) ; (3) blocage n° 1 inchangé : Search Console (TXT DNS OVH) + Bing Webmaster Tools — 15 semaines sans page indexée visible. ChatGPT s'appuyant sur Bing, Bing Webmaster Tools est le levier direct côté ChatGPT.
 
 - **2026-12-20** : rien de nouveau ; les liens ajoutés reprennent la mention « TVA non applicable, art. 293 B » déjà publiée → **si Kota sort de la franchise de TVA, prévenir** (item 2026-12-19 (1)), car 4 pages lient désormais vers la Q4 du guide fiscal. Blocage n° 1 inchangé : Search Console (TXT DNS OVH) + Bing Webmaster Tools, 15 semaines sans page indexée visible.
 
@@ -3170,6 +3192,8 @@ _Ce que Yanis doit fournir — rien n'a été inventé pour combler ces trous :_
 
 ## Techniques apprises
 
+- **2026-12-21 (lundi)** : (1) **Core update de décembre 2026 lancé le 02/12, terminé le 18/12** (status.search.google.com, lu le 21/12 : « December 2026 core update », durée 23 j 19 h depuis la pré-annonce du 24/11 ; seroundtable.com/google-december-2026-core-update-done-42784.html : début 02/12, fin 18/12 5 h 09 ET, Google n'a confirmé le déploiement que le 16/12). Spam update 08/12 (1 j 4 h) inclus dedans. **Core update de janvier 2027 pré-annoncé le 16/12**, sans date. Applicable : rien (site non indexé) ; ne pas réécrire de contenu en réaction, ni pendant celui de janvier. (2) **AI Mode et AI Overviews citent des sources opposées pour le local** (Steady Demand, 22/08/2026 rév. 09/09 : AI Mode 79,8 % Maps/fiche Google, AIO 70,7 % site de l'entreprise ; BrightLocal, 13/11/2026 : fiche Google = source n° 1 des deux outils Google, quasi absente de ChatGPT qui s'appuie sur les sites + annuaires/Bing ; données américaines). **Applicable** : (a) appliqué sur la page IA (Q5) ; (b) pour les clients Kota et pour Kota : fiche Google exacte (catégorie, zone, horaires, lien du site) = levier AI Mode ; site indexable avec réponses directes = levier AI Overviews ; Bing indexé = levier ChatGPT. (3) Business Hub OpenAI relu : texte inchangé depuis le 14/12 (« Updated: yesterday » encore, France non nommée).
+
 - **2026-12-15 (mardi)** : (1) Deux intercommunalités voisines appliquant le même cadre régional (« Financer l'investissement de mon point de vente ») peuvent avoir des listes de dépenses **opposées** pour le site internet (CCPMB : sites marchands éligibles ; CCVCMB/ECOPROX : exclus) → ne jamais extrapoler un règlement à la commune d'à côté ; lire chaque PDF. (2) Technique : `curl` échoue en TLS sur certains sites de collectivités (chaîne de certificats incomplète côté serveur, ex. ccpmb.fr) même avec le bundle du proxy ; **WebFetch** récupère quand même le PDF et l'enregistre localement (chemin donné dans le résultat) → `pdftotext -layout` dessus. Ne jamais désactiver la vérification TLS.
 
 
@@ -3368,6 +3392,11 @@ ChatGPT / Perplexity)_
   pour toute future page avec schema structuré sur ce site.
 
 ## Historique des positions mesurées
+
+### 2026-12-21
+- "agence web Lyon création site internet" : absent (La Fabrique du Net ×6, Clutch YMHB, digitiz ×2, PagesJaunes, Codeur blog, tool-advisor, DesignRush Jalis, 118712 ×2, lucasfonseque Lyon).
+- "création site internet Saint-Julien-en-Genevois" : absent (Aladom, Infomaniak Genevois Informatique ×6, 118712 ×2, haute-savoie-tourisme, La Fabrique du Net Wavyew, PagesJaunes, edana.ch, lucasfonseque Genève, Annecy Web).
+- `site:kotastudio.fr` : 0 page du domaine.
 
 ### 2026-12-20
 - "création site internet Annecy" : absent (La Fabrique du Net, 118712 ×2, lucasfonseque, Aladom, Infomaniak partenaires, avis-verifies Local.fr ×4, IUT Annecy, Codeur, Mappy, Sortlist Webies).

@@ -488,7 +488,7 @@ export function buildDomainOwnershipJsonLd() {
 
 export const AI_VISIBILITY_PATH = "/apparaitre-dans-chatgpt-et-ia-site-local";
 
-/* Les 6 questions/réponses affichées sur AiVisibilityPage.jsx, reprises mot
+/* Les 7 questions/réponses affichées sur AiVisibilityPage.jsx, reprises mot
    pour mot dans le JSON-LD FAQPage. Page ajoutée le 2026-10-01 (GEO), Q4
    (Business Hub de ChatGPT) ajoutée le 2026-11-23 d'après l'aide OpenAI
    « Setting up your business on ChatGPT » (help.openai.com, article 20001635,
@@ -503,7 +503,20 @@ export const AI_VISIBILITY_PATH = "/apparaitre-dans-chatgpt-et-ia-site-local";
    affirmations externes = documentation officielle Google (« Top ways to
    ensure your content performs well in Google's AI experiences », màj
    10 déc. 2025) et OpenAI (« Overview of OpenAI Crawlers »), consultées le
-   2026-10-01. Les faits "propres au studio" sont vérifiables dans le dépôt
+   2026-10-01. Q5 (sources citées par AI Mode / AI Overviews / ChatGPT)
+   ajoutée le 2026-12-21 d'après deux études relues ce jour : Steady Demand
+   (Ben Fisher, « AI Overviews and AI Mode both cite local businesses in
+   almost opposite ways », publiée le 22/08/2026, révisée le 09/09/2026 :
+   3 992 requêtes AI Overviews + 3 998 AI Mode, 50 métropoles, 10 métiers,
+   août 2026 ; requêtes à intention locale : AI Mode 79,8 % Maps/GBP et
+   12,8 % site, AI Overviews 3,1 % Maps/GBP et 70,7 % site ; exemples
+   « Phoenix, AZ ») et BrightLocal (« Local AI Visibility Study », 13/11/2026 :
+   1 342 établissements, ~200 000 prompts, ~1,9 million de citations ; GBP =
+   28,5 % des citations, « by far, the most important source » pour AI Mode
+   et AI Overviews, « hardly used by ChatGPT » ; exemples New York et Los
+   Angeles). Aucun pays n'est écrit en toutes lettres dans les deux études,
+   mais tous les exemples sont américains → écrit « villes américaines » /
+   « portent sur les États-Unis ». Les faits "propres au studio" sont vérifiables dans le dépôt
    (robots.txt, sitemap, llms.txt, JSON-LD, pré-rendu). Aucune promesse de
    citation par une IA. */
 export const aiVisibilityFaqs = [
@@ -522,6 +535,10 @@ export const aiVisibilityFaqs = [
   {
     q: "Peut-on créer une fiche pour son entreprise dans ChatGPT, comme sur Google ?",
     a: "Oui, dans certains cas : OpenAI a ouvert en bêta le 10 novembre 2026 « Business Hub », accessible depuis la barre latérale de ChatGPT, pour revendiquer la fiche de son entreprise, tenir ses informations à jour et consulter des statistiques (mentions, clics vers le site). D'après l'aide d'OpenAI consultée le 14 décembre 2026, un commerce local situé hors des États-Unis peut désormais revendiquer certaines fiches existantes avec le téléphone de l'entreprise ou le nom de domaine de son site, selon le pays et le type d'activité ; une entreprise qui a un site peut aussi créer un « agent » qui répond aux questions des clients. La vérification passe par le téléphone (SMS, WhatsApp ou appel), l'e-mail professionnel, le nom de domaine (enregistrement DNS, balise ou fichier sur le site) ou Shopify, parfois complétée par une vérification d'identité. Revendiquer sa fiche ne change pas sa visibilité dans les réponses de ChatGPT : pour une entreprise locale en France, la fiche Google Business Profile et un site indexable restent la base.",
+  },
+  {
+    q: "ChatGPT, AI Overviews, AI Mode : quelles sources citent-ils pour une entreprise locale ?",
+    a: "Pas les mêmes, et c'est pour cela qu'une entreprise locale a besoin à la fois d'une fiche Google Business Profile à jour et d'un site indexable. Selon une étude de Steady Demand publiée en août 2026 (environ 8 000 recherches de services locaux dans 50 villes américaines), 79,8 % des citations de l'AI Mode de Google renvoient à Google Maps ou à la fiche Google, alors que 70,7 % des citations des AI Overviews renvoient au site de l'entreprise. Selon BrightLocal (novembre 2026, 1,9 million de citations analysées), la fiche Google est la source principale des deux outils de Google mais n'est presque pas utilisée par ChatGPT, qui s'appuie sur les sites des entreprises et sur des annuaires. Ces études portent sur les États-Unis ; nous n'avons pas trouvé d'équivalent publié pour la France : c'est une tendance, pas une règle.",
   },
   {
     q: "Qu'est-ce qui rend une page facile à citer pour une IA ?",
@@ -1340,7 +1357,7 @@ export const GUIDE_DATES = {
   [REFONTE_SIGNS_PATH]: { published: "2026-09-27", updated: "27 septembre 2026" },
   [CUSTOM_VS_CMS_PATH]: { published: "2026-09-29", updated: "29 septembre 2026" },
   [SITE_PAGES_PATH]: { published: "2026-09-30", updated: "30 septembre 2026" },
-  [AI_VISIBILITY_PATH]: { published: "2026-10-01", updated: "14 décembre 2026" },
+  [AI_VISIBILITY_PATH]: { published: "2026-10-01", updated: "21 décembre 2026" },
   [DOMAIN_OWNERSHIP_PATH]: { published: "2026-10-02", updated: "2 octobre 2026" },
   [SOCIAL_VS_SITE_PATH]: { published: "2026-10-05", updated: "5 octobre 2026" },
   [ARTISAN_SITE_PATH]: { published: "2026-11-17", updated: "17 novembre 2026" },
