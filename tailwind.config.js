@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Instrument Sans"', "system-ui", "sans-serif"],
-        display: ['"Unbounded"', '"Arial Black"', "sans-serif"],
+        sans: ['"Instrument Sans"', '"Instrument Sans Fallback"', "system-ui", "sans-serif"],
+        display: ['"Unbounded"', '"Unbounded Fallback"', '"Arial Black"', "sans-serif"],
         mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
         hand: ['"Caveat"', "cursive"],
       },

@@ -4,6 +4,26 @@
 @tailwind utilities;
 
 /* ============================================================
+   Polices de secours calibrées (Core Web Vitals, 22/12/2026)
+   Affichées UNIQUEMENT pendant le chargement des vraies polices : mêmes
+   largeurs moyennes qu'Instrument Sans / Unbounded (mesurées sur le texte
+   français du site), donc mêmes retours à la ligne, et la page ne saute plus
+   quand la vraie police arrive (CLS). Rendu final inchangé. unicode-range :
+   sous-ensemble de celui des vraies polices, pour ne jamais remplacer une
+   flèche ou un symbole dans le rendu final.
+   ============================================================ */
+@font-face{font-family:"Instrument Sans Fallback";font-weight:400;src:local("Arial"),local("ArialMT"),local("Roboto"),local("Roboto-Regular"),local("Liberation Sans");size-adjust:102.0%;ascent-override:95.1%;descent-override:24.5%;line-gap-override:0%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Instrument Sans Fallback";font-weight:500;src:local("Arial"),local("ArialMT"),local("Roboto"),local("Roboto-Regular"),local("Liberation Sans");size-adjust:103.4%;ascent-override:93.8%;descent-override:24.2%;line-gap-override:0%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Instrument Sans Fallback";font-weight:600;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold");size-adjust:97.7%;ascent-override:99.3%;descent-override:25.6%;line-gap-override:0%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Instrument Sans Fallback";font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold");size-adjust:99.0%;ascent-override:98.0%;descent-override:25.3%;line-gap-override:0%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Unbounded Fallback";font-weight:600;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold");size-adjust:128.5%;ascent-override:77.4%;descent-override:19.1%;line-gap-override:0%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Unbounded Fallback";font-weight:800;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold");size-adjust:132.2%;ascent-override:75.3%;descent-override:18.5%;line-gap-override:0%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Unbounded Fallback";font-weight:900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Liberation Sans Bold");size-adjust:126.6%;ascent-override:78.6%;descent-override:19.4%;line-gap-override:0%;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+/* Icônes : place réservée (1em) tant que le composant iconify n'est pas chargé,
+   sinon l'en-tête grandit à l'hydratation. Sans effet une fois l'icône définie. */
+iconify-icon:not(:defined){display:inline-block;width:1em;height:1em}
+
+/* ============================================================
    KOTA STUDIO — base
    Fonds crème/sable chaud, encre #241A12, accent doré #C8A24E.
    ============================================================ */
@@ -12,7 +32,7 @@
     scroll-behavior: auto; /* Lenis gère le smooth scroll */
   }
   body {
-    font-family: 'Instrument Sans', system-ui, sans-serif;
+    font-family: 'Instrument Sans', 'Instrument Sans Fallback', system-ui, sans-serif;
     /* Dégradé crème + grille dorée subtile : visible sur toutes les zones
        crème, masquée par les sections sombres (bg-encre opaque). */
     background-color: #FBF6EC;
@@ -463,7 +483,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;op
 .bg-encre .border-or\/30,.bg-encre .border-or\/20{border-color:rgba(232,214,108,.35) !important}
 
 /* titres : Unbounded, serrés */
-.kota-title, h1.font-display, h2.kota-title{font-family:"Unbounded","Arial Black",sans-serif;font-weight:800;letter-spacing:-.04em;line-height:.98}
+.kota-title, h1.font-display, h2.kota-title{font-family:"Unbounded","Unbounded Fallback","Arial Black",sans-serif;font-weight:800;letter-spacing:-.04em;line-height:.98}
 /* mot accent dans un titre clair = coup de surligneur */
 h1 .text-or, h2 .text-or, h3 .text-or{
   color:var(--ink) !important;
@@ -546,7 +566,7 @@ h1 .text-or, h2 .text-or, h3 .text-or{
    ===================================================================== */
 .k-eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .mat .k-eyebrow{color:var(--hi)}
-.k-h2{font-family:"Unbounded","Arial Black",sans-serif;font-weight:800;font-size:clamp(30px,5.6vw,74px);line-height:.95;letter-spacing:-.04em;margin:12px 0 0;text-transform:uppercase;text-wrap:balance}
+.k-h2{font-family:"Unbounded","Unbounded Fallback","Arial Black",sans-serif;font-weight:800;font-size:clamp(30px,5.6vw,74px);line-height:.95;letter-spacing:-.04em;margin:12px 0 0;text-transform:uppercase;text-wrap:balance}
 .k-hl{background:linear-gradient(transparent 12%,var(--hi) 12%,var(--hi) 92%,transparent 92%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .mat .k-hl{color:var(--ink)}
 .k-paper{background:var(--paper) url(/hand/paper.jpg) 0 0/512px;color:var(--ink)}
@@ -810,7 +830,7 @@ h1 .text-or, h2 .text-or, h3 .text-or{
 .kh__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
 .kh__where{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:500;color:var(--onmat2);letter-spacing:.005em}
 .kh__where::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--hi);transform:rotate(45deg)}
-.kh__title{margin:14px 0 0;font-family:"Unbounded","Arial Black",sans-serif;font-weight:900;text-transform:uppercase;color:var(--onmat);
+.kh__title{margin:14px 0 0;font-family:"Unbounded","Unbounded Fallback","Arial Black",sans-serif;font-weight:900;text-transform:uppercase;color:var(--onmat);
   font-size:clamp(40px,12.4vw,52px);line-height:.94;letter-spacing:-.045em}
 .kh__l1{display:block}
 .kh__rotor{display:block;margin-top:.1em}

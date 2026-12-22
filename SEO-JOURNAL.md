@@ -28,9 +28,10 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 - Vocabulaire : Yanis refuse « site vitrine » dans ses textes (« site sur-mesure »), sauf comme
   mot-clé de page guide.
 - Search Console : kotastudio.fr n'était dans AUCUNE propriété Search Console au 07/10/2026.
-  Propriété « domaine » créée, validation en attente d'un enregistrement DNS TXT chez OVH
-  (google-site-verification=3cFhkG44TEElSt8GmePbpojtk1JQ9Jp0t7gX_67Ja_c). Tant que ce n'est pas
-  validé, aucune donnée Search Console n'est disponible.
+  Propriété « domaine » créée. **Le TXT DNS est publié depuis le 11/11/2026** (revérifié le 22/12 via
+  dns.google) : NE PLUS écrire « TXT à poser chez OVH ». Il reste à Yanis de cliquer « Valider » dans
+  Search Console, puis de soumettre sitemap.xml et de demander l'indexation des pages clés. Le run ne
+  peut pas savoir si la validation a été faite : Yanis doit le dire ici.
 - Fiche Google mise à jour le 07/10 : nouveau numéro, chat WhatsApp, date de création juillet
   2021, « rendez-vous en ligne », « sur rendez-vous », 22 photos/vidéos, post « nouveau site ».
   Seul point manquant pour 100 % : une vraie photo de l'extérieur (Yanis doit la prendre).
@@ -38,6 +39,13 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 ## État des lieux
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
+
+**Au 2026-12-22 (mardi — étape 5 non applicable) :**
+
+- Prod : `main` distant = `eff462e` avant run (= HEAD local). `/`, page IA, Lyon, Annemasse, sitemap.xml (37 `<loc>`), llms.txt, robots.txt en 200 ; URL inconnue 404. NAP accueil : `33615802619` ×3, « Palluel » ×1, ancien numéro absent. Aucun challenge Vercel sur ~10 requêtes.
+- **DNS : TXT google-site-verification publié** (dns.google). Il l'est depuis le 11/11 ; voir « Erreurs commises et corrigées ».
+- Positions (WebSearch, les 7 requêtes, jamais la marque) : **kotastudio.fr absent partout**, `site:kotastudio.fr` = 0 page. Détail dans l'historique. **Limite de la mesure** : WebSearch est un outil américain, pas Google.fr ; l'absence est un indice fort de non-indexation, pas une preuve. Seule Search Console tranchera.
+- Audit technique des 39 pages pré-rendues : 1 H1 par page, titres uniques, `og:title` = title, canonical exact, 0 image sans `alt`, 0 lien interne cassé. Mobile (iPhone 13 simulé, réseau lent) : **CLS accueil 0,124** (seuil Google « bon » : 0,1), guides et villes ~0,035. Chantier : voir « Chantiers faits ».
 
 **Au 2026-12-21 (lundi — recherche du lundi faite) :**
 
@@ -903,6 +911,17 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-22 (mardi) — Core Web Vitals : suppression du saut de page au chargement des polices (CLS accueil mobile 0,124 → 0,000)
+
+- **Pourquoi** : alternance (contenu 21/12, maillage 20/12 → technique, angle non pris depuis le 16/11). La page IA reçoit déjà 16 liens contextuels : la piste maillage 46b n'apportait rien. L'accueil mobile dépassait le seuil CLS de Google, et c'est là qu'arrive le trafic TikTok : le bouton « Réserver un appel » et le téléphone bougeaient sous le doigt.
+- **Cause mesurée** : avec la police système, la phrase du hero prend 4 lignes au lieu de 3 et les 3 faits 2 lignes au lieu d'1 ; à l'arrivée d'Instrument Sans, tout remontait de ~55 px. Sur les guides et villes, l'icône du bouton « Retour à l'accueil » avait une largeur nulle avant le JS, puis l'en-tête grandissait de 20 px.
+- **Fait** :
+  - `src/index.css` : 7 `@font-face` de secours (« Instrument Sans Fallback », « Unbounded Fallback ») sur Arial / Roboto locales, avec `size-adjust` calculé sur le texte français réel du site (fontTools) et `ascent/descent-override` ; aucun fichier de police supplémentaire. Règle `iconify-icon:not(:defined)` (1em réservé).
+  - `src/index.css` et `tailwind.config.js` : secours ajoutés dans les piles de polices (corps, titres).
+- **Résultats (build local, iPhone 13 simulé, réseau lent)** : accueil 0,124 → **0,000** ; Annecy 0,035 → **0,000** ; page prix 0,040 → **0,000** ; Lyon 0,024 (titre sur 2 lignes en secours, 1 en final : dans le vert).
+- **Contrôles** : build OK (39 routes) ; rendu final comparé ancien/nouveau build, élément par élément (position + taille), sur 5 pages en mobile et ordinateur : identique, sauf la barre de progression animée du hero. 0 erreur JS, scrollWidth 390. Captures secours/final relues.
+- **Décidé de NE PAS faire** : pas de `preload` des polices (concurrence avec le CSS) ; pas de découpage du JS (731 Ko, 202 Ko compressés) ni de changement sur les vidéos/images de l'accueil (~1,2 Mo d'images au chargement, LCP ~4,9 s en réseau lent + CPU ×4) : risque de rendu, à traiter seul ; pas de nouveau contenu, donc ni date visible, ni lastmod, ni llms.txt, ni JSON-LD à changer (étape 4 sans objet).
 
 ### 2026-12-21 (lundi) — Page « Apparaître dans ChatGPT et les IA » : nouvelle Q5 « quelles sources citent-ils pour une entreprise locale ? » (6 → 7 Q/R)
 
@@ -2956,9 +2975,13 @@ Par ordre de priorité pour les prochains runs :
 
 46. **Après le run du 21/12** : (a) Vérifier en prod au prochain run : `curl -s https://kotastudio.fr/apparaitre-dans-chatgpt-et-ia-site-local | grep -c "21 décembre 2026"` ≥ 1, `grep -c steadydemand` ≥ 1, `grep -c projets/markus-immobilier` ≥ 1 ; sitemap lastmod 2026-12-21. Ping IndexNow (page IA, sitemap, llms.txt) si pas noté dans l'historique du 21/12. (b) Prochain angle suggéré : maillage ou technique (contenu 21/12, maillage 20/12). Piste maillage : la Q5 est un argument fort pour la fiche Google → lien contextuel depuis `/site-internet-ou-reseaux-sociaux` (Q « La fiche Google Business Profile suffit-elle… ») et depuis la Q « trouvé sur Google et par les IA » de la page artisan vers la page IA (vérifier d'abord le nombre de liens contextuels qu'elle reçoit déjà). (c) Lundi 28/12 : core update de janvier 2027 (date ?), Business Hub. (d) Échéances du 31/12/2026 (item 40b) inchangées.
 
+47. **Après le run du 22/12** : (a) Item 46(b) abandonné : la page IA reçoit déjà 16 liens contextuels. (b) Vérifier en prod que le CSS servi contient « Unbounded Fallback » (voir historique du 22/12). (c) **Règle** : si une police ou une graisse change, recalculer `size-adjust` (largeur moyenne vraie police / Arial sur le texte du site). (d) Piste technique suivante, seule et avec comparaison visuelle : poids du premier chargement de l'accueil mobile (35 images / ~1,2 Mo, LCP ~4,9 s en réseau lent) ; pages chargées à la demande (`React.lazy`), attention au contenu pré-rendu qui ne doit pas disparaître pendant le chargement. (e) Prochain angle suggéré : contenu ou maillage (étude de cas Magnum, Tel & Cash et HCE BTP à 4 liens). (f) Lundi 28/12 : core update de janvier 2027, Business Hub. (g) Échéances du 31/12 (40b) inchangées.
+
 ---
 
 ## Hypothèses à vérifier
+
+- **2026-12-22 — Search Console (n° 1, 5 min)** : le TXT est en place, **rien à faire chez OVH**. Yanis : (1) ouvrir Search Console → propriété kotastudio.fr → « Valider » ; (2) soumettre `https://kotastudio.fr/sitemap.xml` ; (3) « Inspection de l'URL » sur `/` et 3-4 pages clés → demander l'indexation ; (4) importer le site dans Bing Webmaster Tools ; (5) **écrire ici si c'est fait**, avec le nombre de pages indexées et le motif affiché pour les autres. Si c'est déjà validé, la page « Indexation des pages » donnera la vraie cause de l'absence.
 
 - **2026-12-21** : la nouvelle Q5 de la page IA dit qu'une entreprise locale a besoin d'une **fiche Google à jour** : c'est d'autant plus vrai pour Kota (AI Mode cite à ~80 % la fiche). Yanis : (1) toujours la photo de l'extérieur manquante sur la fiche ; (2) vérifier que la catégorie principale, la zone desservie, les horaires et le **site** (`https://kotastudio.fr`) de la fiche sont exacts (seule recommandation concrète de l'étude Steady Demand) ; (3) blocage n° 1 inchangé : Search Console (TXT DNS OVH) + Bing Webmaster Tools — 15 semaines sans page indexée visible. ChatGPT s'appuyant sur Bing, Bing Webmaster Tools est le levier direct côté ChatGPT.
 - **2026-12-21 — Pare-feu Vercel (à vérifier par Yanis, 5 min)** : des requêtes répétées depuis une IP de datacenter reçoivent un **403 `x-vercel-mitigated: challenge`** (challenge JS) au lieu de la page. Les robots « vérifiés » (Googlebot, Bingbot…) sont normalement exemptés par Vercel, mais je ne peux pas le vérifier d'ici (un faux user-agent Googlebot depuis mon IP ne prouve rien). Yanis : dans Vercel → projet → **Firewall**, regarder (1) si « Attack Challenge Mode » est activé (à désactiver hors attaque réelle), (2) la règle « Bot Protection » / « AI Bots » : les robots de recherche et d'IA utiles (Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, PerplexityBot) ne doivent pas être challengés ni bloqués, (3) les journaux du Firewall : y a-t-il des requêtes Googlebot / bingbot « challenged » ou « denied » ? Si oui, c'est une cause possible des 15 semaines sans indexation visible. **Contrôle pour les prochains runs** : espacer les `curl` (quelques requêtes seulement) et, sur un 403, regarder l'en-tête `x-vercel-mitigated` avant de conclure à une panne.
@@ -3078,6 +3101,8 @@ _Ce que Yanis doit fournir — rien n'a été inventé pour combler ces trous :_
 
 ## Erreurs commises et corrigées
 
+- **2026-12-22** : les runs de décembre demandaient encore à Yanis « Search Console (TXT DNS OVH) » alors que le TXT est publié depuis le 11/11 (vérifié et noté à l'époque, puis perdu de vue). Consigne trompeuse : elle envoyait Yanis chez OVH pour rien alors qu'il reste un clic « Valider ». Corrigé en tête de journal. Leçon : revérifier dans le DNS avant de répéter une demande, ne pas recopier la phrase de la veille.
+
 - **2026-12-11** : le guide « choisir une agence » (rédigé le 24/09) disait « Kota Studio accompagne par exemple des clients à Annecy, Annemasse ou Lyon » et titrait « Villes où Kota Studio accompagne déjà des clients » au-dessus des 10 pages villes, alors que le journal du 24/09 justifiait seulement « pas de bureau dans ces villes ». Affirmation non étayée → remplacée par les 3 clients réels des études de cas (Villeurbanne, Angers, Jura/Ain) et un titre neutre. Leçon : relire chaque phrase « nos clients… » contre `content.js > projects`.
 
 - **2026-11-26** — Décision du 12/11 « pas de `dateModified` dans le JSON-LD (gain marginal) » revue : les pages affichaient une date que les moteurs ne pouvaient lire qu'en parsant le texte. Corrigé (voir "Chantiers faits"). Leçon : quand l'objection est un risque d'écart entre deux sources, supprimer la double source plutôt que renoncer au balisage.
@@ -3192,6 +3217,8 @@ _Ce que Yanis doit fournir — rien n'a été inventé pour combler ces trous :_
 ---
 
 ## Techniques apprises
+
+- **2026-12-22 — CLS et polices** : `size-adjust` + `ascent/descent-override` sur une police locale suppriment le saut de texte sans télécharger quoi que ce soit. Borner par `unicode-range` au sous-ensemble de la vraie police, sinon les flèches et symboles changent de dessin dans le rendu final. Arial et Roboto demandent presque le même ratio (écart ~1 % en Instrument Sans). Seuil Google CLS : 0,1.
 
 - **2026-12-21 (lundi)** : (1) **Core update de décembre 2026 lancé le 02/12, terminé le 18/12** (status.search.google.com, lu le 21/12 : « December 2026 core update », durée 23 j 19 h depuis la pré-annonce du 24/11 ; seroundtable.com/google-december-2026-core-update-done-42784.html : début 02/12, fin 18/12 5 h 09 ET, Google n'a confirmé le déploiement que le 16/12). Spam update 08/12 (1 j 4 h) inclus dedans. **Core update de janvier 2027 pré-annoncé le 16/12**, sans date. Applicable : rien (site non indexé) ; ne pas réécrire de contenu en réaction, ni pendant celui de janvier. (2) **AI Mode et AI Overviews citent des sources opposées pour le local** (Steady Demand, 22/08/2026 rév. 09/09 : AI Mode 79,8 % Maps/fiche Google, AIO 70,7 % site de l'entreprise ; BrightLocal, 13/11/2026 : fiche Google = source n° 1 des deux outils Google, quasi absente de ChatGPT qui s'appuie sur les sites + annuaires/Bing ; données américaines). **Applicable** : (a) appliqué sur la page IA (Q5) ; (b) pour les clients Kota et pour Kota : fiche Google exacte (catégorie, zone, horaires, lien du site) = levier AI Mode ; site indexable avec réponses directes = levier AI Overviews ; Bing indexé = levier ChatGPT. (3) Business Hub OpenAI relu : texte inchangé depuis le 14/12 (« Updated: yesterday » encore, France non nommée).
 
@@ -3393,6 +3420,16 @@ ChatGPT / Perplexity)_
   pour toute future page avec schema structuré sur ce site.
 
 ## Historique des positions mesurées
+
+### 2026-12-22
+- "création site internet Saint-Julien-en-Genevois" : absent (Aladom, Infomaniak Genevois Informatique ×6, 118712 ×2, La Fabrique du Net Wavyew, PagesJaunes, edana.ch, lucasfonseque Genève, Annecy Web).
+- "agence web Annemasse" : absent (La Fabrique du Net Amadou Affo + Annecy, Gralon ×2, Aladom ×2, 118712 ×2, Sortlist Clickalpe ×2 / Michel Cheval, Infomaniak ×2, Codeur ×2, Malt, Incremys).
+- "création site internet Annecy" : absent (La Fabrique du Net, 118712 ×2, lucasfonseque, Aladom, Infomaniak, avis-verifies Local.fr ×5, Codeur, Mappy, Sortlist Webies).
+- "agence web Lyon" : absent (La Fabrique du Net ×2, tool-advisor ×2, digitiz ×2, Semrush ×2, Codeur ×2, Clutch YMHB, Malt, Sortlist, impli, 118712, lucasfonseque, France Num, DesignRush).
+- "création site vitrine Haute-Savoie" : absent (lucasfonseque ×3, 118712 ×8, Malt ×3, La Fabrique du Net ×2, Sortlist Webies).
+- "freelance création site internet Genève" : absent (Malt ×13, lucasfonseque ×2, Infomaniak ×2, Codeur ×2).
+- "refonte site internet Haute-Savoie" : absent (TED ×2, BOAMP ×4, Ametys, 118712, Malt, Kolonell (nouveau), lucasfonseque ×2, Infomaniak ×4).
+- `site:kotastudio.fr` : 0 page du domaine. Comparé au 21/12 et aux jours précédents : inchangé.
 
 ### 2026-12-21
 - "agence web Lyon création site internet" : absent (La Fabrique du Net ×6, Clutch YMHB, digitiz ×2, PagesJaunes, Codeur blog, tool-advisor, DesignRush Jalis, 118712 ×2, lucasfonseque Lyon).
@@ -3977,6 +4014,8 @@ Absent sur « freelance création site internet Genève » et « création site 
 Après déploiement (`2d6414c`) : `/agence-web-annemasse`, `/creation-site-internet-artisan`, `/site-internet-location-ou-achat` servent chacune 2 liens vers le guide aides (contexte + footer) ; `/` en 200. Pas d'IndexNow (ajout de liens, aucun texte de réponse modifié). Item 35(a) déjà fait.
 
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
+
+0vicies. **22/12 — LE point n° 1** : cliquer « Valider » dans Search Console (le TXT DNS est déjà en place, rien à faire chez OVH), soumettre sitemap.xml, demander l'indexation, puis noter ici le résultat. Ensuite Bing Webmaster Tools. Les mentions « TXT DNS OVH » plus bas sont périmées.
 
 0novodecies. **19/12 — fiscalité** : prévenir si Kota sort de la franchise de TVA (CA > 37 500 € ou option), car le guide fiscal et tous les prix « nets » deviendraient faux ; confirmer que les factures portent « TVA non applicable, art. 293 B du CGI ». Toujours n° 1 : Search Console (TXT DNS OVH) + Bing Webmaster Tools — 15 semaines sans page indexée visible.
 
