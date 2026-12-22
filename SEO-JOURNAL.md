@@ -3430,6 +3430,7 @@ ChatGPT / Perplexity)_
 - "freelance création site internet Genève" : absent (Malt ×13, lucasfonseque ×2, Infomaniak ×2, Codeur ×2).
 - "refonte site internet Haute-Savoie" : absent (TED ×2, BOAMP ×4, Ametys, 118712, Malt, Kolonell (nouveau), lucasfonseque ×2, Infomaniak ×4).
 - `site:kotastudio.fr` : 0 page du domaine. Comparé au 21/12 et aux jours précédents : inchangé.
+Après déploiement (`148679a`) : CSS servi avec « Unbounded Fallback » ; CLS mesuré **en prod** (iPhone 13 simulé, réseau lent) = 0,000 sur `/` et Annecy ; `/`, page prix, sitemap en 200. Item 47(b) déjà fait. Pas d'IndexNow (texte inchangé).
 
 ### 2026-12-21
 - "agence web Lyon création site internet" : absent (La Fabrique du Net ×6, Clutch YMHB, digitiz ×2, PagesJaunes, Codeur blog, tool-advisor, DesignRush Jalis, 118712 ×2, lucasfonseque Lyon).
