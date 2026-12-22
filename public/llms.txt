@@ -17,7 +17,7 @@
 ## Pages
 
 - [Accueil](/): Présentation de l'agence, services, offres et prise de rendez-vous.
-- [Création de site internet à Saint-Julien-en-Genevois](/creation-site-internet-saint-julien-en-genevois): Page locale — prix, délais, inclus et zone d'intervention (Genevois, Annecy, Annemasse, Genève, Lyon).
+- [Création de site internet à Saint-Julien-en-Genevois](/creation-site-internet-saint-julien-en-genevois): Page locale de l'agence — prix, délais, boutique en ligne, clientèle France/Suisse, visibilité Google et IA, communes couvertes autour de Saint-Julien.
 - [Création de site internet à Annecy](/creation-site-internet-annecy): Page locale pour Annecy — prix, délais, inclus. Agence basée à Saint-Julien-en-Genevois (pas de bureau à Annecy), clients suivis en visio ou en présentiel.
 - [Agence web à Annemasse](/agence-web-annemasse): Page locale pour Annemasse — prix, délais, inclus, clientèle transfrontalière France/Suisse. Agence basée à Saint-Julien-en-Genevois (pas de bureau à Annemasse, ~30 min de route), clients suivis en visio ou en présentiel.
 - [Agence web à Lyon](/agence-web-lyon): Page locale pour Lyon — prix, délais, inclus. Agence basée à Saint-Julien-en-Genevois (pas de bureau à Lyon, ~1h30 de route), clients suivis en visio ou en présentiel.

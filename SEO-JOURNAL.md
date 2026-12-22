@@ -27,11 +27,19 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 - HCE BTP a changé de domaine : https://www.hcetp.com (hcebtp.com redirige).
 - Vocabulaire : Yanis refuse « site vitrine » dans ses textes (« site sur-mesure »), sauf comme
   mot-clé de page guide.
-- Search Console : kotastudio.fr n'était dans AUCUNE propriété Search Console au 07/10/2026.
-  Propriété « domaine » créée. **Le TXT DNS est publié depuis le 11/11/2026** (revérifié le 22/12 via
-  dns.google) : NE PLUS écrire « TXT à poser chez OVH ». Il reste à Yanis de cliquer « Valider » dans
-  Search Console, puis de soumettre sitemap.xml et de demander l'indexation des pages clés. Le run ne
-  peut pas savoir si la validation a été faite : Yanis doit le dire ici.
+- **Search Console : VALIDÉE ET ACTIVE (vérifié dans l'outil le 22/12/2026, compte Google de Yanis).** Propriété
+  « domaine » kotastudio.fr, sitemap envoyé le 07/10 (lu le 14/12, succès, 34 URL). **35 pages sont indexées**, 7 non
+  indexées (3 en 404, 1 redirection, 2 explorées non indexées, 1 détectée). NE PLUS JAMAIS écrire « 0 page indexée »,
+  « 15 semaines sans indexation » ou « il reste à valider Search Console » : c'était faux. `site:` via WebSearch ne
+  mesure RIEN (outil américain) : ne plus l'utiliser comme indicateur d'indexation.
+- **Données réelles au 22/12 (28 j vs 28 j avant)** : impressions 691 (339), clics 4 (5), position moyenne 26,1 (22,2).
+  « création site internet saint julien en genevois » : 36 impressions, position 13 (8,9 avant) ; la page
+  Saint-Julien 175 impressions, 11,4 (9) ; Pays de Gex 170 impressions, 29,1 ; « agence web annemasse » 40,2 ; accueil 18,8 (10,9).
+  La baisse de la page Saint-Julien commence vers le 09/12, pendant la core update du 02 au 18/12.
+- **Priorité qui en découle** : remonter les pages déjà vues par Google (Saint-Julien, puis Pays de Gex, Annemasse,
+  accueil) avec du contenu propre à chaque ville, et les signaux hors site (avis Google, annuaires locaux). PLUS de
+  nouvelle page ville ni de nouveau guide tant que ces pages ne remontent pas : 11 pages villes partagent des
+  réponses quasi identiques, c'est un risque de pages satellites.
 - Fiche Google mise à jour le 07/10 : nouveau numéro, chat WhatsApp, date de création juillet
   2021, « rendez-vous en ligne », « sur rendez-vous », 22 photos/vidéos, post « nouveau site ».
   Seul point manquant pour 100 % : une vraie photo de l'extérieur (Yanis doit la prendre).
@@ -911,6 +919,12 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-22 (session avec Yanis) — Page Saint-Julien-en-Genevois réécrite
+
+- **Pourquoi** : page n° 1 en impressions, passée de 8,9 à 13 sur sa requête, jamais retouchée depuis le 07/09, avec des réponses identiques aux autres villes.
+- **Fait** : 5 → 7 questions propres à la commune (choisir une agence, boutique en ligne, clientèle France/Suisse, Google et ChatGPT, communes voisines), 4 études de cas liées, intro avec adresse et prix, meta description avec prix. H1, title et URL inchangés.
+- **Ne pas refaire avant fin mars 2027** (règle des 90 jours), sauf erreur. Mesurer sa position dans Search Console chaque lundi.
 
 ### 2026-12-22 (mardi) — Core Web Vitals : suppression du saut de page au chargement des polices (CLS accueil mobile 0,124 → 0,000)
 
@@ -4016,7 +4030,10 @@ Après déploiement (`2d6414c`) : `/agence-web-annemasse`, `/creation-site-inter
 
 ## Ce que Yanis doit fournir (résumé, voir aussi "Hypothèses à vérifier")
 
-0vicies. **22/12 — LE point n° 1** : cliquer « Valider » dans Search Console (le TXT DNS est déjà en place, rien à faire chez OVH), soumettre sitemap.xml, demander l'indexation, puis noter ici le résultat. Ensuite Bing Webmaster Tools. Les mentions « TXT DNS OVH » plus bas sont périmées.
+0vicies-semel. **22/12 (session avec Yanis)** : Search Console est validée et 35 pages sont indexées. Tous les points
+« valider Search Console », « TXT DNS » et « aucune page indexée » ci-dessous sont PÉRIMÉS. Reste utile : avis Google.
+
+0vicies. **(PÉRIMÉ)** **22/12 — LE point n° 1** : cliquer « Valider » dans Search Console (le TXT DNS est déjà en place, rien à faire chez OVH), soumettre sitemap.xml, demander l'indexation, puis noter ici le résultat. Ensuite Bing Webmaster Tools. Les mentions « TXT DNS OVH » plus bas sont périmées.
 
 0novodecies. **19/12 — fiscalité** : prévenir si Kota sort de la franchise de TVA (CA > 37 500 € ou option), car le guide fiscal et tous les prix « nets » deviendraient faux ; confirmer que les factures portent « TVA non applicable, art. 293 B du CGI ». Toujours n° 1 : Search Console (TXT DNS OVH) + Bing Webmaster Tools — 15 semaines sans page indexée visible.
 

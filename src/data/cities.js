@@ -18,31 +18,51 @@ export const cities = [
     badge: "Saint-Julien-en-Genevois",
     metaTitle: "Création de site internet à Saint-Julien-en-Genevois | Kota Studio",
     metaDescription:
-      "Agence basée à Saint-Julien-en-Genevois : sites vitrine et sites sur-mesure, livrés en 14 jours, révisions illimitées. Devis clair après un appel de 15 min.",
+      "Agence web basée à Saint-Julien-en-Genevois (74160) : site internet dès 790 €, boutique en ligne, refonte. Prix fixe, livré en 14 jours, révisions illimitées.",
     h1: "Création de site internet à Saint-Julien-en-Genevois",
     intro:
-      "Kota Studio conçoit des sites internet sur-mesure pour les entreprises, artisans et indépendants de Saint-Julien-en-Genevois et du Genevois haut-savoyard. Chaque site est codé à la main, sans template, et livré en 14 jours. L'agence est basée directement dans la commune.",
-    updatedAt: "7 septembre 2026",
+      "Kota Studio est une agence web installée au 13 avenue du Docteur Palluel, à Saint-Julien-en-Genevois. Elle crée des sites internet et des boutiques en ligne sur-mesure pour les commerces, artisans et indépendants de la commune et du Genevois : dès 790 € pour une page, dès 1 290 € pour un site complet, livré en 14 jours.",
+    updatedAt: "22 décembre 2026",
+    /* Q1 : études de cas réelles (content.js > projects). */
+    firstAnswerLinks: [
+      { to: "/projets/hce-btp", label: "Cas réel : HCE BTP, travaux publics dans le Jura et l'Ain, première demande de devis en 2 jours" },
+    ],
+    priceRelatedLinks: [
+      { to: "/aide-subvention-creation-site-internet", label: "Quelles aides pour financer un site internet en Haute-Savoie ?" },
+    ],
+    answerLinks: {
+      3: [{ to: "/projets/tel-and-cash", label: "Cas réel : Tel & Cash, la boutique en ligne d'un magasin de centre-ville" }],
+      4: [{ to: "/projets/imperium-hortis", label: "Cas réel : Imperium Hortis, un site traduit en trois langues" }],
+      5: [{ to: "/projets/markus-immobilier", label: "Cas réel : Markus Immobilier, trouvée par des clients dans ChatGPT" }],
+    },
     faqs: [
       {
-        q: "Pourquoi choisir une agence basée à Saint-Julien-en-Genevois ?",
-        a: "Être implanté à Saint-Julien-en-Genevois permet un rendez-vous en présentiel et une vraie connaissance du bassin économique local (frontalier, Genève, Annemasse, Annecy). Vous avez un interlocuteur unique du premier appel à la mise en ligne, pas un ticket support anonyme.",
+        q: "Quelle agence web choisir à Saint-Julien-en-Genevois ?",
+        a: "Choisissez une agence qui vous montre des sites réellement en ligne, annonce ses prix et vous laisse propriétaire de votre site. Kota Studio travaille depuis Saint-Julien-en-Genevois : vous pouvez vous rencontrer sur place, et vous gardez le même interlocuteur, Yanis Ouammou, du premier appel à la mise en ligne. Les réalisations sont consultables en ligne : une entreprise de travaux publics du Jura, une boutique de smartphones à Angers, une agence immobilière près de Lyon.",
       },
       {
         q: "Combien coûte un site internet à Saint-Julien-en-Genevois ?",
-        a: "Chez Kota Studio, une landing page démarre à 790 € et un site sur-mesure complet à partir de 1 290 €, tout compris. Le prix exact dépend du nombre de pages et des options choisies : un devis précis est donné après un appel de 15 minutes, sans engagement.",
+        a: "Chez Kota Studio, une landing page démarre à 790 € et un site sur-mesure complet à 1 290 €, tout compris. Le prix exact dépend du nombre de pages et des options : un devis à prix fixe est donné après un appel de 15 minutes, sans engagement.",
       },
       {
-        q: "Combien de temps pour avoir mon site ?",
-        a: "Le délai annoncé dès le premier échange est de 14 jours, du brief initial à la mise en ligne. Ce délai est tenu grâce à un processus cadré en 5 étapes, présenté ci-dessous.",
+        q: "Combien de temps faut-il pour avoir mon site ?",
+        a: "14 jours, du premier échange à la mise en ligne, avec un processus en 5 étapes présenté ci-dessous. Ce qui fait tenir le délai, c'est surtout la rapidité de vos retours et de l'envoi de vos textes et photos.",
       },
       {
-        q: "Qu'est-ce qui est inclus dans un projet Kota Studio ?",
-        a: "Chaque projet inclut un site 100% codé sur-mesure (aucun template), un design responsive mobile/tablette/desktop, un espace admin pour modifier le contenu, l'optimisation des performances et des révisions illimitées jusqu'à validation.",
+        q: "Pouvez-vous créer une boutique en ligne pour un commerce de Saint-Julien ?",
+        a: "Oui. Une boutique en ligne permet à un commerce de centre-ville de vendre au-delà de sa rue, tout en gardant le retrait en magasin. C'est ce que Kota Studio a fait pour Tel & Cash, un magasin de smartphones : catalogue, paiement sécurisé, livraison suivie et retrait gratuit en boutique avec un code. Le prix d'une boutique dépend du nombre de produits et des modes de livraison : il est chiffré après l'appel de 15 minutes.",
       },
       {
-        q: "Kota Studio intervient-il aussi à Annecy, Annemasse ou Genève ?",
-        a: "Oui. Depuis Saint-Julien-en-Genevois, Kota Studio accompagne des clients dans tout le bassin genevois et en Haute-Savoie : Annemasse, Annecy, Genève (Suisse) et Lyon. Les échanges se font en visio ou en présentiel selon votre localisation.",
+        q: "Mes clients viennent de France et de Suisse : que doit prévoir mon site ?",
+        a: "À Saint-Julien, la frontière est à côté : votre site doit dire clairement où vous intervenez, dans quelle monnaie vous facturez et comment vous joindre depuis la Suisse, avec un numéro au format international (+33) et un bouton WhatsApp. Si une partie de vos clients ne lit pas le français, une langue supplémentaire est proposée en option (+390 € par langue).",
+      },
+      {
+        q: "Mon site sera-t-il visible sur Google et dans ChatGPT ?",
+        a: "La base est incluse : un site rapide, adapté au téléphone et lisible par Google comme par les IA. Personne ne peut garantir une première place. À Saint-Julien, plusieurs agences et artisans visent les mêmes recherches : ce qui fait la différence ensuite, ce sont une fiche Google complète, des avis réguliers et des pages qui répondent aux vraies questions de vos clients. Un accompagnement SEO avancé est proposé en option, sur devis.",
+      },
+      {
+        q: "Intervenez-vous aussi autour de Saint-Julien-en-Genevois ?",
+        a: "Oui. Kota Studio travaille avec les entreprises du Genevois haut-savoyard (Viry, Archamps, Collonges-sous-Salève, Neydens, Valleiry), du Pays de Gex, d'Annemasse et d'Annecy. Le rendez-vous se fait sur place ou en visio, au même prix et dans le même délai.",
       },
     ],
   },
