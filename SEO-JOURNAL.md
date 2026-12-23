@@ -3464,6 +3464,8 @@ ChatGPT / Perplexity)_
 - Les 7 requêtes habituelles (mode `standard`) : absent partout, mêmes annuaires que le 22/12.
 - Mode `extended`, « création site internet Saint-Julien-en-Genevois agence web » et « création site internet Pays de Gex… » : absent des 10 résultats renvoyés, occupés par des pages d'agences (liste dans « Erreurs commises et corrigées »).
 
+Après déploiement (`cdd4e71`) : page Pays de Gex en prod avec « 23 décembre 2026 » et le lien Insee ; sitemap à jour ; `/`, Annemasse et Saint-Julien en 200. IndexNow (page, sitemap, llms.txt) : HTTP 200. Item 48(a) déjà fait.
+
 ### 2026-12-22
 - "création site internet Saint-Julien-en-Genevois" : absent (Aladom, Infomaniak Genevois Informatique ×6, 118712 ×2, La Fabrique du Net Wavyew, PagesJaunes, edana.ch, lucasfonseque Genève, Annecy Web).
 - "agence web Annemasse" : absent (La Fabrique du Net Amadou Affo + Annecy, Gralon ×2, Aladom ×2, 118712 ×2, Sortlist Clickalpe ×2 / Michel Cheval, Infomaniak ×2, Codeur ×2, Malt, Incremys).
