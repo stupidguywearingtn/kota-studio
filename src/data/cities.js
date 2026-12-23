@@ -228,35 +228,57 @@ export const cities = [
     crossLinkLabel: "Création de site internet dans le Pays de Gex",
     metaTitle: "Création de site internet dans le Pays de Gex (Saint-Genis, Ferney, Gex) | Kota Studio",
     metaDescription:
-      "Sites sur-mesure pour les entreprises du Pays de Gex : Saint-Genis-Pouilly, Ferney-Voltaire, Gex, Divonne. Prix fixe dès 790 €, livraison en 14 jours, agence à 20 km.",
+      "Site internet dans le Pays de Gex dès 790 €, prix fixe, livré en 14 jours. Clientèle frontalière, anglais, .fr ou .ch : nos réponses.",
     h1: "Création de site internet dans le Pays de Gex",
     intro:
-      "Kota Studio conçoit des sites internet sur-mesure pour les entreprises, artisans, commerces et indépendants du Pays de Gex (Saint-Genis-Pouilly, Ferney-Voltaire, Prévessin-Moëns, Thoiry, Cessy, Gex, Divonne-les-Bains). L'agence est basée à Saint-Julien-en-Genevois, de l'autre côté de Genève, à environ 20 km de Saint-Genis-Pouilly et de Ferney-Voltaire : le suivi se fait en visio, avec un rendez-vous en présentiel possible si besoin.",
-    updatedAt: "20 novembre 2026",
-    /* Q4 (site en anglais) -> étude de cas multilingue réelle (content.js > projects). */
+      "Kota Studio crée des sites internet et des boutiques en ligne sur-mesure pour les commerces, artisans et indépendants du Pays de Gex : Saint-Genis-Pouilly, Ferney-Voltaire, Prévessin-Moëns, Thoiry, Cessy, Gex, Divonne-les-Bains. Dès 790 € pour une page, dès 1 290 € pour un site complet, livré en 14 jours. L'agence est à Saint-Julien-en-Genevois, de l'autre côté de Genève, à environ 20 km de Saint-Genis-Pouilly et de Ferney-Voltaire.",
+    updatedAt: "23 décembre 2026",
+    /* Q1 : étude de cas réelle dans l'Ain (content.js > projects). */
+    firstAnswerLinks: [
+      { to: "/projets/hce-btp", label: "Cas réel : HCE BTP, travaux publics dans le Jura et l'Ain, première demande de devis en 2 jours" },
+    ],
+    /* `href` = source officielle externe qui appuie la réponse. */
     answerLinks: {
-      3: [{ to: "/projets/imperium-hortis", label: "Cas réel : Imperium Hortis, un site traduit en trois langues (français, anglais, italien)" }],
+      3: [{ href: "https://www.insee.fr/fr/statistiques/6444379", label: "Source : Insee Analyses Auvergne-Rhône-Alpes n° 145, mai 2022" }],
+      4: [{ to: "/projets/imperium-hortis", label: "Cas réel : Imperium Hortis, un site traduit en trois langues (français, anglais, italien)" }],
+      5: [{ href: "https://www.economie.gouv.fr/entreprises/gerer-son-entreprise-au-quotidien/gerer-sa-comptabilite-et-ses-demarches/comment-facturer-dans-une-monnaie-etrangere", label: "Source : economie.gouv.fr, facturer dans une monnaie étrangère" }],
+      6: [
+        { href: "https://www.nic.ch/export/shared/.content/files/SWITCH_AGB_fr.pdf", label: "Source : conditions générales du registre .ch (SWITCH), article 2.6" },
+        { to: "/nom-de-domaine-et-propriete-du-site", label: "Qui est propriétaire de votre nom de domaine ?" },
+      ],
     },
     faqs: [
       {
-        q: "Kota Studio travaille-t-il dans le Pays de Gex, côté Ain ?",
-        a: "Oui. Kota Studio est basé à Saint-Julien-en-Genevois, en Haute-Savoie, à environ 20 km de Saint-Genis-Pouilly et de Ferney-Voltaire et 30 km de Gex. Le studio ne s'arrête pas à la limite du département : il a déjà livré le site d'une entreprise de travaux publics du Jura et de l'Ain (HCE BTP, en ligne sur hcetp.com). Le projet se suit en visio, avec un seul interlocuteur du premier appel à la mise en ligne.",
+        q: "Quelle agence web choisir dans le Pays de Gex ?",
+        a: "Choisissez une agence qui montre des sites réellement en ligne, affiche ses prix et comprend une clientèle qui vit entre la France et Genève. Kota Studio n'a pas de bureau dans le Pays de Gex : le studio est à Saint-Julien-en-Genevois, à environ 20 km de Saint-Genis-Pouilly et de Ferney-Voltaire et 30 km de Gex. Le projet se suit en visio, avec un rendez-vous en présentiel possible si besoin et un seul interlocuteur du premier appel à la mise en ligne. Côté Ain, le studio a déjà livré le site de HCE BTP, une entreprise de travaux publics du Jura et de l'Ain.",
       },
       {
         q: "Combien coûte un site internet dans le Pays de Gex ?",
-        a: "Une landing page démarre à 790 € et un site sur-mesure complet à partir de 1 290 €, tout compris, que vous soyez à Saint-Genis-Pouilly, à Ferney-Voltaire ou à Gex. Le montant exact dépend du nombre de pages et des options choisies : un devis à prix fixe est donné après un appel de 15 minutes, sans engagement.",
+        a: "Chez Kota Studio, une landing page démarre à 790 € et un site sur-mesure complet à 1 290 €, que vous soyez à Saint-Genis-Pouilly, à Ferney-Voltaire ou à Gex. Une version anglaise s'ajoute pour 390 €. Le montant exact dépend du nombre de pages et des options : un devis à prix fixe, en euros, est donné après un appel de 15 minutes, sans engagement.",
       },
       {
         q: "Combien de temps faut-il pour créer un site internet dans le Pays de Gex ?",
-        a: "14 jours du premier échange à la mise en ligne, avec un processus cadré en 5 étapes détaillé ci-dessous. Le délai est le même pour une entreprise du Pays de Gex que pour une entreprise de Haute-Savoie : tout le projet se pilote à distance, les déplacements ne le rallongent pas.",
+        a: "14 jours du premier échange à la mise en ligne, en 5 étapes détaillées ci-dessous. Tout se pilote à distance : le passage de la frontière ne rallonge rien. Ce qui compte, c'est la rapidité de vos retours et de l'envoi de vos textes et photos.",
       },
       {
-        q: "Une partie de mes clients est suisse ou internationale (Genève, CERN) : mon site doit-il être en anglais ?",
-        a: "Pas forcément : si vos clients lisent le français, un site bien fait en français suffit. Si une part réelle de votre clientèle est anglophone ou internationale, ce qui est fréquent autour de Genève et du CERN, une langue supplémentaire est proposée en option (+390 € par langue). Dans tous les cas, l'adresse, la zone desservie et le moyen de vous contacter doivent être visibles dès l'accueil, sur mobile comme sur ordinateur.",
+        q: "Mes clients sont surtout des frontaliers : qu'est-ce que mon site doit leur dire ?",
+        a: "Dites-leur tout de suite quand et comment vous joindre en dehors des heures de bureau. Dans le Pays de Gex, 62 % des personnes en emploi travaillent en Suisse, soit 29 400 habitants (Insee, chiffres 2018) : beaucoup de vos clients ne sont donc pas sur place en journée. Affichez dès le haut de la page, sur téléphone, vos horaires du soir et du samedi, vos communes d'intervention, un bouton WhatsApp et un formulaire court qui permet de demander un devis ou un créneau à toute heure.",
       },
       {
-        q: "Qu'est-ce qui est inclus dans un projet Kota Studio ?",
-        a: "Un site 100% codé sur-mesure (aucun template), un design responsive pensé mobile en premier, un espace admin pour modifier le contenu vous-même, l'optimisation des performances et des révisions illimitées jusqu'à validation.",
+        q: "Mon site doit-il être en anglais dans le Pays de Gex ?",
+        a: "Pas forcément : si vos clients lisent le français, un bon site en français suffit. L'anglais devient utile si vous recevez déjà des appels ou des messages en anglais, ce qui peut arriver près du CERN et des organisations internationales de Genève. Un moyen simple de décider : comptez ces demandes pendant un mois. Si elles existent, commencez par une version anglaise complète plutôt que quelques phrases mélangées au français. Chez Kota Studio, chaque langue supplémentaire coûte 390 €.",
+      },
+      {
+        q: "Puis-je afficher mes prix en francs suisses et facturer en CHF ?",
+        a: "Oui, une entreprise française peut facturer un client suisse en francs suisses. La facture doit alors indiquer aussi la contre-valeur en euros et le taux de change appliqué, et c'est vous qui supportez la variation du cours jusqu'au paiement. Sur votre site, le plus clair est de garder un prix en euros comme référence et de préciser si vous acceptez les francs suisses : un prix en CHF laissé tel quel devient faux dès que le cours bouge. Pour la TVA, faites valider votre cas par votre comptable.",
+      },
+      {
+        q: "Faut-il un nom de domaine en .fr ou en .ch dans le Pays de Gex ?",
+        a: "Un .fr ou un .com, si votre activité est installée côté français : une adresse en .ch indique à Google et à vos visiteurs que le site s'adresse à la Suisse. Le .ch reste accessible à une entreprise française : le registre n'exige pas d'adresse en Suisse au départ, mais il peut, à la demande d'une autorité suisse, vous obliger à en désigner une sous 30 jours. Vous pouvez donc le réserver pour protéger votre nom et le rediriger vers votre site principal, sans payer un second site.",
+      },
+      {
+        q: "Mon site sera-t-il visible sur Google et dans ChatGPT dans le Pays de Gex ?",
+        a: "La base est incluse : un site rapide, adapté au téléphone et lisible par Google comme par les IA. Personne ne peut garantir une première place, et plusieurs agences et entreprises visent déjà les recherches du Pays de Gex. La suite se joue sur une fiche Google complète, des avis réguliers et des pages qui nomment vos communes et vos services. Un accompagnement SEO avancé est proposé en option, sur devis.",
       },
     ],
   },

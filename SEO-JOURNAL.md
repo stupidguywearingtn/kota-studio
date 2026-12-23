@@ -48,6 +48,13 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-23 (mercredi — étape 5 non applicable) :**
+
+- Prod : `main` distant = `12fddd4` avant run (= HEAD local). `/`, Saint-Julien (version du 22/12 servie), Pays de Gex, Annemasse, sitemap, llms.txt, robots.txt en 200 ; URL inconnue 404. NAP accueil : `33615802619` ×3, « Palluel » ×1, ancien numéro absent.
+- Positions (WebSearch, 7 requêtes) : absent partout, SERP inchangées. Rappel : cet outil ne voit pas Google.fr. La référence reste Search Console (22/12), non consultable depuis ce run.
+- **Nouveau : WebSearch en mode `extended` renvoie de vraies pages d'agences**, pas seulement des annuaires. Il révèle une concurrence que le journal croyait inexistante, voir « Erreurs commises et corrigées ».
+- Chantier : page Pays de Gex réécrite (priorité n° 2 fixée le 22/12). Voir « Chantiers faits ».
+
 **Au 2026-12-22 (mardi — étape 5 non applicable) :**
 
 - Prod : `main` distant = `eff462e` avant run (= HEAD local). `/`, page IA, Lyon, Annemasse, sitemap.xml (37 `<loc>`), llms.txt, robots.txt en 200 ; URL inconnue 404. NAP accueil : `33615802619` ×3, « Palluel » ×1, ancien numéro absent. Aucun challenge Vercel sur ~10 requêtes.
@@ -919,6 +926,16 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-23 (mercredi) — Page Pays de Gex réécrite (5 → 8 questions propres au territoire)
+
+- **Pourquoi** : priorité n° 2 fixée le 22/12 : 170 impressions, position 29,1. Trois de ses cinq réponses (prix, délai, inclus) étaient quasi identiques aux autres villes.
+- **Fait** (`src/data/cities.js`) : 8 Q/R. Nouvelles : clientèle frontalière (62 % des personnes en emploi travaillent en Suisse, 29 400 habitants, Insee 2018), prix et factures en CHF (economie.gouv.fr), .fr ou .ch (conditions du registre SWITCH, art. 2.6), Google et ChatGPT. Réécrites : choix de l'agence (dit clairement qu'il n'y a pas de bureau sur place), prix, délai, anglais. La question « inclus » est retirée : la liste reste affichée sous la question prix. Étude de cas HCE BTP liée en Q1. Intro et meta description refaites. H1, title et URL inchangés.
+- `src/pages/CityPage.jsx` : `answerLinks` accepte `href` (source externe, nouvel onglet) en plus de `to`. Sitemap (lastmod 2026-12-23) et llms.txt à jour.
+- **Vérifs** : build OK (39 routes) ; FAQPage = texte visible mot pour mot (8/8) ; 1 H1, canonical exact, aucun lien interne cassé. iPhone 13 simulé : aucun débordement, 0 erreur JS, captures relues ; Saint-Julien et Annemasse contrôlées aussi (gabarit commun), sans régression.
+- **Décidé de NE PAS faire** : parler d'une aide locale (seule trace : « Mon commerce en ligne », article d'environ six ans, site de l'agglo en 503, rien de vérifiable) ; écrire sur la loi suisse de protection des données (texte officiel non lu) ; toucher à la page Saint-Julien (règle des 90 jours) ; créer une page.
+- **Ne pas refaire avant fin mars 2027**, sauf erreur.
+
 
 ### 2026-12-22 (session avec Yanis) — Page Saint-Julien-en-Genevois réécrite
 
@@ -2991,9 +3008,13 @@ Par ordre de priorité pour les prochains runs :
 
 47. **Après le run du 22/12** : (a) Item 46(b) abandonné : la page IA reçoit déjà 16 liens contextuels. (b) Vérifier en prod que le CSS servi contient « Unbounded Fallback » (voir historique du 22/12). (c) **Règle** : si une police ou une graisse change, recalculer `size-adjust` (largeur moyenne vraie police / Arial sur le texte du site). (d) Piste technique suivante, seule et avec comparaison visuelle : poids du premier chargement de l'accueil mobile (35 images / ~1,2 Mo, LCP ~4,9 s en réseau lent) ; pages chargées à la demande (`React.lazy`), attention au contenu pré-rendu qui ne doit pas disparaître pendant le chargement. (e) Prochain angle suggéré : contenu ou maillage (étude de cas Magnum, Tel & Cash et HCE BTP à 4 liens). (f) Lundi 28/12 : core update de janvier 2027, Business Hub. (g) Échéances du 31/12 (40b) inchangées.
 
+48. **Après le run du 23/12** : (a) Vérifier en prod : page Pays de Gex avec « 23 décembre 2026 » et le lien `insee.fr/fr/statistiques/6444379`. (b) **Prochain chantier : page Annemasse** (« agence web annemasse » en 40,2 ; jamais réécrite depuis le 14/09), même méthode : regarder d'abord les concurrents en `extended`, puis réponses propres à la ville. Le règlement d'aide d'Annemasse Agglo est déjà lu (guide aides) : c'est l'angle propre. (c) Ensuite l'accueil (18,8), sans toucher à sa structure. (d) Lundi 28/12 : core update de janvier, Business Hub. (e) Échéances du 31/12 (40b) inchangées.
+
 ---
 
 ## Hypothèses à vérifier
+
+- **2026-12-23 — Pays de Gex** : (1) un client réel à Saint-Genis, Ferney, Gex ou Divonne ? C'est ce que les concurrents affichent (ZK Studios cite un plombier de Ferney) et ce qui manque à la page. (2) Kota accepte-t-il d'être payé en CHF ? La page dit seulement que le devis est en euros. (3) La traduction est-elle incluse dans les +390 €, ou fournie par le client ?
 
 - **2026-12-22 — Search Console (n° 1, 5 min)** : le TXT est en place, **rien à faire chez OVH**. Yanis : (1) ouvrir Search Console → propriété kotastudio.fr → « Valider » ; (2) soumettre `https://kotastudio.fr/sitemap.xml` ; (3) « Inspection de l'URL » sur `/` et 3-4 pages clés → demander l'indexation ; (4) importer le site dans Bing Webmaster Tools ; (5) **écrire ici si c'est fait**, avec le nombre de pages indexées et le motif affiché pour les autres. Si c'est déjà validé, la page « Indexation des pages » donnera la vraie cause de l'absence.
 
@@ -3115,6 +3136,8 @@ _Ce que Yanis doit fournir — rien n'a été inventé pour combler ces trous :_
 
 ## Erreurs commises et corrigées
 
+- **2026-12-23** : le journal du 20/11 concluait qu'aucune agence n'avait de page dédiée au Pays de Gex. **C'est faux** : au moins 8 en ont une (codecircle dès 1 500 €, zkstudios, codegraphique, wpop, kreaxion, apg-web-conseil, supaco-digital, creation-site-internet-paysdegex.com). Même constat pour Saint-Julien (boondooa, abc-idea, netivia, websaas dès 249 €, v-web, amj74, webfrance dès 999 €, dieupart, altitude-dev). Cause : le mode `standard` de WebSearch ne remonte presque que des annuaires. Les conclusions « SERP faible » écrites pour les autres villes sont donc douteuses. Leçon : évaluer la concurrence en mode `extended`.
+
 - **2026-12-22** : les runs de décembre demandaient encore à Yanis « Search Console (TXT DNS OVH) » alors que le TXT est publié depuis le 11/11 (vérifié et noté à l'époque, puis perdu de vue). Consigne trompeuse : elle envoyait Yanis chez OVH pour rien alors qu'il reste un clic « Valider ». Corrigé en tête de journal. Leçon : revérifier dans le DNS avant de répéter une demande, ne pas recopier la phrase de la veille.
 
 - **2026-12-11** : le guide « choisir une agence » (rédigé le 24/09) disait « Kota Studio accompagne par exemple des clients à Annecy, Annemasse ou Lyon » et titrait « Villes où Kota Studio accompagne déjà des clients » au-dessus des 10 pages villes, alors que le journal du 24/09 justifiait seulement « pas de bureau dans ces villes ». Affirmation non étayée → remplacée par les 3 clients réels des études de cas (Villeurbanne, Angers, Jura/Ain) et un titre neutre. Leçon : relire chaque phrase « nos clients… » contre `content.js > projects`.
@@ -3231,6 +3254,8 @@ _Ce que Yanis doit fournir — rien n'a été inventé pour combler ces trous :_
 ---
 
 ## Techniques apprises
+
+- **2026-12-23** : le registre .ch accepte un titulaire sans adresse en Suisse, mais peut exiger d'en désigner une sous 30 jours à la demande d'une autorité suisse (SWITCH, CG art. 2.6). Une facture en devise doit porter la contre-valeur en euros et le taux (economie.gouv.fr, 05/09/2025 ; page lue via les extraits de recherche, accès direct refusé en 403). Réutilisable pour Annemasse.
 
 - **2026-12-22 — CLS et polices** : `size-adjust` + `ascent/descent-override` sur une police locale suppriment le saut de texte sans télécharger quoi que ce soit. Borner par `unicode-range` au sous-ensemble de la vraie police, sinon les flèches et symboles changent de dessin dans le rendu final. Arial et Roboto demandent presque le même ratio (écart ~1 % en Instrument Sans). Seuil Google CLS : 0,1.
 
@@ -3434,6 +3459,10 @@ ChatGPT / Perplexity)_
   pour toute future page avec schema structuré sur ce site.
 
 ## Historique des positions mesurées
+
+### 2026-12-23
+- Les 7 requêtes habituelles (mode `standard`) : absent partout, mêmes annuaires que le 22/12.
+- Mode `extended`, « création site internet Saint-Julien-en-Genevois agence web » et « création site internet Pays de Gex… » : absent des 10 résultats renvoyés, occupés par des pages d'agences (liste dans « Erreurs commises et corrigées »).
 
 ### 2026-12-22
 - "création site internet Saint-Julien-en-Genevois" : absent (Aladom, Infomaniak Genevois Informatique ×6, 118712 ×2, La Fabrique du Net Wavyew, PagesJaunes, edana.ch, lucasfonseque Genève, Annecy Web).

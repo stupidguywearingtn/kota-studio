@@ -271,13 +271,25 @@ export default function CityPage() {
 
               {/* Questions 4 et suivantes -> liens optionnels par index de question
                   (cities.js > answerLinks, ex. { 3: [{ to, label }] }) : étude de cas
-                  qui prouve la réponse. Ne lier que des faits de content.js > projects. */}
+                  qui prouve la réponse (faits de content.js > projects), ou source officielle
+                  externe avec `href` au lieu de `to`. */}
               {i >= 3 &&
                 city.answerLinks?.[i]?.map((link) => (
-                  <p key={link.to} className="mt-4 text-sm">
-                    <Link to={link.to} className="font-semibold text-or hover:underline">
-                      {link.label} →
-                    </Link>
+                  <p key={link.to || link.href} className="mt-4 text-sm">
+                    {link.href ? (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-or hover:underline"
+                      >
+                        {link.label} ↗
+                      </a>
+                    ) : (
+                      <Link to={link.to} className="font-semibold text-or hover:underline">
+                        {link.label} →
+                      </Link>
+                    )}
                   </p>
                 ))}
             </div>
