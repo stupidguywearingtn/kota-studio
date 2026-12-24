@@ -48,6 +48,12 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-24 (jeudi — étape 5 non applicable) :**
+
+- Prod : `main` distant = `552b0c2` avant run (= HEAD local). `/`, Annemasse, Pays de Gex, Saint-Julien, sitemap, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www` → 308. NAP accueil : `33615802619` ×3, « Palluel » ×1, ancien numéro absent.
+- Positions (WebSearch, 7 requêtes, jamais la marque) : absent partout. Rappel : cet outil ne voit pas Google.fr ; la référence reste Search Console (22/12), non consultable depuis ce run.
+- Concurrence Annemasse (mode `extended`) : 9 pages dédiées, voir « Chantiers faits ».
+
 **Au 2026-12-23 (mercredi — étape 5 non applicable) :**
 
 - Prod : `main` distant = `12fddd4` avant run (= HEAD local). `/`, Saint-Julien (version du 22/12 servie), Pays de Gex, Annemasse, sitemap, llms.txt, robots.txt en 200 ; URL inconnue 404. NAP accueil : `33615802619` ×3, « Palluel » ×1, ancien numéro absent.
@@ -926,6 +932,16 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-24 (jeudi) — Page Annemasse réécrite (5 → 7 questions propres à la ville)
+
+- **Pourquoi** : item 48(b) ; « agence web annemasse » en position 40,2 (Search Console, 22/12), page inchangée depuis le 14/09, réponses quasi identiques aux autres villes.
+- **Concurrents** (9 pages dédiées en `extended`, 3 ouvertes) : Les Créavores (1 500 € HT, pied de page à Metz), DBMC Web (dès 590 € HT, 2-4 semaines), G&O (1 700-3 400 €, 3-4 semaines) ; aucun client nommé sur ces 3 pages. Vus dans les résultats seulement : WebSaaS dès 249 €, Le Hub du Web, Genlead, agence-website, agence-web-locale, domoveillance.
+- **Fait** (`src/data/cities.js`) : nouvelles Q aide d'Annemasse Agglo, commerce dans le centre piéton et tram 17, clients qui travaillent à Genève, Google et ChatGPT ; choix de l'agence, prix et délai réécrits. La question « inclus » est retirée (la liste reste sous la question prix). Études de cas Tel & Cash et Markus liées. Intro et meta description refaites ; H1, title et URL inchangés. Le lien vers le guide aides passe de la question prix à la question aide. Sitemap (lastmod 2026-12-24) et llms.txt à jour.
+- **Sources lues le jour même** : règlement CC_2024_0150 (PDF) ; tram-pietonnisation.fr (rues piétonnes) ; hautesavoie.fr (inauguration du 17/10/2026) ; Insee Analyses n° 145 (19 958 frontaliers sur 40 063 actifs occupés, 49,8 %, 2018).
+- **Vérifs** : build OK (39 routes) ; FAQPage = texte visible (7/7) ; 1 H1, canonical exact, aucun lien interne cassé. iPhone 13 simulé : aucun débordement, 0 erreur JS sur Annemasse, Pays de Gex et Lyon ; captures d'Annemasse relues.
+- **Décidé de NE PAS faire** : citer les 63 % de frontaliers de la fiche 2024 du Genevois français (autre source que l'Insee, dénominateur à vérifier) ; citer « 20 à 25 % du chiffre d'affaires avec les Suisses » (article de 2022) ; parler de l'annuaire Côté Annemasse (site inaccessible depuis ce run, conditions non lues) ; écrire que des concurrents sont « à distance » (vérifié pour un seul).
+- **Ne pas refaire avant fin mars 2027**, sauf erreur ou changement du règlement d'aide.
 
 ### 2026-12-23 (mercredi) — Page Pays de Gex réécrite (5 → 8 questions propres au territoire)
 
@@ -3010,9 +3026,14 @@ Par ordre de priorité pour les prochains runs :
 
 48. **Après le run du 23/12** : (a) Vérifier en prod : page Pays de Gex avec « 23 décembre 2026 » et le lien `insee.fr/fr/statistiques/6444379`. (b) **Prochain chantier : page Annemasse** (« agence web annemasse » en 40,2 ; jamais réécrite depuis le 14/09), même méthode : regarder d'abord les concurrents en `extended`, puis réponses propres à la ville. Le règlement d'aide d'Annemasse Agglo est déjà lu (guide aides) : c'est l'angle propre. (c) Ensuite l'accueil (18,8), sans toucher à sa structure. (d) Lundi 28/12 : core update de janvier, Business Hub. (e) Échéances du 31/12 (40b) inchangées.
 
+49. **Après le run du 24/12** : (a) Vérifier en prod : page Annemasse avec « 24 décembre 2026 » (voir historique du 24/12). (b) **Prochain chantier : l'accueil** (18,8 le 22/12 contre 10,9 avant), sans toucher à la structure validée. (c) **Lundi 28/12 = recherche état de l'art** (étape 5). (d) **Janvier 2027** : Annemasse Agglo a-t-elle modifié son règlement d'aide ? Il figure dans DEUX pages (Q4 Annemasse et Q3 du guide aides). La page des rues piétonnes peut aussi évoluer (travaux avenue et rue de la Gare à partir du 12/01/2027).
+
+
 ---
 
 ## Hypothèses à vérifier
+
+- **2026-12-24 — Annemasse** : (1) un client réel à Annemasse, Gaillard, Ambilly ou Ville-la-Grand ? Aucun des 3 concurrents ouverts n'en montre : un seul exemple ferait la différence. (2) Un prix indicatif de boutique en ligne : c'est la dépense que l'aide de l'agglomération cite, à partir de 5 000 € HT. (3) Le rendez-vous en présentiel à Annemasse est-il bien possible ?
 
 - **2026-12-23 — Pays de Gex** : (1) un client réel à Saint-Genis, Ferney, Gex ou Divonne ? C'est ce que les concurrents affichent (ZK Studios cite un plombier de Ferney) et ce qui manque à la page. (2) Kota accepte-t-il d'être payé en CHF ? La page dit seulement que le devis est en euros. (3) La traduction est-elle incluse dans les +390 €, ou fournie par le client ?
 
@@ -3459,6 +3480,11 @@ ChatGPT / Perplexity)_
   pour toute future page avec schema structuré sur ce site.
 
 ## Historique des positions mesurées
+
+### 2026-12-24
+
+WebSearch : absent sur les 7 requêtes, SERP `standard` toujours dominées par les annuaires (La Fabrique du Net, 118712, Malt, Infomaniak partenaires, lucasfonseque). Annemasse en `extended` : 9 pages d'agences dédiées. Aucune nouvelle donnée Search Console.
+<!--PROD-->
 
 ### 2026-12-23
 - Les 7 requêtes habituelles (mode `standard`) : absent partout, mêmes annuaires que le 22/12.

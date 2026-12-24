@@ -105,41 +105,59 @@ export const cities = [
     cityName: "Annemasse",
     badge: "Annemasse",
     crossLinkLabel: "Agence web à Annemasse",
-    /* Liens contextuels optionnels affichés sous la Q prix (CityPage).
-       Ici : le guide aides, qui lit le règlement d'Annemasse Agglo (Q3). */
-    priceRelatedLinks: [
-      {
-        to: "/aide-subvention-creation-site-internet",
-        label: "Une aide d'Annemasse Agglo peut-elle financer votre site ? Conditions et montants",
-      },
+    /* Q1 : étude de cas réelle d'un commerce de centre-ville (content.js > projects). */
+    firstAnswerLinks: [
+      { to: "/projets/tel-and-cash", label: "Cas réel : Tel & Cash, la boutique en ligne d'un magasin de centre-ville" },
     ],
+    /* Sources lues le 24/12/2026 : règlement d'aide CC_2024_0150 (Annemasse Agglo),
+       tram-pietonnisation.fr, hautesavoie.fr (inauguration du 17/10/2026), Insee. */
+    answerLinks: {
+      3: [
+        { to: "/aide-subvention-creation-site-internet", label: "Toutes les conditions de l'aide d'Annemasse Agglo et de la Région" },
+        { href: "https://www.annemasse-agglo.fr/sites/default/files/2024-12/AA_nouveau_r%C3%A8glement_2024.pdf", label: "Source : règlement d'attribution d'Annemasse Agglo, 27 novembre 2024 (PDF)" },
+      ],
+      4: [
+        { href: "https://www.tram-pietonnisation.fr/les-projets/la-pietonnisation/un-centre-ville-apaise/", label: "Source : les rues piétonnes d'Annemasse, site officiel du projet" },
+        { href: "https://hautesavoie.fr/inauguration-du-prolongement-du-tramway-dannemasse/", label: "Source : Département de la Haute-Savoie, prolongement du tram, 17 octobre 2026" },
+      ],
+      5: [{ href: "https://www.insee.fr/fr/statistiques/6444379", label: "Source : Insee Analyses Auvergne-Rhône-Alpes n° 145, mai 2022" }],
+      6: [{ to: "/projets/markus-immobilier", label: "Cas réel : Markus Immobilier, trouvée par des clients dans ChatGPT" }],
+    },
     metaTitle: "Agence web à Annemasse | Kota Studio",
     metaDescription:
-      "Agence web basée à Saint-Julien-en-Genevois, à environ 30 minutes d'Annemasse : sites vitrine et sites sur-mesure pour les entreprises du Genevois. Livrés en 14 jours.",
+      "Site internet à Annemasse dès 790 €, prix fixe, livré en 14 jours. Aide d'Annemasse Agglo, centre-ville piéton, clientèle frontalière : nos réponses.",
     h1: "Agence web à Annemasse",
     intro:
-      "Kota Studio conçoit des sites internet sur-mesure pour les entreprises, commerces et indépendants d'Annemasse et de l'agglomération genevoise. L'agence est basée à Saint-Julien-en-Genevois, de l'autre côté du bassin genevois : les rendez-vous se font en visio ou en présentiel selon ce qui vous convient le mieux.",
-    updatedAt: "14 septembre 2026",
+      "Kota Studio crée des sites internet et des boutiques en ligne sur-mesure pour les commerces, artisans et indépendants d'Annemasse et de son agglomération : Ambilly, Gaillard, Ville-la-Grand, Vétraz-Monthoux, Cranves-Sales. Dès 790 € pour une page, dès 1 290 € pour un site complet, livré en 14 jours. L'agence est à Saint-Julien-en-Genevois, à environ 30 minutes de route.",
+    updatedAt: "24 décembre 2026",
     faqs: [
       {
-        q: "Kota Studio a-t-il une agence ou un bureau à Annemasse ?",
-        a: "Non : Kota Studio est basé à Saint-Julien-en-Genevois, à environ 30 minutes de route d'Annemasse (un peu plus aux heures de pointe à la frontière). Les clients annemassiens sont suivis en visio pour l'essentiel du projet, avec un rendez-vous en présentiel possible si besoin. Ce qui compte pour votre site, c'est le travail livré, pas l'adresse exacte du studio.",
+        q: "Quelle agence web choisir à Annemasse ?",
+        a: "Choisissez une agence qui montre des sites réellement en ligne, affiche ses prix et dit clairement où elle est installée. Une page « agence web Annemasse » ne prouve pas que l'agence y est installée : regardez l'adresse dans ses mentions légales. Kota Studio n'a pas non plus de bureau à Annemasse : le studio est à Saint-Julien-en-Genevois, à environ 30 minutes de route. Le projet se suit en visio, avec un rendez-vous en présentiel possible si besoin et un seul interlocuteur, Yanis Ouammou, du premier appel à la mise en ligne.",
       },
       {
-        q: "Combien coûte un site internet pour une entreprise à Annemasse ?",
-        a: "Une landing page démarre à 790 € et un site sur-mesure complet à partir de 1 290 €, tout compris, quel que soit votre secteur d'activité. Le montant exact dépend du nombre de pages et des options choisies : un devis précis est donné après un appel de 15 minutes, sans engagement.",
+        q: "Combien coûte un site internet à Annemasse ?",
+        a: "Chez Kota Studio, une landing page démarre à 790 € et un site sur-mesure complet à 1 290 €. Le prix est le même à Annemasse, à Gaillard ou à Ville-la-Grand : il dépend du nombre de pages et des options, pas de la commune. Un devis à prix fixe est donné après un appel de 15 minutes, sans engagement.",
       },
       {
-        q: "Combien de temps pour un site internet à Annemasse ?",
-        a: "14 jours du premier échange à la mise en ligne, avec un processus cadré en 5 étapes détaillé ci-dessous. Ce délai ne dépend pas de la ville du client : il dépend du cadrage initial du projet et de la rapidité des retours.",
+        q: "Combien de temps faut-il pour créer un site internet à Annemasse ?",
+        a: "14 jours du premier échange à la mise en ligne, en 5 étapes détaillées ci-dessous. Ce qui fait tenir ce délai, c'est la rapidité de vos retours et de l'envoi de vos textes et photos. Si vous demandez une aide publique, ajoutez le temps du dossier : il doit être déposé avant de signer le devis.",
       },
       {
-        q: "Qu'est-ce qui est inclus dans un projet Kota Studio ?",
-        a: "Un site 100% codé sur-mesure (aucun template), un design responsive pensé mobile en premier, un espace admin pour modifier le contenu vous-même, l'optimisation des performances et des révisions illimitées jusqu'à validation.",
+        q: "Annemasse Agglo peut-elle financer mon site internet ?",
+        a: "En partie, si vous tenez un commerce avec point de vente et si le site est un site marchand. Le règlement de l'agglomération (novembre 2024) couvre 25 % des dépenses, jusqu'à 5 000 € d'aide, à partir de 5 000 € HT de dépenses. Un site à 790 € ou 1 290 € n'atteint donc pas ce minimum seul : il faut l'intégrer à un projet plus large, comme la rénovation de la vitrine. Les professions libérales, les agences immobilières et la restauration rapide sont exclues. Envoyez votre lettre d'intention avant de signer le moindre devis, et vérifiez auprès de l'agglomération qu'il reste des crédits pour l'année.",
       },
       {
-        q: "Un site pour une clientèle transfrontalière France/Suisse change-t-il quelque chose ?",
-        a: "Oui : beaucoup d'entreprises annemassiennes travaillent avec une clientèle des deux côtés de la frontière. Cela peut se traduire par un contenu adapté (zone d'intervention précisée, devis clairs en euros pour un client suisse) plutôt qu'un site générique. Ce point se discute dès le premier appel, selon votre activité.",
+        q: "Mon commerce est dans le centre piéton d'Annemasse : que doit dire mon site ?",
+        a: "Il doit expliquer comment venir jusqu'à vous aujourd'hui, car les anciens repères ont changé. Les rues René Blanc, Paul Bert, du Commerce et des Vétérans sont piétonnes, ainsi qu'une partie de l'avenue Pasteur, et le prolongement du tram 17 jusqu'au Perrier a été inauguré le 17 octobre 2026. Indiquez l'arrêt de tram et le parking les plus proches, vos horaires et, si vous le proposez, le retrait en magasin. Mettez les mêmes informations sur votre fiche Google. En cas de travaux dans votre rue, une ligne en haut du site suffit : « ouvert pendant les travaux », avec l'accès à utiliser.",
+      },
+      {
+        q: "Mes clients travaillent à Genève : qu'est-ce que mon site doit prévoir ?",
+        a: "Il doit leur permettre de vous contacter ou de réserver en dehors des heures de bureau. Dans l'agglomération d'Annemasse, une personne en emploi sur deux travaille en Suisse, soit environ 20 000 habitants (Insee, chiffres 2018). Affichez donc sur téléphone vos horaires du soir et du samedi, un bouton WhatsApp et un formulaire court. Si vous recevez aussi des clients suisses, donnez votre numéro au format international (+33) et précisez la monnaie de vos prix.",
+      },
+      {
+        q: "Mon site sera-t-il visible sur Google et dans ChatGPT à Annemasse ?",
+        a: "La base est incluse : un site rapide, adapté au téléphone et lisible par Google comme par les IA. Personne ne peut garantir une première place, et la concurrence est réelle sur Annemasse. La suite se joue sur une fiche Google complète, des avis réguliers et des pages qui nomment vos services et vos communes. Un accompagnement SEO avancé est proposé en option, sur devis.",
       },
     ],
   },
