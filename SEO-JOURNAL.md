@@ -3484,7 +3484,8 @@ ChatGPT / Perplexity)_
 ### 2026-12-24
 
 WebSearch : absent sur les 7 requêtes, SERP `standard` toujours dominées par les annuaires (La Fabrique du Net, 118712, Malt, Infomaniak partenaires, lucasfonseque). Annemasse en `extended` : 9 pages d'agences dédiées. Aucune nouvelle donnée Search Console.
-<!--PROD-->
+
+Après déploiement (`bd9ddd9`) : page Annemasse en prod avec « 24 décembre 2026 » ; `/`, Pays de Gex, Lyon, sitemap, llms.txt en 200. IndexNow (page, sitemap, llms.txt) : HTTP 200. Item 49(a) déjà fait. Note : les coches de la liste « inclus » manquent sur une capture pleine page ; l'icône existe bien chez Iconify, cause probable : `iconify-icon` ne dessine que ce qui est à l'écran (non confirmé sur un téléphone).
 
 ### 2026-12-23
 - Les 7 requêtes habituelles (mode `standard`) : absent partout, mêmes annuaires que le 22/12.
