@@ -48,6 +48,12 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-25 (vendredi — étape 5 non applicable) :**
+
+- Prod : `main` distant = `2d5832e` avant run (= HEAD local). `/`, Annemasse, Lyon, Annecy, Pays de Gex, Saint-Julien, sitemap, llms.txt, robots.txt en 200 ; URL inconnue 404. NAP accueil : `33615802619` ×3, « Palluel » présent, ancien numéro absent.
+- Positions (WebSearch, 7 requêtes, jamais la marque) : absent partout, comme le 24/12. Rappel : cet outil ne voit pas Google.fr ; la référence reste Search Console (22/12), non consultable depuis ce run.
+- Chantier : accueil (title, description, FAQ). Voir « Chantiers faits ».
+
 **Au 2026-12-24 (jeudi — étape 5 non applicable) :**
 
 - Prod : `main` distant = `552b0c2` avant run (= HEAD local). `/`, Annemasse, Pays de Gex, Saint-Julien, sitemap, llms.txt, robots.txt en 200 ; URL inconnue 404 ; `www` → 308. NAP accueil : `33615802619` ×3, « Palluel » ×1, ancien numéro absent.
@@ -932,6 +938,17 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-25 (vendredi) — Accueil : zone géographique dans le title, la description et la FAQ (8 → 9 questions)
+
+- **Pourquoi** : item 49(b) ; accueil en position 18,8 contre 10,9 avant (Search Console, 22/12). Constat : ni le title ni la meta description ne citaient une ville ou une zone, et l'accueil ne liait les pages villes que par le footer. Lien avec la baisse non prouvé (elle coïncide aussi avec la core update de décembre).
+- **Fait** :
+  - `index.html` : title (+ OG et Twitter) « Kota Studio — Création de sites web sur-mesure » → « Kota Studio — Agence web en Haute-Savoie, près de Genève ». « Agence web » choisi pour ne pas concurrencer la page départementale, titrée « Création et refonte de site internet en Haute-Savoie ». Description : Saint-Julien, Genève, 790 €, prix fixe, 14 jours.
+  - `src/components/Faq.jsx` : « Vous travaillez avec qui, et où ? » scindée en « Où est basée l'agence Kota Studio ? » (adresse complète, zone) et « Avec quels types d'entreprises travaillez-vous ? » (4 clients réels en ligne). Champ `links` optionnel, affiché sous la réponse et hors JSON-LD : page prix (question 1), Saint-Julien, Annemasse, Annecy, Pays de Gex et Haute-Savoie (question 8).
+  - Sitemap (accueil, lastmod 2026-12-25) et llms.txt (ligne Accueil).
+- **Vérifs** : build OK (39 routes) ; FAQPage = texte visible (9/9) ; 1 H1 ; pages liées existantes. iPhone 13 simulé et ordinateur 1280 px : aucun débordement, 0 erreur JS, clic sur un lien testé, captures de la FAQ relues.
+- **Décidé de NE PAS faire** : toucher au H1 « Un site qui vend, attire, convertit », au hero ou à l'ordre des sections (accueil validé par Yanis), même si le H1 ne contient aucun mot-clé ; écrire que Kota a « des clients » dans les villes citées (« prend des projets », voir erreur du 11/12) ; ajouter une date visible sur l'accueil.
+- **Ne pas refaire avant fin mars 2027**, sauf erreur. Ancien title noté ci-dessus pour retour arrière si l'accueil continue de baisser.
 
 ### 2026-12-24 (jeudi) — Page Annemasse réécrite (5 → 7 questions propres à la ville)
 
@@ -3028,10 +3045,14 @@ Par ordre de priorité pour les prochains runs :
 
 49. **Après le run du 24/12** : (a) Vérifier en prod : page Annemasse avec « 24 décembre 2026 » (voir historique du 24/12). (b) **Prochain chantier : l'accueil** (18,8 le 22/12 contre 10,9 avant), sans toucher à la structure validée. (c) **Lundi 28/12 = recherche état de l'art** (étape 5). (d) **Janvier 2027** : Annemasse Agglo a-t-elle modifié son règlement d'aide ? Il figure dans DEUX pages (Q4 Annemasse et Q3 du guide aides). La page des rues piétonnes peut aussi évoluer (travaux avenue et rue de la Gare à partir du 12/01/2027).
 
+50. **Après le run du 25/12** : (a) Item 49(b) fait. (b) **Prochain chantier : page Annecy** (jamais réécrite depuis le 09/09 ; 10 pages dédiées concurrentes vues en `extended` le 25/12, dont boondooa, cocliko, wecomeback, agence-dilo dès 990 €, teaminformatique, swat.studio), même méthode que Pays de Gex et Annemasse : réponses propres à la ville. (c) **Lundi 28/12 = recherche état de l'art** (étape 5). (d) Items 49(d) et échéances du 31/12 (40b) inchangés.
+
 
 ---
 
 ## Hypothèses à vérifier
+
+- **2026-12-25 — Accueil** : (1) Yanis valide-t-il le nouveau title « Agence web en Haute-Savoie, près de Genève » ? (2) **Contradiction à trancher** : la FAQ de l'accueil dit « tout se fait à distance » (texte d'origine, conservé), alors que des pages villes annoncent un suivi « en visio ou en présentiel ». Lequel est vrai ? (3) Position de l'accueil dans Search Console à relever vers mi-janvier.
 
 - **2026-12-24 — Annemasse** : (1) un client réel à Annemasse, Gaillard, Ambilly ou Ville-la-Grand ? Aucun des 3 concurrents ouverts n'en montre : un seul exemple ferait la différence. (2) Un prix indicatif de boutique en ligne : c'est la dépense que l'aide de l'agglomération cite, à partir de 5 000 € HT. (3) Le rendez-vous en présentiel à Annemasse est-il bien possible ?
 
@@ -3480,6 +3501,10 @@ ChatGPT / Perplexity)_
   pour toute future page avec schema structuré sur ce site.
 
 ## Historique des positions mesurées
+
+### 2026-12-25
+
+WebSearch : absent sur les 7 requêtes. En `standard`, annuaires (La Fabrique du Net, 118712, Malt, Infomaniak, lucasfonseque, tool-advisor, digitiz). Annecy en `extended` : boondooa, La Fabrique du Net, wecomeback, agence-dilo, cocliko, creation-site-annecy.fr, swat.studio, lucasfonseque, agence-seo-annecy.fr, teaminformatique. Saint-Julien en `extended` : abc-idea, agence-web-locale, amj74, visyonagency (nouveau, adresse affichée à Saint-Julien), webfrance, webact. Aucune nouvelle donnée Search Console.
 
 ### 2026-12-24
 

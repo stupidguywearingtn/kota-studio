@@ -16,7 +16,7 @@
 
 ## Pages
 
-- [Accueil](/): Présentation de l'agence, services, offres et prise de rendez-vous.
+- [Accueil](/): Présentation de l'agence web (Saint-Julien-en-Genevois, Haute-Savoie, près de Genève), résultats clients sourcés, process en 14 jours, prix, prise de rendez-vous et questions fréquentes (prix, délai, paiement, zone, types de clients).
 - [Création de site internet à Saint-Julien-en-Genevois](/creation-site-internet-saint-julien-en-genevois): Page locale de l'agence — prix, délais, boutique en ligne, clientèle France/Suisse, visibilité Google et IA, communes couvertes autour de Saint-Julien.
 - [Création de site internet à Annecy](/creation-site-internet-annecy): Page locale pour Annecy — prix, délais, inclus. Agence basée à Saint-Julien-en-Genevois (pas de bureau à Annecy), clients suivis en visio ou en présentiel.
 - [Agence web à Annemasse](/agence-web-annemasse): Page locale pour Annemasse et son agglomération (Ambilly, Gaillard, Ville-la-Grand, Vétraz-Monthoux, Cranves-Sales) — prix (dès 790 €), délai (14 jours), et réponses propres à la ville : aide d'Annemasse Agglo (25 % des dépenses, 5 000 € maximum, à partir de 5 000 € HT, « sites marchands » éligibles, lettre d'intention avant de signer), centre-ville piéton et prolongement du tram 17 (inauguré le 17 octobre 2026), clientèle qui travaille à Genève (une personne en emploi sur deux, Insee 2018). Agence basée à Saint-Julien-en-Genevois (~30 min de route), sans bureau à Annemasse.

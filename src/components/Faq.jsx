@@ -1,9 +1,13 @@
+import { Link } from "react-router-dom";
+
 /* SECTION — QUESTIONS (id="faq"), style accordéon du Wow Sites Club.
-   Les mêmes réponses alimentent le JSON-LD FAQPage (lu par Google et les IA). */
+   Les mêmes réponses alimentent le JSON-LD FAQPage (lu par Google et les IA).
+   `links` (optionnel) : liens internes affichés sous la réponse, hors JSON-LD. */
 export const homeFaqs = [
   {
     q: "Combien coûte un site avec Kota Studio ?",
     a: "Une landing page démarre à 790 €, un site sur-mesure à 1 290 €. Après l'appel, vous recevez un prix fixe, écrit noir sur blanc, avant que quoi que ce soit commence. Les options (langue, logo, rédaction…) sont affichées à part.",
+    links: [{ to: "/combien-coute-un-site-internet", label: "Le détail des prix, et ce qui est inclus" }],
   },
   {
     q: "En combien de temps mon site est-il en ligne ?",
@@ -30,8 +34,19 @@ export const homeFaqs = [
     a: "Le site est à vous. Si vous voulez qu'on s'en occupe ensuite (mises à jour, suivi SEO, petites modifications), une maintenance mensuelle est possible, sur devis.",
   },
   {
-    q: "Vous travaillez avec qui, et où ?",
-    a: "Artisans, commerces, indépendants et PME. On est basés à Saint-Julien-en-Genevois, près de Genève, et on travaille partout en France, en Suisse et en Belgique : tout se fait à distance.",
+    q: "Où est basée l'agence Kota Studio ?",
+    a: "Kota Studio est une agence web basée au 13 avenue du Docteur Palluel, à Saint-Julien-en-Genevois, en Haute-Savoie, près de Genève. Elle prend des projets dans tout le département, dans le Pays de Gex et à Lyon, et partout en France, en Suisse et en Belgique : tout se fait à distance.",
+    links: [
+      { to: "/creation-site-internet-saint-julien-en-genevois", label: "Site internet à Saint-Julien-en-Genevois" },
+      { to: "/agence-web-annemasse", label: "Agence web à Annemasse" },
+      { to: "/creation-site-internet-annecy", label: "Site internet à Annecy" },
+      { to: "/creation-site-internet-pays-de-gex", label: "Site internet dans le Pays de Gex" },
+      { to: "/creation-refonte-site-internet-haute-savoie", label: "Création et refonte en Haute-Savoie" },
+    ],
+  },
+  {
+    q: "Avec quels types d'entreprises travaillez-vous ?",
+    a: "Kota Studio travaille avec des artisans, des commerces, des indépendants et des PME. Exemples en ligne : la boutique de Tel & Cash (smartphones reconditionnés, Angers), le site de Markus Immobilier (agence immobilière, Villeurbanne), celui de HCE BTP (travaux publics, Jura et Ain) et celui d'Imperium Hortis (paysagiste, Côte d'Azur).",
   },
 ];
 
@@ -55,6 +70,17 @@ export default function Faq() {
           <details key={f.q} open={i === 0}>
             <summary>{f.q}</summary>
             <p>{f.a}</p>
+            {f.links && (
+              <ul className="mt-2 flex flex-col sm:flex-row sm:flex-wrap sm:gap-x-6">
+                {f.links.map((l) => (
+                  <li key={l.to}>
+                    <Link to={l.to} className="inline-block py-2 text-sm font-semibold text-or hover:underline">
+                      {l.label} →
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </details>
         ))}
       </div>
