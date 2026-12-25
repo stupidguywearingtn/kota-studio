@@ -3506,6 +3506,8 @@ ChatGPT / Perplexity)_
 
 WebSearch : absent sur les 7 requêtes. En `standard`, annuaires (La Fabrique du Net, 118712, Malt, Infomaniak, lucasfonseque, tool-advisor, digitiz). Annecy en `extended` : boondooa, La Fabrique du Net, wecomeback, agence-dilo, cocliko, creation-site-annecy.fr, swat.studio, lucasfonseque, agence-seo-annecy.fr, teaminformatique. Saint-Julien en `extended` : abc-idea, agence-web-locale, amj74, visyonagency (nouveau, adresse affichée à Saint-Julien), webfrance, webact. Aucune nouvelle donnée Search Console.
 
+Après déploiement (`756a075`) : nouveau title, nouvelle FAQ et sitemap servis en prod ; `/`, Annemasse, Lyon, llms.txt en 200. IndexNow (accueil, sitemap, llms.txt) : HTTP 200.
+
 ### 2026-12-24
 
 WebSearch : absent sur les 7 requêtes, SERP `standard` toujours dominées par les annuaires (La Fabrique du Net, 118712, Malt, Infomaniak partenaires, lucasfonseque). Annemasse en `extended` : 9 pages d'agences dédiées. Aucune nouvelle donnée Search Console.
