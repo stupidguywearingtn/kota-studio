@@ -987,7 +987,25 @@ const storyMax = () => Math.max(1, el.story.offsetHeight - innerHeight);
 const docMax = () => Math.max(storyMax() + 1, document.documentElement.scrollHeight - innerHeight);
 const sOfY = (y) => (y <= storyMax() ? y / storyMax() : 1 + (y - storyMax()) / (docMax() - storyMax()));
 const yOfS = (s) => (s <= 1 ? s * storyMax() : storyMax() + (s - 1) * (docMax() - storyMax()));
+// Kota : les programmes de la carte graphique sont préparés en parallèle avant d'être utilisés. Sinon le premier rendu les
+// compile l'un après l'autre et fige la page (plus d'une minute sous Windows). `target` reprend les réglages des plans et
+// de la sonde (sans rendu final des couleurs), null ceux de l'écran.
+async function prime(target, from, to, text) {
+  if (SHOOT || !renderer.extensions.has('KHR_parallel_shader_compile')) return;
+  const old = renderer.getRenderTarget(); let ready;
+  try { renderer.setRenderTarget(target); ready = renderer.compileAsync(scene, camera); }
+  catch (e) { console.info('prime skipped', e); return; }
+  finally { renderer.setRenderTarget(old); }
+  const t0 = performance.now(); let done = false; ready.then(() => { done = true; }, () => { done = true; });
+  while (!done && performance.now() - t0 < 90000) {                    // la barre avance pendant l'attente, puis on continue quoi qu'il arrive
+    window.lsk_boot?.(from + (to - from) * (1 - Math.exp(-(performance.now() - t0) / 9000)), text);
+    await new Promise((r) => setTimeout(r, 60));
+  }
+}
 async function init() {
+  await step(0.74, 'Préparation des matériaux');
+  { const rt = new THREE.WebGLRenderTarget(16, 16, { samples: 4 }); await prime(rt, 0.74, 0.78, 'Préparation des matériaux'); rt.dispose(); }
+  await prime(null, 0.78, 0.8, 'Préparation des matériaux');
   await step(0.8, 'Tracé des plans');
   try { await Promise.race([Promise.all([document.fonts.load('600 40px "Barlow Condensed"'), document.fonts.load('500 40px "Barlow Condensed"'), document.fonts.load('300 40px "Barlow"'), document.fonts.load('400 40px "Barlow"')]), new Promise((r) => setTimeout(r, 2500))]); } catch {}
   resize();
@@ -1287,7 +1305,7 @@ async function init() {
     });
     let warm = 0;   // the first frames compile the shaders and can stall; the clock starts after them, so the loader always plays whole
     const loop = (now) => {
-      if (P0 === null && warm < 3) { warm++; T0 = now + 120; }
+      if (P0 === null && (warm < 3 || booting)) { warm++; T0 = now + 120; }
       const T = (now - T0) / 1000, dt = Math.min((now - (live.last || now)) / 1000, 0.1); live.last = now;
       if (!unlocked && T > LOADER_END - 0.4) { unlocked = true; document.body.classList.remove('locked'); lenis.start(); }
       lenis.raf(now);
@@ -1318,7 +1336,7 @@ async function init() {
     document.body.append(cv);
     try {
       // codex: The dusk porch and reading camera compile their glass, binding and lens while the loader is up.
-      for (const s of [0.492, 0.56, 0.62, 0.68, 0.858]) window.lsk_view(cv, { s, walk: true, T: 99 });
+      for (const s of [0.492, 0.56, 0.62, 0.68, 0.858]) { await step(0.94 + 0.05 * s, 'Éclairage des pièces'); window.lsk_view(cv, { s, walk: true, T: 99 }); }   // Kota : une vue par image, pour ne pas figer la page
       if (!PHONE && window.lsk_tbBook?.() && window.lsk_tbCam) {
         const { eye, look, fov } = window.lsk_tbCam(0);
         const focus = Math.hypot(eye[0] - look[0], eye[1] - look[1], eye[2] - look[2]);
