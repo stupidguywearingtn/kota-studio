@@ -3529,6 +3529,8 @@ ChatGPT / Perplexity)_
 
 WebSearch : absent sur les 7 requêtes. En `standard` (6 requêtes), mêmes annuaires que le 25/12. « refonte site internet Haute-Savoie agence » en `extended` : letacommunication ×3, agence-web-haute-savoie.fr, sj4web, developpe-mon-site, altitude-dev, bluekat, apg-web-conseil. Aucune nouvelle donnée Search Console.
 
+Après déploiement (`ca67b73`) : page Annecy en prod avec « 26 décembre 2026 », FAQPage et lien Déclaloc ; sitemap à jour ; `/`, Annemasse, Lyon, llms.txt en 200. IndexNow (page, sitemap, llms.txt) : HTTP 200.
+
 ### 2026-12-25
 
 WebSearch : absent sur les 7 requêtes. En `standard`, annuaires (La Fabrique du Net, 118712, Malt, Infomaniak, lucasfonseque, tool-advisor, digitiz). Annecy en `extended` : boondooa, La Fabrique du Net, wecomeback, agence-dilo, cocliko, creation-site-annecy.fr, swat.studio, lucasfonseque, agence-seo-annecy.fr, teaminformatique. Saint-Julien en `extended` : abc-idea, agence-web-locale, amj74, visyonagency (nouveau, adresse affichée à Saint-Julien), webfrance, webact. Aucune nouvelle donnée Search Console.
