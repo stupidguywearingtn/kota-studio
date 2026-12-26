@@ -2,6 +2,7 @@
  * @license
  * Copyright 2010-2023 Three.js Authors
  * SPDX-License-Identifier: MIT
+ * Modifié par Kota Studio : ajout de renderer.dryRun (compilation des programmes sans dessin).
  */
 const REVISION = '160';
 
@@ -29178,6 +29179,8 @@ class WebGLRenderer {
 
 			const program = setProgram( camera, scene, geometry, material, object );
 
+			if ( program === null ) return; // Kota : passage à blanc
+
 			state.setMaterial( material, frontFaceCW );
 
 			//
@@ -30285,6 +30288,9 @@ class WebGLRenderer {
 				program = getProgram( material, scene, object );
 
 			}
+
+			// Kota : passage à blanc, on lance seulement la compilation du programme, sans l'attendre ni dessiner
+			if ( _this.dryRun === true ) return null;
 
 			let refreshProgram = false;
 			let refreshMaterial = false;

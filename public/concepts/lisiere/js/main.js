@@ -987,28 +987,53 @@ const storyMax = () => Math.max(1, el.story.offsetHeight - innerHeight);
 const docMax = () => Math.max(storyMax() + 1, document.documentElement.scrollHeight - innerHeight);
 const sOfY = (y) => (y <= storyMax() ? y / storyMax() : 1 + (y - storyMax()) / (docMax() - storyMax()));
 const yOfS = (s) => (s <= 1 ? s * storyMax() : storyMax() + (s - 1) * (docMax() - storyMax()));
-// Kota : les programmes de la carte graphique sont préparés en parallèle avant d'être utilisés. Sinon le premier rendu les
-// compile l'un après l'autre et fige la page (plus d'une minute sous Windows). `target` reprend les réglages des plans et
-// de la sonde (sans rendu final des couleurs), null ceux de l'écran.
-async function prime(target, from, to, text) {
+// Kota : les programmes de la carte graphique sont préparés en parallèle avant d'être utilisés. Sinon chaque premier rendu
+// les compile l'un après l'autre et fige la page (plus d'une minute sous Windows). `draw` est joué une fois à blanc
+// (renderer.dryRun : rien n'est dessiné, chaque programme est seulement lancé), puis on attend qu'ils soient tous prêts.
+async function prime(draw, from, to, text) {
   if (SHOOT || !renderer.extensions.has('KHR_parallel_shader_compile')) return;
-  const old = renderer.getRenderTarget(); let ready;
-  try { renderer.setRenderTarget(target); ready = renderer.compileAsync(scene, camera); }
-  catch (e) { console.info('prime skipped', e); return; }
-  finally { renderer.setRenderTarget(old); }
-  const t0 = performance.now(); let done = false; ready.then(() => { done = true; }, () => { done = true; });
-  while (!done && performance.now() - t0 < 90000) {                    // la barre avance pendant l'attente, puis on continue quoi qu'il arrive
+  await step(from, text);
+  const { lsk_bootGo, lsk_bootDone } = window; window.lsk_bootGo = window.lsk_bootDone = () => {};   // l'écran de chargement reste en place
+  renderer.dryRun = true;
+  try { draw(); } catch (e) { console.info('prime skipped', e); } finally { renderer.dryRun = false; renderer.setRenderTarget(null); Object.assign(window, { lsk_bootGo, lsk_bootDone }); }
+  const t0 = performance.now();
+  while (performance.now() - t0 < 90000 && !renderer.info.programs.every((p) => p.isReady())) {   // la barre avance pendant l'attente, puis on continue quoi qu'il arrive
     window.lsk_boot?.(from + (to - from) * (1 - Math.exp(-(performance.now() - t0) / 9000)), text);
     await new Promise((r) => setTimeout(r, 60));
   }
 }
+// les deux préchauffages, joués d'abord à blanc puis pour de vrai derrière l'écran de chargement
+function warmProbe() {
+  if (!SHOOT && !Q.has('noprobe')) try {
+    const hv = houseGroup.visible, ins = U.uInside.value; houseGroup.visible = true; U.uInside.value = 1;
+    probeAt(0.6); houseGroup.visible = hv; U.uInside.value = ins; U.uProbeOn.value = 0; PROBE.s = -9;
+  } catch (e) { console.info('probe warm-up skipped', e); }
+}
+function warmWalk(views, book = false) {
+  if (!SHOOT && !Q.has('nowarm') && window.lsk_view) try {
+    const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true');
+    cv.style.cssText = 'position:fixed;left:0;top:0;width:320px;height:200px;opacity:0;pointer-events:none;z-index:-1';
+    document.body.append(cv);
+    try {
+      // codex: The dusk porch and reading camera compile their glass, binding and lens while the loader is up.
+      for (const s of views) window.lsk_view(cv, { s, walk: true, T: 99 });
+      if (book && !PHONE && window.lsk_tbBook?.() && window.lsk_tbCam) {
+        const { eye, look, fov } = window.lsk_tbCam(0);
+        const focus = Math.hypot(eye[0] - look[0], eye[1] - look[1], eye[2] - look[2]);
+        scene.userData.bookFestoon = true;
+        window.lsk_view(cv, { tour: true, world: true, s: 0.858, T: 99, eye, look, fov, dof: [focus, 14, 10] });
+      }
+    } finally {
+      scene.userData.bookFestoon = false;
+      cv.remove(); PROBE.s = -9;
+    }
+  } catch (e) { console.info('walk warm-up skipped', e); }
+}
 async function init() {
   await step(0.74, 'Préparation des matériaux');
-  { const rt = new THREE.WebGLRenderTarget(16, 16, { samples: 4 }); await prime(rt, 0.74, 0.78, 'Préparation des matériaux'); rt.dispose(); }
-  await prime(null, 0.78, 0.8, 'Préparation des matériaux');
-  await step(0.8, 'Tracé des plans');
   try { await Promise.race([Promise.all([document.fonts.load('600 40px "Barlow Condensed"'), document.fonts.load('500 40px "Barlow Condensed"'), document.fonts.load('300 40px "Barlow"'), document.fonts.load('400 40px "Barlow"')]), new Promise((r) => setTimeout(r, 2500))]); } catch {}
   resize();
+  await prime(() => { const t = makeDrawings(); for (const r of [t.plan, t.elev, t.sec, t.planHi]) r?.dispose(); pagePlan = null; }, 0.74, 0.8, 'Préparation des matériaux');
   const d = makeDrawings();
   const notes = paintNotes(PHONE ? 90 : 150, maxAniso, { keyPoints: [0, 3, 4, 6].map((i) => house.keyPoints[i]) });
   tex = { plan: d.plan.texture, elev: d.elev.texture, sec: d.sec.texture, planHi: d.planHi && d.planHi.texture, hiRect: d.hiRect, ...notes };
@@ -1251,9 +1276,13 @@ async function init() {
   // the page under the story: the plan as a print, the schedule worked out from the model
   fillPage(planImage(pagePlan, paintNotes(pagePlan.ppm, 1, { page: true }).P, PAL));
   resize();
+  await prime(() => { for (const s of [0.43, 0.34, 0.2, 0.12, 0]) update(99, s); update(0, 0); }, 0.8, 0.86, 'Préparation de la cabane');
   if (OPT) OPT.ready({ walkWorld, probe: probeAt, ao: aoRun, dof: dofRun, frontDoor, shafts: shaftRun, deskProps: () => DESK && DESK.userData.props, vignette, windowLights, sampleHeader, THREE, renderer, scene, camera, U, mats, depthMat, sheet, trees, sceneAt, placeCamera, fitKeys, turn: TURN, phone: () => PHONE, shoot: SHOOT });
   addEventListener('resize', () => { resize(); if (SHOOT || P0 !== null) update(99, live.sm); });
 
+  await prime(() => {
+    warmProbe(); warmWalk([0.492, 0.56, 0.62, 0.68, 0.858], true); update(0, 0);
+  }, 0.86, 0.92, 'Préparation de la forêt');
   if (SHOOT) {
     document.body.classList.remove('locked'); document.body.classList.add('shoot');   // no CSS transitions: every frame is a pure function of T and s
     window.lsk_frame = (T, s) => new Promise((res) => { s = clamp(s, 0, 2); if (GATE) s = gate(live.sm, s, T, s); live.sm = s; scrollTo(0, yOfS(s)); update(T, s); const w = window.lsk_vidWait; window.lsk_vidWait = null; (w || Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(() => res(true)))); });   // a film in the page can hold the frame until it has seeked
@@ -1322,32 +1351,13 @@ async function init() {
   // r2: compile the probe's shader variants (it renders without tone mapping, so every house material needs a second
   // program) behind the loader, so the first capture in the walk doesn't stall the scroll (it cost 83 ms once)
   await step(0.92, 'Éclairage des pièces');
-  if (!SHOOT && !Q.has('noprobe')) try {
-    const hv = houseGroup.visible, ins = U.uInside.value; houseGroup.visible = true; U.uInside.value = 1;
-    probeAt(0.6); houseGroup.visible = hv; U.uInside.value = ins; U.uProbeOn.value = 0; PROBE.s = -9;
-  } catch (e) { console.info('probe warm-up skipped', e); }
+  warmProbe();
   // r22 (Sam, Dec 3: "fix the walk's first-draw hitch"): the walk's first frame built the forest round the 50 and
   // compiled its materials, the contact shadow and the shafts all at once (876 ms headless), right where the cabins
   // start to lift off it; the first look inside and the wet room's sharper probe cost more on the way. Draw it once
   // behind the loader instead, on the porch and in each room, into a canvas nobody sees.
-  if (!SHOOT && !Q.has('nowarm') && window.lsk_view) try {
-    const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true');
-    cv.style.cssText = 'position:fixed;left:0;top:0;width:320px;height:200px;opacity:0;pointer-events:none;z-index:-1';
-    document.body.append(cv);
-    try {
-      // codex: The dusk porch and reading camera compile their glass, binding and lens while the loader is up.
-      for (const s of [0.492, 0.56, 0.62, 0.68, 0.858]) { await step(0.94 + 0.05 * s, 'Éclairage des pièces'); window.lsk_view(cv, { s, walk: true, T: 99 }); }   // Kota : une vue par image, pour ne pas figer la page
-      if (!PHONE && window.lsk_tbBook?.() && window.lsk_tbCam) {
-        const { eye, look, fov } = window.lsk_tbCam(0);
-        const focus = Math.hypot(eye[0] - look[0], eye[1] - look[1], eye[2] - look[2]);
-        scene.userData.bookFestoon = true;
-        window.lsk_view(cv, { tour: true, world: true, s: 0.858, T: 99, eye, look, fov, dof: [focus, 14, 10] });
-      }
-    } finally {
-      scene.userData.bookFestoon = false;
-      cv.remove(); PROBE.s = -9;
-    }
-  } catch (e) { console.info('walk warm-up skipped', e); }
+  for (const v of [0.492, 0.56, 0.62, 0.68, 0.858]) { await step(0.94 + 0.05 * v, 'Éclairage des pièces'); warmWalk([v]); }   // Kota : une vue par image, pour ne pas figer la page
+  warmWalk([], true);
   booting = false; LEAD = SHOOT ? 1.0 : (performance.now() - tBoot) / 1000;
   window.lsk_ready = true;
   // r13: the films come down once the opening is under way (they waited in a queue so the scripts had the line to
