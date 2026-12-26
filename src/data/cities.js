@@ -72,31 +72,53 @@ export const cities = [
     badge: "Annecy",
     metaTitle: "Création de site internet à Annecy | Kota Studio",
     metaDescription:
-      "Sites vitrine et sites sur-mesure pour les entreprises d'Annecy, conçus par une agence basée à Saint-Julien-en-Genevois. Livrés en 14 jours, révisions illimitées.",
+      "Site internet à Annecy dès 790 €, prix fixe, livré en 14 jours. Clientèle étrangère, location saisonnière, immobilier : nos réponses.",
     h1: "Création de site internet à Annecy",
     intro:
-      "Kota Studio conçoit des sites internet sur-mesure pour les entreprises, commerces et indépendants d'Annecy et du bassin annécien. L'agence est basée à Saint-Julien-en-Genevois, à moins d'une heure de route d'Annecy : les rendez-vous se font en visio ou en présentiel selon ce qui vous convient le mieux.",
-    updatedAt: "9 septembre 2026",
+      "Kota Studio crée des sites internet et des boutiques en ligne sur-mesure pour les commerces, artisans et indépendants d'Annecy et de son agglomération : Épagny Metz-Tessy, Poisy, Argonay, Sevrier, Saint-Jorioz. Dès 790 € pour une page, dès 1 290 € pour un site complet, livré en 14 jours. L'agence est à Saint-Julien-en-Genevois, à moins d'une heure de route.",
+    updatedAt: "26 décembre 2026",
+    /* Q1 : étude de cas réelle (content.js > projects). */
+    firstAnswerLinks: [
+      { to: "/projets/hce-btp", label: "Cas réel : HCE BTP, travaux publics dans le Jura et l'Ain, première demande de devis en 2 jours" },
+    ],
+    /* Sources lues le 26/12/2026 : Ville d'Annecy, portrait international
+       (données 2022, campings 2019) ; Grand Annecy, plateforme Déclaloc. */
+    answerLinks: {
+      3: [
+        { href: "https://www.annecy.fr/fileadmin/mediatheque_annecy/kiosque/profil_international_du_terrotoire_d_annecy_2023_V5__1_.pdf", label: "Source : Ville d'Annecy, portrait international, données 2022-2023 (PDF)" },
+        { to: "/projets/imperium-hortis", label: "Cas réel : Imperium Hortis, un site traduit en trois langues" },
+      ],
+      4: [{ href: "https://grandannecy.declaloc.fr/macommune/annecy/", label: "Source : Grand Annecy, réglementation des meublés de tourisme" }],
+      5: [{ to: "/projets/markus-immobilier", label: "Cas réel : Markus Immobilier, un site avec outil d'estimation" }],
+    },
     faqs: [
       {
-        q: "Kota Studio a-t-il un bureau à Annecy ?",
-        a: "Non, et il est plus honnête de le dire clairement : l'agence est basée à Saint-Julien-en-Genevois, pas à Annecy. Les clients annéciens sont suivis en visio pour l'essentiel du projet, avec un rendez-vous en présentiel possible si besoin (moins d'une heure de trajet). Ce qui compte pour votre site, c'est le travail livré, pas l'adresse du studio.",
+        q: "Quelle agence web choisir à Annecy ?",
+        a: "Choisissez une agence qui montre des sites réellement en ligne, affiche ses prix et dit clairement où elle est installée. L'offre est large à Annecy : comparez surtout ce que le prix comprend et qui sera votre interlocuteur. Kota Studio n'a pas de bureau à Annecy : le studio est à Saint-Julien-en-Genevois, à moins d'une heure de route. Le projet se suit en visio, avec un rendez-vous en présentiel possible si besoin, et vous parlez à la même personne, Yanis Ouammou, du premier appel à la mise en ligne.",
       },
       {
         q: "Combien coûte un site internet à Annecy ?",
-        a: "Une landing page démarre à 790 € et un site sur-mesure complet à partir de 1 290 €, tout compris, quel que soit votre secteur d'activité à Annecy. Le montant exact dépend du nombre de pages et des options : un devis précis est donné après un appel de 15 minutes, sans engagement.",
+        a: "Chez Kota Studio, une landing page démarre à 790 € et un site sur-mesure complet à 1 290 €. Chaque langue supplémentaire coûte 390 €. Le montant exact dépend du nombre de pages et des options, pas de votre quartier ni de votre secteur : un devis à prix fixe est donné après un appel de 15 minutes, sans engagement.",
       },
       {
-        q: "Combien de temps pour un site internet à Annecy ?",
-        a: "14 jours du premier échange à la mise en ligne, avec un processus cadré en 5 étapes détaillé ci-dessous. Ce délai ne change pas selon la ville : il dépend du cadrage initial et de la rapidité des retours, pas de la localisation du client.",
+        q: "Combien de temps faut-il pour créer un site internet à Annecy ?",
+        a: "14 jours du premier échange à la mise en ligne, en 5 étapes détaillées ci-dessous. Ce qui fait tenir ce délai, c'est la rapidité de vos retours et de l'envoi de vos textes et photos. Si votre activité dépend de l'été, ne visez pas une mise en ligne en juin : Google a besoin de temps pour découvrir et classer un nouveau site.",
       },
       {
-        q: "Qu'est-ce qui est inclus dans un projet Kota Studio ?",
-        a: "Un site 100% codé sur-mesure (aucun template), un design responsive pensé mobile en premier, un espace admin pour modifier le contenu vous-même, l'optimisation des performances et des révisions illimitées jusqu'à validation.",
+        q: "Faut-il traduire mon site pour les touristes à Annecy ?",
+        a: "Oui si vous vivez du tourisme, non si vos clients sont surtout des habitants. En 2022, 24 % des nuitées dans les hôtels du bassin annécien venaient de visiteurs étrangers, d'abord suisses, britanniques, allemands, américains et italiens (Ville d'Annecy). L'anglais est donc la première langue à ajouter. Pour un camping, pensez aussi au néerlandais : en hôtellerie de plein air, la clientèle néerlandaise arrive en tête, avec 42 % du volume des nuitées (données 2019 citées par la Ville). Traduisez en priorité les tarifs, les horaires, l'accès et la réservation.",
       },
       {
-        q: "Kota Studio travaille-t-il avec les commerces touristiques et l'immobilier autour du lac d'Annecy ?",
-        a: "Oui, ce sont des secteurs fréquents pour les entreprises basées à Annecy : hôtellerie, restauration, activités de plein air, immobilier. Le principe reste le même quel que soit le secteur : un site sur-mesure pensé pour convertir, pas un template générique réutilisé d'un client à l'autre.",
+        q: "Je loue un meublé de tourisme à Annecy : que doit afficher mon site ?",
+        a: "Votre numéro d'enregistrement, en plus des photos, des tarifs et du calendrier. Le Grand Annecy l'exige dans toutes les annonces en ligne, quel que soit le site, dès le premier jour de location, pour une résidence principale comme secondaire. Son absence expose à une amende pouvant aller jusqu'à 5 000 €. Une résidence secondaire demande aussi une autorisation de changement d'usage dès la première nuit. Ces règles évoluent : vérifiez votre cas sur la plateforme du Grand Annecy avant de publier. Ajoutez ensuite un bouton pour réserver ou vous écrire en direct.",
+      },
+      {
+        q: "Quel site pour une agence immobilière à Annecy ?",
+        a: "Un site qui fait venir des vendeurs, pas seulement une liste d'annonces. Il doit donner à un propriétaire une raison de vous confier son bien. Pour Markus Immobilier, une agence de Villeurbanne, Kota Studio a créé un outil d'estimation en 5 étapes qui compare le bien aux ventes réelles publiées par l'État, des pages par quartier et un blog. D'après l'agence, le site lui a déjà apporté un client, et 3 à 5 personnes l'ont trouvée par ChatGPT et les IA (point fait fin octobre 2026).",
+      },
+      {
+        q: "Mon site sera-t-il visible sur Google et dans ChatGPT à Annecy ?",
+        a: "La base est incluse : un site rapide, adapté au téléphone et lisible par Google comme par les IA. Personne ne peut garantir une première place, et la concurrence est forte à Annecy. Visez d'abord des recherches précises, votre métier avec votre quartier ou votre commune, plutôt que « Annecy » seul. La suite se joue sur une fiche Google complète et des avis réguliers. Un accompagnement SEO avancé est proposé en option, sur devis.",
       },
     ],
   },

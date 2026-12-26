@@ -48,6 +48,12 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-26 (samedi — étape 5 non applicable) :**
+
+- Prod : `main` distant = `3e91334` avant run. `/` (nouveau title du 25/12), Annemasse, Annecy, Lyon, Saint-Julien, Haute-Savoie, sitemap (37 `<loc>`), llms.txt, robots.txt en 200 ; URL inconnue 404. NAP accueil : `33615802619` ×3, « Palluel » présent, ancien numéro absent.
+- Positions (WebSearch, 7 requêtes, jamais la marque) : absent partout, comme le 25/12. Cet outil ne voit pas Google.fr ; la référence reste Search Console (22/12), non consultable depuis ce run.
+- Chantier : page Annecy réécrite. Voir « Chantiers faits ».
+
 **Au 2026-12-25 (vendredi — étape 5 non applicable) :**
 
 - Prod : `main` distant = `2d5832e` avant run (= HEAD local). `/`, Annemasse, Lyon, Annecy, Pays de Gex, Saint-Julien, sitemap, llms.txt, robots.txt en 200 ; URL inconnue 404. NAP accueil : `33615802619` ×3, « Palluel » présent, ancien numéro absent.
@@ -938,6 +944,17 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-26 (samedi) — Page Annecy réécrite (5 → 7 questions propres à la ville)
+
+- **Pourquoi** : item 50(b) ; page inchangée depuis le 09/09, réponses quasi identiques aux autres villes.
+- **Concurrents** (`extended`, extraits de recherche sauf mention) : websaas dès 249 €, matixweb, site-web-annecy.fr (FAQ ouverte : bureau à Saint-Gervais-les-Bains, 1-2 semaines pour une landing, aucun client nommé), webfrance dès 999 €, tabb dès 990 €, amj74, agence455, agence-web-locale (erreur 500 à l'ouverture).
+- **Fait** (`src/data/cities.js`) : nouvelles Q traduction pour les touristes, meublé de tourisme, agence immobilière, Google et ChatGPT ; choix de l'agence, prix et délai réécrits. La question « inclus » est retirée (liste conservée sous la question prix). Études de cas HCE BTP, Imperium Hortis et Markus liées. Intro et meta description refaites ; H1, title et URL inchangés. Sitemap (lastmod 2026-12-26) et llms.txt à jour.
+- **Affirmation retirée** : l'ancienne page disait que tourisme et immobilier étaient « des secteurs fréquents » parmi les entreprises d'Annecy, sans source.
+- **Sources lues le jour même** : Ville d'Annecy, portrait international (24 % des nuitées d'hôtel du bassin annécien par des étrangers en 2022 ; clientèle néerlandaise = 42 % du volume des nuitées en plein air, données 2019) ; grandannecy.declaloc.fr/macommune/annecy (numéro d'enregistrement obligatoire dans toutes les annonces, amende jusqu'à 5 000 €, changement d'usage dès la première nuit en résidence secondaire).
+- **Vérifs** : build OK (39 routes) ; FAQPage = texte visible (7/7) ; 1 H1, canonical exact, aucun lien interne cassé ; dateModified 2026-12-26. iPhone 13 simulé et 1280 px : aucun débordement, 0 erreur JS sur Annecy, Annemasse et l'accueil ; captures mobiles de 2 questions relues.
+- **Décidé de NE PAS faire** : citer les 44 % d'étrangers de l'été 2025 (territoire des Sources du lac, pas Annecy) ; parler des travaux du tunnel Courier (périmé dès janvier 2027) ; parler d'une aide du Grand Annecy (aucun règlement trouvé) ; donner la date du téléservice national des meublés (sources secondaires contradictoires).
+- **Ne pas refaire avant fin mars 2027**, sauf erreur ou changement de la règle sur les meublés.
 
 ### 2026-12-25 (vendredi) — Accueil : zone géographique dans le title, la description et la FAQ (8 → 9 questions)
 
@@ -3048,9 +3065,13 @@ Par ordre de priorité pour les prochains runs :
 50. **Après le run du 25/12** : (a) Item 49(b) fait. (b) **Prochain chantier : page Annecy** (jamais réécrite depuis le 09/09 ; 10 pages dédiées concurrentes vues en `extended` le 25/12, dont boondooa, cocliko, wecomeback, agence-dilo dès 990 €, teaminformatique, swat.studio), même méthode que Pays de Gex et Annemasse : réponses propres à la ville. (c) **Lundi 28/12 = recherche état de l'art** (étape 5). (d) Items 49(d) et échéances du 31/12 (40b) inchangés.
 
 
+51. **Après le run du 26/12** : (a) Item 50(b) fait. (b) **Prochain chantier : page Haute-Savoie** (cible « refonte site internet Haute-Savoie » ; réponses prix, délai et inclus encore communes aux autres villes ; concurrents vus en `extended` : letacommunication (pages par ville), agence-web-haute-savoie.fr, sj4web, developpe-mon-site, altitude-dev, bluekat, apg-web-conseil). Ensuite Lyon. (c) **Lundi 28/12 = recherche état de l'art** (étape 5) + core update de janvier + Business Hub. (d) **Début 2027** : relire la règle des meublés de tourisme (téléservice national annoncé), Q5 de la page Annecy. (e) Items 49(d) et échéances du 31/12 (40b) inchangés.
+
 ---
 
 ## Hypothèses à vérifier
+
+- **2026-12-26 — Annecy** : (1) un client réel à Annecy ou autour du lac ? Aucun n'est cité, c'est le principal manque de la page. (2) Le rendez-vous en présentiel à Annecy est-il bien possible (même question que le 25/12) ? (3) Kota fait-il des sites de réservation pour des locations saisonnières (calendrier, paiement) ? La page parle seulement d'un bouton pour réserver ou écrire.
 
 - **2026-12-25 — Accueil** : (1) Yanis valide-t-il le nouveau title « Agence web en Haute-Savoie, près de Genève » ? (2) **Contradiction à trancher** : la FAQ de l'accueil dit « tout se fait à distance » (texte d'origine, conservé), alors que des pages villes annoncent un suivi « en visio ou en présentiel ». Lequel est vrai ? (3) Position de l'accueil dans Search Console à relever vers mi-janvier.
 
@@ -3297,6 +3318,8 @@ _Ce que Yanis doit fournir — rien n'a été inventé pour combler ces trous :_
 
 ## Techniques apprises
 
+- **2026-12-26** : les pages HTML d'annecy.fr arrivent vides depuis ce run (curl et WebFetch), mais ses PDF (`/fileadmin/...`) se téléchargent avec `curl` et se lisent avec `pdftotext -layout`. Toujours lire les notes de bas de page : le 42 % néerlandais date de 2019, pas de 2022.
+
 - **2026-12-23** : le registre .ch accepte un titulaire sans adresse en Suisse, mais peut exiger d'en désigner une sous 30 jours à la demande d'une autorité suisse (SWITCH, CG art. 2.6). Une facture en devise doit porter la contre-valeur en euros et le taux (economie.gouv.fr, 05/09/2025 ; page lue via les extraits de recherche, accès direct refusé en 403). Réutilisable pour Annemasse.
 
 - **2026-12-22 — CLS et polices** : `size-adjust` + `ascent/descent-override` sur une police locale suppriment le saut de texte sans télécharger quoi que ce soit. Borner par `unicode-range` au sous-ensemble de la vraie police, sinon les flèches et symboles changent de dessin dans le rendu final. Arial et Roboto demandent presque le même ratio (écart ~1 % en Instrument Sans). Seuil Google CLS : 0,1.
@@ -3501,6 +3524,10 @@ ChatGPT / Perplexity)_
   pour toute future page avec schema structuré sur ce site.
 
 ## Historique des positions mesurées
+
+### 2026-12-26
+
+WebSearch : absent sur les 7 requêtes. En `standard` (6 requêtes), mêmes annuaires que le 25/12. « refonte site internet Haute-Savoie agence » en `extended` : letacommunication ×3, agence-web-haute-savoie.fr, sj4web, developpe-mon-site, altitude-dev, bluekat, apg-web-conseil. Aucune nouvelle donnée Search Console.
 
 ### 2026-12-25
 
