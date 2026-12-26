@@ -163,6 +163,9 @@ body.dropping #gl{outline:1px solid var(--text);outline-offset:-12px}
   .kota-foot{left:16px;right:16px;bottom:auto;top:auto;max-width:none;font-size:9.5px;position:fixed;bottom:96px;text-align:center}
   .details{left:auto;right:16px;top:14px}
   .details .panel{left:auto;right:0}
+  /* volet de réglages au-dessus de tout : la mention et les plans ne recouvrent plus les curseurs */
+  .rail{z-index:3}
+  body.sheet-open .kota-foot,body.sheet-open .shots{visibility:hidden}
 }
 </style>
 <script type="importmap">
@@ -975,7 +978,7 @@ function setLens(mm, compensate=true){
 let tween = null, activeShot = 'hero';
 function shotPose(s){
   const fov = THREE.MathUtils.degToRad(fovFor(s.mm));
-  const d = s.frame / (2*Math.tan(fov/2));
+  const d = s.frame * (innerWidth > 760 || s.frame < 2 ? 1 : 1.22) / (2*Math.tan(fov/2));
   const dir = new THREE.Vector3(...s.dir).normalize();
   const tgt = new THREE.Vector3(...s.tgt);
   return { tgt, dir, d, mm:s.mm };
@@ -1114,7 +1117,7 @@ SHOTS.forEach((s,i) => { const b = el('button',{type:'button'}); b.dataset.id = 
 addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; const n = +e.key; if (n>=1 && n<=SHOTS.length) goShot(SHOTS[n-1].id); });
 
 $('#detailsBtn').onclick = () => { const h = $('#hud'); h.hidden = !h.hidden; $('#detailsBtn').setAttribute('aria-expanded', !h.hidden); fillHud(); };
-$('#sheetToggle').onclick = () => { const r = $('#rail'); const o = r.classList.toggle('open'); $('#sheetToggle').setAttribute('aria-expanded', o); };
+$('#sheetToggle').onclick = () => { const r = $('#rail'); const o = r.classList.toggle('open'); $('#sheetToggle').setAttribute('aria-expanded', o); document.body.classList.toggle('sheet-open', o); resize(); };
 $('#resetBtn').onclick = () => { Object.assign(S, structuredClone(DEFAULTS)); controls.autoRotate = false; applyAll(); goShot('hero'); };
 $('#snapBtn').onclick = () => { renderFrame(0); $('#snapImg').src = renderer.domElement.toDataURL('image/png'); $('#snap').showModal(); };
 $('#snapClose').onclick = () => $('#snap').close();
@@ -1177,7 +1180,9 @@ function resize(){
   camera.aspect = w/h;
   // keep the bottle in the free stage: left of the rail on desktop, above the shot bar on phones
   const wide = w > 760;
-  camera.setViewOffset(w, h, wide ? 126 : 0, wide ? 0 : 56, w, h);
+  const open = !wide && $('#rail').classList.contains('open');
+  // téléphone : flacon sous les boutons d'action ; volet ouvert, il remonte dans la zone restée libre
+  camera.setViewOffset(w, h, wide ? 126 : 0, wide ? 0 : open ? Math.round(h*0.1) : Math.round(-h*0.035), w, h);
   camera.fov = fovFor(S.mm); camera.updateProjectionMatrix();
   renderer.setSize(w, h, false); composer.setSize(w, h);
   behindRT.setSize(Math.max(1, Math.round(w*DPR/2)), Math.max(1, Math.round(h*DPR/2)));
