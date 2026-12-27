@@ -48,6 +48,12 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-27 (dimanche — étape 5 non applicable) :**
+
+- Prod : `main` distant = `ec97f5b` avant run. `/`, Annecy, Lyon, sitemap (37 `<loc>`), llms.txt, robots.txt en 200.
+- Positions (WebSearch, 7 requêtes, jamais la marque) : absent partout, comme le 26/12. Cet outil ne voit pas Google.fr ; la référence reste Search Console (22/12), non consultable depuis ce run.
+- Chantier : page Haute-Savoie réécrite. Voir « Chantiers faits ».
+
 **Au 2026-12-26 (samedi — étape 5 non applicable) :**
 
 - Prod : `main` distant = `3e91334` avant run. `/` (nouveau title du 25/12), Annemasse, Annecy, Lyon, Saint-Julien, Haute-Savoie, sitemap (37 `<loc>`), llms.txt, robots.txt en 200 ; URL inconnue 404. NAP accueil : `33615802619` ×3, « Palluel » présent, ancien numéro absent.
@@ -944,6 +950,16 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-27 (dimanche) — Page Haute-Savoie réécrite, axée sur la refonte (5 → 7 questions)
+
+- **Pourquoi** : item 51(b) ; cible « refonte site internet Haute-Savoie » ; prix, délai et inclus étaient presque identiques aux pages villes.
+- **Concurrents** (`extended`) : 2 pages ouvertes. Wiizup (Viuz-en-Sallaz) : refonte 1 500-2 500 € simple, 2 500-4 500 € PME, aucun délai, aucun client nommé. agence-web-74.fr : vitrine 2 500-7 000 €, 4-8 semaines, aucun client nommé, adresse absente de la page. Vus dans les résultats seulement : 123web, weblax, agence-web-bonneville (refonte dès 490 € HT), montpc, peakcl (Savoie).
+- **Fait** (`src/data/cities.js`) : nouvelles Q garder ses positions Google, site Wix ou d'une autre agence, une page par ville ou par métier ; zone, prix, délai et refonte/création/mise à jour réécrits. La question « inclus » est retirée (liste conservée sous la question prix). Études de cas Imperium Hortis, Magnum Sécurité et HCE BTP liées. Intro et meta description refaites ; H1, title et URL inchangés. Sitemap (lastmod 2026-12-27) et llms.txt à jour.
+- **Sources lues le jour même** : Google Search Central, déplacement de site (màj 20/08/2026 : redirections gardées au moins 1 an, pas de renvoi massif vers l'accueil, quelques semaines ou plus) ; règles antispam (màj 23/11/2026, « doorway abuse ») ; aide Wix (hébergement sur ses serveurs), lue via WebFetch.
+- **Vérifs** : build OK (39 routes) ; FAQPage = texte visible (7/7) ; 1 H1, canonical exact, aucun lien interne cassé ; dateModified 2026-12-27. iPhone 13 simulé et 1280 px : aucun débordement, 0 erreur JS sur Haute-Savoie, Annemasse, Annecy, Lyon et l'accueil ; captures mobiles de 5 questions relues.
+- **Décidé de NE PAS faire** : annoncer une refonte à 790 € (jamais publié ailleurs : la refonte suit la grille du site sur-mesure, dès 1 290 €) ; citer les prix des concurrents (publicité comparative) ; ajouter des chiffres Insee sur le département (sans utilité pour le prospect).
+- **Ne pas refaire avant fin mars 2027**, sauf erreur.
 
 ### 2026-12-26 (samedi) — Page Annecy réécrite (5 → 7 questions propres à la ville)
 
@@ -3067,9 +3083,13 @@ Par ordre de priorité pour les prochains runs :
 
 51. **Après le run du 26/12** : (a) Item 50(b) fait. (b) **Prochain chantier : page Haute-Savoie** (cible « refonte site internet Haute-Savoie » ; réponses prix, délai et inclus encore communes aux autres villes ; concurrents vus en `extended` : letacommunication (pages par ville), agence-web-haute-savoie.fr, sj4web, developpe-mon-site, altitude-dev, bluekat, apg-web-conseil). Ensuite Lyon. (c) **Lundi 28/12 = recherche état de l'art** (étape 5) + core update de janvier + Business Hub. (d) **Début 2027** : relire la règle des meublés de tourisme (téléservice national annoncé), Q5 de la page Annecy. (e) Items 49(d) et échéances du 31/12 (40b) inchangés.
 
+52. **Après le run du 27/12** : (a) Item 51(b) fait pour la Haute-Savoie. (b) **Lundi 28/12 = recherche état de l'art** (étape 5) + core update de janvier + Business Hub. (c) **Prochain chantier de contenu : page Lyon** (réponses prix, délai et inclus encore communes ; concurrents vus en `extended` : pilot-in, agence33degres, point-web, unimage, comete, yellowtie, anthony-vidal, sidikoff, jalis, mindblow). Ne pas toucher aux pages pendant la core update de janvier si elle a commencé. (d) Pages encore sur l'ancien modèle : Thonon, Cluses, Chambéry, La Roche-sur-Foron, Rumilly. La nouvelle Q7 Haute-Savoie déconseille les pages villes recopiées : les nôtres doivent respecter ce conseil. (e) Items 49(d) et échéances du 31/12 (40b) inchangés.
+
 ---
 
 ## Hypothèses à vérifier
+
+- **2026-12-27 — Haute-Savoie** : (1) une refonte réelle d'un client de Haute-Savoie ? Les deux exemples cités sont sur la Côte d'Azur. (2) Kota met-il en place les redirections 301 lors d'une refonte, et est-ce inclus dans le prix ? La page explique la méthode sans dire que c'est inclus. (3) Quel prix pour refaire une page unique : 790 € ou 1 290 € ? La page dit que la refonte démarre à 1 290 €. (4) Magnum Sécurité : la refonte est-elle en ligne ?
 
 - **2026-12-26 — Annecy** : (1) un client réel à Annecy ou autour du lac ? Aucun n'est cité, c'est le principal manque de la page. (2) Le rendez-vous en présentiel à Annecy est-il bien possible (même question que le 25/12) ? (3) Kota fait-il des sites de réservation pour des locations saisonnières (calendrier, paiement) ? La page parle seulement d'un bouton pour réserver ou écrire.
 
@@ -3318,6 +3338,8 @@ _Ce que Yanis doit fournir — rien n'a été inventé pour combler ces trous :_
 
 ## Techniques apprises
 
+- **2026-12-27** : Wix a lancé un export de code pour les sites faits avec son éditeur Studio Two (support.wix.com, page en bêta, lue via WebFetch), mais les autres sites Wix restent liés à ses serveurs. Ne pas écrire « impossible » sans nuance.
+
 - **2026-12-26** : les pages HTML d'annecy.fr arrivent vides depuis ce run (curl et WebFetch), mais ses PDF (`/fileadmin/...`) se téléchargent avec `curl` et se lisent avec `pdftotext -layout`. Toujours lire les notes de bas de page : le 42 % néerlandais date de 2019, pas de 2022.
 
 - **2026-12-23** : le registre .ch accepte un titulaire sans adresse en Suisse, mais peut exiger d'en désigner une sous 30 jours à la demande d'une autorité suisse (SWITCH, CG art. 2.6). Une facture en devise doit porter la contre-valeur en euros et le taux (economie.gouv.fr, 05/09/2025 ; page lue via les extraits de recherche, accès direct refusé en 403). Réutilisable pour Annemasse.
@@ -3524,6 +3546,10 @@ ChatGPT / Perplexity)_
   pour toute future page avec schema structuré sur ce site.
 
 ## Historique des positions mesurées
+
+### 2026-12-27
+
+WebSearch : absent sur les 7 requêtes. En `standard` (6 requêtes), mêmes annuaires que le 26/12. « agence web Lyon création site internet » en `extended` : pilot-in, agence33degres, point-web, unimage, comete, yellowtie, anthony-vidal, sidikoff, jalis, mindblow. « refonte site internet Haute-Savoie agence prix délai référencement » en `extended` : 123web, wiizup ×2, agence-web-74, weblax, agence-web-bonneville, montpc, peakcl. Aucune nouvelle donnée Search Console.
 
 ### 2026-12-26
 

@@ -493,11 +493,11 @@ export const cities = [
     crossLinkLabel: "Création & refonte de site en Haute-Savoie",
     metaTitle: "Création et refonte de site internet en Haute-Savoie | Kota Studio",
     metaDescription:
-      "Agence basée à Saint-Julien-en-Genevois : création et refonte de sites vitrine et sites sur-mesure pour toute la Haute-Savoie. Livraison en 14 jours, prix fixe, révisions illimitées.",
+      "Refonte de site en Haute-Savoie dès 1 290 €, création dès 790 €, prix fixe, en 14 jours. Garder ses positions Google, quitter Wix : nos réponses.",
     h1: "Création et refonte de site internet en Haute-Savoie",
     intro:
-      "Kota Studio conçoit et refond des sites internet sur-mesure pour les entreprises, artisans et indépendants de toute la Haute-Savoie. L'agence est basée à Saint-Julien-en-Genevois : les rendez-vous se font en visio pour l'essentiel du projet, avec un présentiel possible selon votre localisation dans le département.",
-    updatedAt: "16 décembre 2026",
+      "Kota Studio refait et crée des sites internet sur-mesure pour les entreprises, artisans et indépendants de toute la Haute-Savoie. Refonte ou site complet dès 1 290 €, page unique dès 790 €, livraison en 14 jours, au même prix dans tout le département. L'agence est basée à Saint-Julien-en-Genevois.",
+    updatedAt: "27 décembre 2026",
     /* Liens contextuels affichés sous la Q1 (CityPage) : les pages dédiées,
        groupées par secteur. À tenir à jour avec le texte de la Q1. */
     localPages: [
@@ -507,34 +507,52 @@ export const cities = [
       { area: "Faucigny", slugs: ["creation-site-internet-cluses", "creation-site-internet-la-roche-sur-foron"] },
       { area: "Hors Haute-Savoie", slugs: ["creation-site-internet-pays-de-gex", "creation-site-internet-chambery", "agence-web-lyon"] },
     ],
-    /* Q4 (création / refonte / mise à jour) -> les 2 études de cas citées dans la
-       réponse (content.js > projects). Rendu par CityPage (answerLinks). */
+    /* Sources lues le 27/12/2026 : Google Search Central (déplacement de site,
+       màj 20/08/2026 ; règles antispam, màj 23/11/2026), aide Wix.
+       Q4 et Q6 : faits de content.js > projects. */
     answerLinks: {
       3: [
         { to: "/projets/imperium-hortis", label: "Cas réel : Imperium Hortis, un site existant rafraîchi sans tout recommencer" },
         { to: "/projets/magnum-securite", label: "Cas réel : Magnum Sécurité, la refonte complète d'un site daté et lent" },
       ],
+      4: [{ href: "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes?hl=fr", label: "Source : Google Search Central, déplacer un site en changeant ses adresses" }],
+      5: [
+        { href: "https://support.wix.com/en/article/exporting-or-embedding-your-wix-site-elsewhere", label: "Source : aide de Wix, exporter son site ailleurs (en anglais)" },
+        { to: "/nom-de-domaine-et-propriete-du-site", label: "Vérifier à qui appartiennent votre site et votre nom de domaine" },
+      ],
+      6: [
+        { to: "/projets/hce-btp", label: "Cas réel : HCE BTP, une page par métier pour une entreprise de travaux publics" },
+        { href: "https://developers.google.com/search/docs/essentials/spam-policies?hl=fr#doorways", label: "Source : règles de Google sur les pages satellites" },
+      ],
     },
     faqs: [
       {
         q: "Kota Studio intervient-il dans toute la Haute-Savoie ?",
-        a: "Oui. Basée à Saint-Julien-en-Genevois, Kota Studio crée et refond des sites internet pour les entreprises, artisans et indépendants de toute la Haute-Savoie, au même prix et dans le même délai quelle que soit la commune. Sept secteurs du département ont une page dédiée : Saint-Julien-en-Genevois et Annemasse (Genevois), Annecy (bassin annécien), Rumilly et l'Albanais, Thonon-les-Bains (Chablais), Cluses et la vallée de l'Arve, La Roche-sur-Foron et le Pays Rochois. Pour les autres communes (Sallanches, Évian-les-Bains, Megève…), cette page centralise les informations valables dans tout le département. Hors Haute-Savoie, l'agence couvre aussi le Pays de Gex (Ain), Chambéry et Aix-les-Bains (Savoie) et Lyon.",
+        a: "Oui. Depuis Saint-Julien-en-Genevois, Kota Studio crée et refait des sites pour toute la Haute-Savoie, au même prix et dans le même délai quelle que soit la commune. Sept secteurs du département ont une page dédiée, avec des réponses locales : Saint-Julien-en-Genevois, Annemasse, Annecy, Rumilly, Thonon-les-Bains, Cluses et La Roche-sur-Foron. Pour les autres communes (Sallanches, Évian-les-Bains, Megève…), les réponses de cette page s'appliquent.",
       },
       {
-        q: "Combien coûte un site internet en Haute-Savoie ?",
-        a: "Une landing page démarre à 790 € et un site sur-mesure complet à partir de 1 290 €, tout compris, quelle que soit la commune de Haute-Savoie où vous êtes basé. Une refonte de site existant suit la même grille tarifaire qu'un site sur-mesure, le travail de conception et de code étant comparable : le montant exact est donné après un appel de 15 minutes, sans engagement.",
+        q: "Combien coûte la refonte d'un site internet en Haute-Savoie ?",
+        a: "Chez Kota Studio, une refonte suit la même grille qu'un site sur-mesure neuf : à partir de 1 290 €. Créer une page unique (landing page) démarre à 790 €. Le prix est fixe et écrit dans le devis, avec 50 % d'acompte et le solde à la livraison. Ce qui fait monter le montant : une langue supplémentaire (+390 €), un nouveau logo (+490 €) ou des textes à réécrire (+290 €). Si vos textes et vos photos sont encore bons, on les reprend, et vous évitez cette dernière option.",
       },
       {
-        q: "Combien de temps pour une création ou une refonte de site en Haute-Savoie ?",
-        a: "14 jours du premier échange à la mise en ligne, que ce soit pour une création ou une refonte, grâce à un processus cadré en 5 étapes détaillé ci-dessous. Une refonte démarre par un audit rapide du site existant (contenu, structure, ce qui est conservé ou refait), sans rallonger ce délai dans la plupart des cas.",
+        q: "Combien de temps prend la refonte d'un site internet ?",
+        a: "14 jours entre le premier appel et la mise en ligne, comme pour une création, dans la plupart des cas. Une refonte commence par un audit rapide du site existant : ce qu'on garde, ce qu'on refait. Vous validez ensuite la maquette avant que le code commence. Pour ne pas perdre de temps, retrouvez avant l'appel vos accès au nom de domaine, à l'hébergement et à l'administration du site actuel.",
       },
       {
-        q: "Quelle est la différence entre une création et une refonte de site internet ?",
-        a: "Une création part de zéro : arborescence, design et contenu sont pensés dès le départ pour votre activité. Une refonte reprend un site existant jugé daté, lent ou mal positionné sur Google, et le reconstruit avec le même niveau de soin (design, code, structure), en conservant ce qui fonctionne déjà (contenu, images, nom de domaine) plutôt que de tout jeter. Entre les deux, une simple mise à jour suffit parfois : deux projets réels de Kota Studio montrent la différence. Le site d'un paysagiste haut de gamme de la Côte d'Azur (Imperium Hortis) a seulement été rafraîchi, sans changer de base : traduction en trois langues, nouvel en-tête, portfolio ajouté. Celui d'une société de sécurité événementielle de Cagnes-sur-Mer (Magnum Sécurité), daté, lent et peu visible sur Google, est en cours de refonte complète.",
+        q: "Refonte, création ou simple mise à jour : que choisir ?",
+        a: "Une mise à jour suffit si le site est rapide, lisible sur téléphone et que seuls les textes ou les images ont vieilli. Une refonte se justifie s'il est lent, daté ou mal placé sur Google : on le reconstruit en gardant ce qui fonctionne (textes, images, nom de domaine). Une création part de zéro. Deux projets réels montrent l'écart. Imperium Hortis, paysagiste sur la Côte d'Azur, a gardé la base de son site : trois langues, nouvel en-tête, portfolio ajouté. Magnum Sécurité, société de sécurité événementielle à Cagnes-sur-Mer, avait un site daté, lent et peu visible hors de sa ville : la refonte complète est en cours.",
       },
       {
-        q: "Qu'est-ce qui est inclus dans un projet Kota Studio ?",
-        a: "Un site 100% codé sur-mesure (aucun template), un design responsive pensé mobile en premier, un espace admin pour modifier le contenu vous-même, l'optimisation des performances et des révisions illimitées jusqu'à validation. Une refonte inclut les mêmes garanties, en plus d'une reprise de vos contenus existants quand ils sont valables.",
+        q: "Comment refaire son site sans perdre ses positions sur Google ?",
+        a: "Gardez les mêmes adresses de pages quand c'est possible. Sinon, redirigez chaque ancienne adresse vers la page équivalente du nouveau site, avec une redirection permanente (301). Google recommande de conserver ces redirections au moins un an et déconseille d'envoyer toutes les anciennes pages vers l'accueil, ce qu'il peut traiter comme une page introuvable. Avant de commencer, listez vos pages actuelles et repérez dans Search Console celles qui amènent des visites : ce sont elles qu'il ne faut pas supprimer. Des variations temporaires de classement restent normales, et Google parle de quelques semaines ou plus pour un site de taille moyenne. Personne ne peut garantir une position.",
+      },
+      {
+        q: "Peut-on refaire un site créé par une autre agence ou avec Wix ?",
+        a: "Oui, à condition d'avoir la main sur le nom de domaine : c'est lui qui permet de garder votre adresse et vos visiteurs. Pour Magnum Sécurité, Kota Studio a par exemple repris en main le nom de domaine et l'hébergement en plus du site. Avec Wix, le site lui-même ne se déplace généralement pas : Wix indique qu'il doit rester hébergé sur ses serveurs. On reconstruit donc les pages, en reprenant vos textes et vos images, puis on branche votre nom de domaine sur le nouveau site. Ne résiliez pas l'ancien contrat avant que le nouveau site soit en ligne.",
+      },
+      {
+        q: "Faut-il une page par ville quand on travaille dans toute la Haute-Savoie ?",
+        a: "Seulement si vous avez quelque chose de différent à dire pour chaque ville : un chantier réalisé sur place, des délais, une règle locale. Recopier la même page en changeant le nom de la commune est risqué : Google classe dans ses pratiques abusives les pages créées pour se placer sur des recherches presque identiques. Commencez plutôt par une page par métier ou par service, avec vos communes d'intervention et des photos de vrais chantiers. C'est la structure du site de HCE BTP, dans le Jura et l'Ain : une page par métier et une galerie avant / après.",
       },
     ],
   },
