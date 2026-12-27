@@ -3551,6 +3551,8 @@ ChatGPT / Perplexity)_
 
 WebSearch : absent sur les 7 requêtes. En `standard` (6 requêtes), mêmes annuaires que le 26/12. « agence web Lyon création site internet » en `extended` : pilot-in, agence33degres, point-web, unimage, comete, yellowtie, anthony-vidal, sidikoff, jalis, mindblow. « refonte site internet Haute-Savoie agence prix délai référencement » en `extended` : 123web, wiizup ×2, agence-web-74, weblax, agence-web-bonneville, montpc, peakcl. Aucune nouvelle donnée Search Console.
 
+Après déploiement (`0f9476c`) : page Haute-Savoie en prod avec « 27 décembre 2026 » et FAQPage ; sitemap à jour ; `/`, Annecy, Annemasse, llms.txt en 200, URL inconnue 404. IndexNow (page, sitemap, llms.txt) : HTTP 200.
+
 ### 2026-12-26
 
 WebSearch : absent sur les 7 requêtes. En `standard` (6 requêtes), mêmes annuaires que le 25/12. « refonte site internet Haute-Savoie agence » en `extended` : letacommunication ×3, agence-web-haute-savoie.fr, sj4web, developpe-mon-site, altitude-dev, bluekat, apg-web-conseil. Aucune nouvelle donnée Search Console.
