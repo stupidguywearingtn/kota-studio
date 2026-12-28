@@ -3577,6 +3577,8 @@ ChatGPT / Perplexity)_
 
 WebSearch : absent sur les 7 requêtes. En `standard` (6 requêtes), surtout des annuaires et des profils (118712, Infomaniak partenaires, Malt, La Fabrique du Net, Aladom), plus lucasfonseque ; un nouveau venu, kolonell.com, sur « refonte site internet Haute-Savoie ». « agence web Lyon » en `extended` : tool-advisor, novius, akaru, digitalunicorn, point-web, palmsquare, evolyon, alteo, agence-web-lyon.fr. Aucune nouvelle donnée Search Console.
 
+Après déploiement (`e9c7a44`) : page Lyon en prod avec « 28 décembre 2026 » et FAQPage ; page IA avec le nouveau lien Google ; sitemap à jour ; `/`, Annecy, llms.txt en 200, URL inconnue 404. IndexNow (2 pages, sitemap, llms.txt) : HTTP 200.
+
 ### 2026-12-27
 
 WebSearch : absent sur les 7 requêtes. En `standard` (6 requêtes), mêmes annuaires que le 26/12. « agence web Lyon création site internet » en `extended` : pilot-in, agence33degres, point-web, unimage, comete, yellowtie, anthony-vidal, sidikoff, jalis, mindblow. « refonte site internet Haute-Savoie agence prix délai référencement » en `extended` : 123web, wiizup ×2, agence-web-74, weblax, agence-web-bonneville, montpc, peakcl. Aucune nouvelle donnée Search Console.
