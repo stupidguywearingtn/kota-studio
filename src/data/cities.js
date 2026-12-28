@@ -188,41 +188,57 @@ export const cities = [
     cityName: "Lyon",
     badge: "Lyon",
     crossLinkLabel: "Agence web à Lyon",
-    /* Liens optionnels affichés sous la Q1 (CityPage) : étude de cas réelle
-       dans l'agglomération (content.js > projects : markus-immobilier). */
-    firstAnswerLinks: [
-      {
-        to: "/projets/markus-immobilier",
-        label: "Un site livré aux portes de Lyon : Markus Immobilier, agence immobilière à Villeurbanne (étude de cas)",
-      },
-    ],
     metaTitle: "Agence web à Lyon | Kota Studio",
     metaDescription:
-      "Sites vitrine et sites sur-mesure pour les entreprises de Lyon, conçus par une agence basée en Haute-Savoie : prix fixes, livraison en 14 jours, révisions illimitées.",
+      "Site internet à Lyon dès 790 €, prix fixe, livré en 14 jours. Client à Villeurbanne, commerce dans la ZTL, recherche par arrondissement : nos réponses.",
     h1: "Agence web à Lyon",
     intro:
-      "Kota Studio conçoit des sites internet sur-mesure pour les entreprises, commerces et indépendants de Lyon et de son agglomération. L'agence est basée à Saint-Julien-en-Genevois, à environ 1h30 de route de Lyon : les rendez-vous se font en visio, avec un présentiel possible si besoin.",
-    updatedAt: "16 septembre 2026",
+      "Kota Studio crée des sites internet et des boutiques en ligne sur-mesure pour les commerces, artisans et indépendants de Lyon et de son agglomération. Dès 790 € pour une page, dès 1 290 € pour un site complet, livré en 14 jours. L'agence est à Saint-Julien-en-Genevois, à environ 1h30 de route : le projet se suit en visio, avec un rendez-vous en présentiel possible si besoin.",
+    updatedAt: "28 décembre 2026",
+    /* Q1 : guide de choix. Q4 et Q6 : faits de content.js > projects.
+       Q5 : lue le 28/12/2026 sur deux pages de la Métropole de Lyon
+       (assouplissement de la ZTL au 09/12/2026). À relire chaque trimestre. */
+    firstAnswerLinks: [
+      { to: "/comment-choisir-une-agence-web", label: "Les questions à poser à une agence avant de signer" },
+    ],
+    answerLinks: {
+      3: [{ to: "/projets/markus-immobilier", label: "Voir l'étude de cas : Markus Immobilier, à Villeurbanne" }],
+      4: [
+        { href: "https://mobilites.grandlyon.com/presquile-les-acces", label: "Source : Métropole de Lyon, les accès à la Presqu'île" },
+        { href: "https://www.grandlyon.com/actualite/de-nouvelles-mesures-pour-sauver-les-commerces-et-rouvrir-la-presquile", label: "Source : Métropole de Lyon, les nouveaux horaires depuis le 9 décembre 2026" },
+        { to: "/projets/tel-and-cash", label: "Cas réel : Tel & Cash, vente en ligne et retrait gratuit en boutique" },
+      ],
+      5: [{ href: "https://support.google.com/business/answer/7091?hl=fr", label: "Source : Google, comment améliorer son classement local" }],
+      6: [{ to: "/site-internet-location-ou-achat", label: "Location ou achat d'un site : le guide complet" }],
+    },
     faqs: [
       {
-        q: "Kota Studio a-t-il une agence à Lyon ?",
-        a: "Non : l'agence est basée à Saint-Julien-en-Genevois, à environ 1h30 de route de Lyon. Le suivi de projet se fait en visio du premier appel à la livraison, avec un rendez-vous en présentiel possible si votre activité le demande. Sur un projet de site internet, la distance géographique n'a pas d'impact sur la qualité du travail livré.",
-      },
-      {
-        q: "Pourquoi choisir une agence de Haute-Savoie plutôt qu'une agence lyonnaise ?",
-        a: "Lyon compte de nombreuses agences web bien installées, et c'est un argument légitime à considérer. La différence chez Kota Studio : un prix fixe annoncé dès le départ (pas seulement \"sur devis\"), un délai de 14 jours tenu par un process cadré en 5 étapes, et un seul interlocuteur du premier appel à la mise en ligne plutôt qu'un chef de projet qui répartit le travail dans une équipe.",
+        q: "Quelle agence web choisir à Lyon ?",
+        a: "Choisissez une agence qui montre des sites réellement en ligne, affiche ses prix et vous dit qui fera le travail. L'offre est très large à Lyon : demandez à chacune ce que le prix comprend, le délai écrit dans le devis et à quel nom sera le nom de domaine. Kota Studio n'a pas de bureau à Lyon. Si vous tenez à des réunions régulières sur place, une agence lyonnaise vous conviendra mieux. Si vous cherchez un prix fixe et une seule personne du premier appel à la mise en ligne, Yanis Ouammou, la distance ne change rien au travail livré.",
       },
       {
         q: "Combien coûte un site internet à Lyon ?",
-        a: "Une landing page démarre à 790 € et un site sur-mesure complet à partir de 1 290 €, tout compris, quel que soit votre secteur d'activité. Le montant exact dépend du nombre de pages et des options choisies : un devis précis est donné après un appel de 15 minutes, sans engagement.",
+        a: "Chez Kota Studio, une landing page démarre à 790 € et un site sur-mesure complet à 1 290 €, au même prix à Lyon qu'en Haute-Savoie. Le montant exact dépend du nombre de pages et des options, pas de votre arrondissement ni de votre secteur. Un devis à prix fixe est donné après un appel de 15 minutes, sans engagement. Une boutique en ligne se chiffre sur devis.",
       },
       {
-        q: "Combien de temps pour un site internet à Lyon ?",
-        a: "14 jours du premier échange à la mise en ligne, avec un processus cadré en 5 étapes détaillé ci-dessous. Ce délai ne dépend pas de la ville du client : il dépend du cadrage initial du projet et de la rapidité des retours.",
+        q: "Combien de temps faut-il pour créer un site internet à Lyon ?",
+        a: "14 jours du premier échange à la mise en ligne, en 5 étapes détaillées ci-dessous. Le travail à distance n'allonge pas ce délai : la maquette se valide en visio, avant la moindre ligne de code. Ce qui peut le rallonger, ce sont des textes, des photos ou des validations qui tardent.",
       },
       {
-        q: "Qu'est-ce qui est inclus dans un projet Kota Studio ?",
-        a: "Un site 100% codé sur-mesure (aucun template), un design responsive pensé mobile en premier, un espace admin pour modifier le contenu vous-même, l'optimisation des performances et des révisions illimitées jusqu'à validation.",
+        q: "Kota Studio a-t-il déjà travaillé avec une entreprise de l'agglomération lyonnaise ?",
+        a: "Oui : Markus Immobilier, une agence immobilière de Villeurbanne, dont le site est en ligne. Elle voulait attirer des propriétaires vendeurs, pas seulement afficher des annonces. Kota Studio a créé un outil d'estimation en 5 étapes qui compare le bien aux ventes réelles publiées par l'État et envoie un rapport PDF, des pages par quartier et un blog. D'après l'agence, le site lui a déjà apporté un client, et 3 à 5 personnes l'ont trouvée par ChatGPT et les IA (point fait fin octobre 2026).",
+      },
+      {
+        q: "Mon commerce est dans la ZTL de la Presqu'île : que doit indiquer mon site ?",
+        a: "Quand et comment venir, avec les horaires à jour. Depuis le 9 décembre 2026, la zone à trafic limité est ouverte à tous les véhicules du lundi au vendredi de 6 h à 20 h. L'accès reste réservé aux véhicules autorisés la nuit, le week-end et les jours fériés (Métropole de Lyon). Un client qui a gardé l'ancienne règle en tête peut donc renoncer à venir pour rien. Affichez sur votre page contact les horaires d'accès en voiture, le parking et l'arrêt de métro les plus proches : les parkings de la Presqu'île restent accessibles à tous. Pour le samedi, proposez de réserver ou de commander en ligne avant de passer. Ces horaires ont déjà changé : vérifiez-les avant de publier.",
+      },
+      {
+        q: "Faut-il une page par arrondissement pour être trouvé sur Google à Lyon ?",
+        a: "Non, sauf si vous avez quelque chose de différent à dire sur chacun. Pour les résultats de la carte, Google s'appuie sur la pertinence, la distance et la notoriété : une page « 6e arrondissement » ne rapproche pas votre adresse du client. Commencez par une fiche Google complète, des avis réguliers et une page par service, avec votre quartier écrit en toutes lettres. Une page de quartier devient utile quand elle contient de vraies informations locales, comme des prix de vente pour une agence immobilière. Personne ne peut garantir une première place, surtout dans une ville aussi concurrentielle.",
+      },
+      {
+        q: "Site à 0 € avec abonnement ou site acheté, comment comparer ?",
+        a: "Comparez le coût total sur la même durée, pas le prix de départ. Exemple purement arithmétique : 100 € par mois pendant 36 mois font 3 600 €, même si la création est affichée à 0 €. Pour un site acheté, ajoutez au prix de création le nom de domaine, l'hébergement et la maintenance éventuelle. Demandez aussi, par écrit, ce que vous gardez si vous arrêtez de payer : le site, les textes, le nom de domaine. Chez Kota Studio, vous payez la création en deux fois, 50 % à la commande et 50 % à la livraison.",
       },
     ],
   },

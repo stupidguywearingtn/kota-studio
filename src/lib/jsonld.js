@@ -518,7 +518,9 @@ export const AI_VISIBILITY_PATH = "/apparaitre-dans-chatgpt-et-ia-site-local";
    mais tous les exemples sont américains → écrit « villes américaines » /
    « portent sur les États-Unis ». Les faits "propres au studio" sont vérifiables dans le dépôt
    (robots.txt, sitemap, llms.txt, JSON-LD, pré-rendu). Aucune promesse de
-   citation par une IA. */
+   citation par une IA. Q2 réécrite le 2026-12-28 : Google a supprimé la page
+   « AI features » le 02/12/2026 (redirigée vers le guide « AI optimization »,
+   màj 09/12/2026, relu ce jour). */
 export const aiVisibilityFaqs = [
   {
     q: "Comment apparaître dans les réponses de ChatGPT et des IA quand on a une entreprise locale ?",
@@ -526,7 +528,7 @@ export const aiVisibilityFaqs = [
   },
   {
     q: "Faut-il un fichier ou un balisage spécial pour apparaître dans les AI Overviews de Google ?",
-    a: "Non. Selon la documentation officielle de Google (mise à jour le 10 décembre 2025), il n'y a pas d'exigence supplémentaire pour apparaître dans les AI Overviews ou l'AI Mode, ni de fichier, de texte « IA » ou de schema.org spécifique à ajouter. Il faut qu'une page soit indexée et éligible à l'affichage avec un extrait dans Google Search. Les données structurées restent utiles à condition de correspondre au texte visible de la page.",
+    a: "Non. Selon le guide officiel de Google (mis à jour le 9 décembre 2026), il n'y a ni fichier « IA », ni balisage schema.org spécial à ajouter pour apparaître dans les AI Overviews ou l'AI Mode. Google précise qu'il ignore les fichiers llms.txt : ils n'aident pas et ne nuisent pas. Deux conditions comptent : la page doit être indexée et pouvoir s'afficher avec un extrait dans la recherche, et le site doit être inclus dans les fonctionnalités d'IA générative, un réglage de Search Console. Les données structurées ne sont pas obligatoires pour l'IA, mais restent utiles pour les résultats enrichis.",
   },
   {
     q: "Faut-il autoriser les robots d'OpenAI dans le fichier robots.txt ?",
@@ -1357,7 +1359,7 @@ export const GUIDE_DATES = {
   [REFONTE_SIGNS_PATH]: { published: "2026-09-27", updated: "27 septembre 2026" },
   [CUSTOM_VS_CMS_PATH]: { published: "2026-09-29", updated: "29 septembre 2026" },
   [SITE_PAGES_PATH]: { published: "2026-09-30", updated: "30 septembre 2026" },
-  [AI_VISIBILITY_PATH]: { published: "2026-10-01", updated: "21 décembre 2026" },
+  [AI_VISIBILITY_PATH]: { published: "2026-10-01", updated: "28 décembre 2026" },
   [DOMAIN_OWNERSHIP_PATH]: { published: "2026-10-02", updated: "2 octobre 2026" },
   [SOCIAL_VS_SITE_PATH]: { published: "2026-10-05", updated: "5 octobre 2026" },
   [ARTISAN_SITE_PATH]: { published: "2026-11-17", updated: "17 novembre 2026" },

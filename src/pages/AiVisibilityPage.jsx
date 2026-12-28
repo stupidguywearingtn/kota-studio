@@ -133,12 +133,12 @@ export default function AiVisibilityPage() {
               {i === 1 && (
                 <p className="mt-4 text-sm">
                   <a
-                    href="https://developers.google.com/search/docs/appearance/ai-features"
+                    href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=fr"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-semibold text-or hover:underline"
                   >
-                    Source : documentation Google sur les fonctionnalités IA →
+                    Source : guide Google sur l'IA générative dans la recherche →
                   </a>
                 </p>
               )}

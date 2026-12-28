@@ -48,6 +48,13 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-28 (lundi — recherche du lundi faite) :**
+
+- Prod : `main` distant = `498cfc4` avant run. `/`, Lyon, Haute-Savoie, Saint-Julien, sitemap, llms.txt, robots.txt en 200 ; URL inconnue 404. NAP accueil : `33615802619` ×3, « Palluel » présent, ancien numéro absent.
+- Positions (WebSearch, 7 requêtes, jamais la marque) : absent partout, comme le 27/12. Cet outil ne voit pas Google.fr ; la référence reste Search Console (22/12), non consultable depuis ce run.
+- Core update de janvier 2027 : toujours au stade « Information » (annonce du 16/12), pas commencée, donc pages modifiables.
+- Chantier : page Lyon réécrite, et Q2 de la page IA corrigée. Voir « Chantiers faits ».
+
 **Au 2026-12-27 (dimanche — étape 5 non applicable) :**
 
 - Prod : `main` distant = `ec97f5b` avant run. `/`, Annecy, Lyon, sitemap (37 `<loc>`), llms.txt, robots.txt en 200.
@@ -950,6 +957,17 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-28 (lundi) — Page Lyon réécrite (5 → 7 questions propres à la ville) + Q2 de la page IA corrigée
+
+- **Pourquoi** : item 52(c) ; page inchangée depuis le 16/09 (sauf le lien Markus), prix, délai et inclus identiques aux autres villes.
+- **Concurrents** (`extended`) : 2 pages lues via WebFetch. foch.agency (Lyon 6e) : 5 pages 1 099 € HT, environ 6 semaines, exemples anonymes. digitalunicorn.fr : vitrine dès 1 500 €, 3 semaines, clients nommés. Vus dans les résultats seulement : agence-dilo dès 990 €, ixagence dès 590 €, websaas, devexia dès 199 €, meilleur-site-web (990 € + 79 €/mois), novius, akaru, alteo, evolyon, palmsquare. Plusieurs offres lyonnaises sont par abonnement.
+- **Fait** (`src/data/cities.js`) : nouvelles Q client réel dans l'agglomération (Markus Immobilier), ZTL de la Presqu'île, page par arrondissement, abonnement ou achat ; choix de l'agence, prix et délai réécrits. Les Q « agence à Lyon ? » et « pourquoi la Haute-Savoie ? » sont fondues dans la Q1 ; la Q « inclus » est retirée (liste conservée sous la question prix). Intro et meta description refaites ; H1, title et URL inchangés. Sitemap (lastmod 2026-12-28) et llms.txt à jour.
+- **Page IA, Q2** : Google a supprimé la page « AI features » le 02/12 (301 vers le guide « AI optimization », màj 09/12). Texte, lien et date mis à jour : llms.txt ignoré par Google, page indexée avec extrait, site inclus dans le réglage Search Console.
+- **Sources lues le jour même** : mobilites.grandlyon.com/presquile-les-acces et l'actualité grandlyon.com du 30/11 (màj 09/12) : ZTL ouverte à tous du lundi au vendredi 6 h-20 h depuis le 09/12 ; guide Google en français.
+- **Vérifs** : build OK (39 routes) ; FAQPage = texte visible (7/7 sur les 2 pages) ; 1 H1, canonical exact, aucun lien interne cassé. iPhone 13 simulé et 1280 px : aucun débordement, 0 erreur JS sur Lyon, page IA, Annecy et l'accueil ; captures mobiles de 4 questions de Lyon relues.
+- **Décidé de NE PAS faire** : parler de la rue Grenette (sources contradictoires sur sa réouverture effective) ; parler du fonds d'urgence de la Métropole (dépenses jusqu'au 31/12, rien trouvé sur les sites internet) ; citer les prix des concurrents ; dire que Kota revient moins cher qu'un abonnement (coût annuel du domaine et de l'hébergement inconnu).
+- **Ne pas refaire avant fin mars 2027**, sauf erreur ou changement des horaires de la ZTL.
 
 ### 2026-12-27 (dimanche) — Page Haute-Savoie réécrite, axée sur la refonte (5 → 7 questions)
 
@@ -3087,7 +3105,11 @@ Par ordre de priorité pour les prochains runs :
 
 ---
 
+53. **Après le run du 28/12** : (a) Item 52(c) fait. (b) **Début janvier : échéances du 31/12** (items 40b, 44c, 49d) : règlements d'aide de Rumilly, Pays du Mont-Blanc, Chamonix et Annemasse, puis seuils de TVA 2027. C'est le prochain chantier dès le 01/01, car ces pages peuvent devenir fausses. (c) D'ici là, pages sur l'ancien modèle : Thonon, Cluses, Chambéry, La Roche-sur-Foron, Rumilly. Pas de réécriture si la core update de janvier a commencé (corrections factuelles permises). (d) **Lundi 04/01 = recherche état de l'art**. (e) ZTL de Lyon (Q5) : relire chaque trimestre, les horaires ont changé en 2026.
+
 ## Hypothèses à vérifier
+
+- **2026-12-28 — Lyon** : (1) Un avis ou une phrase de Markus Immobilier à publier ? C'est le seul client de l'agglomération lyonnaise. (2) Que paie un client chaque année après la livraison (domaine, hébergement), et à qui ? Sans ce chiffre, impossible de comparer honnêtement avec les abonnements vendus à Lyon. (3) Le rendez-vous en présentiel à Lyon est-il vraiment possible ? (4) **Search Console → Paramètres → « Search generative AI »** : vérifier que le site est inclus, Google en fait maintenant une condition écrite pour les AI Overviews. Relever aussi le rapport « Generative AI » (clics disponibles depuis le 01/12 d'après une source secondaire).
 
 - **2026-12-27 — Haute-Savoie** : (1) une refonte réelle d'un client de Haute-Savoie ? Les deux exemples cités sont sur la Côte d'Azur. (2) Kota met-il en place les redirections 301 lors d'une refonte, et est-ce inclus dans le prix ? La page explique la méthode sans dire que c'est inclus. (3) Quel prix pour refaire une page unique : 790 € ou 1 290 € ? La page dit que la refonte démarre à 1 290 €. (4) Magnum Sécurité : la refonte est-elle en ligne ?
 
@@ -3219,6 +3241,8 @@ _Ce que Yanis doit fournir — rien n'a été inventé pour combler ces trous :_
 
 ## Erreurs commises et corrigées
 
+- **2026-12-28** : la Q2 de la page IA citait une documentation Google du 10/12/2025, supprimée le 02/12/2026. Le run du 21/12 avait modifié cette page sans contrôler ce lien. Corrigé. Leçon : le lundi, lire developers.google.com/search/updates et comparer aux liens Google cités sur le site.
+
 - **2026-12-23** : le journal du 20/11 concluait qu'aucune agence n'avait de page dédiée au Pays de Gex. **C'est faux** : au moins 8 en ont une (codecircle dès 1 500 €, zkstudios, codegraphique, wpop, kreaxion, apg-web-conseil, supaco-digital, creation-site-internet-paysdegex.com). Même constat pour Saint-Julien (boondooa, abc-idea, netivia, websaas dès 249 €, v-web, amj74, webfrance dès 999 €, dieupart, altitude-dev). Cause : le mode `standard` de WebSearch ne remonte presque que des annuaires. Les conclusions « SERP faible » écrites pour les autres villes sont donc douteuses. Leçon : évaluer la concurrence en mode `extended`.
 
 - **2026-12-22** : les runs de décembre demandaient encore à Yanis « Search Console (TXT DNS OVH) » alors que le TXT est publié depuis le 11/11 (vérifié et noté à l'époque, puis perdu de vue). Consigne trompeuse : elle envoyait Yanis chez OVH pour rien alors qu'il reste un clic « Valider ». Corrigé en tête de journal. Leçon : revérifier dans le DNS avant de répéter une demande, ne pas recopier la phrase de la veille.
@@ -3337,6 +3361,8 @@ _Ce que Yanis doit fournir — rien n'a été inventé pour combler ces trous :_
 ---
 
 ## Techniques apprises
+
+- **2026-12-28 (lundi)** : (1) **Guide Google « AI optimization »** (developers.google.com/search/docs/fundamentals/ai-optimization-guide, màj 09/12/2026) : remplace la page « AI features ». Conditions : page indexée avec extrait, site inclus dans les fonctions d'IA générative de Search Console. llms.txt ignoré par Google, sans effet ni positif ni négatif ; données structurées non requises pour l'IA. **Applicable** : Q2 corrigée ; llms.txt reste utile au mieux pour d'autres services, ne pas y passer trop de temps. (2) **Core update de janvier 2027** : pas commencée (status.search.google.com, lu ce jour). (3) **Business Hub** (aide OpenAI, « Updated: 4 days ago ») : toujours certaines fiches hors des États-Unis, sans liste de pays ; OpenAI cite en plus Cloudflare comme méthode de vérification. Q4 de la page IA toujours exacte. (4) Études de citations locales (Rankry, nov. 2026, et d'autres) : éditeurs, données américaines, chiffres contradictoires entre elles ; non reprises sur le site.
 
 - **2026-12-27** : Wix a lancé un export de code pour les sites faits avec son éditeur Studio Two (support.wix.com, page en bêta, lue via WebFetch), mais les autres sites Wix restent liés à ses serveurs. Ne pas écrire « impossible » sans nuance.
 
@@ -3546,6 +3572,10 @@ ChatGPT / Perplexity)_
   pour toute future page avec schema structuré sur ce site.
 
 ## Historique des positions mesurées
+
+### 2026-12-28
+
+WebSearch : absent sur les 7 requêtes. En `standard` (6 requêtes), surtout des annuaires et des profils (118712, Infomaniak partenaires, Malt, La Fabrique du Net, Aladom), plus lucasfonseque ; un nouveau venu, kolonell.com, sur « refonte site internet Haute-Savoie ». « agence web Lyon » en `extended` : tool-advisor, novius, akaru, digitalunicorn, point-web, palmsquare, evolyon, alteo, agence-web-lyon.fr. Aucune nouvelle donnée Search Console.
 
 ### 2026-12-27
 
