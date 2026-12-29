@@ -248,31 +248,63 @@ export const cities = [
     badge: "Thonon-les-Bains · Chablais",
     metaTitle: "Création de site internet à Thonon-les-Bains et dans le Chablais | Kota Studio",
     metaDescription:
-      "Sites sur-mesure pour les entreprises de Thonon-les-Bains, Évian et du Chablais : prix fixe dès 790 €, livraison en 14 jours, révisions illimitées. Agence basée en Haute-Savoie.",
+      "Site internet à Thonon-les-Bains dès 790 €, prix fixe, livré en 14 jours. Touristes du Léman, clientèle suisse, meublé de tourisme : nos réponses.",
     h1: "Création de site internet à Thonon-les-Bains",
     intro:
-      "Kota Studio conçoit des sites internet sur-mesure pour les entreprises, artisans, commerces et indépendants de Thonon-les-Bains et du Chablais (Évian-les-Bains, Publier, Sciez, Douvaine, vallées d'Abondance et d'Aulps). L'agence est basée à Saint-Julien-en-Genevois, à environ 45 km de Thonon : le suivi se fait en visio, avec un rendez-vous en présentiel possible si besoin.",
-    updatedAt: "18 novembre 2026",
+      "Kota Studio crée des sites internet et des boutiques en ligne sur-mesure pour les commerces, artisans et indépendants de Thonon-les-Bains et du Chablais : Évian-les-Bains, Publier, Sciez, Douvaine, vallées d'Abondance et d'Aulps. Dès 790 € pour une page, dès 1 290 € pour un site complet, livré en 14 jours. L'agence est à Saint-Julien-en-Genevois, à un peu moins d'une heure de route.",
+    updatedAt: "29 décembre 2026",
+    /* Q1 : étude de cas réelle (content.js > projects). */
+    firstAnswerLinks: [
+      { to: "/projets/hce-btp", label: "Cas réel : HCE BTP, travaux publics dans le Jura et l'Ain, première demande de devis en 2 jours" },
+    ],
+    /* Sources lues le 29/12/2026 : Guide partenaires 2026 des offices de
+       Thonon et Destination Léman (p. 5 : 43,3 % de touristes étrangers, dont
+       Suisse 41 %, Allemagne 4 %, Italie 3 %, du 01/01 au 17/10/2025 ; p. 10 :
+       Apidae ; p. 17 : adhésion annuelle 2026) ; Insee Analyses ARA n° 145
+       (13 652 frontaliers sur 39 812 actifs occupés, 2018) ; portail
+       thonon.taxesejour.fr (numéro national « premier trimestre 2027 » : à
+       relire au printemps 2027). */
+    answerLinks: {
+      3: [
+        { href: "https://www.thonon-leman-tourisme.com/app/uploads/2026/08/guide-partenaire-2026.pdf", label: "Source : offices de tourisme de Thonon et Destination Léman, guide partenaires 2026 (PDF)" },
+        { to: "/projets/imperium-hortis", label: "Cas réel : Imperium Hortis, un site traduit en trois langues" },
+      ],
+      4: [{ href: "https://www.insee.fr/fr/statistiques/6444379", label: "Source : Insee, travailleurs frontaliers vers la Suisse (données 2018)" }],
+      6: [{ href: "https://thonon.taxesejour.fr/portail/homepage-declaloc", label: "Source : Commune de Thonon-les-Bains, déclaration des meublés de tourisme" }],
+      7: [{ to: "/projets/markus-immobilier", label: "Cas réel : Markus Immobilier, trouvée par des clients dans ChatGPT" }],
+    },
     faqs: [
       {
-        q: "Kota Studio a-t-il un bureau à Thonon-les-Bains ?",
-        a: "Non : Kota Studio est basé à Saint-Julien-en-Genevois, à environ 45 km et un peu moins d'une heure de route de Thonon-les-Bains. Les clients du Chablais sont suivis en visio pour l'essentiel du projet, avec un rendez-vous en présentiel possible si votre activité le demande. Vous avez un seul interlocuteur du premier appel à la mise en ligne.",
+        q: "Quelle agence web choisir à Thonon-les-Bains ?",
+        a: "Choisissez une agence qui montre des sites réellement en ligne, affiche ses prix et dit où elle est installée. Une page « agence web à Thonon » ne prouve pas qu'il y a un bureau à Thonon : cherchez l'adresse dans les mentions légales. Kota Studio n'en a pas sur place : le studio est à Saint-Julien-en-Genevois, à environ 45 km. Le projet se suit en visio, avec un rendez-vous en présentiel possible si besoin, et vous parlez à la même personne, Yanis Ouammou, du premier appel à la mise en ligne.",
       },
       {
         q: "Combien coûte un site internet à Thonon-les-Bains ?",
-        a: "Une landing page démarre à 790 € et un site sur-mesure complet à partir de 1 290 €, tout compris, que vous soyez à Thonon, à Évian ou ailleurs dans le Chablais. Le montant exact dépend du nombre de pages et des options choisies : un devis à prix fixe est donné après un appel de 15 minutes, sans engagement.",
+        a: "Chez Kota Studio, une landing page démarre à 790 € et un site sur-mesure complet à 1 290 €. Chaque langue supplémentaire coûte 390 €. Le montant exact dépend du nombre de pages et des options : un devis à prix fixe est donné après un appel de 15 minutes, sans engagement.",
       },
       {
         q: "Combien de temps faut-il pour créer un site internet à Thonon ?",
-        a: "14 jours du premier échange à la mise en ligne, avec un processus cadré en 5 étapes détaillé ci-dessous. Si votre activité est saisonnière, l'idéal est de lancer le projet quelques semaines avant l'ouverture de la saison, pour que le site soit en ligne et à jour quand les clients commencent à chercher.",
+        a: "14 jours du premier échange à la mise en ligne, en 5 étapes détaillées ci-dessous, si vos textes, photos et validations arrivent vite. Au bord du Léman, le pic de fréquentation de 2025 est tombé la semaine du 2 août. Pour une activité d'été, lancez donc le projet en hiver ou au début du printemps : Google a besoin de temps pour découvrir et classer un nouveau site.",
       },
       {
-        q: "Mon activité dépend de la saison touristique (lac Léman, Évian, stations du Chablais) : que doit faire mon site ?",
-        a: "Il doit répondre en quelques secondes aux trois questions d'un visiteur de passage : êtes-vous ouvert en ce moment, où êtes-vous, comment réserver ou vous appeler. Concrètement : horaires et périodes d'ouverture visibles dès l'accueil, bouton d'appel ou de réservation accessible au pouce sur mobile, et un espace admin pour mettre à jour vous-même les horaires d'une saison à l'autre. Si une partie de votre clientèle est suisse ou étrangère, une langue supplémentaire est proposée en option (+390 €).",
+        q: "Que doit prévoir mon site pour les touristes du Léman ?",
+        a: "Trois réponses visibles dès l'accueil : êtes-vous ouvert, où êtes-vous, comment réserver ou appeler. Pensez d'abord aux Suisses : autour de Thonon, Sciez, Douvaine et Yvoire, 43 % des touristes venaient de l'étranger en 2025, et la Suisse arrive loin devant, avec 41 % de ces visiteurs étrangers, contre 4 % pour l'Allemagne et 3 % pour l'Italie (offices de tourisme, du 1er janvier au 17 octobre 2025). Un numéro au format international (+33) et des horaires de saison à jour passent donc avant la traduction. Si vous accueillez aussi des visiteurs qui ne lisent pas le français, l'anglais est la première langue à ajouter.",
       },
       {
-        q: "Qu'est-ce qui est inclus dans un projet Kota Studio ?",
-        a: "Un site 100% codé sur-mesure (aucun template), un design responsive pensé mobile en premier, un espace admin pour modifier le contenu vous-même, l'optimisation des performances et des révisions illimitées jusqu'à validation.",
+        q: "Mes clients habitent le Chablais et travaillent en Suisse : qu'est-ce que ça change pour mon site ?",
+        a: "Ils vous contacteront surtout en dehors de leurs heures de travail : votre site doit prendre les demandes quand vous êtes fermé. Dans Thonon Agglomération, 34 % des personnes en emploi travaillaient en Suisse en 2018, soit 13 652 personnes (Insee). Concrètement : un formulaire court ou un bouton WhatsApp utilisable depuis un téléphone, vos horaires du soir et du samedi bien visibles, et le délai dans lequel vous répondez.",
+      },
+      {
+        q: "Où être visible en ligne à Thonon, en plus de mon site ?",
+        a: "Sur votre fiche Google d'abord, puis sur le site de l'office de tourisme si vous recevez des visiteurs. Les offices de Thonon et de Destination Léman publient leurs partenaires sur leurs sites, qui ont reçu 347 000 visites en 2025, et dans la base touristique Apidae, reprise par d'autres portails. L'adhésion annuelle 2026 était à 100 € HT pour un commerce de proximité et 135 € HT pour un restaurant : demandez le tarif 2027. Partout, indiquez les mêmes nom, adresse et téléphone, et un lien vers votre site.",
+      },
+      {
+        q: "Je loue un meublé de tourisme à Thonon : que dois-je prévoir avant de publier mon site ?",
+        a: "Déclarez d'abord le logement : la commune propose un service en ligne gratuit qui délivre aussitôt un numéro de déclaration. Si ce n'est pas votre résidence principale, voyez aussi avec la mairie la demande de changement d'usage. Un numéro d'enregistrement national doit suivre : au 29 décembre 2026, la commune l'annonce pour le premier trimestre 2027. Prévoyez donc sur votre site un emplacement pour ce numéro, à côté des tarifs et du calendrier, que vous pourrez modifier vous-même.",
+      },
+      {
+        q: "Mon site sera-t-il visible sur Google et dans ChatGPT à Thonon ?",
+        a: "La base est incluse : un site rapide, adapté au téléphone et lisible par Google comme par les IA. Personne ne peut garantir une première place. Visez d'abord des recherches précises, votre métier avec votre commune (Thonon, Évian, Publier, Sciez), et répondez sur le site aux questions que vos clients vous posent déjà. La suite se joue sur une fiche Google complète et des avis réguliers. Un accompagnement SEO avancé est proposé en option, sur devis.",
       },
     ],
   },

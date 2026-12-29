@@ -48,6 +48,13 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-29 (mardi — étape 5 non applicable) :**
+
+- Prod : `main` distant = `4d158ed` avant run. `/`, Lyon, Annemasse, sitemap (37 `<loc>`), llms.txt, robots.txt en 200 ; URL inconnue 404. NAP accueil : `33615802619` ×3, « Palluel » présent, ancien numéro absent.
+- Positions (WebSearch, 7 requêtes, jamais la marque) : absent partout, comme le 28/12. Cet outil ne voit pas Google.fr ; la référence reste Search Console (22/12), non consultable depuis ce run.
+- Core update de janvier 2027 : toujours « Information » (status.search.google.com), pas commencée.
+- Chantier : page Thonon réécrite. Voir « Chantiers faits ».
+
 **Au 2026-12-28 (lundi — recherche du lundi faite) :**
 
 - Prod : `main` distant = `498cfc4` avant run. `/`, Lyon, Haute-Savoie, Saint-Julien, sitemap, llms.txt, robots.txt en 200 ; URL inconnue 404. NAP accueil : `33615802619` ×3, « Palluel » présent, ancien numéro absent.
@@ -957,6 +964,16 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-29 (mardi) — Page Thonon-les-Bains réécrite (5 → 8 questions propres au territoire)
+
+- **Pourquoi** : item 53(c) ; page la plus ancienne encore sur l'ancien modèle (18/11), prix, délai et inclus communs aux autres villes.
+- **Concurrents** (`extended`) : 2 pages lues via WebFetch. oxso-digital.fr : aucun prix, aucun délai, pas d'adresse, 5 sites montrés. lescreavores.fr : 1 500 € HT, 2-3 semaines, pied de page à Metz, aucun client nommé. Vus dans les résultats seulement : genor, agence-web-locale, tezdev, domdub, agenceguddelmoni. Le journal du 18/11 (« que des annuaires ») était donc faux, même cause que l'erreur du 23/12.
+- **Fait** (`src/data/cities.js`) : nouvelles Q clients qui travaillent en Suisse, où être visible en plus du site, meublé de tourisme, Google et ChatGPT ; l'ancienne Q saison devient « touristes du Léman », chiffrée ; choix de l'agence, prix et délai réécrits. La question « inclus » est retirée (liste conservée sous la question prix). Études de cas HCE BTP, Imperium Hortis et Markus liées. Intro et meta description refaites ; H1, title et URL inchangés. Sitemap (lastmod 2026-12-29) et llms.txt à jour.
+- **Sources lues le jour même** : guide partenaires 2026 des offices de Thonon et Destination Léman (PDF, p. 5 relue en image : 43,3 % de touristes étrangers, dont Suisse 41 %, Allemagne 4 %, Italie 3 %, du 01/01 au 17/10/2025 ; 347 000 visites web ; adhésion 2026 à 100 € HT commerce de proximité, 135 € HT restauration) ; Insee Analyses n° 145 (13 652 frontaliers sur 39 812, 34,3 %, 2018) ; thonon.taxesejour.fr (télédéclaration ; numéro national « désormais prévu au premier trimestre 2027 »).
+- **Vérifs** : build OK (39 routes) ; FAQPage = texte visible (8/8) ; 1 H1, canonical exact, aucun lien interne cassé ; dateModified 2026-12-29. iPhone 13 simulé et 1280 px : aucun débordement, 0 erreur JS sur Thonon, Annecy et l'accueil ; captures mobiles du haut de page et de 3 questions relues.
+- **Décidé de NE PAS faire** : parler des bateaux CGN Thonon-Lausanne (nombre de traversées contradictoire selon la presse) ; parler d'une aide de Thonon Agglomération (aucun règlement trouvé) ; détailler le changement d'usage ou la compensation (règlement municipal non lu, ville-thonon.fr bloque les robots) ; appliquer les chiffres touristiques à Évian (hors périmètre du guide).
+- **Ne pas refaire avant fin mars 2027**, sauf erreur ou échéances de l'item 54(d).
 
 ### 2026-12-28 (lundi) — Page Lyon réécrite (5 → 7 questions propres à la ville) + Q2 de la page IA corrigée
 
@@ -3107,7 +3124,11 @@ Par ordre de priorité pour les prochains runs :
 
 53. **Après le run du 28/12** : (a) Item 52(c) fait. (b) **Début janvier : échéances du 31/12** (items 40b, 44c, 49d) : règlements d'aide de Rumilly, Pays du Mont-Blanc, Chamonix et Annemasse, puis seuils de TVA 2027. C'est le prochain chantier dès le 01/01, car ces pages peuvent devenir fausses. (c) D'ici là, pages sur l'ancien modèle : Thonon, Cluses, Chambéry, La Roche-sur-Foron, Rumilly. Pas de réécriture si la core update de janvier a commencé (corrections factuelles permises). (d) **Lundi 04/01 = recherche état de l'art**. (e) ZTL de Lyon (Q5) : relire chaque trimestre, les horaires ont changé en 2026.
 
+54. **Après le run du 29/12** : (a) Item 53(c) fait pour Thonon. (b) Pages restantes sur l'ancien modèle, dans cet ordre : Cluses, Chambéry, La Roche-sur-Foron, Rumilly (celle-ci avec les échéances d'aide). Pas de réécriture si la core update de janvier a commencé. (c) **Dès le 01/01 : item 53(b)** (règlements d'aide, seuils de TVA 2027), prioritaire. (d) **Page Thonon à relire début 2027** : tarif 2027 de l'office de tourisme (Q6), téléservice national des meublés annoncé au premier trimestre (Q7) ; même échéance pour la Q5 d'Annecy. (e) **Lundi 04/01 = recherche état de l'art**.
+
 ## Hypothèses à vérifier
+
+- **2026-12-29 — Thonon** : (1) un client réel à Thonon, Évian ou dans le Chablais ? Aucun n'est cité, c'est le principal manque de la page. (2) Le rendez-vous en présentiel à Thonon est-il possible (même question que les 24, 25 et 26/12) ?
 
 - **2026-12-28 — Lyon** : (1) Un avis ou une phrase de Markus Immobilier à publier ? C'est le seul client de l'agglomération lyonnaise. (2) Que paie un client chaque année après la livraison (domaine, hébergement), et à qui ? Sans ce chiffre, impossible de comparer honnêtement avec les abonnements vendus à Lyon. (3) Le rendez-vous en présentiel à Lyon est-il vraiment possible ? (4) **Search Console → Paramètres → « Search generative AI »** : vérifier que le site est inclus, Google en fait maintenant une condition écrite pour les AI Overviews. Relever aussi le rapport « Generative AI » (clics disponibles depuis le 01/12 d'après une source secondaire).
 
@@ -3572,6 +3593,10 @@ ChatGPT / Perplexity)_
   pour toute future page avec schema structuré sur ce site.
 
 ## Historique des positions mesurées
+
+### 2026-12-29
+
+WebSearch : absent sur les 7 requêtes (`standard`). Mêmes annuaires et profils que le 28/12 (118712, Infomaniak partenaires, Malt, La Fabrique du Net, Aladom, lucasfonseque, kolonell). Thonon en `extended` : oxso-digital, genor, agence-web-locale, tezdev, domdub, agenceguddelmoni, lescreavores. Aucune nouvelle donnée Search Console.
 
 ### 2026-12-28
 
