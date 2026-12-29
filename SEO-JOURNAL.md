@@ -3598,6 +3598,8 @@ ChatGPT / Perplexity)_
 
 WebSearch : absent sur les 7 requêtes (`standard`). Mêmes annuaires et profils que le 28/12 (118712, Infomaniak partenaires, Malt, La Fabrique du Net, Aladom, lucasfonseque, kolonell). Thonon en `extended` : oxso-digital, genor, agence-web-locale, tezdev, domdub, agenceguddelmoni, lescreavores. Aucune nouvelle donnée Search Console.
 
+Après déploiement (`d20c44f`) : page Thonon en prod avec « 29 décembre 2026 » et FAQPage ; `/`, Annecy, sitemap, llms.txt en 200, URL inconnue 404. IndexNow (page, sitemap, llms.txt) : HTTP 200.
+
 ### 2026-12-28
 
 WebSearch : absent sur les 7 requêtes. En `standard` (6 requêtes), surtout des annuaires et des profils (118712, Infomaniak partenaires, Malt, La Fabrique du Net, Aladom), plus lucasfonseque ; un nouveau venu, kolonell.com, sur « refonte site internet Haute-Savoie ». « agence web Lyon » en `extended` : tool-advisor, novius, akaru, digitalunicorn, point-web, palmsquare, evolyon, alteo, agence-web-lyon.fr. Aucune nouvelle donnée Search Console.
