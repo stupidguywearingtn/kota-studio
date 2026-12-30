@@ -3619,6 +3619,8 @@ ChatGPT / Perplexity)_
 
 WebSearch : absent sur les 7 requêtes (`standard`). Mêmes annuaires et profils que le 29/12 (118712, Infomaniak partenaires, Malt, La Fabrique du Net, Aladom, lucasfonseque, kolonell). Cluses en `extended` : voir « Chantiers faits ». Aucune nouvelle donnée Search Console.
 
+Après déploiement (`1438af9`) : page Cluses en prod avec « 30 décembre 2026 » et FAQPage ; `/`, Thonon, sitemap, llms.txt en 200, URL inconnue 404. IndexNow (page, sitemap, llms.txt) : HTTP 200.
+
 ### 2026-12-29
 
 WebSearch : absent sur les 7 requêtes (`standard`). Mêmes annuaires et profils que le 28/12 (118712, Infomaniak partenaires, Malt, La Fabrique du Net, Aladom, lucasfonseque, kolonell). Thonon en `extended` : oxso-digital, genor, agence-web-locale, tezdev, domdub, agenceguddelmoni, lescreavores. Aucune nouvelle donnée Search Console.
