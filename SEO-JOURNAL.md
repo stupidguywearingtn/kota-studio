@@ -48,6 +48,13 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-30 (mercredi — étape 5 non applicable) :**
+
+- Prod : `main` distant = `105d3cb` avant run. `/`, Cluses, Thonon, Lyon, Saint-Julien, sitemap (37 `<loc>`), llms.txt, robots.txt en 200 ; URL inconnue 404. NAP accueil : `33615802619` ×3, « Palluel » présent, ancien numéro absent.
+- Positions (WebSearch, 7 requêtes, jamais la marque) : absent partout, comme le 29/12. Cet outil ne voit pas Google.fr ; la référence reste Search Console (22/12), non consultable depuis ce run.
+- Core update de janvier 2027 : pré-annoncée le 16/12, pas commencée (status.search.google.com/incidents.json).
+- Chantier : page Cluses réécrite. Voir « Chantiers faits ».
+
 **Au 2026-12-29 (mardi — étape 5 non applicable) :**
 
 - Prod : `main` distant = `4d158ed` avant run. `/`, Lyon, Annemasse, sitemap (37 `<loc>`), llms.txt, robots.txt en 200 ; URL inconnue 404. NAP accueil : `33615802619` ×3, « Palluel » présent, ancien numéro absent.
@@ -964,6 +971,16 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-30 (mercredi) — Page Cluses réécrite (5 → 8 questions, axée sur la sous-traitance industrielle)
+
+- **Pourquoi** : item 54(b), page suivante sur l'ancien modèle.
+- **Concurrents** (`extended`) : 10 résultats dédiés à Cluses (boondooa, wai31, oxso-digital, genlead, agence-web-locale, digicimes, altitude-dev ×2, duvaldvl, webfrance dès 999 €). Lus via WebFetch : duvaldvl.com (Sallanches, dès 1 500 €, angle décolletage, aucun client nommé) et digicimes.com (Passy, dès 1 000 € HT, « quelques semaines », 6 réalisations montrées, aucune à Cluses). L'angle industriel est donc déjà pris : la page se distingue par les sources, les salons, la confidentialité et Soutraico.
+- **Fait** (`src/data/cities.js`) : nouvelles Q choix de l'agence, photos de pièces et confidentialité, où être visible (Soutraico), recrutement, Google et ChatGPT ; Q délai tournée vers les salons ; Q sous-traitant et prix réécrites. Questions « bureau » et « inclus » retirées (bureau repris en Q1, liste conservée sous la question prix). Intro et meta description refaites ; H1, title et URL inchangés. Sitemap (lastmod 2026-12-30) et llms.txt à jour.
+- **Sources lues le jour même** : Insee RP2023, EMP2, CC Cluses-Arve et Montagnes (métallurgie et produits métalliques 5 053 emplois sur 21 491 = 23,5 %) ; sndec.com/chiffres-cles (69 % des entreprises en Haute-Savoie ; page datée « © 2020 », CA 2019) ; soutraico.fr/a-propos ; global-industrie.com (15-18/03/2027, Eurexpo Lyon) ; salon-simodec.com (7-10/03/2028).
+- **Vérifs** : build OK (39 routes) ; FAQPage = texte visible (8/8) ; 1 H1, canonical exact, aucun lien interne cassé ; dateModified 2026-12-30. iPhone 13 simulé et 1280 px : aucun débordement, 0 erreur JS sur Cluses, Thonon et l'accueil ; captures mobiles du haut de page et de 3 questions relues.
+- **Décidé de NE PAS faire** : dire que Soutraico est gratuit (tarif non trouvé) ; citer une aide de Cluses-Arve et Montagnes pour les sites (aucun règlement trouvé ; le Fonds Air Entreprises vise la qualité de l'air) ; parler de l'aide du Pays du Mont-Blanc pour Sallanches (règlement qui se termine le 31/12) ; donner la part de la production nationale (« 65 % » vient de sources des années 1960 à 1990).
+- **Ne pas refaire avant fin mars 2027**, sauf erreur ou échéance de l'item 55(c).
 
 ### 2026-12-29 (mardi) — Page Thonon-les-Bains réécrite (5 → 8 questions propres au territoire)
 
@@ -3126,7 +3143,11 @@ Par ordre de priorité pour les prochains runs :
 
 54. **Après le run du 29/12** : (a) Item 53(c) fait pour Thonon. (b) Pages restantes sur l'ancien modèle, dans cet ordre : Cluses, Chambéry, La Roche-sur-Foron, Rumilly (celle-ci avec les échéances d'aide). Pas de réécriture si la core update de janvier a commencé. (c) **Dès le 01/01 : item 53(b)** (règlements d'aide, seuils de TVA 2027), prioritaire. (d) **Page Thonon à relire début 2027** : tarif 2027 de l'office de tourisme (Q6), téléservice national des meublés annoncé au premier trimestre (Q7) ; même échéance pour la Q5 d'Annecy. (e) **Lundi 04/01 = recherche état de l'art**.
 
+55. **Après le run du 30/12** : (a) Item 54(b) fait pour Cluses. Restent Chambéry, La Roche-sur-Foron, Rumilly. Pas de réécriture si la core update de janvier a commencé. (b) **Dès le 01/01 : item 53(b)** (règlements d'aide, seuils de TVA 2027), prioritaire. Le 31/12, si rien d'autre : Chambéry. (c) **Page Cluses, Q3 : retirer Global Industrie après le 18/03/2027** (garder le SIMODEC du 7 au 10 mars 2028). Le SIMODEC peut aussi servir à la page La Roche-sur-Foron, où il se tient. (d) Item 54(d) inchangé. (e) **Lundi 04/01 = recherche état de l'art**.
+
 ## Hypothèses à vérifier
+
+- **2026-12-30 — Cluses** : (1) un client réel dans la vallée de l'Arve, ou un industriel ailleurs ? Aucun n'est cité, c'est le principal manque de la page. (2) Le formulaire d'un site Kota peut-il recevoir un plan en pièce jointe (PDF, STEP) ? La page n'en parle pas, c'est la première attente d'un acheteur industriel. (3) Le rendez-vous en présentiel à Cluses est-il possible (même question que les jours précédents) ?
 
 - **2026-12-29 — Thonon** : (1) un client réel à Thonon, Évian ou dans le Chablais ? Aucun n'est cité, c'est le principal manque de la page. (2) Le rendez-vous en présentiel à Thonon est-il possible (même question que les 24, 25 et 26/12) ?
 
@@ -3593,6 +3614,10 @@ ChatGPT / Perplexity)_
   pour toute future page avec schema structuré sur ce site.
 
 ## Historique des positions mesurées
+
+### 2026-12-30
+
+WebSearch : absent sur les 7 requêtes (`standard`). Mêmes annuaires et profils que le 29/12 (118712, Infomaniak partenaires, Malt, La Fabrique du Net, Aladom, lucasfonseque, kolonell). Cluses en `extended` : voir « Chantiers faits ». Aucune nouvelle donnée Search Console.
 
 ### 2026-12-29
 

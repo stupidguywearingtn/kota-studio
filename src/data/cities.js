@@ -377,31 +377,63 @@ export const cities = [
     crossLinkLabel: "Création de site internet à Cluses et dans la vallée de l'Arve",
     metaTitle: "Création de site internet à Cluses et dans la vallée de l'Arve | Kota Studio",
     metaDescription:
-      "Sites sur-mesure pour les entreprises de Cluses, Scionzier, Bonneville et Sallanches : artisans, commerces, sous-traitants industriels. Prix fixe dès 790 €, livraison en 14 jours.",
+      "Site internet à Cluses dès 790 €, prix fixe, livré en 14 jours. Décolletage, sous-traitance, recrutement, artisans de la vallée de l'Arve : nos réponses.",
     h1: "Création de site internet à Cluses et dans la vallée de l'Arve",
     intro:
-      "Kota Studio conçoit des sites internet sur-mesure pour les entreprises, artisans, commerces, indépendants et sous-traitants industriels de Cluses et de la vallée de l'Arve (Scionzier, Marnaz, Thyez, Bonneville, Sallanches). L'agence est basée à Saint-Julien-en-Genevois, à environ 50 km de Cluses par l'autoroute : le suivi se fait en visio, avec un rendez-vous en présentiel possible si besoin.",
-    updatedAt: "24 novembre 2026",
+      "Kota Studio crée des sites internet sur-mesure pour les sous-traitants industriels, artisans, commerces et indépendants de Cluses et de la vallée de l'Arve : Scionzier, Marnaz, Thyez, Magland, Bonneville, Sallanches. Dès 790 € pour une page, dès 1 290 € pour un site complet, livré en 14 jours. L'agence est à Saint-Julien-en-Genevois, à environ 50 km de Cluses par l'autoroute.",
+    updatedAt: "30 décembre 2026",
+    /* Q1 : étude de cas réelle (content.js > projects). */
+    firstAnswerLinks: [
+      { to: "/projets/hce-btp", label: "Cas réel : HCE BTP, travaux publics dans le Jura et l'Ain, première demande de devis en 2 jours" },
+    ],
+    /* Sources lues le 30/12/2026 : Insee RP2023, EMP2, CC Cluses-Arve et
+       Montagnes (métallurgie et produits métalliques 5 053 emplois sur 21 491,
+       soit 23,5 % ; industrie 7 005, soit 32,6 %) ; SNDEC, chiffres-clés
+       (69 % des entreprises en Haute-Savoie, page de 2020 environ) ; Soutraico,
+       À propos (CCI Haute-Savoie : 450 sous-traitants, 250 donneurs d'ordres)
+       et agenda (Global Industrie, Lyon, 15-18/03/2027 : à retirer de la Q3
+       après cette date) ; salon-simodec.com (7-10/03/2028). */
+    answerLinks: {
+      3: [
+        { href: "https://www.insee.fr/fr/statistiques/8996661?geo=EPCI-200033116", label: "Source : Insee, emplois par secteur dans Cluses-Arve et Montagnes (2023)" },
+        { href: "https://www.sndec.com/chiffres-cles/", label: "Source : Syndicat national du décolletage, chiffres-clés" },
+        { to: "/projets/imperium-hortis", label: "Cas réel : Imperium Hortis, un site traduit en trois langues" },
+      ],
+      5: [{ href: "https://www.soutraico.fr/a-propos/", label: "Source : Soutraico, place de marché de la CCI Haute-Savoie" }],
+      7: [{ to: "/projets/markus-immobilier", label: "Cas réel : Markus Immobilier, trouvée par des clients dans ChatGPT" }],
+    },
     faqs: [
       {
-        q: "Kota Studio a-t-il un bureau à Cluses ?",
-        a: "Non : Kota Studio est basé à Saint-Julien-en-Genevois, à environ 50 km de Cluses et 35 km de Bonneville par l'autoroute. Les entreprises de la vallée de l'Arve sont suivies en visio pour l'essentiel du projet, avec un rendez-vous en présentiel possible si votre activité le demande. Vous avez un seul interlocuteur du premier appel à la mise en ligne.",
+        q: "Quelle agence web choisir à Cluses ?",
+        a: "Choisissez une agence qui montre des sites réellement en ligne, affiche ses prix et dit où elle est installée. Kota Studio n'a pas de bureau à Cluses : le studio est à Saint-Julien-en-Genevois, à environ 50 km de Cluses et 35 km de Bonneville. Le projet se suit en visio, avec un rendez-vous en présentiel possible si besoin, et vous parlez à la même personne, Yanis Ouammou, du premier appel à la mise en ligne. Parmi les réalisations en ligne, la plus proche d'un métier d'atelier ou de chantier est HCE BTP, une entreprise de travaux publics dont le site sert à recevoir des demandes de devis.",
       },
       {
         q: "Combien coûte un site internet à Cluses ?",
-        a: "Une landing page démarre à 790 € et un site sur-mesure complet à partir de 1 290 €, tout compris, que vous soyez à Cluses, à Scionzier, à Bonneville ou à Sallanches. Le montant exact dépend du nombre de pages et des options choisies : un devis à prix fixe est donné après un appel de 15 minutes, sans engagement.",
+        a: "Chez Kota Studio, une landing page démarre à 790 € et un site sur-mesure complet à 1 290 €. Une version anglaise ou allemande s'ajoute pour 390 € par langue. Pour un atelier, comptez plutôt un site complet : il faut de la place pour les pièces, les machines et le recrutement. Le montant exact est fixé dans un devis après un appel de 15 minutes, sans engagement.",
       },
       {
-        q: "Combien de temps faut-il pour créer un site internet à Cluses ?",
-        a: "14 jours du premier échange à la mise en ligne, avec un processus cadré en 5 étapes détaillé ci-dessous. Le délai ne dépend pas de la distance : tout le projet se pilote à distance, et c'est la rapidité de vos retours (textes, photos, validations) qui fait tenir le planning.",
+        q: "Combien de temps faut-il pour créer un site internet avant un salon professionnel ?",
+        a: "14 jours du premier échange à la mise en ligne, en 5 étapes détaillées ci-dessous, si vos textes, photos et validations arrivent vite. Dans un atelier, ce sont souvent les photos des pièces et des machines qui prennent du temps : commencez par là. Deux dates à avoir en tête dans la région : Global Industrie à Lyon, du 15 au 18 mars 2027, et le SIMODEC à La Roche-sur-Foron, du 7 au 10 mars 2028. Visez une mise en ligne au moins un mois avant, pour avoir le temps de corriger et d'imprimer l'adresse du site sur vos supports.",
       },
       {
-        q: "Je suis sous-traitant industriel (décolletage, mécanique de précision) : que doit montrer mon site ?",
-        a: "Votre site doit permettre à un acheteur qui ne vous connaît pas de savoir en une minute si vous pouvez fabriquer sa pièce : ce que vous usinez, en quelles matières et quelles séries, vos machines, les secteurs que vous servez et les certifications que vous détenez réellement. Il doit ensuite lui donner un moyen direct de demander un devis (formulaire, email, téléphone). Si vous travaillez à l'export, une version anglaise est proposée en option (+390 € par langue). Cluses étant historiquement la capitale du décolletage, la concurrence locale est forte : c'est la clarté de ces informations qui vous distingue, pas un discours générique.",
+        q: "Que doit montrer le site d'un sous-traitant en décolletage ou en mécanique de précision ?",
+        a: "Un acheteur doit savoir en une minute si vous pouvez fabriquer sa pièce. Affichez vos procédés, les diamètres et les matières que vous travaillez, vos tailles de série, votre parc machines, vos moyens de contrôle et les certifications que vous détenez réellement. Ajoutez un formulaire de devis qui demande la matière, les dimensions, la quantité et le délai. Ces détails comptent ici plus qu'ailleurs : autour de Cluses, près d'un emploi sur quatre est dans la métallurgie et les produits métalliques (Insee, 2023), et la Haute-Savoie regroupe 69 % des entreprises françaises de décolletage selon leur syndicat. « Précision et qualité » ne vous distingue donc de personne.",
       },
       {
-        q: "Qu'est-ce qui est inclus dans un projet Kota Studio ?",
-        a: "Un site 100% codé sur-mesure (aucun template), un design responsive pensé mobile en premier, un espace admin pour modifier le contenu vous-même, l'optimisation des performances et des révisions illimitées jusqu'à validation.",
+        q: "Puis-je montrer sur mon site les pièces que je fabrique pour mes clients ?",
+        a: "Seulement avec leur accord écrit : une photo de pièce peut révéler un plan ou un projet, et votre contrat peut comporter une clause de confidentialité. Relisez-le avant de publier. Sans accord, il reste de quoi convaincre : des pièces de démonstration usinées pour l'occasion, vos machines, votre salle de contrôle, ou une description sans nom de client, avec la matière, la taille de série et le secteur. Même règle pour les logos : ne citez un client que s'il a dit oui.",
+      },
+      {
+        q: "Où être visible en ligne quand on est sous-traitant dans la vallée de l'Arve ?",
+        a: "Sur votre site d'abord, puis sur Soutraico, la place de marché de la CCI Haute-Savoie réservée à l'industrie. Elle annonce 450 sous-traitants haut-savoyards et plus de 250 donneurs d'ordres, et permet de créer une fiche si vous êtes basé dans le département. Demandez à la CCI les conditions d'inscription. Partout, indiquez les mêmes nom, adresse et téléphone, et un lien vers votre site : la fiche vous fait trouver, le site donne le détail qui déclenche la demande de devis.",
+      },
+      {
+        q: "Mon site peut-il m'aider à recruter à Cluses ?",
+        a: "Oui, si une page est écrite pour les candidats et pas pour les acheteurs. Dites quel poste, dans quelle commune, sur quelles machines, avec quels horaires (journée, 2x8, nuit) et quelle fourchette de salaire, puis laissez postuler depuis un téléphone, sans CV obligatoire au premier contact. Mettez de vraies photos de l'atelier et retirez les offres pourvues. Avec l'espace admin livré avec le site, vous modifiez ces contenus vous-même.",
+      },
+      {
+        q: "Mon site sera-t-il visible sur Google et dans ChatGPT à Cluses ?",
+        a: "La base est incluse : un site rapide, adapté au téléphone et lisible par Google comme par les IA. Personne ne peut garantir une première place. Pour un artisan ou un commerce, visez votre métier avec votre commune (Cluses, Scionzier, Bonneville, Sallanches), avec une fiche Google complète et des avis réguliers. Pour un industriel, visez plutôt le procédé et la matière, par exemple « décolletage inox petite série » : vos acheteurs ne cherchent pas forcément une ville. Un accompagnement SEO avancé est proposé en option, sur devis.",
       },
     ],
   },
