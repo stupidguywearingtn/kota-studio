@@ -3640,6 +3640,8 @@ ChatGPT / Perplexity)_
 
 WebSearch : absent sur les 7 requêtes (`standard`). Mêmes annuaires et profils que le 30/12. Chambéry en `extended` : voir « Chantiers faits ». Aucune nouvelle donnée Search Console.
 
+Après déploiement (`da97259`) : page Chambéry en prod avec « 31 décembre 2026 » et FAQPage ; `/`, Cluses, sitemap, llms.txt en 200, URL inconnue 404. IndexNow (page, sitemap, llms.txt) : HTTP 200.
+
 ### 2026-12-30
 
 WebSearch : absent sur les 7 requêtes (`standard`). Mêmes annuaires et profils que le 29/12 (118712, Infomaniak partenaires, Malt, La Fabrique du Net, Aladom, lucasfonseque, kolonell). Cluses en `extended` : voir « Chantiers faits ». Aucune nouvelle donnée Search Console.
