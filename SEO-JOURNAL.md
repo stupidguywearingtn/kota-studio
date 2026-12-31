@@ -48,6 +48,13 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2026-12-31 (jeudi — étape 5 non applicable) :**
+
+- Prod : `main` distant = `fda6405` avant run. `/`, Cluses, Rumilly, Lyon, Annemasse, Annecy, page prix, guide aides, sitemap, llms.txt, robots.txt en 200.
+- Positions (WebSearch, 7 requêtes, jamais la marque) : absent partout, comme le 30/12. Cet outil ne voit pas Google.fr ; la référence reste Search Console (22/12), non consultable depuis ce run.
+- Core update de janvier 2027 : pré-annoncée le 16/12, pas commencée (status.search.google.com/incidents.json).
+- Chantier : page Chambéry réécrite. Voir « Chantiers faits ».
+
 **Au 2026-12-30 (mercredi — étape 5 non applicable) :**
 
 - Prod : `main` distant = `105d3cb` avant run. `/`, Cluses, Thonon, Lyon, Saint-Julien, sitemap (37 `<loc>`), llms.txt, robots.txt en 200 ; URL inconnue 404. NAP accueil : `33615802619` ×3, « Palluel » présent, ancien numéro absent.
@@ -971,6 +978,16 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2026-12-31 (jeudi) — Page Chambéry / Aix-les-Bains réécrite (5 → 8 questions propres au territoire)
+
+- **Pourquoi** : item 55(b), page suivante sur l'ancien modèle (inchangée depuis le 29/11).
+- **Concurrents** (`extended`) : 2 pages lues via WebFetch. agence-dilo.fr : dès 990 €, aucun délai, avis dont une avocate à Chambéry. herewecom.fr (Saint-Alban-Leysse) : ni prix ni délai, 4 clients nommés. Vus dans les résultats seulement : boondooa, kiwi-interactive, sw-siteinternet, cappuccino, axoneandpartners, nouvel-oeil, limporia. Le journal du 29/11 (« 100 % annuaires ») était donc faux, même cause que l'erreur du 23/12.
+- **Fait** (`src/data/cities.js`) : nouvelles Q médecin ou kiné, commerce et office de tourisme, traduction à Aix-les-Bains, logement loué à des curistes ; choix de l'agence, prix, délai et Google réécrits. Q « bureau » fondue en Q1, Q « inclus » retirée (liste conservée sous la question prix). Études de cas Tel & Cash, Imperium Hortis et Markus liées. Intro et meta description refaites ; H1, title et URL inchangés. Sitemap (lastmod 2026-12-31) et llms.txt à jour.
+- **Sources lues le jour même** : Insee RP2023, EMP2, Grand Chambéry (santé humaine 7 513 emplois sur 72 505 = 10,4 %) ; art. R. 4127-19-1 (Ordre des médecins) et R. 4321-67-1 (Ordre des kinés, PDF) ; guide du partenaire 2026 de Grand Chambéry Alpes Tourisme (p. 5 relue en image : 148 € et 178,50 € TTC, +20 % hors agglomération) ; bilan de l'été 2024 d'Aix-les-Bains Riviera des Alpes (page clientèles relue en image : 17,7 % de nuitées étrangères ; curistes de mai à septembre : 10 879 + 1 364). Les 18 jours de cure : fiche justice.fr, lue dans l'extrait de recherche seulement (service-public et ameli non lisibles) ; la page citée répond en 200.
+- **Vérifs** : build OK (39 routes) ; FAQPage = texte visible (8/8) ; 1 H1, canonical exact, aucun lien interne cassé ; liens sources en 200 ; dateModified 2026-12-31. iPhone 13 simulé et 1280 px : aucun débordement, 0 erreur JS sur Chambéry, Cluses et l'accueil ; captures mobiles du haut de page et de 3 questions relues.
+- **Décidé de NE PAS faire** : parler d'une aide de Grand Chambéry pour les sites (aucun règlement trouvé) ; donner le nombre annuel de curistes (18 383 à plus de 35 000 selon les sites) ; parler de la baisse du remboursement des cures (en attente de la Haute Autorité de santé, au plus tard le 01/06/2027) ; affirmer une règle sur le numéro d'enregistrement des meublés à Aix (sources secondaires seulement).
+- **Ne pas refaire avant fin mars 2027**, sauf erreur ou échéances de l'item 56(c).
 
 ### 2026-12-30 (mercredi) — Page Cluses réécrite (5 → 8 questions, axée sur la sous-traitance industrielle)
 
@@ -3145,7 +3162,11 @@ Par ordre de priorité pour les prochains runs :
 
 55. **Après le run du 30/12** : (a) Item 54(b) fait pour Cluses. Restent Chambéry, La Roche-sur-Foron, Rumilly. Pas de réécriture si la core update de janvier a commencé. (b) **Dès le 01/01 : item 53(b)** (règlements d'aide, seuils de TVA 2027), prioritaire. Le 31/12, si rien d'autre : Chambéry. (c) **Page Cluses, Q3 : retirer Global Industrie après le 18/03/2027** (garder le SIMODEC du 7 au 10 mars 2028). Le SIMODEC peut aussi servir à la page La Roche-sur-Foron, où il se tient. (d) Item 54(d) inchangé. (e) **Lundi 04/01 = recherche état de l'art**.
 
+56. **Après le run du 31/12** : (a) Item 55(b) fait pour Chambéry. Restent La Roche-sur-Foron, puis Rumilly (avec son aide). Pas de réécriture si la core update de janvier a commencé. (b) **Dès le 01/01 : item 53(b)** (règlements d'aide de Rumilly, Pays du Mont-Blanc, Chamonix, Annemasse ; seuils de TVA 2027), prioritaire. (c) **Page Chambéry à relire en 2027** : tarifs 2027 de l'office de tourisme (Q5, dès leur publication) ; remboursement des cures après l'avis de la Haute Autorité de santé, au plus tard le 01/06/2027 (Q7). (d) Items 54(d) et 55(c) inchangés. (e) **Lundi 04/01 = recherche état de l'art**.
+
 ## Hypothèses à vérifier
+
+- **2026-12-31 — Chambéry** : (1) un client réel en Savoie, ou un cabinet de santé ou un hébergement ailleurs ? Aucun n'est cité, c'est le principal manque de la page. (2) Le rendez-vous en présentiel à Chambéry est-il possible (même question que les jours précédents) ?
 
 - **2026-12-30 — Cluses** : (1) un client réel dans la vallée de l'Arve, ou un industriel ailleurs ? Aucun n'est cité, c'est le principal manque de la page. (2) Le formulaire d'un site Kota peut-il recevoir un plan en pièce jointe (PDF, STEP) ? La page n'en parle pas, c'est la première attente d'un acheteur industriel. (3) Le rendez-vous en présentiel à Cluses est-il possible (même question que les jours précédents) ?
 
@@ -3614,6 +3635,10 @@ ChatGPT / Perplexity)_
   pour toute future page avec schema structuré sur ce site.
 
 ## Historique des positions mesurées
+
+### 2026-12-31
+
+WebSearch : absent sur les 7 requêtes (`standard`). Mêmes annuaires et profils que le 30/12. Chambéry en `extended` : voir « Chantiers faits ». Aucune nouvelle donnée Search Console.
 
 ### 2026-12-30
 

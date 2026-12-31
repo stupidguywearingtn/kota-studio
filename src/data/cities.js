@@ -444,31 +444,67 @@ export const cities = [
     crossLinkLabel: "Création de site internet à Chambéry et Aix-les-Bains",
     metaTitle: "Création de site internet à Chambéry et Aix-les-Bains | Kota Studio",
     metaDescription:
-      "Sites sur-mesure pour les entreprises de Chambéry, Aix-les-Bains et de Savoie : prix fixe dès 790 €, livraison en 14 jours, révisions illimitées. Suivi en visio.",
+      "Site internet à Chambéry et Aix-les-Bains dès 790 €, prix fixe, livré en 14 jours. Commerces, cabinets de santé, hébergeurs, curistes : nos réponses.",
     h1: "Création de site internet à Chambéry",
     intro:
-      "Kota Studio conçoit des sites internet sur-mesure pour les entreprises, artisans, commerces et indépendants de Chambéry, d'Aix-les-Bains et du bassin chambérien (La Motte-Servolex, Cognin, La Ravoire, Le Bourget-du-Lac). L'agence est basée à Saint-Julien-en-Genevois, en Haute-Savoie, à environ 80 km de Chambéry et 65 km d'Aix-les-Bains par l'autoroute : le projet se suit en visio, avec un rendez-vous en présentiel possible si besoin.",
-    updatedAt: "29 novembre 2026",
+      "Kota Studio crée des sites internet sur-mesure pour les commerces, artisans, cabinets et hébergeurs de Chambéry, d'Aix-les-Bains et des communes voisines : La Motte-Servolex, Cognin, La Ravoire, Le Bourget-du-Lac. Dès 790 € pour une page, dès 1 290 € pour un site complet, livré en 14 jours. L'agence est à Saint-Julien-en-Genevois, en Haute-Savoie, à environ 80 km de Chambéry et 65 km d'Aix-les-Bains par l'autoroute.",
+    updatedAt: "31 décembre 2026",
+    /* Sources lues le 31/12/2026 : Insee RP2023, EMP2, Grand Chambéry (santé
+       humaine 7 513 emplois sur 72 505, soit 10,4 %) ; code de la santé publique,
+       R. 4127-19-1 (médecins, site de l'Ordre) et R. 4321-67-1 (kinés, PDF de
+       l'Ordre) ; guide du partenaire 2026 de Grand Chambéry Alpes Tourisme, p. 4-5
+       (tarifs TTC 2026 : à relire en 2027) ; Aix-les-Bains Riviera des Alpes,
+       bilan de l'été 2024 (17,7 % de nuitées étrangères ; 6,95 jours ; curistes
+       mai-septembre : Chevalley 10 879 + Marlioz 1 364 = 12 243) ; justice.fr,
+       fiche cure thermale (18 jours de soins). */
+    answerLinks: {
+      3: [
+        { href: "https://www.conseil-national.medecin.fr/code-deontologie/devoirs-generaux-medecins-art-2-31/article-19-1-communication-professionnelle", label: "Source : Ordre des médecins, article 19-1 sur la communication" },
+        { href: "https://www.insee.fr/fr/statistiques/8996661?geo=EPCI-200069110", label: "Source : Insee, emplois par secteur dans le Grand Chambéry (2023)" },
+      ],
+      4: [
+        { href: "https://www.chamberymontagnes.com/app/uploads/chambery/2026/01/DEF_GCAT-GUIDE-PARTENAIRES-2026.pdf", label: "Source : Grand Chambéry Alpes Tourisme, guide du partenaire 2026 (PDF)" },
+        { to: "/projets/tel-and-cash", label: "Cas réel : Tel & Cash, un magasin de centre-ville qui vend aussi en ligne" },
+      ],
+      5: [
+        { href: "https://www.aixlesbains-rivieradesalpes.com/content/uploads/2024/10/BILAN-SAISON-24.pdf", label: "Source : Aix-les-Bains Riviera des Alpes, bilan de l'été 2024 (PDF)" },
+        { to: "/projets/imperium-hortis", label: "Cas réel : Imperium Hortis, un site traduit en trois langues" },
+      ],
+      6: [{ href: "https://www.justice.fr/fiche/cure-thermale-prise-charge-assurance-maladie", label: "Source : fiche officielle, prise en charge d'une cure thermale" }],
+      7: [{ to: "/projets/markus-immobilier", label: "Cas réel : Markus Immobilier, trouvée par des clients dans ChatGPT" }],
+    },
     faqs: [
       {
-        q: "Kota Studio a-t-il un bureau à Chambéry ?",
-        a: "Non : Kota Studio est basé à Saint-Julien-en-Genevois, à environ 80 km de Chambéry et 65 km d'Aix-les-Bains par l'autoroute, soit autour d'une heure de route. Les entreprises de Savoie sont suivies en visio du premier appel à la mise en ligne, avec un rendez-vous en présentiel possible si votre activité le demande. Vous avez un seul interlocuteur sur tout le projet.",
+        q: "Quelle agence web choisir à Chambéry ?",
+        a: "Choisissez une agence qui montre des sites réellement en ligne, affiche ses prix et écrit le délai dans le devis. Plusieurs agences sont installées à Chambéry : si vous tenez à des réunions régulières sur place, l'une d'elles vous conviendra mieux. Kota Studio n'a pas de bureau en Savoie. Le studio est à Saint-Julien-en-Genevois, à environ une heure de route, et le projet se suit en visio, avec un rendez-vous en présentiel possible si besoin. En échange, vous avez un prix fixe et une seule personne du premier appel à la mise en ligne, Yanis Ouammou.",
       },
       {
         q: "Combien coûte un site internet à Chambéry ?",
-        a: "Une landing page démarre à 790 € et un site sur-mesure complet à partir de 1 290 €, tout compris, que vous soyez à Chambéry, à Aix-les-Bains ou ailleurs en Savoie. Le montant exact dépend du nombre de pages et des options choisies : un devis à prix fixe est donné après un appel de 15 minutes, sans engagement.",
+        a: "Chez Kota Studio, une landing page démarre à 790 € et un site sur-mesure complet à 1 290 €, à Chambéry comme à Aix-les-Bains. Une page suffit souvent à un artisan ou à un indépendant qui propose un seul service. Un cabinet à plusieurs praticiens, un restaurant ou un hébergement a plutôt besoin d'un site complet. Le montant exact est fixé dans un devis après un appel de 15 minutes, sans engagement.",
       },
       {
         q: "Combien de temps faut-il pour créer un site internet à Chambéry ?",
-        a: "14 jours du premier échange à la mise en ligne, avec un processus cadré en 5 étapes détaillé ci-dessous. Les 80 km entre le studio et Chambéry ne rallongent pas ce délai : brief, maquettes, retours et validations se font à distance, et c'est la rapidité de vos retours qui fait tenir le planning.",
+        a: "14 jours du premier échange à la mise en ligne, en 5 étapes détaillées ci-dessous, si vos textes, photos et validations arrivent vite. Pour un commerce ou un hébergement d'Aix-les-Bains, lancez le projet en hiver : le site a le temps d'être trouvé par Google avant les beaux jours. Pour un cabinet à plusieurs, décidez dès le départ qui valide les textes, car c'est là que le planning glisse.",
       },
       {
-        q: "Mon agence web doit-elle être à Chambéry pour que je sois bien placé sur Google à Chambéry ?",
-        a: "Non. Selon l'aide officielle de Google, les résultats locaux dépendent de trois critères : la pertinence de votre fiche d'établissement par rapport à la recherche, la distance entre votre établissement et la personne qui cherche, et la notoriété de votre entreprise (liens d'autres sites, avis). L'adresse de l'agence qui a fait votre site n'en fait pas partie. Ce qui compte : une fiche Google Business Profile complète à votre adresse, un site qui dit clairement où vous êtes et quelle zone vous servez (Chambéry, Aix-les-Bains, la Savoie), et des avis de vrais clients. Google précise aussi qu'aucun paiement ne permet d'obtenir une meilleure place dans les résultats locaux.",
+        q: "Que peut dire le site d'un médecin ou d'un kiné à Chambéry ?",
+        a: "Vos compétences, votre parcours et vos conditions d'exercice, mais pas d'avis de patients. Le code de la santé publique autorise les médecins et les kinésithérapeutes à avoir un site, à condition qu'il reste loyal, sans témoignages de tiers ni comparaison avec des confrères. Affichez donc l'essentiel : horaires, accès, parking, prise de rendez-vous, tarifs et motifs de consultation. La santé représente plus d'un emploi sur dix dans l'agglomération de Chambéry (Insee, 2023). Pour une autre profession, vérifiez les règles de votre ordre avant de publier.",
       },
       {
-        q: "Qu'est-ce qui est inclus dans un projet Kota Studio ?",
-        a: "Un site 100% codé sur-mesure (aucun template), un design responsive pensé mobile en premier, un espace admin pour modifier le contenu vous-même, l'optimisation des performances et des révisions illimitées jusqu'à validation.",
+        q: "Où être visible en ligne quand on a un commerce à Chambéry ?",
+        a: "Sur votre fiche Google et votre site d'abord, puis sur celui de l'office de tourisme si vous recevez des visiteurs. En 2026, devenir partenaire de Grand Chambéry Alpes Tourisme coûtait 148 € TTC par an pour un commerce ou un artisan de l'agglomération et 178,50 € pour un restaurant, avec une présence sur chamberymontagnes.com et sur sa carte interactive. Demandez le tarif 2027 avant de vous engager. Donnez partout les mêmes nom, adresse, téléphone et horaires, avec un lien vers votre site.",
+      },
+      {
+        q: "Faut-il traduire mon site pour les touristes d'Aix-les-Bains ?",
+        a: "Pas en priorité, sauf si vous êtes hôtelier, loueur ou restaurateur au bord du lac. Pendant l'été 2024, 17,7 % des nuitées autour d'Aix-les-Bains étaient étrangères, avec les Suisses en tête, devant les Allemands et les Néerlandais (office de tourisme). Plus de huit nuitées sur dix étaient donc françaises : soignez d'abord la version française sur téléphone. Si vous ajoutez une langue, commencez par l'anglais ou l'allemand selon vos clients réels. Chez Kota Studio, c'est une option à 390 € par langue.",
+      },
+      {
+        q: "Je loue un logement à des curistes à Aix-les-Bains : que doit montrer mon site ?",
+        a: "Un prix pour trois semaines et des détails de confort, pas seulement de belles photos. Une cure remboursée comporte 18 jours de soins : votre locataire cherche un logement pour y vivre, pas pour un week-end. Indiquez la distance jusqu'aux thermes, l'étage, l'ascenseur, la douche, la cuisine, le lave-linge, le parking et le montant de la taxe de séjour. De mai à septembre 2024, les thermes Chevalley et Marlioz ont accueilli environ 12 200 curistes. Laissez votre numéro de téléphone bien visible, en plus du formulaire.",
+      },
+      {
+        q: "Mon agence web doit-elle être à Chambéry pour que je sois visible sur Google ?",
+        a: "Non. Pour les résultats de la carte, Google regarde la pertinence de votre fiche, la distance entre votre établissement et la personne qui cherche, et votre notoriété. L'adresse de votre agence web n'entre pas en compte. Ce qui aide : une fiche Google complète, des avis réguliers quand votre profession le permet, et un site qui nomme vos services et vos communes. La base technique est incluse, pour Google comme pour les IA telles que ChatGPT. Personne ne peut garantir une première place. Un accompagnement SEO avancé est proposé en option, sur devis.",
       },
     ],
   },
