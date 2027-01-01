@@ -3671,6 +3671,8 @@ ChatGPT / Perplexity)_
 
 WebSearch : absent sur les 7 requêtes (`standard`). Mêmes annuaires et profils que le 31/12. Le guide aides apparaît en `extended` sur 5 recherches d'aides locales. Aucune nouvelle donnée Search Console.
 
+Après déploiement (`812c5c3`) : guide aides et page Rumilly en prod avec « 1er janvier 2027 » et l'exemple de la mercerie ; `/`, Annemasse, sitemap, llms.txt en 200, URL inconnue 404. IndexNow (2 pages, sitemap, llms.txt) : HTTP 200.
+
 ### 2026-12-31
 
 WebSearch : absent sur les 7 requêtes (`standard`). Mêmes annuaires et profils que le 30/12. Chambéry en `extended` : voir « Chantiers faits ». Aucune nouvelle donnée Search Console.
