@@ -48,6 +48,14 @@ de Bricolage, des « 9 sections » et du slider avant/après — tout ça n'exis
 
 _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppositions)_
 
+**Au 2027-01-01 (vendredi — étape 5 non applicable) :**
+
+- Prod : `main` distant = `c5e3199` avant run. `/`, guide aides, Rumilly, Chambéry, Annemasse, Lyon, page prix, sitemap, llms.txt, robots.txt en 200 ; URL inconnue 404. NAP accueil : `33615802619` ×3, « Palluel » présent, ancien numéro absent.
+- Positions (WebSearch, 7 requêtes, jamais la marque) : absent partout, comme le 31/12. Cet outil ne voit pas Google.fr ; la référence reste Search Console (22/12), non consultable depuis ce run.
+- **Nouveau : le guide aides sort dans WebSearch `extended`** sur 5 recherches d'aides locales faites aujourd'hui (Pays du Mont-Blanc, ECOPROX, Région, Annemasse Agglo, CC du Genevois), à côté des sites officiels. Ce ne sont pas des positions Google.
+- Core update de janvier 2027 : pré-annoncée le 16/12, pas commencée (status.search.google.com/incidents.json).
+- Chantier : échéances du 31/12 sur les aides (guide et page Rumilly). Voir « Chantiers faits ».
+
 **Au 2026-12-31 (jeudi — étape 5 non applicable) :**
 
 - Prod : `main` distant = `fda6405` avant run. `/`, Cluses, Rumilly, Lyon, Annemasse, Annecy, page prix, guide aides, sitemap, llms.txt, robots.txt en 200.
@@ -978,6 +986,20 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 ---
 
 ## Chantiers faits
+
+### 2027-01-01 (vendredi) — Guide aides passé à 2027 + aide de Rumilly reconduite (guide et page Rumilly)
+
+- **Pourquoi** : item 56(b), prioritaire. Trois règlements cités prenaient fin le 31/12/2026 et le guide était titré « 2026 ».
+- **Trouvé aux sources primaires, lues le jour même** :
+  - Rumilly : délibération 2026-10-15 du 05/11/2026 (PDF scanné, pages 1 et 2 lues en image), dispositif renouvelé pour **2027 et 2028**, crédits à voter chaque année. Délibération 2026-10-16 du même jour : 6 682,62 € pour une mercerie, projet de 22 275,40 € HT avec e-commerce.
+  - Pays du Mont-Blanc : nouveau règlement du 23/09/2026 sur le nouveau site 2026.ccpmb.fr, valable jusqu'au **31/12/2027** ; effectif « inférieur à 10 » au lieu de 10 inclus.
+  - Région : règlement révisé le 29/05/2026 (media/221, lié depuis la fiche) : il cite les **« sites marchands »** ; buralistes et pharmacies à 50 % dès 4 000 € HT.
+  - Annemasse : règlement 2024 toujours en ligne, sans date de fin ; (Re)bond demandable jusqu'au 30/06/2027.
+  - Chamonix : ECOPROX terminé le 31/12/2026, rien à l'ordre du jour du conseil du 16/12 (PDF lu en image). Conseils des 17 et 27/11 non lus.
+- **Fait** : `websiteAidFaqs` Q1 à Q9 (Q9 : date seulement), title, H1, meta et sources du guide passés à 2027 ; page Rumilly Q4, meta description et 2 liens sources. Sitemap (lastmod 2027-01-01) et llms.txt à jour. URL inchangées.
+- **Vérifs** : build OK (39 routes) ; FAQPage = texte visible (9/9 et 5/5) ; 1 H1, canonical exact, aucun lien interne cassé ; dateModified 2027-01-01. Liens sources en 200, sauf Légifrance (403 aux robots, lien ancien). iPhone 13 simulé et 1280 px : aucun débordement, 0 erreur JS sur les 2 pages et l'accueil ; captures mobiles relues.
+- **Décidé de NE PAS faire** : nommer la mercerie (acte public, mais elle n'est pas cliente) ; réécrire le reste de la page Rumilly ; changer la mention « art. 293 B » et les seuils de TVA (voir « Hypothèses à vérifier ») ; toucher la Q4 Annemasse (toujours exacte).
+
 
 ### 2026-12-31 (jeudi) — Page Chambéry / Aix-les-Bains réécrite (5 → 8 questions propres au territoire)
 
@@ -3164,7 +3186,12 @@ Par ordre de priorité pour les prochains runs :
 
 56. **Après le run du 31/12** : (a) Item 55(b) fait pour Chambéry. Restent La Roche-sur-Foron, puis Rumilly (avec son aide). Pas de réécriture si la core update de janvier a commencé. (b) **Dès le 01/01 : item 53(b)** (règlements d'aide de Rumilly, Pays du Mont-Blanc, Chamonix, Annemasse ; seuils de TVA 2027), prioritaire. (c) **Page Chambéry à relire en 2027** : tarifs 2027 de l'office de tourisme (Q5, dès leur publication) ; remboursement des cures après l'avis de la Haute Autorité de santé, au plus tard le 01/06/2027 (Q7). (d) Items 54(d) et 55(c) inchangés. (e) **Lundi 04/01 = recherche état de l'art**.
 
+57. **Après le run du 01/01** : (a) Item 56(b) fait pour les aides ; **la partie TVA reste** : relire la fiche 2027 d'impots.gouv.fr dès sa parution (Q2 et Q3 du guide fiscal disent « 2026 », à remplacer seulement par des chiffres officiels). (b) **Lundi 04/01 = recherche état de l'art**. (c) Ensuite : page La Roche-sur-Foron, puis le reste de la page Rumilly (Q1, Q2, Q3, Q5 encore sur l'ancien modèle ; Q4 à garder). Pas de réécriture si la core update a commencé. (d) **Page Sallanches / Pays du Mont-Blanc** : l'angle est maintenant solide (aide jusqu'au 31/12/2027), mais la règle « pas de nouvelle page ville » du 22/12 tient toujours. (e) Aides à relire : crédits 2027 de Rumilly (budget primitif), nouveau règlement de Chamonix, (Re)bond après le 30/06/2027. (f) Items 54(d), 55(c) et 56(c) inchangés.
+
 ## Hypothèses à vérifier
+
+- **2027-01-01 — Mention de TVA sur les factures (Yanis, à voir avec un comptable ou impots.gouv.fr)** : depuis aujourd'hui, les règles de TVA passent du CGI au CIBS (ordonnance n° 2026-671). Deux sites (legifiscal.fr, synapx.fr) donnent la nouvelle mention « TVA non applicable, article L. 233-3 du CIBS » et disent que l'ancienne « art. 293 B du CGI » reste admise jusqu'au 30/06/2028. **Non confirmé à la source officielle** : Légifrance bloque les robots et la fiche Service-Public n'en parle pas. Le site n'a pas été modifié. Si Yanis confirme : changer `Offer.jsx`, `Process.jsx`, `Faq.jsx`, `content.js`, `jsonld.js` (3 réponses) et llms.txt ensemble.
+- **2027-01-01 — Boutique en ligne** : un prix indicatif devient plus utile encore. Les quatre règlements d'aide valables en 2027 (Région, Annemasse, Rumilly, Pays du Mont-Blanc) citent tous les « sites marchands », et c'est la seule offre Kota sans prix.
 
 - **2026-12-31 — Chambéry** : (1) un client réel en Savoie, ou un cabinet de santé ou un hébergement ailleurs ? Aucun n'est cité, c'est le principal manque de la page. (2) Le rendez-vous en présentiel à Chambéry est-il possible (même question que les jours précédents) ?
 
@@ -3304,6 +3331,8 @@ _Ce que Yanis doit fournir — rien n'a été inventé pour combler ces trous :_
 
 ## Erreurs commises et corrigées
 
+- **2027-01-01** : le guide aides disait que la Région ne citait pas le site internet. C'était vrai de la fiche, pas du règlement lié en bas de cette fiche (révisé le 29/05/2026), qui cite les « sites marchands ». Le guide citait aussi le règlement 2025 du Pays du Mont-Blanc, déjà remplacé depuis septembre, et demandait de vérifier une reconduction de Rumilly votée depuis novembre. Leçon : ouvrir le règlement, pas seulement la fiche, et chercher les délibérations récentes avant de publier.
+
 - **2026-12-28** : la Q2 de la page IA citait une documentation Google du 10/12/2025, supprimée le 02/12/2026. Le run du 21/12 avait modifié cette page sans contrôler ce lien. Corrigé. Leçon : le lundi, lire developers.google.com/search/updates et comparer aux liens Google cités sur le site.
 
 - **2026-12-23** : le journal du 20/11 concluait qu'aucune agence n'avait de page dédiée au Pays de Gex. **C'est faux** : au moins 8 en ont une (codecircle dès 1 500 €, zkstudios, codegraphique, wpop, kreaxion, apg-web-conseil, supaco-digital, creation-site-internet-paysdegex.com). Même constat pour Saint-Julien (boondooa, abc-idea, netivia, websaas dès 249 €, v-web, amj74, webfrance dès 999 €, dieupart, altitude-dev). Cause : le mode `standard` de WebSearch ne remonte presque que des annuaires. Les conclusions « SERP faible » écrites pour les autres villes sont donc douteuses. Leçon : évaluer la concurrence en mode `extended`.
@@ -3424,6 +3453,8 @@ _Ce que Yanis doit fournir — rien n'a été inventé pour combler ces trous :_
 ---
 
 ## Techniques apprises
+
+- **2027-01-01** : pour suivre une aide locale, lister les délibérations avec l'API WordPress de la mairie (`/wp-json/wp/v2/media?after=AAAA-MM-JJ&per_page=100&orderby=date`), puis lire les PDF scannés en image (`pdftoppm -png`). L'objet « prolongation du dispositif » peut être caché dans une convention avec la CCI. ccpmb.fr a migré vers 2026.ccpmb.fr. Le règlement de la Région se télécharge par Playwright après ouverture de la fiche (curl reçoit du HTML).
 
 - **2026-12-28 (lundi)** : (1) **Guide Google « AI optimization »** (developers.google.com/search/docs/fundamentals/ai-optimization-guide, màj 09/12/2026) : remplace la page « AI features ». Conditions : page indexée avec extrait, site inclus dans les fonctions d'IA générative de Search Console. llms.txt ignoré par Google, sans effet ni positif ni négatif ; données structurées non requises pour l'IA. **Applicable** : Q2 corrigée ; llms.txt reste utile au mieux pour d'autres services, ne pas y passer trop de temps. (2) **Core update de janvier 2027** : pas commencée (status.search.google.com, lu ce jour). (3) **Business Hub** (aide OpenAI, « Updated: 4 days ago ») : toujours certaines fiches hors des États-Unis, sans liste de pays ; OpenAI cite en plus Cloudflare comme méthode de vérification. Q4 de la page IA toujours exacte. (4) Études de citations locales (Rankry, nov. 2026, et d'autres) : éditeurs, données américaines, chiffres contradictoires entre elles ; non reprises sur le site.
 
@@ -3635,6 +3666,10 @@ ChatGPT / Perplexity)_
   pour toute future page avec schema structuré sur ce site.
 
 ## Historique des positions mesurées
+
+### 2027-01-01
+
+WebSearch : absent sur les 7 requêtes (`standard`). Mêmes annuaires et profils que le 31/12. Le guide aides apparaît en `extended` sur 5 recherches d'aides locales. Aucune nouvelle donnée Search Console.
 
 ### 2026-12-31
 

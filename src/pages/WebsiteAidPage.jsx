@@ -22,9 +22,9 @@ import FloatingWhatsApp from "../components/FloatingWhatsApp";
 
 const SITE_URL = "https://kotastudio.fr";
 const PAGE_PATH = WEBSITE_AID_PATH;
-const META_TITLE = "Aide et subvention pour créer son site internet en 2026 | Kota Studio";
+const META_TITLE = "Aide et subvention pour créer son site internet en 2027 | Kota Studio";
 const META_DESCRIPTION =
-  "Existe-t-il une aide pour créer son site internet en 2026 ? Aide de la Région Auvergne-Rhône-Alpes, règlements d'Annemasse Agglo, de Rumilly et du Pays du Mont-Blanc, montants minimum, exclusions, démarches : vérifié aux sources officielles.";
+  "Aide pour créer son site internet en 2027 : Région, Annemasse Agglo, Rumilly, Pays du Mont-Blanc. Montants, exclusions et démarches, lus dans les règlements.";
 const UPDATED_AT = GUIDE_DATES[PAGE_PATH].updated;
 
 /* Les 9 questions/réponses affichées ci-dessous + reprises mot pour mot dans
@@ -32,13 +32,16 @@ const UPDATED_AT = GUIDE_DATES[PAGE_PATH].updated;
    seule fois dans lib/jsonld.js (source de vérité partagée avec le pré-rendu). */
 const faqs = websiteAidFaqs;
 
-/* Sources citées dans les réponses (consultées le 09/12/2026, Rumilly le 13/12/2026, Pays du Mont-Blanc et Chamonix le 15/12/2026). */
+/* Sources citées dans les réponses (toutes relues le 01/01/2027, sauf le décret France Num : 09/12/2026). */
 const SOURCES = [
   { label: "Région Auvergne-Rhône-Alpes — [Région Commerce et Artisanat] Financer l'investissement de mon point de vente", href: "https://www.auvergnerhonealpes.fr/aides/region-commerce-et-artisanat-financer-linvestissement-de-mon-point-de-vente" },
+  { label: "Région Auvergne-Rhône-Alpes — Règlement du Fonds Région Commerce et Artisanat, révisé le 29 mai 2026 (PDF)", href: "https://www.auvergnerhonealpes.fr/media/221/download?inline" },
   { label: "Annemasse Agglo — Règlement d'attribution « Aide aux entreprises de proximité avec point de vente » (délibération du 27 novembre 2024)", href: "https://www.annemasse-agglo.fr/sites/default/files/2024-12/AA_nouveau_r%C3%A8glement_2024.pdf" },
   { label: "Annemasse Agglo — Délibération CC_2025_0088 du 18 juin 2025 : avance remboursable « (Re)bond centre-ville »", href: "https://www.annemasse-agglo.fr/sites/default/files/actes-administratifs/CC_2025_0088.pdf" },
   { label: "Ville de Rumilly — Règlement « Aide au développement des entreprises du commerce, de l'artisanat et des services avec point de vente » (dernière modification du 12 décembre 2024)", href: "https://www.mairie-rumilly74.fr/wp-content/uploads/2020/02/reglement-aides-directes-au-commerce-de-centre-ville-rumilly-prolongation-jusquau-31-12-26-vf.pdf" },
-  { label: "Communauté de communes Pays du Mont-Blanc — Règlement de l'aide « Aide au développement des entreprises du commerce, de l'artisanat et des services avec point de vente » (conseil communautaire du 26 novembre 2025)", href: "https://www.ccpmb.fr/uploads/2025/12/REGLEMENT_ATTRIBUTION.pdf" },
+  { label: "Ville de Rumilly — Délibération n° 2026-10-15 du 5 novembre 2026 : aide reconduite pour 2027 et 2028", href: "https://www.mairie-rumilly74.fr/wp-content/uploads/2026/11/2026-10-15-convention-cci-instruction-dossiers-demandes-daides-au-developpement-des-entreprises-du-commerce.pdf" },
+  { label: "Ville de Rumilly — Délibération n° 2026-10-16 du 5 novembre 2026 : deux aides attribuées, dont un projet avec vente en ligne", href: "https://www.mairie-rumilly74.fr/wp-content/uploads/2026/11/2026-10-16-dispositif-ade-developpement-entreprises-commerce-attribution-de-deux-aides.pdf" },
+  { label: "Communauté de communes Pays du Mont-Blanc — Règlement de l'aide aux commerçants et artisans (conseil communautaire du 23 septembre 2026, valable jusqu'au 31 décembre 2027)", href: "https://2026.ccpmb.fr/wp-content/uploads/2026/09/ReglementAttributionCommerces2026.pdf" },
   { label: "Communauté de communes de la Vallée de Chamonix-Mont-Blanc — Règlement d'attribution ECOPROX 2024-2026 (modifié le 5 février 2026)", href: "https://www.cc-valleedechamonixmontblanc.fr/wp-content/uploads/sites/2/2026/02/Reglement-ecoprox-2024-2026-1.2-fev-26.pdf" },
   { label: "Légifrance — Décret n° 2021-69 du 27 janvier 2021 relatif à l'aide exceptionnelle à la numérisation (chèque France Num de 500 €)", href: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000043059724" },
 ];
@@ -125,7 +128,7 @@ export default function WebsiteAidPage() {
             Guide pratique
           </span>
           <h1 className="kota-title mt-6 text-4xl lg:text-6xl">
-            Aide et subvention pour créer son site internet : ce qui existe vraiment en 2026
+            Aide et subvention pour créer son site internet : ce qui existe vraiment en 2027
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-taupe">
             Aide nationale, aide de la Région Auvergne-Rhône-Alpes, règlements d'Annemasse Agglo, de la Ville de Rumilly et des intercommunalités du Mont-Blanc : qui peut en bénéficier, à partir de quel montant, et l'erreur qui fait perdre l'aide. Lu dans les règlements officiels, pas dans des articles de blog.
@@ -235,14 +238,14 @@ export default function WebsiteAidPage() {
         {/* ---- Avertissement : information générale, pas un conseil juridique ---- */}
         <section className="reveal mx-auto max-w-4xl px-6 pb-10">
           <p className="rounded-2xl border border-encre/10 bg-sable/40 px-6 py-5 text-sm text-taupe">
-            Ce guide résume les règlements officiels cités ci-dessous, tels qu'ils étaient publiés le 9 décembre 2026 (le 13 décembre 2026 pour celui de Rumilly, le 15 décembre 2026 pour ceux du Pays du Mont-Blanc et de la vallée de Chamonix). Les aides locales dépendent d'enveloppes votées chaque année et peuvent changer : seul le service qui instruit le dossier peut confirmer votre éligibilité. Kota Studio n'instruit aucune demande d'aide.
+            Ce guide résume les règlements officiels cités ci-dessous, tels qu'ils étaient publiés le 1er janvier 2027. Les aides locales dépendent d'enveloppes votées chaque année et peuvent changer : seul le service qui instruit le dossier peut confirmer votre éligibilité. Kota Studio n'instruit aucune demande d'aide.
           </p>
         </section>
 
         {/* ---- Sources officielles (datées) ---- */}
         <section className="reveal mx-auto max-w-4xl px-6 pb-10">
           <h3 className="text-sm font-bold uppercase tracking-widest text-encre">
-            Sources (consultées le 9 décembre 2026, Rumilly le 13 décembre 2026, Mont-Blanc et Chamonix le 15 décembre 2026)
+            Sources (consultées le 1er janvier 2027, décret France Num le 9 décembre 2026)
           </h3>
           <ul className="mt-3 space-y-2 text-sm text-taupe">
             {SOURCES.map((src) => (

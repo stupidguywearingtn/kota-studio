@@ -1259,43 +1259,60 @@ export const WEBSITE_AID_PATH = "/aide-subvention-creation-site-internet";
      10 000 €.
    Le site Kota (dès 790 € / 1 290 €) est sous les deux planchers : la page le
    dit au lieu de laisser croire à une aide. Aucune pratique propre au studio
-   affirmée au-delà des prix publiés. */
+   affirmée au-delà des prix publiés.
+   Mise à jour du 2027-01-01, sources primaires lues le jour même :
+   - Région, règlement révisé (annexe 3, CP du 29/05/2026, PDF media/221 lié
+     depuis la fiche) : « équipements informatiques/numériques et sites
+     marchands » éligibles ; 20 % de 10 000 à 50 000 € HT ; buralistes et
+     pharmacies 50 % de 4 000 à 20 000 € HT ; < 10 salariés, CA < 2 M€ ;
+     communes < 100 000 hab. ou QPV ; création d'entreprise : démarrage
+     possible jusqu'à 3 mois avant le dépôt.
+   - Rumilly, délibération 2026-10-15 du 05/11/2026 (scan) : dispositif
+     renouvelé pour 2027 et 2028, sous réserve des crédits aux budgets ;
+     délibération 2026-10-16 du même jour : 6 682,62 € (30 %) pour une mercerie,
+     projet de 22 275,40 € HT avec e-commerce. Entreprise non nommée exprès.
+   - CCPMB, règlement présenté le 23/09/2026 (2026.ccpmb.fr) : valable jusqu'au
+     31/12/2027, effectif « inférieur à 10 » (était « 10 inclus »), le reste
+     inchangé.
+   - ECOPROX : fin au 31/12/2026, rien à l'ordre du jour du conseil du 16/12.
+   - Annemasse : règlement 2024 toujours en ligne, effectif jusqu'à épuisement
+     des enveloppes annuelles ; (Re)bond demandable jusqu'au 30/06/2027. */
 export const websiteAidFaqs = [
   {
-    q: "Existe-t-il une aide pour faire créer son site internet en 2026 ?",
-    a: "Pas d'aide nationale ouverte à toutes les entreprises : le chèque France Num de 500 €, créé par le décret du 27 janvier 2021, ne reçoit plus de demandes depuis le 31 juillet 2021. En Auvergne-Rhône-Alpes, un site peut être financé en partie seulement dans un cas précis : une très petite entreprise du commerce ou de l'artisanat qui investit dans son point de vente, avec un cofinancement de sa commune ou de son intercommunalité. Pour la plupart des indépendants sans boutique, il n'existe pas de subvention dédiée au site.",
+    q: "Existe-t-il une aide pour faire créer son site internet en 2027 ?",
+    a: "Pas d'aide nationale ouverte à toutes les entreprises : le chèque France Num de 500 €, créé par le décret du 27 janvier 2021, ne reçoit plus de demandes depuis le 31 juillet 2021. En Auvergne-Rhône-Alpes, c'est possible dans un cas précis : une très petite entreprise du commerce ou de l'artisanat, avec un point de vente, qui crée un site marchand et dont la commune ou l'intercommunalité cofinance le projet. En Haute-Savoie, nous avons trouvé un règlement valable en 2027 à Annemasse Agglo, à Rumilly et dans le Pays du Mont-Blanc. Pour la plupart des indépendants sans boutique, il n'existe pas de subvention dédiée au site.",
   },
   {
     q: "Quelle aide de la Région Auvergne-Rhône-Alpes peut financer un site internet ?",
-    a: "C'est l'aide « Financer l'investissement de mon point de vente » de la Région. Elle finance 20 % des dépenses éligibles, à condition qu'elles soient comprises entre 10 000 et 50 000 € HT, soit une aide de 2 000 à 10 000 €. Elle vise les entreprises de moins de 10 salariés et de 2 millions d'euros de chiffre d'affaires au plus, commerciales ou artisanales, dans une commune de moins de 100 000 habitants. Les investissements « liés au numérique » en font partie, mais la fiche de la Région ne cite pas le site internet en toutes lettres : faites confirmer votre projet avant de déposer.",
+    a: "C'est l'aide « Financer l'investissement de mon point de vente ». Son règlement, révisé le 29 mai 2026, cite les « sites marchands » parmi les dépenses éligibles : un site qui vend en ligne peut donc entrer dans le dossier, un simple site de présentation n'y est pas cité. La Région finance 20 % des dépenses, entre 10 000 et 50 000 € HT, soit une aide de 2 000 à 10 000 €. Elle vise les entreprises de moins de 10 salariés et de moins de 2 millions d'euros de chiffre d'affaires, dans une commune de moins de 100 000 habitants ou, dans les villes plus grandes comme Lyon, dans un quartier prioritaire. Les buralistes et les pharmacies ont un régime plus favorable : 50 % des dépenses, à partir de 4 000 € HT. Un cofinancement local d'au moins 10 % est obligatoire, sauf pour les points relais La Poste.",
   },
   {
     q: "Quelle aide existe à Annemasse et dans son agglomération ?",
-    a: "Annemasse Agglo complète l'aide régionale pour les commerces et artisans avec point de vente installés dans l'une de ses 12 communes (Ambilly, Annemasse, Bonne, Cranves-Sales, Étrembières, Gaillard, Juvigny, Lucinges, Machilly, Saint-Cergues, Vétraz-Monthoux, Ville-la-Grand). Son règlement de novembre 2024 cite expressément les « sites marchands » parmi les dépenses éligibles. L'aide couvre 25 % des dépenses, plafonnées à 20 000 € HT, soit 5 000 € au maximum, avec un minimum de 5 000 € HT de dépenses ; la Région peut s'y ajouter à partir de 10 000 € HT. Depuis juin 2025, une avance remboursable à taux zéro, « (Re)bond centre-ville », vise aussi les commerces du centre-ville d'Annemasse : vérifiez auprès de l'agglomération qu'elle est encore ouverte.",
+    a: "Annemasse Agglo complète l'aide régionale pour les commerces et artisans avec point de vente installés dans l'une de ses 12 communes (Ambilly, Annemasse, Bonne, Cranves-Sales, Étrembières, Gaillard, Juvigny, Lucinges, Machilly, Saint-Cergues, Vétraz-Monthoux, Ville-la-Grand). Son règlement de novembre 2024, toujours publié par l'agglomération au 1er janvier 2027, cite expressément les « sites marchands » parmi les dépenses éligibles. L'aide couvre 25 % des dépenses, plafonnées à 20 000 € HT, soit 5 000 € au maximum, avec un minimum de 5 000 € HT de dépenses ; la Région peut s'y ajouter à partir de 10 000 € HT. Elle n'a pas de date de fin, mais s'arrête chaque année quand l'enveloppe est épuisée. Une avance remboursable à taux zéro, « (Re)bond centre-ville », vise aussi les commerces du centre-ville d'Annemasse : elle peut être demandée jusqu'au 30 juin 2027, dans la limite des crédits.",
   },
   {
     q: "Quelle aide existe à Rumilly pour un site internet marchand ?",
-    a: "La Ville de Rumilly a sa propre aide pour les commerces, artisans et services avec point de vente, et son règlement (dernière modification votée le 12 décembre 2024) cite la « création de sites internet marchands » parmi les dépenses éligibles. Elle couvre 30 % des dépenses dans le secteur « prioritaire 1 » de la Ville et 10 % dans le secteur « prioritaire 2 », pour un projet compris entre 5 000 et 50 000 € HT ; l'aide de la Région (20 %) peut s'y ajouter si vous y êtes éligible. Elle vise les entreprises de moins de 50 salariés, au chiffre d'affaires d'un million d'euros au plus, avec un point de vente de moins de 400 m². Le règlement fixe les montants jusqu'en 2026 : à partir de 2027, vérifiez auprès de la mairie qu'il a été reconduit.",
+    a: "La Ville de Rumilly a reconduit son aide aux commerces pour 2027 et 2028, par un vote du conseil municipal du 5 novembre 2026. Les sommes restent à inscrire au budget de chaque année : demandez à la mairie si les crédits 2027 sont ouverts. Le règlement publié cite la « création de sites internet marchands » parmi les dépenses éligibles. L'aide couvre 30 % des dépenses dans le secteur « prioritaire 1 » de la Ville et 10 % dans le secteur « prioritaire 2 », pour un projet compris entre 5 000 et 50 000 € HT ; l'aide de la Région (20 %) peut s'y ajouter si vous y êtes éligible. Exemple réel, voté le même jour : une mercerie du centre a obtenu 6 682,62 € pour un projet de 22 275,40 € HT qui comprend le réaménagement du local, la devanture et la vente en ligne avec retrait en boutique. L'aide vise les entreprises de moins de 50 salariés, au chiffre d'affaires d'un million d'euros au plus, avec un point de vente de moins de 400 m².",
   },
   {
     q: "Quelle aide existe à Sallanches, Megève ou Chamonix pour un site internet ?",
-    a: "Tout dépend de l'intercommunalité, et les deux voisines font l'inverse. La Communauté de communes Pays du Mont-Blanc (Combloux, Les Contamines-Montjoie, Cordon, Demi-Quartier, Domancy, Megève, Passy, Praz-sur-Arly, Saint-Gervais, Sallanches) cite les « sites marchands » parmi les dépenses éligibles de son aide aux commerces avec point de vente en centre-ville ou centre-bourg : 10 % des dépenses, auxquels la Région peut ajouter 20 %, pour un projet compris entre 10 000 et 50 000 € HT, dans une entreprise de 10 salariés au plus avec un point de vente de moins de 150 m². L'étude préalable et la maintenance du site sont exclues. Dans la vallée de Chamonix (Chamonix, Les Houches, Servoz, Vallorcine), l'aide ECOPROX finance l'équipement informatique du point de vente mais exclut expressément les sites internet marchands. Les deux règlements prennent fin le 31 décembre 2026 : à partir de 2027, vérifiez auprès de l'intercommunalité qu'ils ont été reconduits.",
+    a: "À Sallanches et Megève, oui, pour un site marchand ; à Chamonix, non. La Communauté de communes Pays du Mont-Blanc (Combloux, Les Contamines-Montjoie, Cordon, Demi-Quartier, Domancy, Megève, Passy, Praz-sur-Arly, Saint-Gervais, Sallanches) a un nouveau règlement, présenté le 23 septembre 2026 et valable jusqu'au 31 décembre 2027. Il cite les « sites marchands » parmi les dépenses éligibles pour les commerces et artisans avec point de vente en centre-ville ou centre-bourg : 10 % des dépenses, auxquels la Région peut ajouter 20 %, pour un projet compris entre 10 000 et 50 000 € HT, dans une entreprise de moins de 10 salariés avec un point de vente de moins de 150 m². L'étude préalable et la maintenance du site sont exclues. Dans la vallée de Chamonix (Chamonix, Les Houches, Servoz, Vallorcine), le règlement de l'aide ECOPROX excluait les sites internet marchands et a pris fin le 31 décembre 2026 : au 1er janvier 2027, nous n'avons pas trouvé de nouveau règlement publié.",
   },
   {
     q: "Un site à 790 € ou 1 290 € peut-il être subventionné ?",
-    a: "Pas seul : un site Kota Studio, à partir de 790 € pour une landing page et de 1 290 € pour un site sur-mesure, reste sous les montants minimum de dépenses (5 000 € HT pour Annemasse Agglo et pour la Ville de Rumilly, 10 000 € HT pour la Région et pour le Pays du Mont-Blanc). Il peut entrer dans un dossier plus large, par exemple la rénovation de votre vitrine ou l'équipement de votre boutique, si le service instructeur accepte la dépense. Une boutique en ligne, chez nous sur devis, correspond plus directement aux « sites marchands » cités par Annemasse Agglo, par Rumilly et par le Pays du Mont-Blanc. Pour un indépendant sans point de vente, le site reste à financer sur fonds propres : c'est aussi pour cela que nos prix sont publiés.",
+    a: "Pas seul : un site Kota Studio, à partir de 790 € pour une landing page et de 1 290 € pour un site sur-mesure, reste sous les montants minimum de dépenses (5 000 € HT pour Annemasse Agglo et pour la Ville de Rumilly, 10 000 € HT pour la Région dans le cas général et pour le Pays du Mont-Blanc). Ces règlements citent en plus les « sites marchands », pas les sites de présentation. C'est donc une boutique en ligne, chez nous sur devis, qui peut entrer dans un dossier plus large, avec la rénovation de votre vitrine ou l'équipement de votre boutique, si le service instructeur accepte la dépense. Pour un indépendant sans point de vente, le site reste à financer sur fonds propres : c'est aussi pour cela que nos prix sont publiés.",
   },
   {
     q: "Qui est exclu de ces aides ?",
-    a: "Ces dispositifs ne financent que des entreprises avec un point de vente qui accueille la clientèle. Le règlement d'Annemasse Agglo exclut notamment les professions libérales, les agences immobilières, les auto-écoles, la restauration rapide, les commerçants non sédentaires et l'artisanat de production sans point de vente. Ceux de Rumilly et du Pays du Mont-Blanc excluent aussi les professions libérales et les agences immobilières, ainsi que les artisans du BTP, même avec un showroom ; dans la vallée de Chamonix, l'aide ECOPROX exclut même les sites internet marchands. Les dépenses payées en location, crédit-bail ou leasing ne sont jamais éligibles : un site loué par abonnement ne peut donc pas être subventionné.",
+    a: "Ces dispositifs ne financent que des entreprises avec un point de vente qui accueille la clientèle. Le règlement de la Région exclut les professions libérales, les agences immobilières, la restauration rapide, les hébergements touristiques et les artisans du BTP, même avec un showroom. Ceux de Rumilly et du Pays du Mont-Blanc excluent aussi les professions libérales, les agences immobilières et les artisans du BTP. Celui d'Annemasse Agglo exclut notamment les professions libérales, les agences immobilières, les auto-écoles, la restauration rapide, les commerçants non sédentaires et l'artisanat de production sans point de vente. Les dépenses payées en crédit-bail, en leasing ou en location longue durée ne sont jamais éligibles : un site loué par abonnement ne peut donc pas être subventionné.",
   },
   {
     q: "Faut-il demander l'aide avant de signer le devis du site ?",
-    a: "Oui, c'est la règle qui fait perdre le plus de dossiers. La Région refuse toute dépense engagée avant le dépôt de la demande : un devis signé, un bon de commande ou une prestation commencée rend la dépense inéligible. À Annemasse Agglo comme à Rumilly, c'est la réception de la lettre d'intention qui ouvre l'éligibilité ; dans le Pays du Mont-Blanc, c'est la date de l'accusé de réception de la Région. Demandez donc des devis, déposez le dossier, attendez l'accusé de réception, puis seulement signez.",
+    a: "Oui, c'est la règle qui fait perdre le plus facilement une aide. La Région refuse en principe toute dépense engagée avant le dépôt de la demande : un devis signé, un bon de commande ou une prestation commencée rend la dépense inéligible. Seule souplesse prévue par son règlement : une entreprise qui vient d'être créée peut avoir démarré jusqu'à trois mois avant le dépôt. À Annemasse Agglo comme à Rumilly, c'est la réception de la lettre d'intention qui ouvre l'éligibilité ; dans le Pays du Mont-Blanc, c'est la date de l'accusé de réception de la Région. Demandez donc des devis, déposez le dossier, attendez l'accusé de réception, puis seulement signez.",
   },
   {
     q: "Et à Saint-Julien-en-Genevois, Annecy ou Thonon ?",
-    a: "L'aide régionale exige qu'une commune ou une intercommunalité finance au moins 10 % des dépenses : tout dépend donc de votre territoire. Au 9 décembre 2026, nous n'avons pas trouvé de règlement d'aide publié par la Communauté de communes du Genevois, dont dépend Saint-Julien. Avant de lancer le projet, appelez le service développement économique de votre intercommunalité (Communauté de communes du Genevois, Grand Annecy, Thonon Agglomération…) : c'est lui qui sait si le cofinancement existe chez vous.",
+    a: "L'aide régionale exige qu'une commune ou une intercommunalité finance au moins 10 % des dépenses : tout dépend donc de votre territoire. Au 1er janvier 2027, nous n'avons pas trouvé de règlement d'aide publié par la Communauté de communes du Genevois, dont dépend Saint-Julien. Avant de lancer le projet, appelez le service développement économique de votre intercommunalité (Communauté de communes du Genevois, Grand Annecy, Thonon Agglomération…) : c'est lui qui sait si le cofinancement existe chez vous.",
   },
 ];
 
@@ -1314,7 +1331,7 @@ export function buildWebsiteAidJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      buildArticleNode(WEBSITE_AID_PATH, "Aide et subvention pour créer son site internet en 2026"),
+      buildArticleNode(WEBSITE_AID_PATH, "Aide et subvention pour créer son site internet en 2027"),
       {
         "@type": "BreadcrumbList",
         itemListElement: [
@@ -1367,7 +1384,7 @@ export const GUIDE_DATES = {
   [GOOGLE_DELAY_PATH]: { published: "2026-11-28", updated: "28 novembre 2026" },
   [RENT_OR_BUY_PATH]: { published: "2026-12-02", updated: "2 décembre 2026" },
   [LEGAL_NOTICE_PATH]: { published: "2026-12-04", updated: "4 décembre 2026" },
-  [WEBSITE_AID_PATH]: { published: "2026-12-09", updated: "15 décembre 2026" },
+  [WEBSITE_AID_PATH]: { published: "2026-12-09", updated: "1er janvier 2027" },
   [ACCESSIBILITY_PATH]: { published: "2026-12-17", updated: "17 décembre 2026" },
   [SITE_TAX_PATH]: { published: "2026-12-19", updated: "19 décembre 2026" },
 };

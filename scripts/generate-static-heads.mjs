@@ -286,9 +286,9 @@ writeRoute("/site-internet-charge-ou-immobilisation", {
 });
 
 writeRoute("/aide-subvention-creation-site-internet", {
-  title: "Aide et subvention pour créer son site internet en 2026 | Kota Studio",
+  title: "Aide et subvention pour créer son site internet en 2027 | Kota Studio",
   description:
-    "Existe-t-il une aide pour créer son site internet en 2026 ? Aide de la Région Auvergne-Rhône-Alpes, règlements d'Annemasse Agglo et de Rumilly, montants minimum, exclusions, démarches : vérifié aux sources officielles.",
+    "Aide pour créer son site internet en 2027 : Région, Annemasse Agglo, Rumilly, Pays du Mont-Blanc. Montants, exclusions et démarches, lus dans les règlements.",
   schemaId: "website-aid",
   jsonLd: buildWebsiteAidJsonLd(),
 });

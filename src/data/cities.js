@@ -556,7 +556,9 @@ export const cities = [
        (5 000 à 50 000 € HT, 30 % secteur prioritaire 1 / 10 % prioritaire 2,
        Région 20 % en cofinancement), art. 7 (l'accusé de réception de la
        lettre d'intention ouvre l'éligibilité). Enveloppes prévues jusqu'en
-       2026 : à revérifier en janvier 2027 (reconduction annuelle depuis 2021).
+       2026, puis dispositif renouvelé pour 2027 et 2028 (délibération 2026-10-15
+       du 05/11/2026, lue le 01/01/2027, crédits à voter chaque année). Exemple :
+       délibération 2026-10-16 du même jour (entreprise non nommée exprès).
        Distance OSRM 13 av. du Docteur Palluel → mairie de Rumilly : 54,2 km,
        46 min. Communes : liste officielle rumilly-terredesavoie.fr (17). */
     slug: "creation-site-internet-rumilly",
@@ -571,13 +573,19 @@ export const cities = [
         label: "Aides de la Ville de Rumilly et de la Région pour financer votre site : montants et conditions",
       },
     ],
+    answerLinks: {
+      3: [
+        { href: "https://www.mairie-rumilly74.fr/wp-content/uploads/2026/11/2026-10-15-convention-cci-instruction-dossiers-demandes-daides-au-developpement-des-entreprises-du-commerce.pdf", label: "Source : conseil municipal de Rumilly, 5 novembre 2026, aide reconduite pour 2027 et 2028 (PDF)" },
+        { href: "https://www.mairie-rumilly74.fr/wp-content/uploads/2026/11/2026-10-16-dispositif-ade-developpement-entreprises-commerce-attribution-de-deux-aides.pdf", label: "Source : conseil municipal de Rumilly, 5 novembre 2026, aides attribuées (PDF)" },
+      ],
+    },
     metaTitle: "Création de site internet à Rumilly (Albanais) | Kota Studio",
     metaDescription:
-      "Sites sur-mesure pour les commerces, artisans et indépendants de Rumilly et de l'Albanais : prix fixe dès 790 €, livraison en 14 jours, et l'aide de la Ville pour les sites marchands expliquée.",
+      "Sites sur-mesure pour les commerces, artisans et indépendants de Rumilly et de l'Albanais : prix fixe dès 790 €, livraison en 14 jours, et l'aide de la Ville aux sites marchands, reconduite pour 2027 et 2028.",
     h1: "Création de site internet à Rumilly",
     intro:
       "Kota Studio conçoit des sites internet sur-mesure pour les commerces, artisans, entreprises et indépendants de Rumilly et des 17 communes de Rumilly Terre de Savoie (Marcellaz-Albanais, Massingy, Boussy, Étercy, Bloye…). L'agence est basée à Saint-Julien-en-Genevois, à environ 55 km de Rumilly, soit trois quarts d'heure de route : le projet se suit en visio, avec un rendez-vous en présentiel possible si besoin.",
-    updatedAt: "12 décembre 2026",
+    updatedAt: "1er janvier 2027",
     faqs: [
       {
         q: "Kota Studio a-t-il un bureau à Rumilly ?",
@@ -593,7 +601,7 @@ export const cities = [
       },
       {
         q: "Je suis commerçant à Rumilly : une aide de la Ville peut-elle financer mon site internet ?",
-        a: "Oui, en partie, si vous avez un point de vente dans les secteurs prioritaires de la Ville et que vous vendez en ligne. Le règlement d'aide au commerce de la Ville de Rumilly (dernière modification votée le 12 décembre 2024) cite la « création de sites internet marchands » parmi les dépenses éligibles, avec une aide de 30 % des dépenses dans le secteur « prioritaire 1 » et de 10 % dans le secteur « prioritaire 2 », pour un projet compris entre 5 000 et 50 000 € HT. Un site seul atteint rarement ce plancher : il se finance avec les autres investissements du point de vente (vitrine, enseigne, aménagement, équipement), et l'aide de la Région (20 %) peut s'y ajouter si vous y êtes éligible. Le règlement vise les entreprises de moins de 50 salariés, au chiffre d'affaires d'un million d'euros au plus, avec un point de vente de moins de 400 m² ; il exclut notamment les professions libérales, les agences immobilières et les artisans du BTP, ainsi que l'étude préalable, la maintenance du site et les dépenses en leasing. C'est l'accusé de réception de votre lettre d'intention par la mairie qui ouvre l'éligibilité des dépenses : envoyez-la avant de signer le devis. Le règlement prévoit des enveloppes jusqu'en 2026 : à partir de 2027, vérifiez auprès de la mairie qu'il a été reconduit.",
+        a: "Oui, en partie, si vous avez un point de vente dans les secteurs prioritaires de la Ville et que vous vendez en ligne. Le conseil municipal a reconduit son aide aux commerces pour 2027 et 2028 le 5 novembre 2026 ; les sommes restent à voter dans le budget de chaque année. Le règlement cite la « création de sites internet marchands » et couvre 30 % des dépenses dans le secteur « prioritaire 1 », 10 % dans le secteur « prioritaire 2 », pour un projet de 5 000 à 50 000 € HT. Un site seul atteint rarement ce minimum : il se finance avec les autres investissements de la boutique. C'est ce qu'a fait une mercerie du centre : la Ville lui a accordé 6 682,62 € pour un projet de 22 275,40 € HT, avec réaménagement du local, devanture et vente en ligne avec retrait en boutique. L'aide vise les entreprises de moins de 50 salariés, au chiffre d'affaires d'un million d'euros au plus, avec un point de vente de moins de 400 m² ; les professions libérales, les agences immobilières et les artisans du BTP sont exclus. Envoyez votre lettre d'intention et attendez l'accusé de réception avant de signer le moindre devis.",
       },
       {
         q: "Qu'est-ce qui est inclus dans un projet Kota Studio ?",
