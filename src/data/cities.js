@@ -515,31 +515,67 @@ export const cities = [
     crossLinkLabel: "Création de site internet à La Roche-sur-Foron et dans le Pays Rochois",
     metaTitle: "Création de site internet à La Roche-sur-Foron | Kota Studio",
     metaDescription:
-      "Sites sur-mesure pour les commerces, artisans et indépendants de La Roche-sur-Foron et du Pays Rochois : prix fixe dès 790 €, livraison en 14 jours, à 30 minutes du studio.",
+      "Site internet à La Roche-sur-Foron dès 790 €, prix fixe, livré en 14 jours. Artisans, commerces du centre, exposants de la Foire : nos réponses.",
     h1: "Création de site internet à La Roche-sur-Foron",
     intro:
-      "Kota Studio conçoit des sites internet sur-mesure pour les commerces, artisans, entreprises et indépendants de La Roche-sur-Foron et du Pays Rochois (Amancy, Saint-Pierre-en-Faucigny, Arenthon, Cornier). L'agence est basée à Saint-Julien-en-Genevois, à environ 36 km de La Roche-sur-Foron, soit une trentaine de minutes de route : le projet se suit en visio, avec un rendez-vous en présentiel possible si besoin.",
-    updatedAt: "7 décembre 2026",
+      "Kota Studio crée des sites internet sur-mesure pour les artisans, commerces, entreprises et indépendants de La Roche-sur-Foron et du Pays Rochois : Saint-Pierre-en-Faucigny, Amancy, Éteaux, Arenthon, Cornier. Dès 790 € pour une page, dès 1 290 € pour un site complet, livré en 14 jours. L'agence est à Saint-Julien-en-Genevois, à environ 36 km, soit une trentaine de minutes de route.",
+    updatedAt: "2 janvier 2027",
+    /* Q1 : étude de cas réelle (content.js > projects). */
+    firstAnswerLinks: [
+      { to: "/projets/hce-btp", label: "Cas réel : HCE BTP, travaux publics dans le Jura et l'Ain, première demande de devis en 2 jours" },
+    ],
+    /* Sources lues le 02/01/2027 : Insee RP2023, EMP2, CC du Pays Rochois
+       (construction 900 emplois sur 9 368, soit 9,6 %) ; Ville, livret d'accueil
+       commerçants 2025-2026 (p. 5-9 : site de la Ville, UCAPR, OT, autorisation
+       de travaux ERP 4 mois, enseigne, avis ABF + 1 mois en centre-ville) ;
+       rochexpo.com (Foire du 1er au 10/05/2027) ; hautesavoie2027.com,
+       calendrier PDF du 05/11/2026 (La Roche : cycle speedway le 30/08, cyclisme
+       en salle du 3 au 5/09 ; Saint-Pierre : pump track les 30 et 31/08 ; le
+       polo-vélo est passé à Vétraz-Monthoux). À RETIRER : la Foire de la Q3 après
+       le 10/05/2027, la Q6 après le 05/09/2027. */
+    answerLinks: {
+      2: [{ href: "https://www.rochexpo.com/foire-internationale-haute-savoie-mont-blanc/", label: "Source : Rochexpo, dates de la Foire internationale 2027" }],
+      3: [{ href: "https://www.insee.fr/fr/statistiques/8996661?geo=EPCI-247400724", label: "Source : Insee, emplois par secteur dans le Pays Rochois (2023)" }],
+      4: [
+        { href: "https://larochesurforon.fr/wp-content/uploads/2026/02/LivretCommercant-2025-2026VF.pdf", label: "Source : Ville de La Roche-sur-Foron, livret d'accueil des commerçants 2025-2026 (PDF)" },
+        { to: "/projets/tel-and-cash", label: "Cas réel : Tel & Cash, un magasin de centre-ville qui vend aussi en ligne" },
+      ],
+      5: [{ href: "https://www.paysrochoistourisme.com/pratique/commerces-et-entreprises/", label: "Voir l'annuaire des commerces et entreprises de Pays Rochois Tourisme" }],
+      6: [{ href: "https://www.hautesavoie2027.com/programme-des-competitions", label: "Source : programme officiel des Championnats du monde de cyclisme 2027" }],
+      7: [{ to: "/projets/markus-immobilier", label: "Cas réel : Markus Immobilier, trouvée par des clients dans ChatGPT" }],
+    },
     faqs: [
       {
-        q: "Kota Studio a-t-il un bureau à La Roche-sur-Foron ?",
-        a: "Non : Kota Studio est basé à Saint-Julien-en-Genevois, à environ 36 km de La Roche-sur-Foron, soit une trentaine de minutes de route. Les entreprises du Pays Rochois sont suivies en visio du premier appel à la mise en ligne, avec un rendez-vous en présentiel possible si votre activité le demande. Vous avez un seul interlocuteur sur tout le projet.",
+        q: "Quelle agence web choisir à La Roche-sur-Foron ?",
+        a: "Choisissez une agence qui montre des sites réellement en ligne, affiche ses prix et dit à qui appartient le site à la fin. Cette dernière question compte : certaines offres sont des abonnements, et le site peut s'arrêter avec les paiements. Kota Studio n'a pas de bureau à La Roche-sur-Foron : le studio est à Saint-Julien-en-Genevois, à une trentaine de minutes. Le projet se suit en visio, avec un rendez-vous en présentiel possible si besoin, et vous parlez à la même personne, Yanis Ouammou, du premier appel à la mise en ligne.",
       },
       {
         q: "Combien coûte un site internet à La Roche-sur-Foron ?",
-        a: "Une landing page démarre à 790 € et un site sur-mesure complet à partir de 1 290 €, tout compris, que vous soyez à La Roche-sur-Foron, à Amancy ou ailleurs dans le Pays Rochois. Le montant exact dépend du nombre de pages et des options choisies : un devis à prix fixe est donné après un appel de 15 minutes, sans engagement.",
+        a: "Chez Kota Studio, une landing page démarre à 790 € et un site sur-mesure complet à 1 290 €, à La Roche-sur-Foron comme à Saint-Pierre-en-Faucigny. Une page suffit souvent à un artisan qui propose un seul métier ou à une boutique qui veut surtout montrer ses horaires et son adresse. Si vous avez plusieurs métiers, plusieurs équipes ou des chantiers à présenter, prenez un site complet. Le montant exact est fixé dans un devis après un appel de 15 minutes, sans engagement.",
       },
       {
-        q: "Combien de temps faut-il pour créer un site internet à La Roche-sur-Foron ?",
-        a: "14 jours du premier échange à la mise en ligne, avec un processus cadré en 5 étapes détaillé ci-dessous. La distance ne rallonge pas ce délai : brief, maquettes, retours et validations se font à distance, et c'est la rapidité de vos retours (textes, photos, validations) qui fait tenir le planning.",
+        q: "Combien de temps faut-il pour avoir un site avant la Foire de La Roche-sur-Foron ?",
+        a: "14 jours du premier échange à la mise en ligne, en 5 étapes détaillées ci-dessous, si vos textes, photos et validations arrivent vite. La prochaine Foire internationale Haute-Savoie Mont-Blanc se tient à Rochexpo du 1er au 10 mai 2027. Si vous y exposez, visez une mise en ligne fin mars : vous aurez le temps d'imprimer l'adresse du site sur vos cartes et votre stand. Prévoyez aussi une page courte avec votre offre de la Foire et un formulaire, pour que les visiteurs vous retrouvent une fois rentrés chez eux.",
       },
       {
-        q: "Je suis commerçant ou artisan à La Roche-sur-Foron : où être visible en ligne, en plus de mon site ?",
-        a: "Commencez par les vitrines locales qui existent déjà, puis faites-les toutes pointer vers votre site. Selon le livret d'accueil des commerçants 2025-2026 de la Ville, la mairie propose d'intégrer vos informations au site internet de la Ville (il suffit de les lui transmettre), et l'adhésion à l'Office de Tourisme du Pays Rochois permet de publier une page dédiée dans l'annuaire des professionnels de son site. L'Union des Commerçants et Artisans du Pays Rochois (UCAPR) fédère aussi les commerces et artisans de proximité autour d'actions de communication et d'événements. Ajoutez une fiche Google Business Profile à votre adresse, avec exactement les mêmes nom, adresse et téléphone partout : Google compte la notoriété (liens d'autres sites, avis) parmi ses trois critères de classement local, et ces liens locaux peuvent y contribuer. Votre site reste la page qui présente vos services en détail et reçoit les demandes.",
+        q: "Que doit montrer le site d'un artisan du bâtiment dans le Pays Rochois ?",
+        a: "Vos chantiers, vos communes d'intervention et un moyen simple de demander un devis. Ajoutez des photos avant/après avec la commune et le type de travaux, votre assurance décennale, vos labels si vous en avez, et votre délai habituel de réponse. Nommez les communes où vous allez vraiment : La Roche-sur-Foron, Saint-Pierre-en-Faucigny, Amancy, Éteaux, Arenthon, Cornier. Vous n'êtes pas seul sur ce marché : la construction représente près d'un emploi sur dix dans le Pays Rochois (Insee, 2023). De vraies photos de chantier vous distinguent mieux qu'un texte sur la qualité.",
       },
       {
-        q: "Qu'est-ce qui est inclus dans un projet Kota Studio ?",
-        a: "Un site 100% codé sur-mesure (aucun template), un design responsive pensé mobile en premier, un espace admin pour modifier le contenu vous-même, l'optimisation des performances et des révisions illimitées jusqu'à validation.",
+        q: "J'ouvre un commerce à La Roche-sur-Foron : quand créer mon site internet ?",
+        a: "Pendant que vous attendez vos autorisations, pas après l'ouverture. D'après le livret d'accueil de la Ville, une autorisation de travaux dans un local qui reçoit du public demande 4 mois d'instruction. L'enseigne doit aussi être autorisée. En centre-ville, les déclarations de travaux passent par l'Architecte des Bâtiments de France, ce qui ajoute un mois. Ce temps suffit largement pour mettre en ligne une page avec l'adresse, la date d'ouverture prévue, vos produits et un contact. Le jour de l'ouverture, vous ajoutez les horaires et les photos. Attendez en revanche que votre nom et votre logo soient définitifs avant de commencer.",
+      },
+      {
+        q: "Où être visible en ligne à La Roche-sur-Foron, en plus de mon site ?",
+        a: "Sur votre fiche Google d'abord, puis dans trois relais locaux. La Ville propose aux commerçants d'intégrer leurs informations à son site : il suffit de les lui transmettre. L'office de tourisme, Pays Rochois Tourisme, tient un annuaire en ligne des commerces et des artisans, avec une page dédiée pour ses adhérents. L'Union des Commerçants et Artisans du Pays Rochois (UCAPR) organise des actions de communication et des événements. Demandez-leur les tarifs d'adhésion. Donnez partout les mêmes nom, adresse, téléphone et horaires, avec un lien vers votre site.",
+      },
+      {
+        q: "Faut-il adapter mon site pour les Mondiaux de cyclisme 2027 à La Roche-sur-Foron ?",
+        a: "Oui si vous êtes restaurateur, hébergeur ou commerçant près de Rochexpo ; pour les autres métiers, ce n'est pas utile. Selon le programme officiel, La Roche-sur-Foron accueille le cycle speedway le 30 août 2027 et le cyclisme en salle du 3 au 5 septembre, ainsi que le centre des médias. Saint-Pierre-en-Faucigny reçoit le pump track les 30 et 31 août. Mettez à jour avant l'été vos horaires de ces journées, votre accès, le stationnement et la réservation, avec au moins une page en anglais. Chez Kota Studio, une langue supplémentaire est une option à 390 €. N'utilisez pas le logo de l'événement sans l'accord de l'organisateur.",
+      },
+      {
+        q: "Mon site sera-t-il visible sur Google et dans ChatGPT à La Roche-sur-Foron ?",
+        a: "La base est incluse : un site rapide, adapté au téléphone et lisible par Google comme par les IA. Personne ne peut garantir une première place. Visez votre métier avec votre commune, par exemple « paysagiste Saint-Pierre-en-Faucigny », plutôt que toute la Haute-Savoie, où la concurrence est plus large. Ajoutez une fiche Google complète et demandez un avis après chaque chantier ou chaque vente. Un accompagnement SEO avancé est proposé en option, sur devis.",
       },
     ],
   },

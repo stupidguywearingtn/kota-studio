@@ -987,6 +987,18 @@ _(mis à jour à chaque run — reflète l'état réel constaté, pas des suppos
 
 ## Chantiers faits
 
+### 2027-01-02 (samedi) — Page La Roche-sur-Foron réécrite (5 → 8 questions propres au Pays Rochois)
+
+- **Pourquoi** : item 57(c), avant-dernière page sur l'ancien modèle. La core update de janvier est annoncée mais pas lancée (status.search.google.com lu le jour même) : réécriture permise.
+- **Concurrents** (`extended`) : au moins 8 pages dédiées à la ville. Lues : belpub-signaletique (3 semaines), agence-web-locale (0 € à la création puis abonnement, 14 jours), altitude-dev (43 avis Google), md-agency (population Insee, résultats clients anonymes), grrrr.fr. Vus dans les résultats seulement : boondooa ×2, dieupart.
+- **Fait** (`src/data/cities.js`) : nouvelles Q site d'un artisan du bâtiment, ouverture d'un commerce (délais d'autorisation), Mondiaux de cyclisme 2027, Google et ChatGPT ; Q délai tournée vers la Foire de Rochexpo ; choix de l'agence, prix et relais locaux réécrits. Questions « bureau » (fondue en Q1) et « inclus » (liste conservée sous la question prix) retirées. Études de cas HCE BTP, Tel & Cash et Markus liées. Intro et meta description refaites ; H1, title et URL inchangés. Sitemap (lastmod 2027-01-02) et llms.txt à jour.
+- **`CityPage.jsx`** : `answerLinks` accepte maintenant l'index 2 (source sous la question délai, après les étapes) ; aucune autre ville ne s'en sert.
+- **Sources lues le jour même** : Insee RP2023, EMP2, CC du Pays Rochois (EPCI 247400724 : construction 900 emplois sur 9 368 = 9,6 %) ; livret d'accueil des commerçants 2025-2026 de la Ville (PDF) ; rochexpo.com (Foire du 1er au 10/05/2027) ; calendrier officiel des Mondiaux (PDF du 05/11/2026, relu en image : cycle speedway le 30/08, cyclisme en salle du 3 au 5/09).
+- **Vérifs** : build OK (39 routes) ; FAQPage = texte visible (8/8) ; 1 H1, canonical exact, aucun lien interne cassé ; 5 liens sources en 200 ; dateModified 2027-01-02. iPhone 13 simulé et 1280 px : aucun débordement, 0 erreur JS sur La Roche, Cluses et l'accueil ; captures mobiles du haut de page et de 3 questions relues.
+- **Décidé de NE PAS faire** : citer le polo-vélo (la presse de 2025 le place à La Roche, le programme officiel à Vétraz-Monthoux) ; donner la fréquentation de la Foire (chiffres de presse, contradictoires pour 2025) ; donner le tarif de l'office de tourisme (non trouvé) ; parler d'une aide du Pays Rochois pour les sites (aucun règlement trouvé).
+- **Ne pas refaire avant début avril 2027**, sauf erreur ou échéances de l'item 58(b).
+
+
 ### 2027-01-01 (vendredi) — Guide aides passé à 2027 + aide de Rumilly reconduite (guide et page Rumilly)
 
 - **Pourquoi** : item 56(b), prioritaire. Trois règlements cités prenaient fin le 31/12/2026 et le guide était titré « 2026 ».
@@ -3188,7 +3200,11 @@ Par ordre de priorité pour les prochains runs :
 
 57. **Après le run du 01/01** : (a) Item 56(b) fait pour les aides ; **la partie TVA reste** : relire la fiche 2027 d'impots.gouv.fr dès sa parution (Q2 et Q3 du guide fiscal disent « 2026 », à remplacer seulement par des chiffres officiels). (b) **Lundi 04/01 = recherche état de l'art**. (c) Ensuite : page La Roche-sur-Foron, puis le reste de la page Rumilly (Q1, Q2, Q3, Q5 encore sur l'ancien modèle ; Q4 à garder). Pas de réécriture si la core update a commencé. (d) **Page Sallanches / Pays du Mont-Blanc** : l'angle est maintenant solide (aide jusqu'au 31/12/2027), mais la règle « pas de nouvelle page ville » du 22/12 tient toujours. (e) Aides à relire : crédits 2027 de Rumilly (budget primitif), nouveau règlement de Chamonix, (Re)bond après le 30/06/2027. (f) Items 54(d), 55(c) et 56(c) inchangés.
 
+58. **Après le run du 02/01** : (a) Item 57(c) fait pour La Roche-sur-Foron. Reste Rumilly (Q1, Q2, Q3, Q5 ; garder la Q4 sur l'aide). Rumilly accueille aussi le para-cyclisme sur route des Mondiaux : dates à lire dans le calendrier officiel. Pas de réécriture si la core update a commencé. (b) **Page La Roche-sur-Foron** : retirer la Foire de la Q3 après le 10/05/2027 et la Q7 (Mondiaux) après le 05/09/2027 ; revérifier le programme officiel en juin. (c) **Mondiaux de cyclisme (24/08-05/09/2027)** : même angle possible pour Annecy, Cluses, Annemasse (Vétraz-Monthoux) et Thonon/Évian, seulement si une page est déjà rouverte pour une autre raison, sans copier le texte. (d) **Lundi 04/01 = recherche état de l'art**. (e) Item 57(a) (TVA 2027) non traité le 02/01, toujours ouvert ; items 54(d), 55(c), 56(c), 57(e) inchangés.
+
 ## Hypothèses à vérifier
+
+- **2027-01-02 — La Roche-sur-Foron** : (1) un client réel dans le Pays Rochois ? Aucun n'est cité, c'est le principal manque de la page. (2) Le rendez-vous en présentiel y est-il possible (même question que les jours précédents) ? (3) À la fin du projet, le client est-il propriétaire du site et du code, même s'il arrête la maintenance ? La Q1 conseille de poser la question à toute agence : une réponse écrite de Kota serait un vrai argument face aux abonnements.
 
 - **2027-01-01 — Mention de TVA sur les factures (Yanis, à voir avec un comptable ou impots.gouv.fr)** : depuis aujourd'hui, les règles de TVA passent du CGI au CIBS (ordonnance n° 2026-671). Deux sites (legifiscal.fr, synapx.fr) donnent la nouvelle mention « TVA non applicable, article L. 233-3 du CIBS » et disent que l'ancienne « art. 293 B du CGI » reste admise jusqu'au 30/06/2028. **Non confirmé à la source officielle** : Légifrance bloque les robots et la fiche Service-Public n'en parle pas. Le site n'a pas été modifié. Si Yanis confirme : changer `Offer.jsx`, `Process.jsx`, `Faq.jsx`, `content.js`, `jsonld.js` (3 réponses) et llms.txt ensemble.
 - **2027-01-01 — Boutique en ligne** : un prix indicatif devient plus utile encore. Les quatre règlements d'aide valables en 2027 (Région, Annemasse, Rumilly, Pays du Mont-Blanc) citent tous les « sites marchands », et c'est la seule offre Kota sans prix.
@@ -3666,6 +3682,10 @@ ChatGPT / Perplexity)_
   pour toute future page avec schema structuré sur ce site.
 
 ## Historique des positions mesurées
+
+### 2027-01-02
+
+WebSearch : absent sur les 7 requêtes (`standard`). Mêmes annuaires et profils que le 01/01 (118712, Aladom, Infomaniak, Malt, La Fabrique du Net, lucasfonseque). La Roche-sur-Foron en `extended` : absent, voir « Chantiers faits ». Aucune nouvelle donnée Search Console.
 
 ### 2027-01-01
 

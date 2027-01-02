@@ -269,11 +269,11 @@ export default function CityPage() {
                 </div>
               )}
 
-              {/* Questions 4 et suivantes -> liens optionnels par index de question
+              {/* Questions 3 et suivantes -> liens optionnels par index de question
                   (cities.js > answerLinks, ex. { 3: [{ to, label }] }) : étude de cas
                   qui prouve la réponse (faits de content.js > projects), ou source officielle
                   externe avec `href` au lieu de `to`. */}
-              {i >= 3 &&
+              {i >= 2 &&
                 city.answerLinks?.[i]?.map((link) => (
                   <p key={link.to || link.href} className="mt-4 text-sm">
                     {link.href ? (
