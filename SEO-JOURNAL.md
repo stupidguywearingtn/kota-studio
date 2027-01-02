@@ -3687,6 +3687,8 @@ ChatGPT / Perplexity)_
 
 WebSearch : absent sur les 7 requêtes (`standard`). Mêmes annuaires et profils que le 01/01 (118712, Aladom, Infomaniak, Malt, La Fabrique du Net, lucasfonseque). La Roche-sur-Foron en `extended` : absent, voir « Chantiers faits ». Aucune nouvelle donnée Search Console.
 
+Après déploiement (`2b399d5`) : page La Roche-sur-Foron en prod avec « 2 janvier 2027 » et FAQPage ; `/`, Cluses, sitemap, llms.txt en 200, URL inconnue 404. IndexNow (page, sitemap, llms.txt) : HTTP 200.
+
 ### 2027-01-01
 
 WebSearch : absent sur les 7 requêtes (`standard`). Mêmes annuaires et profils que le 31/12. Le guide aides apparaît en `extended` sur 5 recherches d'aides locales. Aucune nouvelle donnée Search Console.
